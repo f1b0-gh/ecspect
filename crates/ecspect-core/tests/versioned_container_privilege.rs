@@ -41,12 +41,29 @@ fn priv_mode_keeps_independent_process_and_parent_occurrences() -> Result<(), Er
         })
         .and_then(|group| group["cases"].as_array())
         .ok_or_else(|| Error::Invalid("Missing Process activity contexts".into()))?;
+    let meaning = ecspect_core::evaluate(
+        &root.join("reference/ocsf/1.10.0.ncl"),
+        Some("objects.container.attributes.is_privileged.description"),
+    )?;
+    let meaning = meaning
+        .as_str()
+        .ok_or_else(|| Error::Invalid("Missing OCSF container privilege description".into()))?;
     for (release, enabled) in [(OcsfRelease::V1_10_0, true), (OcsfRelease::V1_9_0, false)] {
         let plan = ConversionPlan::load_for_release(
             &catalogue,
             "ocsf.process_activity.reported_process_identity",
             release,
         )?;
+        for field in [
+            "process.parent_process.container.is_privileged",
+            "process.container.is_privileged",
+        ] {
+            assert_eq!(
+                plan.source_descriptions().get(field).map(String::as_str),
+                enabled.then_some(meaning),
+                "{field}"
+            );
+        }
         for activity in [1, 99] {
             let case = cases
                 .iter()

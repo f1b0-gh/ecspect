@@ -140,6 +140,15 @@ cargo test --release --locked --offline --all-features -p ecspect-core \
 
 If they report missing owners, register each corresponding module and alias in `correspondences/catalogue_manifest.ncl`, freeze the corrected source and rerun the tests. The 1.10 migration needed entries for both `objects/extensions/physical_site` and `records/physical_site`. Rebuild both release audits from that source. [Worked ownership correction](migration/ocsf-1.10.0/catalogue-ownership.json)
 
+Exercise every added conversion member through the audit as well as the writer. Compare the prepared source description with the pinned class or object attribute at the same path. For nested fields, repeat this check on every supported owner. Run it on the prior release to verify which paths it exposes. For the 1.10 Process container, the check covers `process.container.is_privileged` and `process.parent_process.container.is_privileged`.
+
+```bash
+cargo test --release --locked --offline --all-features -p ecspect-core \
+  --test versioned_container_privilege
+```
+
+If collection stops after all batches pass, retain the first error, the ledger and the bound source and executable hashes. After correcting the declaration or its exporter, freeze the new revision. Prepare all batches again under both selectors, collect both audits, and verify every exported CSV cell before publishing the comparison.
+
 Freeze the first complete audit of the new OCSF version before repairing its mappings. Keep the ordered audit archive and its independently recorded SHA-256. After the repairs, run the same release selector again and retain the second archive. Both archives include the sealed registration run, native inventory, field CSV and independent all-cell CSV verification. Use the same upstream OCSF reference and delivery scope for this comparison.
 
 For each initially unlinked canonical attribute, record the exact OCSF attribute descriptor digest and a decision in Nickel. A mapped attribute names its target and the evidence for the source occurrence. A source-only exception describes what the source reports, why emitting a target would lose or change its meaning, and the supported action for the consumer. For every historical review row, identify the original source, target and audit group. Retain the original assertion when directing readers to a verified replacement.

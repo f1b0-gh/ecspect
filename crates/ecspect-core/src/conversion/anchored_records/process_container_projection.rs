@@ -45,6 +45,12 @@ pub(crate) struct Rule {
 }
 
 impl Rule {
+    pub(super) fn fact_members(&self) -> impl Iterator<Item = &'static str> {
+        MEMBERS
+            .into_iter()
+            .chain(self.privileged.then_some(PRIVILEGED))
+    }
+
     pub(super) fn check(
         &self,
         reference: &Value,
@@ -273,9 +279,8 @@ impl Rule {
             work,
             budget,
         )?;
-        let mut members = MEMBERS
-            .into_iter()
-            .chain(self.privileged.then_some(PRIVILEGED))
+        let mut members = self
+            .fact_members()
             .chain(self.image_projection.then_some("image"))
             .chain(has_fingerprint.then_some(process_container_fingerprint_projection::SOURCE))
             .collect::<Vec<_>>();
