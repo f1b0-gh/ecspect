@@ -6,6 +6,13 @@ Build the release worker and collector against the qualification checkout. The c
 cargo build --locked --release -p ecspect-cli --bin ecspect --example ordered_crosswalk
 ```
 
+On the collector host, run the preflight in the same environment that launches the native collector. Its receipt adapter is an executable with a `/usr/bin/env python3` shebang. The following two commands exercise both interpreter lookups. For a minimal image with only a versioned interpreter, put a `python3` link to that interpreter in the run's private tool directory and prepend it to `PATH`.
+
+```sh
+python3 --version
+"$root/migration/ocsf-1.10.0/ordered_receipts.py" seal --help > /dev/null
+```
+
 Generate the preparation groups from the release registry and store them as the plan's `groups` array. The scheduler groups declarations from the same source class into bounded batches so a worker can reuse class-specific preparation. The native collector still emits in original registry order.
 
 ```sh
@@ -32,3 +39,5 @@ python3 "$tools/verify_ordered_export.py" --root "$root" --audit "$run/audit" \
 ```
 
 Retain the original batch files, build and plan, seal receipt, CSV verification output, site receipt and the selected version's audit summary. Paths in the ledger identify the collector's immutable source tree and evaluator. Use a fresh ledger when they change.
+
+If collection fails after preparation, retain the original batch files and their receipts. Correct the collector environment, confirm the same source, plan and executable digests, then seal those batches again. Use a fresh output directory for the new export and compare all CSV cells before publishing it.

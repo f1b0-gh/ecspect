@@ -78,7 +78,7 @@ For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF c
 
 1. Add the compiled release as a pinned Nickel reference and record its upstream commit, decoded source SHA-256 and Nickel file SHA-256. Keep the previous reference, provenance and release record. Add the version to the SDK selector and register the scope policy for that exact version.
 2. Add a candidate catalogue release and its dataset configurations. Prepare every native registration against the candidate class, activities, source fields and target. Record renames, changed constraints, unsupported data and exclusions explicitly. Recheck historical path receipts as well as additions. Keep the audit's structural and semantic outcomes distinct.
-3. Review observables on both sides. Check simple values, composite field roles, repeated occurrences and source provenance. Include a negative query assembled from two different occurrences. Track changed recipes and any downstream reindexing or descriptor retention.
+3. Review observables on both sides. Check simple values, composite field roles, repeated occurrences and source provenance. Include a negative query assembled from two different occurrences. Track changed recipes and any downstream reindexing or descriptor retention. The worked replay checks all 268 original recipes and compares 664 full extraction results. [Replay commands and fixtures](migration/ocsf-1.9.0/observables/README.md)
 4. Submit these as stacked PRs. Pin the exact head used for qualification and rerun affected gates after a fix. The 1.10 example uses catalogue release ID `release/ocsf_1_10_0`, catalogue version `V20261206` and dataset IDs under `datasets/ocsf_1_10_0/`. The prior release keeps its original IDs. [1.10 registrations](https://github.com/f1b0-gh/ecspect/pull/21)
 
 The worked upgrade touches these maintained files. The next release needs a new versioned entry in each applicable location.
@@ -155,6 +155,10 @@ python3 -B migration/ocsf/compare_control_audits.py --version "$FROM_VERSION" \
 
 ## 5. Exercise the exact packages
 
+Run the repository's Rust workflow for the original source and the candidate in both debug and release profiles. Each profile records source independence, formatting, the all-feature build, evaluated native test fixtures, listed and executed tests, and all-target Clippy. Retain the full Cargo listing and test log. Reconcile test identities and statuses by package and suite, including compile-only and compile-fail doctests. If a repair is required, retain the original failure, identify the exact correction commit, then repeat the affected target and profile. [Workspace commands and environment](.github/workflows/rust.yml)
+
+For each ignored test, record its declared scope and required input or external service. Execute every applicable case by its full name with the release's authenticated fixtures. For provider tests, retain a readback from the actual destination. Keep the individual case results and the delivery-scope reason for each exclusion with the release evidence.
+
 Build the old and candidate locked workspaces in separate checkouts using their pinned toolchains and `cargo build --release --workspace --locked --all-features`. Verify and retain the binary hashes. Supply the absolute checkout and executable paths below. Set the release, dataset and selection IDs to those registered for this deployment. The example uses a three-record canary that must accept one record and refuse two with known diagnostics. Run it from the checkout containing this guide with `jq` available.
 
 ```bash
@@ -206,7 +210,7 @@ python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
 
 Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
 
-Benchmark the candidate against the official versioned OCSF Schema Browser. Open the same source class or object in both browsers, confirm the displayed release, and perform the same keyboard or pointer action. Run the prior ECSpect build alongside the candidate to attribute improvements. Record the exact URLs, hosting locations, browser, viewport, network and CPU settings, cache state, raw samples and p75 for desktop and mobile. Report LCP, CLS and measured interaction latency separately from the time until a query returns usable results. Label controlled browser timings as lab data. Record any workflow without an equivalent on the other site separately. [Official Schema Browser](https://schema.ocsf.io/)
+Benchmark the candidate against the official versioned OCSF Schema Browser. Open the same source class or object in both browsers, confirm the displayed release, and perform the same keyboard or pointer action. Run the prior ECSpect build alongside the candidate to attribute improvements. Record the exact URLs, hosting locations, browser, viewport, network and CPU settings, cache state, raw samples and p75 for desktop and mobile. Report LCP, CLS and measured interaction latency separately from the time until a query returns usable results. Label controlled browser timings as lab data. For a matched task, start on Authentication in each browser and find the meaning of `severity_id = 4`. Both should return **High** and “Action is required immediately.” Record completion and time to the visible answer. For an ECSpect correspondence search, record time to its audited target and evidence as a separate task. An OCSF attribute definition alone supplies no target-mapping evidence. [Official Authentication class](https://schema.ocsf.io/1.10.0/classes/authentication#severity_id-4)
 
 ```bash
 "$CANDIDATE_CLI" crosswalk-audit "$CANDIDATE_ROOT" "$EVIDENCE/candidate.audit" \
@@ -241,6 +245,17 @@ sha256sum "$EVIDENCE/conversion-catalogue.tar.gz" > "$EVIDENCE/conversion-catalo
 ```
 
 Check the prepared declaration’s ID, source version, target owner and expected fields. Repeat with a retained mapping on the previous selector. For a newly introduced declaration, exercise its refusal on the old selector. Archive the matching CLI and collector alongside these receipts.
+
+Verify field documentation on the installed authoring package too. Use one custom field deployed by a consumer and one native ECS field. The 1.9 and 1.10 rehearsals looked up the File Inventory extension with the following command. Set `AUTHORING_ROOT` to the extracted authoring archive.
+
+```bash
+"$CANDIDATE_CLI" catalogue-field "$AUTHORING_ROOT" states/file_inventory ecspect.target.query.result \
+  > "$EVIDENCE/custom-field-consultation.json"
+jq -e '.documentation_status == "additive_definition_available" and .native == null and .additive != null' \
+  "$EVIDENCE/custom-field-consultation.json"
+```
+
+This lookup uses `reference/ecs/9.5.0-documentation.ncl`. The minimal 1.9 validation package omits that file. An I/O error when consulting that package leaves the field definition unverified. The full authoring package returned the extension definition and identified the owning File Inventory state. [Worked installed-package result](migration/ocsf-1.10.0/custom-field-consultation.json)
 
 Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 24, regenerate the website data from the same compiled snapshots used in step 2.
 

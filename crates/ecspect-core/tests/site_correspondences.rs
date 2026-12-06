@@ -1,4 +1,7 @@
 //! Consultation must preserve qualified audit facts without putting details in inventories.
+#[path = "support/site_audit.rs"]
+mod site_audit;
+
 use ecspect_core::{Error, site_export, snapshot};
 use serde_json::{Value, json};
 use std::{env, fs, path::PathBuf};
@@ -30,17 +33,14 @@ impl Fixture {
             fixture.0.join("catalogue/object.ncl"),
             r#"{name="example"}"#,
         )?;
-        fs::write(
-            fixture.0.join("reference/ocsf/1.9.0.ncl"),
-            r#"{classes={sample={caption="Sample",attributes={x={type="string_t",description="Source meaning"},y={type="long_t"}}}},objects={}}"#,
-        )?;
+        site_audit::install_sources(&fixture.0)?;
         let verified: Vec<_> = (0..count.saturating_sub(1)).collect();
         let fields: Vec<_> = (0..count).map(|id| json!({
-            "id":id,"target":"user.name","source":"class:sample.x",
-            "canonical":"classes.sample.attributes.x", "group_verified":id+1<count,
+            "id":id,"target":"user.name","source":"class:user_query.user.name",
+            "canonical":"objects.user.attributes.name", "group_verified":id+1<count,
             "path_verified":id+1<count, "semantic_equivalence":"not_certified",
             "nickel_definitions":["object.ncl"], "target_type":"keyword",
-            "source_resolution":{"type":"string_t","owners":[["classes","sample"]]},
+            "source_resolution":{"type":"string_t","owners":[["classes","user_query"],["objects","user"]]},
             "target_context":{"meaning":"Exact owner required <script>window.attacked=1</script> | [bad](javascript:alert(1))",
                 "routes":[{"source_activities":[1],"context":[{"path":"network.protocol","predicate":"nonempty_text"}],
                     "source_identities":[{"source_path":["src_endpoint"],"target_owner":"source",
@@ -49,32 +49,12 @@ impl Fixture {
             "diagnostics":if id+1<count {json!([])} else {json!(["unresolved source owner"])},
             "provenance":{"declaration":"correspondences/example.ncl","qualification":"test audit, no semantic certificate"}
         })).collect();
-        for (name, value) in [
-            (
-                "inputs.json",
-                serde_json::to_value(snapshot::capture(&fixture.0)?)?,
-            ),
-            (
-                "summary.json",
-                json!({"ocsf_version":"1.9.0","source_attributes":2,"linked_attributes":1,"unlinked_attributes":1,"excluded_attributes":0,"semantic_equivalence":"not_certified"}),
-            ),
-            (
-                "source_inventory.json",
-                json!([
-                {"canonical":"classes.sample.attributes.x","type":"string_t","mapping_rows":verified,"status":"paths_verified"},
-                {"canonical":"classes.sample.attributes.y","type":"long_t","mapping_rows":[],"status":"unlinked"}]),
-            ),
-            ("fields.json", Value::Array(fields)),
-            (
-                "nickel_inventory.json",
-                json!([{"nickel_field":"user.name","type":"keyword","definitions":["object.ncl"],"mapping_rows":verified}]),
-            ),
-        ] {
-            fs::write(
-                fixture.0.join("audit").join(name),
-                serde_json::to_vec(&value)?,
-            )?;
-        }
+        site_audit::write(
+            &fixture.0,
+            &fixture.0.join("audit"),
+            fields,
+            json!([{"nickel_field":"user.name","type":"keyword","definitions":["object.ncl"],"mapping_rows":verified}]),
+        )?;
         Ok(fixture)
     }
     fn export(&self) -> Result<PathBuf, Error> {
@@ -89,7 +69,7 @@ fn field_links_reveal_conditions_provenance_and_exact_numbers_only_on_detail() -
 {
     let fixture = Fixture::new("details", 2)?;
     let output = fixture.export()?;
-    let source = fs::read_to_string(output.join("classes/sample.md"))?;
+    let source = fs::read_to_string(output.join("objects/user.md"))?;
     assert!(
         source.contains("../correspondences/") && source.contains("/rows/0.md"),
         "source field must open its correspondence"
@@ -185,7 +165,7 @@ fn inverse_field_navigation_is_bounded_without_losing_rows() -> Result<(), Error
 }
 
 fn detail_path(fixture: &Fixture, output: &std::path::Path, id: usize) -> Result<PathBuf, Error> {
-    let source = fs::read_to_string(output.join("classes/sample.md"))?;
+    let source = fs::read_to_string(output.join("objects/user.md"))?;
     let suffix = format!("/rows/{id}.md");
     let href = source
         .split("](")
@@ -194,7 +174,7 @@ fn detail_path(fixture: &Fixture, output: &std::path::Path, id: usize) -> Result
         .find(|href| href.ends_with(&suffix))
         .ok_or_else(|| Error::Invalid("field detail link required".into()))?;
     let _ = fixture;
-    Ok(output.join("classes").join(href))
+    Ok(output.join("objects").join(href))
 }
 
 #[test]
@@ -238,7 +218,7 @@ fn review_old_link_does_not_alias_new_audit_with_same_nickel() -> Result<(), Err
 fn review_rows_are_linked_from_resolved_source_and_target() -> Result<(), Error> {
     let fixture = Fixture::new("review-navigation", 2)?;
     let output = fixture.export()?;
-    let source = fs::read_to_string(output.join("classes/sample.md"))?;
+    let source = fs::read_to_string(output.join("objects/user.md"))?;
     assert!(
         source.contains("/rows/1.md"),
         "source hides its resolved review row"
