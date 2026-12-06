@@ -53,18 +53,22 @@ impl Plan {
             .as_object()
             .ok_or_else(|| invalid("reported peer location definition missing"))?;
         object_geographic::check_coordinate_members(attrs)?;
-        let excluded: BTreeSet<String> = crate::crosswalk::excluded_shared_ocsf_attributes()?
-            .into_iter()
-            .filter_map(|path| {
-                path.strip_prefix("objects.location.attributes.")
-                    .map(str::to_owned)
-            })
-            .collect();
+        let release = crate::conversion::OcsfRelease::from_reference(reference)?;
+        let site = crate::conversion::geographic::unprojected_physical_site(release, attrs)?;
+        let excluded: BTreeSet<String> =
+            crate::crosswalk::excluded_shared_ocsf_attributes_for_release(release)?
+                .into_iter()
+                .filter_map(|path| {
+                    path.strip_prefix("objects.location.attributes.")
+                        .map(str::to_owned)
+                })
+                .collect();
         let expected = TEXT
             .map(|(member, _)| member)
             .into_iter()
             .chain(AXES.map(|(member, _, _)| member))
             .chain(["is_on_premises"])
+            .chain(site)
             .chain(excluded.iter().map(String::as_str))
             .collect::<BTreeSet<_>>();
         let scalar = |name, kind| {
@@ -73,13 +77,18 @@ impl Plan {
                     && matches!(rule.get("is_array"), None | Some(Value::Bool(false)))
             })
         };
+        let anchors: &[&str] = if site.is_some() {
+            &["city", "country", "physical_site", "postal_code", "region"]
+        } else {
+            &ANCHORS
+        };
         if attachment["type"] != "object_t"
             || attachment["object_type"] != "location"
             || !matches!(attachment.get("is_array"), None | Some(Value::Bool(false)))
             || attrs.keys().map(String::as_str).collect::<BTreeSet<_>>() != expected
             || !TEXT.iter().all(|(name, _)| scalar(*name, "string_t"))
             || !scalar("is_on_premises", "boolean_t")
-            || location["constraints"]["at_least_one"] != serde_json::json!(ANCHORS)
+            || location["constraints"]["at_least_one"] != serde_json::json!(anchors)
         {
             return Err(invalid("reported peer location source domain differs"));
         }
@@ -95,6 +104,7 @@ impl Plan {
         pairs: &mut Vec<(&'static str, &'static str)>,
         unconverted: &mut Vec<String>,
     ) -> Result<Box<RawValue>, Refusal> {
+        crate::conversion::geographic::require_projectable_location(source)?;
         if !ANCHORS.iter().any(|name| source.get(name).is_some()) {
             return Err(Refusal::SourceValue);
         }
@@ -174,4 +184,95 @@ pub(super) fn validate_native(
         ));
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod release_tests {
+    use super::*;
+    use crate::{
+        conversion::{
+            OcsfRelease, SourceObjectSelector,
+            network_proxy_reported_context_attachments::ReportedAttachments,
+        },
+        raw_document::RawDocument,
+    };
+    use serde_json::json;
+    use std::path::Path;
+
+    #[test]
+    fn both_releases_project_known_location_and_refuse_present_physical_site() -> Result<(), Error>
+    {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let declarations = crate::evaluate(
+            &root.join("correspondences/native/reported-proxy-configuration.ncl"),
+            None,
+        )?;
+        let context = json!({"related":[{"ecspect":{"proxy":{"context":"proxy_address"}}}]});
+        for release in [OcsfRelease::V1_9_0, OcsfRelease::V1_10_0] {
+            let reference = release.load(&root)?;
+            let peer = Plan::compile(&reference)?;
+            let proxy =
+                ReportedAttachments::compile(declarations["attachments"].clone(), &reference)?;
+            let peer_path = SourceObjectSelector::from_reference(
+                &reference,
+                "network_activity",
+                &["src_endpoint", "location"],
+            )?;
+            let proxy_path =
+                SourceObjectSelector::from_reference(&reference, "network_activity", &["proxy"])?;
+            let version = release.version();
+            for (supported, location) in [
+                (
+                    true,
+                    r#"{"country":"FR","coordinates":[2,48.000000000000001]}"#,
+                ),
+                (
+                    false,
+                    r#"{"country":"FR","physical_site":{"uid":"building-3","floor":"3"}}"#,
+                ),
+                (false, r#"{"country":"FR","physical_site":{}}"#),
+                (false, r#"{"physical_site":{"uid":"building-3"}}"#),
+                (false, r#"{"country":"FR","physical_site":null}"#),
+            ] {
+                let profiles = if !supported && release == OcsfRelease::V1_10_0 {
+                    r#", "profiles":["physical_site"]"#
+                } else {
+                    ""
+                };
+                let input = format!(
+                    r#"{{"class_uid":4001,"category_uid":4,"activity_id":1,"type_uid":400101,"time":1716811200000,"severity_id":1,"metadata":{{"version":"{version}","product":{{"name":"ECSpect qualification"}}{profiles}}},"src_endpoint":{{"ip":"192.0.2.1","location":{location}}},"proxy":{{"ip":"198.51.100.1","location":{location}}}}}"#
+                );
+                let event = RawDocument::parse(input.as_bytes())?;
+                let peers = peer_path.select(&event)?;
+                let relays = proxy_path.select(&event)?;
+                let location = peers
+                    .occurrences
+                    .first()
+                    .ok_or_else(|| invalid("missing peer location"))?
+                    .value;
+                let relay = relays
+                    .occurrences
+                    .first()
+                    .ok_or_else(|| invalid("missing reported relay"))?
+                    .value;
+                let mut fields = Vec::new();
+                let mut exclusions = Vec::new();
+                let peer_result = peer.collect(location, &mut fields, &mut exclusions);
+                let proxy_result = proxy.project(context.clone(), 0, &[relay]);
+                if supported {
+                    let projected = peer_result.map_err(|why| invalid(format!("{why:?}")))?;
+                    assert!(projected.get().contains("48.000000000000001"));
+                    let projected = proxy_result.map_err(|why| invalid(format!("{why:?}")))?;
+                    assert!(projected.candidate.contains("48.000000000000001"));
+                    assert!(projected.excluded.is_empty());
+                } else {
+                    assert!(matches!(peer_result, Err(Refusal::Representation)));
+                    assert!(matches!(proxy_result, Err(Refusal::Representation)));
+                    assert!(fields.is_empty());
+                }
+                assert!(exclusions.is_empty());
+            }
+        }
+        Ok(())
+    }
 }

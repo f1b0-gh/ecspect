@@ -40,7 +40,9 @@ impl ReportedLocation {
             .as_object()
             .ok_or_else(|| Error::Invalid("Missing pinned location attributes".into()))?;
         object_geographic::check_coordinate_members(attributes)?;
-        let policy = crate::crosswalk::excluded_shared_ocsf_attributes()?;
+        let release = crate::conversion::OcsfRelease::from_reference(reference)?;
+        let site = super::geographic::unprojected_physical_site(release, attributes)?;
+        let policy = crate::crosswalk::excluded_shared_ocsf_attributes_for_release(release)?;
         let excluded = policy
             .iter()
             .filter_map(|path| path.strip_prefix(SOURCE))
@@ -52,14 +54,22 @@ impl ReportedLocation {
             .map(String::as_str)
             .chain(COORDINATES)
             .chain(["is_on_premises"])
+            .chain(site)
             .chain(excluded.iter().map(String::as_str))
             .collect::<BTreeSet<_>>();
         let expected = attributes
             .keys()
             .map(String::as_str)
             .collect::<BTreeSet<_>>();
-        let anchors: BTreeSet<String> =
+        let mut anchors: BTreeSet<String> =
             serde_json::from_value(location["constraints"]["at_least_one"].clone())?;
+        if let Some(field) = site
+            && !anchors.remove(field)
+        {
+            return Err(Error::Invalid(
+                "OCSF physical site is missing from location anchors".into(),
+            ));
+        }
         let scalar = |name: &str, kind: &str| {
             attributes.get(name).is_some_and(|rule| {
                 rule["type"] == kind
@@ -81,7 +91,8 @@ impl ReportedLocation {
             || attachment["object_type"] != "location"
             || !matches!(attachment.get("is_array"), None | Some(Value::Bool(false)))
             || source_members != expected
-            || source_members.len() != declaration.text.len() + 4 + excluded.len()
+            || source_members.len()
+                != declaration.text.len() + 4 + excluded.len() + usize::from(site.is_some())
             || target_members.len() != declaration.text.len() + 4
             || declaration
                 .text
@@ -123,6 +134,7 @@ impl ReportedLocation {
         let Some(location) = relay.get("location") else {
             return unchanged(Vec::new());
         };
+        super::geographic::require_projectable_location(location)?;
         let related = context
             .root()
             .get("related")

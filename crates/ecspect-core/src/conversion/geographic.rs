@@ -8,6 +8,39 @@ use crate::{
 };
 use std::fmt;
 
+/// The published 1.10 location profile adds this scalar object and promotes it
+/// to an alternative location anchor. It has no reviewed native projection.
+pub(super) fn unprojected_physical_site(
+    release: super::OcsfRelease,
+    attributes: &serde_json::Map<String, serde_json::Value>,
+) -> Result<Option<&'static str>, Error> {
+    match (release, attributes.get("physical_site")) {
+        (super::OcsfRelease::V1_9_0, None) => Ok(None),
+        (super::OcsfRelease::V1_10_0, Some(field))
+            if field["type"] == "object_t"
+                && field["object_type"] == "physical_site"
+                && matches!(
+                    field.get("is_array"),
+                    None | Some(serde_json::Value::Bool(false))
+                )
+                && field["profiles"] == serde_json::json!(["physical_site"]) =>
+        {
+            Ok(Some("physical_site"))
+        }
+        _ => Err(invalid(
+            "OCSF physical site differs from the selected location vocabulary",
+        )),
+    }
+}
+
+/// Whole-location projections cannot represent this source object, including an empty one.
+pub(super) fn require_projectable_location(source: RawNode<'_>) -> Result<(), super::Refusal> {
+    if source.get("physical_site").is_some() {
+        return Err(super::Refusal::Representation);
+    }
+    Ok(())
+}
+
 /// Original number nodes, with longitude first for a complete OCSF point.
 /// A missing axis is never inferred from another occurrence or replaced by zero.
 pub enum Coordinates<'a> {

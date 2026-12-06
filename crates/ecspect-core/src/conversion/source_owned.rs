@@ -1225,6 +1225,7 @@ impl Node {
             .map(|rule| {
                 geographic::Prepared::compile(
                     rule,
+                    crate::conversion::OcsfRelease::from_reference(source)?,
                     (owner, target),
                     attrs,
                     native,
