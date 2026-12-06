@@ -2,6 +2,26 @@
 
 For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md).
 
+## Rehearsal results on 6 December 2026
+
+The eight-node private rehearsal completed on native commit `12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f`. Each release passed all 647 four-registration batches. Independent reconciliation checked every exported CSV cell. Production cutover remains open.
+
+| Result | OCSF 1.9.0 | OCSF 1.10.0 |
+| --- | ---: | ---: |
+| Registrations prepared | 2,588 / 2,588 | 2,588 / 2,588 |
+| In-scope source attributes linked | 7,708 / 7,708 | 7,700 / 8,154 |
+| Mapping rows structurally verified | 74,774 / 74,816 | 74,750 / 74,816 |
+| Mapping rows under review | 42 | 66 |
+| Attributes excluded by scope | 196 | 199 |
+
+Of the 454 unlinked 1.10 attributes, 446 entered scope with this release. The other eight are `risk_details` and `risk_score` on four finding classes where OCSF removed the `security_control` profile binding. The same change moved 24 historical mapping rows into review. Record a disposition or supply evidence for each open mapping before claiming complete coverage. Semantic equivalence requires independent event and readback evidence. [Named paths, affected rows and audit hashes](migration/ocsf-1.10.0/native-crosswalk-public.json)
+
+The packaged CLI passed the 1.9 → 1.10 → 1.9 rehearsal and reproduced the original 1.9 output byte for byte. The consumer rehearsal exercised Normalizr, Pipelinr, Detectr and Ursus with Elasticsearch, Antalya and Iceberg. The receipt identifies the test-specific Detectr binding and Iceberg v3 projection, and the PyIceberg 0.12.0 null-list readback limitation. Recovery of the original production installation still requires its retained checkout or release archive. [Consumer and destination evidence](migration/ocsf-1.10.0/consumer-upgrade-public.json)
+
+Website commit `60195fe2ff45f037961a7a8296dd6429fa808dfd` passed at both `/` and `/ecspect/` for both releases. Each 1.10 build contains 101,439 pages. The checks exercised every internal link, every correspondence row, all 268 observable recipes, and the version and deprecation pages. Across both browser environments the worst per-route p75 was 304 ms for largest contentful paint, 948 ms for the first search and 19.9 ms for repeat searches at 10 Mbit/s and 40 ms latency. The four static archives are staged for release. [Archive hashes, per-build browser results and package rollback](migration/ocsf-1.10.0/qualified-rehearsal.json)
+
+The hosted debug and release jobs for the qualified commit ended before a runner started. Rerun both jobs once runner access is restored. Review the mapping dispositions and retained production recovery evidence before promoting the stack. [Hosted CI run](https://github.com/f1b0-gh/ecspect/actions/runs/47655151571)
+
 ## Release decision
 
 Upgrade the OCSF source reference from **1.9.0 to the published 1.10.0 release**. Keep both versions addressable through qualification and rollback. ECSpect's maintained catalogue remains Nickel. The compiled upstream OCSF documents are reference inputs. Run deployment rehearsals against isolated destinations and retain the current consumer pins until the candidate passes the gates below.
