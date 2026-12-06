@@ -236,6 +236,8 @@ Benchmark the candidate against the official versioned OCSF Schema Browser. Open
 
 Before collecting the timed visits, exercise the filter in the browser at both deployment bases. Confirm that a visible, nonmatching attribute disappears, a matching row stays visible and the expected answer is present after opening its link. Inspect each application script’s response content type and record the HTML response’s `Content-Encoding`, encoded body size and decoded body size. Repeat those checks on the largest HTML route from the full build. When comparing hosts, record the time to first byte separately so the reader can see how much time each browser spent waiting for the server.
 
+For a worked comparison, the 1,300-visit rehearsal measured a mobile first mapping search of 1.69 s on the optimized OCSF 1.10 site and 3.99 s on its predecessor. The 1.10 severity lookup took 1.34 s from cold navigation on locally served ECSpect and 7.84 s on public schema.ocsf.io. From the first interaction on an open page, the official browser displayed the answer in 0.54 s and ECSpect in 0.63 s. The report retains the raw samples, browser settings, hosting and both deployment bases. [Matched browser report](https://github.com/f1b0-gh/ecspect/blob/a380d1cfeb1e16c4b145324f9eaf05390a21e63b/migration/website/matched-12276e4c/README.md)
+
 ```bash
 "$CANDIDATE_CLI" crosswalk-audit "$CANDIDATE_ROOT" "$EVIDENCE/candidate.audit" \
   --ocsf-version "$TO_VERSION" --parallel-native
