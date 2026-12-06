@@ -51,6 +51,14 @@ grew from 53,692 to 62,722 bytes as its 80 fields gained direct definition links
 For example, open Authentication and follow `severity_id` to see that code 4
 means High. This path and each enum row work with JavaScript disabled.
 
+Numbered correspondence pages display their original evidence in keyboard-accessible,
+plain code blocks. On the largest page in the 120,336-page 1.9 subpath build,
+removing syntax-coloring spans reduced the document from 8,302 to 44 elements
+and the HTML from 307,463 to 146,234 bytes. Gzip at level 6 reduced those two
+files to 9,125 and 6,969 bytes. The three largest pages retained the same
+displayed text, ordered links and exact contents of both evidence blocks.
+[Source and rendering measurements](../migration/ocsf-1.9.0/website-mapping-evidence.json)
+
 After a build, preview locally without a Node server:
 
 ```
