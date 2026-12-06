@@ -66,7 +66,7 @@ sha256sum "$evidence_dir"/*.compiled.json "$evidence_dir/upstream.patch" > "$evi
 
 For comparison with the ECSpect reference, obtain the all-profile, all-platform documents from each release's `/export/v2/schema` endpoint. Preserve the URL, raw hash, canonical JSON hash and compiler version. The legacy export can reject an attribute supplied by multiple profiles. Preserve those profiles. [1.9.0 export](https://schema.ocsf.io/1.9.0/export/v2/schema) · [1.10.0 export](https://schema.ocsf.io/1.10.0/export/v2/schema)
 
-**Verified starting point.** Both release commits compile. Their complete compiled JSON documents equal the corresponding upstream v2 exports. The decoded ECSpect 1.9.0 Nickel reference also matches the 1.9.0 export. The upstream compatibility validator passed all five checks for the two release commits. The run produced a downloadable source diff and retained both sets of hashes. [Full upstream source comparison](https://github.com/ocsf/ocsf-schema/compare/856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba...2d209039d9c476ab76e83fb58b6f99374d40a994)
+**Verified starting point.** Both release commits compile. Their complete compiled JSON documents equal the corresponding upstream v2 exports. The decoded ECSpect 1.9.0 Nickel reference also matches the 1.9.0 export. The upstream compatibility validator passed all five checks for the two release commits. The run produced a downloadable source diff and retained both sets of hashes. [Full upstream source comparison](https://github.com/ocsf/ocsf-schema/compare/856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba...2d209039d9c476ab76e83fb58b6f99374d40a994) · [Version and hash receipt](migration/ocsf-1.10.0/ocsf-versions.json) · [Validator output](migration/ocsf-1.10.0/ocsf-upstream-compatibility.log)
 
 The complete upstream inventories include ECSpect's excluded scope.
 
@@ -80,7 +80,7 @@ The complete upstream inventories include ECSpect's excluded scope.
 
 The new class is `dns_zone_transfer_activity` (UID 4015). The new profile is `physical_site`. Changes also reach existing classes through shared objects and profiles. The 1.9.0 ECSpect audit linked all 7,708 in-scope attributes and independently reconciled 74,816 mapping rows. Of those rows, 74,774 have verified paths and 42 carry a review flag. The CSV also records 196 excluded source attributes. Carry these statuses forward individually. [1.9.0 audit](https://github.com/f1b0-gh/ecspect/pull/12) · [Scope policy](knowledge/ocsf-scope.okf.md)
 
-Running ECSpect's scope policy on both compiled releases reproduced the control counts. **1.10.0 has 8,154 in-scope attribute paths, 86 classes and 617 class/activity pairs**. There are 446 added in-scope paths, zero retired paths and 199 excluded attributes. Give each new path a disposition. Also review changes to descriptors and behavior on retained paths.
+Running ECSpect's scope policy on both compiled releases reproduced the control counts. **1.10.0 has 8,154 in-scope attribute paths, 86 classes and 617 class/activity pairs**. There are 446 added in-scope paths, zero retired paths and 199 excluded attributes. Give each new path a disposition. Also review changes to descriptors and behavior on retained paths. [Full list of added and retired paths](migration/ocsf-1.10.0/ocsf-scope-diff.json)
 
 ## 2. Add version selection and generate the ECSpect migration diff
 
@@ -170,7 +170,7 @@ for version in 1.9.0 1.10.0; do
 done
 ```
 
-The example extension `upgrade_demo` compiled against both releases with the same namespaced object, required UID field, field type and extension identity. The receipt includes both JSON input files. Its UID is local to this test. Use your organization's registered identity for deployment.
+The example extension `upgrade_demo` compiled against both releases with the same namespaced object, required UID field, field type and extension identity. The receipt includes both JSON input files. Its UID is local to this test. Use your organization's registered identity for deployment. [Worked extension example](migration/ocsf-1.10.0/ocsf-extension-example.json)
 
 Exercise each real private package with its owner's fixtures. Include a preserved custom field, a new native collision, two extensions claiming the same identity, a stale base fingerprint, a refused conversion and restoration of the previous contract. Publish only authorized examples. [OCSF extension layout](https://github.com/ocsf/ocsf-schema/blob/2d209039d9c476ab76e83fb58b6f99374d40a994/extensions/README.md) · [ECSpect package contract](crates/ecspect-core/src/packages/contract.rs)
 

@@ -1,0 +1,37 @@
+{
+  "fixture_only": true,
+  "inputs": {
+    "upgrade_demo/extension.json": {
+      "name": "upgrade_demo",
+      "caption": "Upgrade demo",
+      "description": "Isolated upgrade fixture",
+      "uid": 850,
+      "version": "0.1.0"
+    },
+    "upgrade_demo/objects/source_receipt.json": {
+      "name": "source_receipt",
+      "caption": "Source Receipt",
+      "extends": "object",
+      "description": "Source receipt for a producer observation.",
+      "attributes": {
+        "uid": {
+          "requirement": "required"
+        }
+      }
+    }
+  },
+  "results": {
+    "1.9.0": {
+      "qualified_fixture": "upgrade_demo/source_receipt",
+      "required_type": "string_t",
+      "extension_uid": 850,
+      "extension_version": "0.1.0"
+    },
+    "1.10.0": {
+      "qualified_fixture": "upgrade_demo/source_receipt",
+      "required_type": "string_t",
+      "extension_uid": 850,
+      "extension_version": "0.1.0"
+    }
+  }
+}
