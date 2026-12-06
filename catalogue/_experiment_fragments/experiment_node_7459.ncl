@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="resource_agent_ephemeral_uid",},"target"={"root"="agent","descend"=[{"field"="ephemeral_id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="ephemeral_id",},}

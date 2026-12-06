@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"uid"={"cardinality"="scalar",},"numeric_uid"={"cardinality"="scalar","lexical"="long_decimal",},"name"={"cardinality"="scalar",},"reference_url_ref"={"cardinality"="scalar",},},"dependent_any_of"={"numeric_uid"=[["uid"]],},"any_of"=[["uid"],["name"]],"forbidden"=["reference_url"],}

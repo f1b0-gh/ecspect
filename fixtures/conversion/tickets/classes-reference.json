@@ -1,0 +1,506 @@
+{
+  "classes": {
+    "application_security_posture_finding": {
+      "uid": 2007,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the finding activity. Use <code>1</code> (Create) when a finding is first generated, <code>2</code> (Update) when an existing finding is modified (e.g., severity change, new evidence), and <code>3</code> (Close) when a finding is resolved or dismissed.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "A finding was created."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "A finding was updated."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "A finding was closed."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    },
+    "compliance_finding": {
+      "uid": 2003,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the finding activity. Use <code>1</code> (Create) when a finding is first generated, <code>2</code> (Update) when an existing finding is modified (e.g., severity change, new evidence), and <code>3</code> (Close) when a finding is resolved or dismissed.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "A finding was created."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "A finding was updated."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "A finding was closed."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    },
+    "data_security_finding": {
+      "uid": 2006,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the Data Security Finding activity.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "A new Data Security finding is created."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "An existing Data Security finding is updated with more information."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "An existing Data Security finding is closed, this can be due to any resolution (e.g., True Positive, False Positive, etc.)."
+            },
+            "4": {
+              "@deprecated": {
+                "message": "Use <code>status_id</code> attribute instead.",
+                "since": "1.4.0",
+                "superseded_by": [
+                  "status_id"
+                ]
+              },
+              "caption": "Suppressed",
+              "description": "An existing Data Security finding is suppressed due to inaccurate detection techniques or a known true negative."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    },
+    "detection_finding": {
+      "uid": 2004,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the finding activity. Use <code>1</code> (Create) when a finding is first generated, <code>2</code> (Update) when an existing finding is modified (e.g., severity change, new evidence), and <code>3</code> (Close) when a finding is resolved or dismissed.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "A finding was created."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "A finding was updated."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "A finding was closed."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    },
+    "iam_analysis_finding": {
+      "uid": 2008,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the finding activity. Use <code>1</code> (Create) when a finding is first generated, <code>2</code> (Update) when an existing finding is modified (e.g., severity change, new evidence), and <code>3</code> (Close) when a finding is resolved or dismissed.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "A finding was created."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "A finding was updated."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "A finding was closed."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    },
+    "incident_finding": {
+      "uid": 2005,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the incident activity. Use <code>1</code> (Create) when an incident is first opened, <code>2</code> (Update) when an existing incident is modified (e.g., new findings added, priority changed, assignee updated), and <code>3</code> (Close) when the incident is resolved.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "Reports the creation of an Incident."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "Reports updates to an Incident."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "Reports closure of an Incident ."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    },
+    "vulnerability_finding": {
+      "uid": 2002,
+      "attributes": {
+        "ticket": {
+          "@deprecated": {
+            "message": "Use <code>tickets</code> instead.",
+            "since": "1.5.0",
+            "superseded_by": [
+              "tickets"
+            ]
+          },
+          "caption": "Ticket",
+          "description": "The linked ticket in the ticketing system.",
+          "group": "context",
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "tickets": {
+          "caption": "Tickets",
+          "description": "The associated ticket(s) in the ticketing system. Each ticket contains details like ticket ID, status, etc.",
+          "group": "context",
+          "is_array": true,
+          "object_name": "Ticket",
+          "object_type": "ticket",
+          "profiles": [
+            "incident"
+          ],
+          "requirement": "optional",
+          "type": "object_t"
+        },
+        "activity_id": {
+          "caption": "Activity ID",
+          "description": "The normalized identifier of the finding activity. Use <code>1</code> (Create) when a finding is first generated, <code>2</code> (Update) when an existing finding is modified (e.g., severity change, new evidence), and <code>3</code> (Close) when a finding is resolved or dismissed.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The event activity is unknown."
+            },
+            "1": {
+              "caption": "Create",
+              "description": "A finding was created."
+            },
+            "2": {
+              "caption": "Update",
+              "description": "A finding was updated."
+            },
+            "3": {
+              "caption": "Close",
+              "description": "A finding was closed."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The event activity is not mapped. See the <code>activity_name</code> attribute, which contains a data source specific value."
+            }
+          },
+          "group": "classification",
+          "requirement": "required",
+          "sibling": "activity_name",
+          "suppress_checks": [
+            "sibling_convention"
+          ],
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    }
+  }
+}

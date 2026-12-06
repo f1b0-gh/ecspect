@@ -1,0 +1,242 @@
+{
+  "format_version": 1,
+  "id": "ocsf.email_activity.addresses",
+  "source": {
+    "class": "email_activity",
+    "class_uid": 4009,
+    "nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "version": "1.9.0"
+  },
+  "routes": [
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        1
+      ],
+      "target": {
+        "activity": "send",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        2
+      ],
+      "target": {
+        "activity": "receive",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        3
+      ],
+      "target": {
+        "activity": "scan",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        4
+      ],
+      "target": {
+        "activity": "trace",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        5
+      ],
+      "target": {
+        "activity": "relay",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        0,
+        99
+      ],
+      "target": {
+        "definition": "records/email_activity_source_roots",
+        "kind": "record"
+      }
+    }
+  ],
+  "rules": [],
+  "reference_value_groups": [
+    {
+      "id": "email_addresses",
+      "meaning": "Preserve eleven distinct source email address roles in one identified message, with exact ordered role references and shared native carriers. No mailbox parsing or source-wide conformance claim.",
+      "source_path": "email",
+      "source_object": "email",
+      "source_identity": "message_uid",
+      "anchor": "ecspect.target.email_source",
+      "identity_link": {
+        "binding": "email_source_message_uid_ref",
+        "reference": "message_uid_ref",
+        "owner": "email",
+        "field": "message_id"
+      },
+      "members": [
+        {
+          "source": "from",
+          "source_encoding": "scalar",
+          "target_field": "from.address",
+          "target_encoding": "array",
+          "reference": "from_ref",
+          "binding": "email_source_from"
+        },
+        {
+          "source": "from_list",
+          "source_encoding": "array",
+          "target_field": "from.address",
+          "target_encoding": "array",
+          "reference": "from_list_refs",
+          "binding": "email_source_from_list_refs"
+        },
+        {
+          "source": "to",
+          "source_encoding": "array",
+          "target_field": "to.address",
+          "target_encoding": "array",
+          "reference": "to_refs",
+          "binding": "email_source_to"
+        },
+        {
+          "source": "cc",
+          "source_encoding": "array",
+          "target_field": "cc.address",
+          "target_encoding": "array",
+          "reference": "cc_refs",
+          "binding": "email_source_cc_refs"
+        },
+        {
+          "source": "bcc",
+          "source_encoding": "array",
+          "target_field": "bcc.address",
+          "target_encoding": "array",
+          "reference": "bcc_refs",
+          "binding": "email_source_bcc_refs"
+        },
+        {
+          "source": "reply_to",
+          "source_encoding": "scalar",
+          "target_field": "reply_to.address",
+          "target_encoding": "array",
+          "reference": "reply_to_ref",
+          "binding": "email_source_reply_to_ref"
+        },
+        {
+          "source": "reply_to_list",
+          "source_encoding": "array",
+          "target_field": "reply_to.address",
+          "target_encoding": "array",
+          "reference": "reply_to_list_refs",
+          "binding": "email_source_reply_to_list_refs"
+        },
+        {
+          "source": "sender",
+          "source_encoding": "scalar",
+          "target_field": "sender.address",
+          "target_encoding": "scalar",
+          "reference": "sender_ref",
+          "binding": "email_source_sender_ref"
+        },
+        {
+          "source": "delivered_to",
+          "source_encoding": "scalar",
+          "target_field": "to.address",
+          "target_encoding": "array",
+          "reference": "delivered_to_ref",
+          "binding": "email_source_delivered_to_ref"
+        },
+        {
+          "source": "delivered_to_list",
+          "source_encoding": "array",
+          "target_field": "to.address",
+          "target_encoding": "array",
+          "reference": "delivered_to_list_refs",
+          "binding": "email_source_delivered_to_list_refs"
+        },
+        {
+          "source": "smtp_to",
+          "source_encoding": "array",
+          "target_field": "to.address",
+          "target_encoding": "array",
+          "reference": "smtp_to_refs",
+          "binding": "email_source_smtp_to_refs"
+        }
+      ],
+      "memberships": [
+        {
+          "member": "from",
+          "collection": "from_list"
+        }
+      ]
+    }
+  ]
+}

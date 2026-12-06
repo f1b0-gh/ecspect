@@ -1,0 +1,195 @@
+{
+  "@timestamp": "2026-11-26T00:00:00Z",
+  "message": "raw retained",
+  "event": {
+    "kind": "event",
+    "category": [
+      "email"
+    ],
+    "action": "vendor.mail",
+    "dataset": "qualification.email_originating_ip",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "source_schema": {
+        "classification": {
+          "schema_class": "email_activity"
+        }
+      },
+      "attacks": [
+        {
+          "framework_version": "14",
+          "tactic": {
+            "id_ref": "/threat/tactic/id/0",
+            "numeric_id_ref": "/threat/tactic/id/1",
+            "name_ref": "/threat/tactic/name/0",
+            "reference_ref": "/threat/tactic/reference/0"
+          },
+          "tactics": [
+            {
+              "name_ref": "/threat/tactic/name/1"
+            },
+            {
+              "name_ref": "/threat/tactic/name/1"
+            }
+          ],
+          "technique": {
+            "id_ref": "/threat/technique/id/0",
+            "numeric_id_ref": "/threat/technique/id/1",
+            "name_ref": "/threat/technique/name/0",
+            "reference_ref": "/threat/technique/reference/0"
+          },
+          "subtechnique": {
+            "id_ref": "/threat/technique/subtechnique/id/0",
+            "numeric_id_ref": "/threat/technique/subtechnique/id/1",
+            "name_ref": "/threat/technique/subtechnique/name/0",
+            "reference_ref": "/threat/technique/subtechnique/reference/0"
+          },
+          "mitigation": {
+            "uid": "M1",
+            "numeric_uid": "1",
+            "name": "Policy",
+            "reference_url_ref": "/url/0/original",
+            "countermeasures": [
+              {
+                "framework_version": "1",
+                "tactic": {
+                  "uid": "D3T",
+                  "numeric_uid": "2",
+                  "name": "Defend",
+                  "reference_url_ref": "/url/1/original"
+                }
+              },
+              {
+                "technique": {
+                  "uid": "D3P",
+                  "numeric_uid": "3",
+                  "name": "Protect",
+                  "reference_url_ref": "/url/2/original"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tactic": {
+            "name_ref": "/threat/tactic/name/0"
+          },
+          "technique": {
+            "id_ref": "/threat/technique/id/2"
+          }
+        },
+        {
+          "tactic": {
+            "name_ref": "/threat/tactic/name/0"
+          },
+          "technique": {
+            "id_ref": "/threat/technique/id/2"
+          }
+        }
+      ]
+    }
+  },
+  "ecspect": {
+    "class": "email",
+    "activity": "send",
+    "target": {
+      "email_source": {
+        "source_class": "message",
+        "message_uid_ref": "/email/message_id",
+        "direction_unmapped_code": 0,
+        "from_ref": "/email/from/address/0"
+      },
+      "event": {
+        "attack_refs": [
+          "/event/ecspect/attacks/0",
+          "/event/ecspect/attacks/1",
+          "/event/ecspect/attacks/2"
+        ]
+      }
+    }
+  },
+  "email": {
+    "message_id": "mail-1",
+    "from": {
+      "address": [
+        "sender@example.test"
+      ]
+    }
+  },
+  "related": {
+    "user": [
+      "not-an-email-role@example.test"
+    ],
+    "ip": [
+      "192.0.2.44",
+      "192.0.2.44",
+      "203.0.113.9"
+    ]
+  },
+  "threat": {
+    "tactic": {
+      "id": [
+        "TA0043",
+        "43"
+      ],
+      "name": [
+        "Recon",
+        "Old"
+      ],
+      "reference": [
+        "https://example/tactic"
+      ]
+    },
+    "technique": {
+      "id": [
+        "T1595",
+        "1595",
+        "T2"
+      ],
+      "name": [
+        "Scan"
+      ],
+      "reference": [
+        "https://example/technique"
+      ],
+      "subtechnique": {
+        "id": [
+          "T1595.001",
+          "9007199254740993"
+        ],
+        "name": [
+          "Sub"
+        ],
+        "reference": [
+          "https://example/sub"
+        ]
+      }
+    }
+  },
+  "url": [
+    {
+      "original": "https://example/mitigation",
+      "ecspect": {
+        "context": {
+          "role": "observed_original_url"
+        }
+      }
+    },
+    {
+      "original": "https://example/defense-tactic",
+      "ecspect": {
+        "context": {
+          "role": "observed_original_url"
+        }
+      }
+    },
+    {
+      "original": "https://example/defense-technique",
+      "ecspect": {
+        "context": {
+          "role": "observed_original_url"
+        }
+      }
+    }
+  ]
+}

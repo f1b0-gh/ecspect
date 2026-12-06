@@ -1,0 +1,1 @@
+{"name"="tls_subject_name_entry","instantiated_as"="entries","within"=["tls_subject_names_context"],"roles"=["target"],"state_graph"=false,"fields"=[{"path"="tls.ecspect.subject_names.entries.name_ref","type"="keyword",},{"path"="tls.ecspect.subject_names.entries.type_label","type"="keyword",}],}

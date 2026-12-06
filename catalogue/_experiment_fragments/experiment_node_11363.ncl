@@ -1,0 +1,1 @@
+{"source"={"root"="file","descend"=[{"field"="ecspect.classification",},{"field"="discoveries",},{"field"="occurrence_ref",}],},"target"={"root"="file","descend"=[{"field"="ecspect.classification",},{"field"="discoveries",},{"field"="occurrences",}],},"within"={"kind"="source_ancestor","depth"=2,},}

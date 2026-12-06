@@ -1,0 +1,1 @@
+({"classes"=["email"],"name"="event_result","requirements"={"domain"="messaging","format_version"=1}}) & {schema=({"format_version"=1}) & {fields=(import "../../../library/event-result-fields.ncl") & {}}}

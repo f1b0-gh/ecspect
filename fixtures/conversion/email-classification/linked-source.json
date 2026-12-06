@@ -1,0 +1,115 @@
+{
+  "class_uid": 4009,
+  "activity_id": 1,
+  "email": {
+    "message_uid": "mail-1",
+    "from": "sender@example.test",
+    "data_classification": {
+      "category_id": 1,
+      "category": "Personal",
+      "confidentiality_id": 3,
+      "confidentiality": "Secret",
+      "status_id": 2,
+      "status": "Partial",
+      "uid": "job-one",
+      "policy": {
+        "uid": "policy-1",
+        "uid_numeric": 9007199254740993,
+        "name": "policy name",
+        "type": "DLP",
+        "desc": "policy description",
+        "version": "v1",
+        "is_applied": false,
+        "data": {
+          "literal.key": "opaque",
+          "amount": 9007199254740993
+        },
+        "group": {
+          "uid": "group-1",
+          "uid_alt": "group-alt",
+          "uid_numeric": -9223372036854775808,
+          "name": "group name",
+          "domain": "EXAMPLE",
+          "desc": "group description",
+          "type": "access policy",
+          "privileges": [
+            "read",
+            "read",
+            "write"
+          ]
+        },
+        "vendor_hint": true
+      },
+      "discovery_details": [
+        {
+          "type": "token",
+          "value": "same",
+          "rule": {
+            "uid": "rule-1",
+            "uid_numeric": 9223372036854775807,
+            "name": "rule name",
+            "type": "match",
+            "desc": "rule description",
+            "version": "r1",
+            "category": "PII"
+          }
+        },
+        {
+          "type": "token",
+          "value": "same",
+          "rule": {
+            "uid": "rule-1",
+            "uid_numeric": 9223372036854775807,
+            "name": "rule name",
+            "type": "match",
+            "desc": "rule description",
+            "version": "r1",
+            "category": "PII"
+          }
+        }
+      ]
+    },
+    "data_classifications": [
+      {
+        "category_id": 99,
+        "category": "Customer category",
+        "confidentiality_id": 0,
+        "confidentiality": "Unknown",
+        "policy": {
+          "uid": "policy-1",
+          "uid_numeric": 9007199254740993,
+          "name": "policy name",
+          "type": "DLP",
+          "desc": "policy description",
+          "version": "v1",
+          "is_applied": false,
+          "data": {
+            "literal.key": "opaque",
+            "amount": 9007199254740993
+          },
+          "group": {
+            "uid": "group-1",
+            "uid_alt": "group-alt",
+            "uid_numeric": -9223372036854775808,
+            "name": "group name",
+            "domain": "EXAMPLE",
+            "desc": "group description",
+            "type": "access policy",
+            "privileges": [
+              "read",
+              "read",
+              "write"
+            ]
+          },
+          "vendor_hint": true
+        }
+      },
+      {
+        "category_id": 99,
+        "category": "Customer category",
+        "confidentiality_id": 0,
+        "confidentiality": "Unknown"
+      }
+    ]
+  }
+}

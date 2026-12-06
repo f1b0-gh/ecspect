@@ -1,0 +1,1 @@
+{"name"="ecs_network_interface","instantiated_as"="network_interface","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.target.id","entity.target.name","entity.target.sub_type"],},"fields"=[],}

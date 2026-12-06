@@ -1,0 +1,5 @@
+(import "../library/network-traffic-rule.ncl") {
+  seed = import "ntp_activity_count.ncl",
+  conversion_id = "ocsf.ntp_activity.traffic",
+  profile_id = "profiles/network/network_traffic",
+}

@@ -1,0 +1,1 @@
+{"id"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"ecspect.assessment"={"required"=true,"fields"={"meets_criteria"={"cardinality"="scalar","required"=true,},"description"={"cardinality"="scalar",},"category"={"cardinality"="scalar",},},},"raw.uid_numeric"={"cardinality"="scalar","raw_type"="long",},}

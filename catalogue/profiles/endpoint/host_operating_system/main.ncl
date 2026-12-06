@@ -1,0 +1,1 @@
+{"name"="host_operating_system","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"host.id"={"type"="keyword",},"host.os.name"={"type"="keyword",},"host.os.version"={"type"="keyword",},"host.os.type"={"type"="keyword","allowed_values"=["linux","macos","unix","windows","ios","android"],},},},}

@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.user_source_observation","descend"=[{"field"="user","variant"="inventory_user",},{"field"="email_ref",}],},"target"={"root"="user","descend"=[{"field"="email",}],"value_type"="string","predicates"={"lexical"="ocsf_email",},"variant"="source_user",},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="email",},}

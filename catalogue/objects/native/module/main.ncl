@@ -1,0 +1,1 @@
+{"name"="ecs_module","instantiated_as"="module","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["dll.name","dll.path","dll.hash.md5","dll.hash.sha1","dll.hash.sha256","entity.sub_type"],},"fields"=[],}

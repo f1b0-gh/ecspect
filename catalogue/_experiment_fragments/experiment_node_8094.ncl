@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"={"code_signature"=(import "experiment_node_8006.ncl"),"ecspect.context.role"={"cardinality"="scalar",},"name"={},"path"={},},"variant"={"field"="ecspect.context.role","required"=false,"untagged"={},"cases"={"loaded_module"={"fields"={"name"={"cardinality"="scalar","required"=true,},},},},},}

@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="application","descend"=[{"field"="ecspect.application",},{"field"="product_definition_ref",}],},"target"={"root"="event.ecspect.collection_product","variant"="application_product_definition",},"within"={"kind"="target_reference","field"="parent_ref",},}

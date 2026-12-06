@@ -1,0 +1,95 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "ecspect": {
+    "activity": "open",
+    "class": "finding",
+    "target": {
+      "event": {
+        "attack_refs": [
+          "/event/ecspect/attacks/0"
+        ]
+      },
+      "finding": {
+        "attack_refs": [
+          "/event/ecspect/attacks/1"
+        ]
+      }
+    }
+  },
+  "entity": {
+    "id": "independent-finding",
+    "sub_type": "detection_finding"
+  },
+  "event": {
+    "category": [
+      "intrusion_detection"
+    ],
+    "dataset": "qualification.original_size.event_rest",
+    "ecspect": {
+      "finding_context": {
+        "source_family": "primary"
+      },
+      "related_event_context": {
+        "finding_ref": "/entity",
+        "current": {
+          "record_refs": [
+            "/event/ecspect/related_event/0",
+            "/event/ecspect/related_event/1"
+          ]
+        }
+      },
+      "related_event": [
+        {
+          "record_uid": "event-A",
+          "parent_ref": "/event/ecspect/related_event_context/current"
+        },
+        {
+          "record_uid": "event-B",
+          "parent_ref": "/event/ecspect/related_event_context/current"
+        }
+      ],
+      "attacks": [
+        {
+          "tactic": {
+            "id_ref": "/threat/tactic/id/0"
+          }
+        },
+        {
+          "tactic": {
+            "id_ref": "/threat/tactic/id/0"
+          }
+        }
+      ]
+    },
+    "kind": "event"
+  },
+  "threat": {
+    "indicator": [
+      {
+        "id": [
+          "ioc-A"
+        ],
+        "name": "https://a.example/path",
+        "type": "url",
+        "url": {
+          "full": "https://a.example/path"
+        }
+      },
+      {
+        "id": [
+          "ioc-B"
+        ],
+        "name": "https://b.example/path",
+        "type": "url",
+        "url": {
+          "full": "https://b.example/path"
+        }
+      }
+    ],
+    "tactic": {
+      "id": [
+        "TA0001"
+      ]
+    }
+  }
+}

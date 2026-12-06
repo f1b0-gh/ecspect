@@ -1,0 +1,13 @@
+{
+  "class_uid": 1007,
+  "activity_id": 2,
+  "type_uid": 100702,
+  "metadata": {
+    "version": "1.9.0"
+  },
+  "process": {
+    "uid": "process-7",
+    "pid": 42
+  },
+  "exit_code": 137
+}

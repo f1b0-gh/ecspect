@@ -1,0 +1,50 @@
+{
+  "@timestamp": "2026-11-26T00:00:00Z",
+  "message": "raw retained",
+  "event": {
+    "kind": "event",
+    "category": [
+      "email"
+    ],
+    "action": "vendor.mail",
+    "dataset": "qualification.email_originating_ip",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "source_schema": {
+        "classification": {
+          "schema_class": "email_activity"
+        }
+      }
+    }
+  },
+  "ecspect": {
+    "class": "email",
+    "activity": "send",
+    "target": {
+      "email_source": {
+        "source_class": "message",
+        "message_uid_ref": "/email/message_id",
+        "direction_unmapped_code": 0,
+        "from_ref": "/email/from/address/0"
+      }
+    }
+  },
+  "email": {
+    "message_id": "mail-1",
+    "from": {
+      "address": [
+        "sender@example.test"
+      ]
+    }
+  },
+  "related": {
+    "user": [
+      "not-an-email-role@example.test"
+    ],
+    "ip": [
+      "192.0.2.44",
+      "192.0.2.44",
+      "203.0.113.9"
+    ]
+  }
+}

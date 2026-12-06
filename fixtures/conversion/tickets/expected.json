@@ -1,0 +1,90 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "ecspect": {
+    "class": "finding",
+    "activity": "open"
+  },
+  "entity": {
+    "id": "independent-finding",
+    "sub_type": "detection_finding"
+  },
+  "event": {
+    "kind": "event",
+    "category": [
+      "intrusion_detection"
+    ],
+    "dataset": "qualification.tickets",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "finding_context": {
+        "source_family": "primary",
+        "ticket_ref": "/event/ecspect/ticket_observation/0",
+        "ticket_refs": [
+          "/event/ecspect/ticket_observation/1",
+          "/event/ecspect/ticket_observation/2"
+        ]
+      },
+      "ticket_observation": [
+        {
+          "binding": "foreign_record",
+          "record_uid": "ticket-A",
+          "record_title": "Investigation indépendante",
+          "url": {
+            "binding": "source_url",
+            "value_ref": "/url/0/original"
+          },
+          "status": "in_progress",
+          "status_label": "In Progress",
+          "ticket_type": "external",
+          "type_label": "External",
+          "status_details": [
+            "",
+            "étape 1",
+            "étape 1"
+          ]
+        },
+        {
+          "binding": "foreign_record",
+          "record_uid": "ticket-A",
+          "record_title": "Investigation indépendante",
+          "url": {
+            "binding": "source_url",
+            "value_ref": "/url/0/original"
+          },
+          "status": "in_progress",
+          "status_label": "In Progress",
+          "ticket_type": "external",
+          "type_label": "External",
+          "status_details": [
+            "",
+            "étape 1",
+            "étape 1"
+          ]
+        },
+        {
+          "binding": "foreign_record",
+          "record_uid": "ticket-A",
+          "record_title": "Investigation indépendante",
+          "url": {
+            "binding": "source_url",
+            "value_ref": "/url/0/original"
+          },
+          "status": "in_progress",
+          "status_label": "In Progress",
+          "ticket_type": "external",
+          "type_label": "External",
+          "status_details": [
+            "",
+            "étape 1",
+            "étape 1"
+          ]
+        }
+      ]
+    }
+  },
+  "url": [
+    {
+      "original": "https://support.example/ticket/A"
+    }
+  ]
+}

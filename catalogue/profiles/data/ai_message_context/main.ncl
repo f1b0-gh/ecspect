@@ -1,0 +1,1 @@
+({"name"="ai_message_context","classes"=["content","datastore"],"requirements"={"format_version"=1,"domain"="data"}}) & {schema=(import "../../../records/ai_operation_context_overlay/main.ncl").schema}

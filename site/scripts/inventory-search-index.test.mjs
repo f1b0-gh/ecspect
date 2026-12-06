@@ -1,0 +1,50 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { packInventoryIndex, inventoryEntries, searchInventoryIndex } from './inventory-search-index.mjs';
+
+const root = '/ecspect/targets/';
+function entries(count) {
+  return Array.from({ length: count }, (_, i) => {
+    const label = `event.ecspect.repeated.context.field_${i}`;
+    return { label, text: `${label} keyword source Ω 18446744073709551615`,
+      href: `${root}${i < 50 ? '' : `page/${Math.floor(i / 50) + 1}/`}#entry-${i}` };
+  });
+}
+
+test('compact encoding preserves every label, searchable value and destination', () => {
+  const original = entries(251);
+  const packed = packInventoryIndex(original, root);
+  const decoded = [...inventoryEntries(JSON.parse(JSON.stringify(packed)))];
+  assert.deepEqual(decoded, original);
+  assert.ok(Buffer.byteLength(JSON.stringify(packed)) < Buffer.byteLength(JSON.stringify(original)) / 2);
+});
+
+test('search counts the entire inventory but returns only the requested bounded page', () => {
+  const original = entries(121);
+  const index = packInventoryIndex(original, root);
+  const result = searchInventoryIndex(index, ' KEYWORD ', 50);
+  assert.equal(result.total, 121);
+  assert.deepEqual(result.items, original.slice(50, 100));
+  assert.deepEqual(searchInventoryIndex(index, 'field_120').items, [original[120]]);
+  assert.equal(searchInventoryIndex(index, 'Ω 18446744073709551615').total, 121);
+  assert.deepEqual(searchInventoryIndex(index, 'absent'), { total: 0, items: [] });
+});
+
+test('Unicode prefix boundaries, markup characters and empty inventories are lossless', () => {
+  const original = entries(2);
+  for (const [i, label] of ['😀.id', '😁.id'].entries()) {
+    original[i].label = label;
+    original[i].text = `${label} <script> & \\ exact`;
+  }
+  assert.deepEqual([...inventoryEntries(JSON.parse(JSON.stringify(packInventoryIndex(original, root))))], original);
+  assert.deepEqual([...inventoryEntries(packInventoryIndex([], root))], []);
+});
+
+test('invalid and foreign routes cannot be introduced by packed metadata', () => {
+  const original = entries(1);
+  assert.throws(() => packInventoryIndex(original, '//foreign.example/'), /root/);
+  assert.throws(() => packInventoryIndex([{ ...original[0], href: 'https://foreign.example/' }], root), /destination/);
+  assert.throws(() => [...inventoryEntries({ version: 1, root, tails: [''], rows: [[99, 'bad', 0]] })], /prefix/);
+  assert.throws(() => [...inventoryEntries({ version: 1, root, tails: [''], rows: [[0, 'bad', 2]] })], /tail/);
+  assert.throws(() => searchInventoryIndex(packInventoryIndex(original, root), 'field', -1), /offset/);
+});

@@ -1,0 +1,1 @@
+({"classes"=["network","dns","http"],"name"="event_time","requirements"={"domain"="network","format_version"=1},"schema"={"fields"={"event.action"={"cardinality"="scalar"},"network.protocol"={"cardinality"="scalar"},"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

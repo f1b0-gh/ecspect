@@ -1,0 +1,1 @@
+{"name"="proxy_isp_link","instantiated_as"="proxy_isp_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.proxy_isp_link.proxy_ref","type"="keyword",},{"path"="ecspect.target.proxy_isp_link.organization_ref","type"="keyword",}],}

@@ -1,0 +1,43 @@
+{
+  "scope": "Authored object-count example; conversion not yet implemented or qualified",
+  "selection": {
+    "kind": "event",
+    "definition": "events/findings/finding",
+    "activity": "open",
+    "profiles": [
+      "profiles/findings/original_size_primary"
+    ]
+  },
+  "pairs": [
+    {
+      "source": "/anomaly_analyses/0/anomalies/0/observations/0/count",
+      "target": "/event/ecspect/anomaly_analysis/0/anomalies/0/observations/0/observation_count",
+      "value": 2
+    },
+    {
+      "source": "/anomaly_analyses/0/anomalies/0/observations/1/count",
+      "target": "/event/ecspect/anomaly_analysis/0/anomalies/0/observations/1/observation_count",
+      "value": 9007199254740993
+    },
+    {
+      "source": "/anomaly_analyses/0/anomalies/1/observations/0/count",
+      "target": "/event/ecspect/anomaly_analysis/0/anomalies/1/observations/0/observation_count",
+      "value": 0
+    },
+    {
+      "source": "/anomaly_analyses/0/baselines/0/observations/0/count",
+      "target": "/event/ecspect/anomaly_analysis/0/baselines/0/observations/0/observation_count",
+      "value": 7
+    },
+    {
+      "source": "/anomaly_analyses/1/anomalies/0/observations/0/count",
+      "target": "/event/ecspect/anomaly_analysis/1/anomalies/0/observations/0/observation_count",
+      "value": 11
+    }
+  ],
+  "absent_pair": {
+    "source": "/anomaly_analyses/0/anomalies/0/observations/2/count",
+    "target": "/event/ecspect/anomaly_analysis/0/anomalies/0/observations/2/observation_count"
+  },
+  "context_assumption": "All non-count native facts and occurrence pairing are independently supplied by the fixture; their production derivation is not qualified."
+}

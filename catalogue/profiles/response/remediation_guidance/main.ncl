@@ -1,0 +1,1 @@
+{"name"="remediation_guidance","requirements"={"format_version"=1,"domain"="response","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"ecspect.target.remediation.description"={"type"="wildcard",},},},}

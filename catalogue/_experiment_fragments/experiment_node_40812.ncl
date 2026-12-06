@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"={"id"={"cardinality"="native",},"name"={"cardinality"="native",},"version"={"cardinality"="native",},"entity.sub_type"={"cardinality"="native",},"entity.raw.uid_alt"={"cardinality"="scalar","raw_type"="keyword",},"entity.raw.data"={"cardinality"="scalar","raw_type"="json",},},}

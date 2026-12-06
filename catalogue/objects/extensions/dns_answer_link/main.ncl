@@ -1,0 +1,1 @@
+{"name"="dns_answer_link","instantiated_as"="dns_answer_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.dns_answer_link.dns_ref","type"="keyword",},{"path"="ecspect.target.dns_answer_link.header_ref","type"="keyword",},{"path"="ecspect.target.dns_answer_link.answer_ref","type"="keyword",}],}

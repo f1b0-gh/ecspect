@@ -1,0 +1,1 @@
+{"cardinality"="array","fields"={"algorithm"={"cardinality"="scalar",},"key_name"={"cardinality"="scalar",},"error"={"cardinality"="scalar",},"error_label"={"cardinality"="scalar",},"unmapped_error_code"={"cardinality"="scalar","allowed_values"=[99],},},"any_of"=[["algorithm"],["key_name"],["error"],["unmapped_error_code"]],"not_together"=[["error","unmapped_error_code"]],}

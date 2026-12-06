@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="port_threat_indicator",},"target"={"root"="threat.indicator","descend"=[{"field"="port",}],"value_type"="number",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="port",},}

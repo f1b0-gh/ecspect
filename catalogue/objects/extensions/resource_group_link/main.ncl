@@ -1,0 +1,1 @@
+{"name"="resource_group_link","instantiated_as"="resource_group_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.resource_group_link.resource_ref","type"="keyword",},{"path"="ecspect.target.resource_group_link.group_ref","type"="keyword",}],}

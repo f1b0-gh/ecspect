@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1identity~1managed_entity.yml","definition"="schema/events/identity/managed_entity.yml","definition_deprecated"=false,"pointer"="/schema/fields/email/fields/ecspect.source",}

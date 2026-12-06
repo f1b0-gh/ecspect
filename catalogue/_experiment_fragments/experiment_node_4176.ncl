@@ -1,0 +1,1 @@
+{"id"={},"name"={"cardinality"="scalar",},"ecspect.identity.layout"={"cardinality"="scalar",},"ecspect.group.privilege_layout"={"cardinality"="scalar","allowed_values"=["empty","reported","native_user","native_target_user","native_effective_user","native_service","native_origin_service","native_target_service"],},}

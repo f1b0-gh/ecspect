@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.container_observation","descend"=[{"field"="image",},{"field"="tags",},{"field"="key_ref",}],},"target"={"root"="container","descend"=[{"field"="labels",}],"dictionary"="keys","value_type"="string",},"within"={"kind"="source_reference","field"="native_ref",},}

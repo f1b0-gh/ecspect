@@ -1,0 +1,120 @@
+---
+const { html, inventory } = Astro.props;
+---
+<section data-inventory data-state="idle" data-index={inventory.indexUrl}
+  data-root={inventory.root} data-source={inventory.sourceSha256} data-total={inventory.total}>
+  <label class="filter">Rechercher dans tout cet inventaire
+    <input type="search" id="filter" placeholder="Champ, type, définition…" autocomplete="off" />
+  </label>
+  <p id="filter-status" role="status" aria-live="polite"></p>
+  <noscript><p>La recherche nécessite JavaScript. Toutes les entrées restent accessibles avec les liens de pagination.</p></noscript>
+  <article set:html={html} />
+  <nav data-pages aria-label="Pages de l’inventaire">
+    {inventory.previous && <a href={inventory.previous}>Précédent</a>}
+    <span>Page {inventory.pageIndex + 1} / {inventory.pageCount} · {inventory.total} entrées</span>
+    {inventory.next && <a href={inventory.next}>Suivant</a>}
+  </nav>
+  <section data-search-results hidden aria-label="Résultats de recherche">
+    <ul></ul>
+    <nav aria-label="Pages des résultats">
+      <button type="button" data-previous>Précédent</button>
+      <span data-range></span>
+      <button type="button" data-next>Suivant</button>
+    </nav>
+  </section>
+</section>
+<script>
+  import { searchInventoryIndex } from '../../scripts/inventory-search-index.mjs';
+  const root = document.querySelector<HTMLElement>('[data-inventory]');
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>('#filter')!;
+    const status = root.querySelector<HTMLElement>('#filter-status')!;
+    const table = root.querySelector<HTMLElement>('article table')!;
+    const pages = root.querySelector<HTMLElement>('[data-pages]')!;
+    const results = root.querySelector<HTMLElement>('[data-search-results]')!;
+    const list = results.querySelector<HTMLUListElement>('ul')!;
+    const range = results.querySelector<HTMLElement>('[data-range]')!;
+    const previous = results.querySelector<HTMLButtonElement>('[data-previous]')!;
+    const next = results.querySelector<HTMLButtonElement>('[data-next]')!;
+    let pending: Promise<any> | undefined;
+    let generation = 0;
+    let offset = 0;
+    async function load() {
+      if (!pending) {
+        pending = fetch(root!.dataset.index!).then(async response => {
+          if (!response.ok) throw new Error('index request failed');
+          const index = await response.json();
+          if (index.source_sha256 !== root!.dataset.source || index.root !== root!.dataset.root ||
+              index.rows?.length !== Number(root!.dataset.total)) throw new Error('index scope differs');
+          return index;
+        }).catch(error => { pending = undefined; throw error; });
+      }
+      return pending;
+    }
+    async function search() {
+      const current = ++generation;
+      const term = input.value.trim();
+      results.hidden = true;
+      table.hidden = false;
+      pages.hidden = false;
+      list.replaceChildren();
+      if (!term) { root!.dataset.state = 'idle'; status.textContent = ''; return; }
+      root!.dataset.state = 'loading';
+      status.textContent = 'Recherche en cours…';
+      try {
+        const index = await load();
+        if (current !== generation) return;
+        const found = searchInventoryIndex(index, term, offset);
+        for (const item of found.items) {
+          const row = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = item.href;
+          link.textContent = item.label;
+          row.append(link);
+          list.append(row);
+        }
+        table.hidden = true;
+        pages.hidden = true;
+        results.hidden = false;
+        previous.disabled = offset === 0;
+        next.disabled = offset + found.items.length >= found.total;
+        range.textContent = found.total ? `${offset + 1}–${offset + found.items.length} / ${found.total}` : '0 résultat';
+        status.textContent = `${found.total} résultat(s) dans l’inventaire`;
+        root!.dataset.state = 'ready';
+      } catch {
+        if (current !== generation) return;
+        pending = undefined;
+        status.textContent = 'Recherche indisponible. Vous pouvez parcourir les pages ou relancer une recherche.';
+        root!.dataset.state = 'error';
+      }
+    }
+    // A local fragment does not reload the document. Reveal its table before
+    // the browser follows the link, including when that fragment is unchanged.
+    list.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a');
+      if (!link) return;
+      const destination = new URL(link.href);
+      if (destination.origin !== location.origin || destination.pathname !== location.pathname ||
+          destination.search !== location.search) return;
+      const target = document.getElementById(destination.hash.slice(1));
+      if (!target || !table.contains(target)) return;
+      input.value = '';
+      offset = 0;
+      void search();
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    });
+    input.addEventListener('input', () => { offset = 0; void search(); });
+    previous.addEventListener('click', () => { offset = Math.max(0, offset - 50); void search(); });
+    next.addEventListener('click', () => { offset += 50; void search(); });
+    const field = new URLSearchParams(location.search).get('field');
+    if (field) { input.value = field; void search(); }
+  }
+</script>
+<style>
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1rem 0; }
+  button { padding: .4rem .8rem; font: inherit; cursor: pointer; }
+  button:disabled { cursor: default; }
+  li { overflow-wrap: anywhere; }
+</style>

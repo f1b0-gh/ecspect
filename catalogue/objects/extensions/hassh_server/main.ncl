@@ -1,0 +1,1 @@
+{"name"="hassh_server","instantiated_as"="hassh_server","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.hassh_server.offered_algorithms","type"="wildcard","substring_searchable"=true,}],}

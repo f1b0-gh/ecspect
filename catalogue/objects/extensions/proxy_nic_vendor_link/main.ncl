@@ -1,0 +1,1 @@
+{"name"="proxy_nic_vendor_link","instantiated_as"="proxy_nic_vendor_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.proxy_nic_vendor_link.proxy_ref","type"="keyword",},{"path"="ecspect.target.proxy_nic_vendor_link.organization_ref","type"="keyword",}],}

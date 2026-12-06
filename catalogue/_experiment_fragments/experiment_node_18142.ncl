@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="native_ref",}],"variant"={"cases"=["pipeline_collector_agent","logger_collector_agent","transformation_collector_agent","cve_collector_agent","kb_article_collector_agent"],},},"target"={"root"="agent",},}

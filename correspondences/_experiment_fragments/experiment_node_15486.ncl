@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1records~1observer_source_envelope.yml","definition"="schema/records/observer_source_envelope.yml","definition_deprecated"=false,"pointer"="/schema/fields/event.severity",}

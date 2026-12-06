@@ -1,0 +1,1 @@
+{"ecspect.target.process_loaded_modules_link"={"process_ref"={"root"="process","unique"=true,},"module_refs"={"root"="dll","variant"="loaded_module",},},"ecspect.target.parent_process_loaded_modules_link"={"process_ref"={"root"="process","unique"=true,"descend"=[{"field"="parent",}],},"module_refs"={"root"="dll","variant"="loaded_module",},},}

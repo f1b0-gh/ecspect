@@ -1,0 +1,1 @@
+{"full"={"cardinality"="scalar",},"domain"={"cardinality"="scalar",},"registered_domain"={"cardinality"="scalar",},"path"={"cardinality"="scalar",},"port"={"cardinality"="scalar","minimum"=0,"maximum"=65535,},"query"={"cardinality"="scalar",},"scheme"={"cardinality"="scalar",},"subdomain"={"cardinality"="scalar",},"ecspect.details"=(import "experiment_node_5222.ncl"),}

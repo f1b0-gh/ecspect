@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","variant"=(import "experiment_node_18176.ncl"),"descend"=[{"field"="url_ref",}],},"target"={"root"="url","variant"={"untagged"=true,"cases"=["observed_original_url"],},"descend"=[{"field"="original",}],"value_type"="string",},}

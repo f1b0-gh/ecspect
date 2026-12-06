@@ -1,0 +1,1 @@
+{"name"="event_classification_policy_link","instantiated_as"="event_classification_policy_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.event_classification_policy_link.classification_ref","type"="keyword",},{"path"="ecspect.target.event_classification_policy_link.policy_ref","type"="keyword",}],}

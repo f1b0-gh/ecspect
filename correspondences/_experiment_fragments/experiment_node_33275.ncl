@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[{"equals"="loaded_module","field"="dll.ecspect.context.role",}],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1states~1job_inventory.yml","definition"="schema/states/job_inventory.yml","definition_deprecated"=true,"pointer"="/schema/fields/dll/variant/cases/loaded_module/fields/name",}

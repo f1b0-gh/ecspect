@@ -1,0 +1,1 @@
+{"name"="web_resource_source_context","instantiated_as"="web_resources","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.web_resources.layout","type"="keyword","allowed_values"=["reported"],},{"path"="event.ecspect.web_resources.result_refs","type"="keyword",},{"path"="event.ecspect.web_resources.original_refs","type"="keyword",}],}

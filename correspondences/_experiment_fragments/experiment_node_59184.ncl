@@ -1,0 +1,1 @@
+[{"email-mailbox-address"="email.ecspect.source.from_mailbox","email-mailbox-display"="email.ecspect.source.from_mailbox",},{"email-mailbox-address"="ecspect.target.email_source.from_mailbox","email-mailbox-display"="ecspect.target.email_source.from_mailbox",}]

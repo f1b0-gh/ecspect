@@ -1,0 +1,1 @@
+{"name"="assessment_policy_group_link","instantiated_as"="assessment_policy_group_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.assessment_policy_group_link.policy_ref","type"="keyword",},{"path"="ecspect.target.assessment_policy_group_link.group_ref","type"="keyword",}],}

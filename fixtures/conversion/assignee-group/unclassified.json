@@ -1,0 +1,273 @@
+{
+  "source_class": "detection_finding",
+  "selection": {
+    "kind": "record",
+    "definition": "records/unclassified"
+  },
+  "declaration": {
+    "source_path": [
+      "assignee_group"
+    ],
+    "source_object": "group",
+    "target_collection": "group",
+    "fields": [
+      {
+        "source": "name",
+        "target": "name"
+      },
+      {
+        "source": "domain",
+        "target": "domain"
+      },
+      {
+        "source": "desc",
+        "target": "ecspect.group.description"
+      },
+      {
+        "source": "type",
+        "target": "ecspect.group.type"
+      },
+      {
+        "source": "privileges",
+        "target": "ecspect.group.privileges",
+        "source_encoding": {
+          "kind": "text_array"
+        }
+      }
+    ],
+    "linked_records": [],
+    "identity": {
+      "kind": "tuple",
+      "target": "id",
+      "layout": "ecspect.identity.layout",
+      "alternate": "uid_alt",
+      "tags": {
+        "producer": "producer",
+        "alternate": "alternate",
+        "producer_alternate": "producer_alternate",
+        "producer_numeric": "producer_numeric",
+        "producer_alternate_numeric": "producer_alternate_numeric"
+      }
+    },
+    "scope": [
+      "ecspect.context.role",
+      "assignee_group"
+    ],
+    "presence_constants": [
+      {
+        "source": "privileges",
+        "target": "ecspect.group.privilege_layout",
+        "value": "reported"
+      }
+    ],
+    "root_reference": {
+      "binding": "finding_assignee_group",
+      "field": "event.ecspect.finding_context.assignee_group_ref"
+    }
+  },
+  "cases": [
+    {
+      "activity": 0,
+      "context": {
+        "@timestamp": "2026-11-20T12:00:00Z",
+        "ecspect": {
+          "normalization": {
+            "unmapped": [
+              {
+                "reason": "unknown_value",
+                "source_field": "activity_id"
+              }
+            ]
+          }
+        },
+        "event": {
+          "dataset": "qualification.original_size.event_rest",
+          "kind": "event"
+        },
+        "group": [
+          {
+            "id": "independent-existing-group",
+            "name": "Existing unrelated group"
+          }
+        ]
+      },
+      "expected": {
+        "@timestamp": "2026-11-20T12:00:00Z",
+        "ecspect": {
+          "normalization": {
+            "unmapped": [
+              {
+                "reason": "unknown_value",
+                "source_field": "activity_id"
+              }
+            ]
+          }
+        },
+        "event": {
+          "dataset": "qualification.original_size.event_rest",
+          "ecspect": {
+            "finding_context": {
+              "assignee_group_ref": "/group/1"
+            }
+          },
+          "kind": "event"
+        },
+        "group": [
+          {
+            "id": "independent-existing-group",
+            "name": "Existing unrelated group"
+          },
+          {
+            "domain": "EXAMPLE",
+            "ecspect": {
+              "context": {
+                "role": "assignee_group"
+              },
+              "group": {
+                "description": "group description",
+                "privilege_layout": "reported",
+                "privileges": [
+                  "read",
+                  "read",
+                  "write"
+                ],
+                "type": "access policy"
+              },
+              "identity": {
+                "layout": "producer_alternate_numeric"
+              }
+            },
+            "id": [
+              "group-1",
+              "group-alt",
+              "-9223372036854775808"
+            ],
+            "name": "group name"
+          }
+        ]
+      },
+      "source": {
+        "activity_id": 0,
+        "assignee_group": {
+          "desc": "group description",
+          "domain": "EXAMPLE",
+          "name": "group name",
+          "privileges": [
+            "read",
+            "read",
+            "write"
+          ],
+          "type": "access policy",
+          "uid": "group-1",
+          "uid_alt": "group-alt",
+          "uid_numeric": -9223372036854775808
+        },
+        "class_uid": 2004
+      }
+    },
+    {
+      "activity": 99,
+      "context": {
+        "@timestamp": "2026-11-20T12:00:00Z",
+        "ecspect": {
+          "normalization": {
+            "unmapped": [
+              {
+                "reason": "unsupported",
+                "source_field": "activity_id"
+              }
+            ]
+          }
+        },
+        "event": {
+          "dataset": "qualification.original_size.event_rest",
+          "kind": "event"
+        },
+        "group": [
+          {
+            "id": "independent-existing-group",
+            "name": "Existing unrelated group"
+          }
+        ]
+      },
+      "expected": {
+        "@timestamp": "2026-11-20T12:00:00Z",
+        "ecspect": {
+          "normalization": {
+            "unmapped": [
+              {
+                "reason": "unsupported",
+                "source_field": "activity_id"
+              }
+            ]
+          }
+        },
+        "event": {
+          "dataset": "qualification.original_size.event_rest",
+          "ecspect": {
+            "finding_context": {
+              "assignee_group_ref": "/group/1"
+            }
+          },
+          "kind": "event"
+        },
+        "group": [
+          {
+            "id": "independent-existing-group",
+            "name": "Existing unrelated group"
+          },
+          {
+            "domain": "EXAMPLE",
+            "ecspect": {
+              "context": {
+                "role": "assignee_group"
+              },
+              "group": {
+                "description": "group description",
+                "privilege_layout": "reported",
+                "privileges": [
+                  "read",
+                  "read",
+                  "write"
+                ],
+                "type": "access policy"
+              },
+              "identity": {
+                "layout": "producer_alternate_numeric"
+              }
+            },
+            "id": [
+              "group-1",
+              "group-alt",
+              "-9223372036854775808"
+            ],
+            "name": "group name"
+          }
+        ]
+      },
+      "source": {
+        "activity_id": 99,
+        "assignee_group": {
+          "desc": "group description",
+          "domain": "EXAMPLE",
+          "name": "group name",
+          "privileges": [
+            "read",
+            "read",
+            "write"
+          ],
+          "type": "access policy",
+          "uid": "group-1",
+          "uid_alt": "group-alt",
+          "uid_numeric": -9223372036854775808
+        },
+        "class_uid": 2004
+      }
+    }
+  ],
+  "provenance": {
+    "input": "migration/assignee-group-family/cases.json",
+    "input_sha256": "9b4b0234a6478d0432b7cc7b05c5b399e7d3759d47a09fb1ed2c95253ad01378",
+    "expected_before_conversion": true
+  }
+}

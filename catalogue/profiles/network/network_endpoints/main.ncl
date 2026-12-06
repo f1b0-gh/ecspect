@@ -1,0 +1,1 @@
+{"name"="network_endpoints","requirements"={"format_version"=1,"domain"="network","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"source.ip"={"type"="ip",},"destination.ip"={"type"="ip",},},},}

@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"description"={"cardinality"="scalar",},"version"={"cardinality"="scalar",},"labels"={"cardinality"="array",},"tags"={"cardinality"="array","fields"={"key"={"cardinality"="scalar","required"=true,},"value"={"cardinality"="scalar",},"values"={"cardinality"="array",},},"any_of"=[["value"],["values"]],},},}

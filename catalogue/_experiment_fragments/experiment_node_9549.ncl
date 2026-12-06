@@ -1,0 +1,1 @@
+{"field"="operation_scope","cases"={"event"={"fields"={"operation_ref"={"cardinality"="scalar","required"=true,},},"forbidden"=["operation"],},"span"={"fields"={"operation"={"cardinality"="scalar","required"=true,},},"forbidden"=["operation_ref"],},},"untagged"={"forbidden"=["operation","operation_ref"],},"required"=false,}

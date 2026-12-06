@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.process_source_observation","descend"=[{"field"="native","variant"="entry_leader",},{"field"="effective_group_owner_ref",}],},"target"={"root"="process","descend"=[{"field"="entry_leader",},{"field"="group",}],},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=1,"target_field"="group",},}

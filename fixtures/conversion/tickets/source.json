@@ -1,0 +1,51 @@
+{
+  "class_uid": 2004,
+  "activity_id": 1,
+  "metadata": {
+    "version": "1.9.0"
+  },
+  "ticket": {
+    "uid": "ticket-A",
+    "title": "Investigation indépendante",
+    "src_url": "https://support.example/ticket/A",
+    "status_id": 2,
+    "status": "In Progress",
+    "type_id": 2,
+    "type": "External",
+    "status_details": [
+      "",
+      "étape 1",
+      "étape 1"
+    ]
+  },
+  "tickets": [
+    {
+      "uid": "ticket-A",
+      "title": "Investigation indépendante",
+      "src_url": "https://support.example/ticket/A",
+      "status_id": 2,
+      "status": "In Progress",
+      "type_id": 2,
+      "type": "External",
+      "status_details": [
+        "",
+        "étape 1",
+        "étape 1"
+      ]
+    },
+    {
+      "uid": "ticket-A",
+      "title": "Investigation indépendante",
+      "src_url": "https://support.example/ticket/A",
+      "status_id": 2,
+      "status": "In Progress",
+      "type_id": 2,
+      "type": "External",
+      "status_details": [
+        "",
+        "étape 1",
+        "étape 1"
+      ]
+    }
+  ]
+}

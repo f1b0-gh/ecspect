@@ -1,0 +1,1 @@
+{"name"="ticket_source_url","instantiated_as"="url","roles"=["target"],"state_graph"=false,"within"=["ticket_observation"],"fields"=[{"path"="event.ecspect.ticket_observation.url.binding","type"="keyword","allowed_values"=["source_url","event_investigation"],},{"path"="event.ecspect.ticket_observation.url.value_ref","type"="keyword",}],}

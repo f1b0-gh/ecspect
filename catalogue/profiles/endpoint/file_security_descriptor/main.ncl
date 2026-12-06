@@ -1,0 +1,1 @@
+{"name"="file_security_descriptor","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"file.path"={"type"="keyword",},"ecspect.target.file.security_descriptor"={"type"="wildcard",},},},}

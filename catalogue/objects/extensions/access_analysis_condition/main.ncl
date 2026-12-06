@@ -1,0 +1,1 @@
+{"name"="access_analysis_condition","instantiated_as"="condition","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.access_analysis.condition.key","type"="keyword",},{"path"="event.ecspect.access_analysis.condition.value","type"="keyword",},{"path"="event.ecspect.access_analysis.condition.values","type"="keyword",}],"within"=["access_analysis_summary"],}

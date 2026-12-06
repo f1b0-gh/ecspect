@@ -1,0 +1,1 @@
+({"name"="ai_message_context","classes"=["account_change","authentication","authorization","credential_change","entitlement_change","group_change","managed_entity","session"],"requirements"={"format_version"=1,"domain"="identity"}}) & {schema=(import "../../../records/ai_operation_context_overlay/main.ncl").schema}

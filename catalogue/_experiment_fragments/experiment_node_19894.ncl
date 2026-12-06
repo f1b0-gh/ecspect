@@ -1,0 +1,1 @@
+{"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.details",},{"field"="developer_user_ref",}],},"target"={"root"="related","descend"=[{"field"="user",}],"value_type"="string",},}

@@ -1,0 +1,1 @@
+{"fields"={"observable_type"={"cardinality"="scalar","allowed_values"=["advisory_uid"],},"advisory_record_uid"={"cardinality"="scalar","required"=true,},},"forbidden"=["event_uid","name","native_ref","network_prefix","script_content","type_id","type_uid","unresolved_value","value","value_ref","seen_port","seen_country","seen_mac","value_form","reported_value_text"],}

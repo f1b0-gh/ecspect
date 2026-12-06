@@ -1,0 +1,2 @@
+let reported = import "library/reported-actor-device.ncl" in
+{"format_version"=1,"id"="ocsf.job_query.reported_actor_device.job_inventory","source"={"class"="job_query","class_uid"=5010,"nickel_sha256"="b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee","version"="1.9.0"},"routes"=[{"context_action"="query","source_activities"=[1],"target"={"definition"="states/job_inventory","kind"="state"}},{"source_activities"=[0,99],"target"={"definition"="records/unclassified","kind"="record"}}],"rules"=[]} & { source_owned_groups = [reported.actor, reported.device] }

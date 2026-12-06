@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_reporter","variant"="agent","descend"=[{"field"="uid_ref",}],},"target"={"root"="agent","value_type"="string","descend"=[{"field"="id",}],},"within"={"kind"="source_ancestor_reference_fields","field"="native_ref","depth"=0,"target_fields"=["id"],},}

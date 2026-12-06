@@ -1,0 +1,1 @@
+{"fields"=(import "experiment_node_1867.ncl"),"not_together"={"ecspect-target-event-ai-model-ref-with-ecspect-target-event-ai-model-observation-ref"=["ecspect.target.event.ai_model_ref","ecspect.target.event.ai_model_observation_ref"],},"record_references"=(import "experiment_node_1989.ncl"),}

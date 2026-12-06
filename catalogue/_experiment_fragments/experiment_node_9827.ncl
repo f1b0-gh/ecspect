@@ -1,0 +1,1 @@
+{"primary"={"fields"={"email"={"cardinality"="array","required"=true,"lexical"="ocsf_email","min_items"=1,"max_items"=1,},},},"additional"={"fields"={"email"={"cardinality"="array","required"=true,"lexical"="ocsf_email",},},},"primary_additional"={"fields"={"email"={"cardinality"="array","required"=true,"lexical"="ocsf_email","min_items"=1,},},},}

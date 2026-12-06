@@ -1,0 +1,1 @@
+{"name"="job_event_context","instantiated_as"="job","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.job.updated_job_ref","type"="keyword",},{"path"="event.ecspect.job.primary_role","type"="keyword","allowed_values"=["job"],},{"path"="event.ecspect.job.intended_job_ref","type"="keyword",}],}

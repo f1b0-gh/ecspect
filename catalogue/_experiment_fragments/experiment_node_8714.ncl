@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="ecspect.user","variant"="native_user",},{"field"="risk_static_score_ref",}],},"target"={"root"="user","descend"=[{"field"="risk.static_score",}],"value_type"="number","predicates"={"numeric"="exact_float32_integer",},},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="risk.static_score",},}

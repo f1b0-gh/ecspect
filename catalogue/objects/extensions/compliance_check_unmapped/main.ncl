@@ -1,0 +1,1 @@
+{"name"="compliance_check_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.check.unmapped.status_code","type"="long",},{"path"="entity.target.ecspect.check.unmapped.severity_code","type"="long",}],"within"=["compliance_check_metadata"],}

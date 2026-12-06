@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="native_ref",}],"variant"="serial_number_file_x509",},"target"={"root"="file","variant"={"cases"=["infected_file","source_file","related_file"],},"descend"=[{"field"="x509",}],},}

@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="classifications",},{"field"="job_url_ref",}],},"target"={"root"="url","descend"=[{"field"="original",}],"variant"={"untagged"=true,"cases"=["observed_original_url"],},"value_type"="string",},}

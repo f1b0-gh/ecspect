@@ -1,0 +1,22 @@
+{
+  "class_uid": 4009,
+  "activity_id": 1,
+  "email": {
+    "message_uid": "mail-1",
+    "from": "sender@example.test",
+    "http_headers": [
+      {
+        "name": "X-Trace",
+        "value": "a"
+      },
+      {
+        "name": "X-Trace",
+        "value": "b"
+      },
+      {
+        "name": "",
+        "value": ""
+      }
+    ]
+  }
+}

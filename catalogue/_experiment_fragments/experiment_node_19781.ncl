@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"=(import "experiment_node_11066.ncl"),"variant"={"field"="ecspect.context.role","required"=false,"untagged"={"forbidden"=["ecspect.details","ecspect.san_entries","ecspect.fingerprints","ecspect.association"],"fields"={},},"cases"=(import "experiment_node_16518.ncl"),},}

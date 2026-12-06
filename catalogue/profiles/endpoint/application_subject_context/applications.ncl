@@ -1,0 +1,1 @@
+{"fields"=(import "../../../_experiment_fragments/experiment_node_40756.ncl"),"record_graphs"=(import "../../../_experiment_fragments/experiment_node_40764.ncl"),"record_json_text"=(import "../../../_experiment_fragments/experiment_node_2341.ncl"),"record_references"=(import "../../../_experiment_fragments/experiment_node_40761.ncl"),}

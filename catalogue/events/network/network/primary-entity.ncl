@@ -1,0 +1,1 @@
+{"fields"={"entity.id"={},"entity.relationships.supervises.entity.id"={},"entity.relationships.depends_on.entity.id"={},"entity.relationships.administers.entity.id"={},"entity.relationships.owns.entity.id"={},"entity.raw.uid_numeric"={"cardinality"="scalar","raw_type"="long",},"entity.name"={},"entity.sub_type"={},},"dependent_any_of"={"entity.raw.uid_numeric"=[["entity.id"]],},}

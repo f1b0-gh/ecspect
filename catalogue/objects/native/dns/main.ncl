@@ -1,0 +1,1 @@
+{"name"="ecs_dns","instantiated_as"="dns","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["dns.type","dns.question.name","dns.question.class","dns.question.type","dns.id","dns.op_code","dns.response_code","dns.header_flags","dns.answers","dns.answers.data","dns.answers.name","dns.answers.type","dns.answers.class","dns.answers.ttl"],},"fields"=[],}

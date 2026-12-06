@@ -1,0 +1,1 @@
+{"name"="reported_source_actor_ocsf_fields","instantiated_as"="reported_source_actor","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.reported_source_actor.app_name","type"="keyword"},{"path"="ecspect.target.reported_source_actor.app_uid","type"="keyword"},{"path"="ecspect.target.reported_source_actor.invoked_by","type"="keyword"}]}

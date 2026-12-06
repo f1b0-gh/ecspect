@@ -1,0 +1,21 @@
+{
+  name = "authentication_observation",
+  instantiated_as = "authentication",
+  roles = ["target"],
+  state_graph = false,
+  fields = [
+    { path = "event.ecspect.authentication.mfa_used", type = "boolean" },
+    { path = "event.ecspect.authentication.is_remote", type = "boolean" },
+    { path = "event.ecspect.authentication.credentials_cleartext", type = "boolean" },
+    { path = "event.ecspect.authentication.is_new_logon", type = "boolean" },
+    { path = "event.ecspect.authentication.protocol", type = "keyword", allowed_values = ["ntlm", "kerberos", "digest", "openid", "saml", "oauth2", "pap", "chap", "eap", "radius", "basic", "ldap"] },
+    { path = "event.ecspect.authentication.protocol_label", type = "keyword" },
+    { path = "event.ecspect.authentication.unmapped_protocol_code", type = "long" },
+    { path = "event.ecspect.authentication.logon_type", type = "keyword", allowed_values = ["system", "interactive", "network", "batch", "os_service", "unlock", "network_cleartext", "new_credentials", "remote_interactive", "cached_interactive", "cached_remote_interactive", "cached_unlock"] },
+    { path = "event.ecspect.authentication.logon_type_label", type = "keyword" },
+    { path = "event.ecspect.authentication.unmapped_logon_type_code", type = "long" },
+    { path = "event.ecspect.authentication.account_switch_type", type = "keyword", allowed_values = ["substitute_user", "impersonate"] },
+    { path = "event.ecspect.authentication.account_switch_type_label", type = "keyword" },
+    { path = "event.ecspect.authentication.unmapped_account_switch_type_code", type = "long" },
+  ],
+}

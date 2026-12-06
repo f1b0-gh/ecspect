@@ -1,0 +1,1 @@
+{"name"="ecs_domain_contact","instantiated_as"="domain_contact","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.target.id","entity.target.name","entity.target.sub_type"],},"fields"=[],}

@@ -1,0 +1,1 @@
+{"name"="attack_countermeasure","instantiated_as"="countermeasures","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.attacks.mitigation.countermeasures.framework_version","type"="keyword",}],"within"=["attack_context","attack_mitigation"],}

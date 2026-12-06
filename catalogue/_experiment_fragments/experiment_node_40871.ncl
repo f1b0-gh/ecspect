@@ -1,0 +1,1 @@
+{"ecspect.context.role"={"cardinality"="scalar",},"id"={"cardinality"="native",},"name"={"cardinality"="native",},"relationships.owns.entity.id"={"cardinality"="array",},"relationships.administers.entity.id"={"cardinality"="array",},"relationships.depends_on.entity.id"={"cardinality"="array",},"relationships.supervises.entity.id"={"cardinality"="array",},}

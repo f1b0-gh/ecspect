@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="resource","descend"=[{"field"="ecspect.resource",},{"field"="ip_ref",}],},"target"={"root"="related","variant"={"untagged"=true,},"descend"=[{"field"="ip",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=1,"field"="address_ref","target_field"="ip",},}

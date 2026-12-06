@@ -1,0 +1,1 @@
+{"source"={"root"="email","descend"=[{"field"="ecspect.from_mailboxes","variant"="from_address",},{"field"="value_refs",}],},"target"={"root"="email","value_type"="string","predicates"={"lexical"="ocsf_email",},"descend"=[{"field"="from.address",}],},"within"={"kind"="source_root",},}

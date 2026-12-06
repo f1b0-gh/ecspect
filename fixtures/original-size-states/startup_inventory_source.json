@@ -1,0 +1,47 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "asset",
+    "action": "query",
+    "dataset": "qualification.state.context",
+    "ecspect": {
+      "process_source_observation": [
+        {
+          "context": "process",
+          "native": {
+            "binding": "primary",
+            "native_ref": "/process",
+            "pid_ref": "/process/pid"
+          }
+        }
+      ],
+      "source_schema": {
+        "classification": {
+          "schema_class": "startup_item_query"
+        }
+      }
+    }
+  },
+  "ecspect": {
+    "target": {
+      "query": {
+        "result": "exists"
+      },
+      "startup": {
+        "source_child": {
+          "kind": "process",
+          "subject_ref": "/entity",
+          "process_ref": "/event/ecspect/process_source_observation/0"
+        },
+        "start_type": "auto"
+      }
+    }
+  },
+  "process": {
+    "pid": 42,
+    "entity_id": "independently-observed-process"
+  },
+  "entity": {
+    "name": "observed-startup-process"
+  }
+}

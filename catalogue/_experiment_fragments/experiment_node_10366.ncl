@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.user_source_observation","descend"=[{"field"="user","variant"="endpoint_user",},{"field"="alternate_uid_ref",}],},"target"=(import "experiment_node_10362.ncl"),"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="id",},}

@@ -1,0 +1,1 @@
+({"classes"=["remediation"],"name"="event_time","requirements"={"domain"="response","format_version"=1},"schema"={"fields"={"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

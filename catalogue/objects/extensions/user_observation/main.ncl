@@ -1,0 +1,1 @@
+{"name"="user_observation","instantiated_as"="user_observation","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.user_observation.process_user_refs","type"="keyword",},{"path"="ecspect.target.user_observation.job_user_refs","type"="keyword",},{"path"="ecspect.target.user_observation.subject_ref","type"="keyword",}],}

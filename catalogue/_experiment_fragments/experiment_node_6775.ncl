@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="port_server",},"target"={"root"="server.port","value_type"="number","alternatives"=[{"root"="server.nat.port","value_type"="number",}],},"within"={"kind"="source_ancestor_reference_fields","depth"=0,"field"="native_ref","target_fields"=["nat.port","port"],},}

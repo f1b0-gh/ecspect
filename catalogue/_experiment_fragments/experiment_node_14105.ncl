@@ -1,0 +1,1 @@
+{"fields"=(import "experiment_node_3730.ncl"),"record_json_text"={"base_event_enrichment_data"={"source"={"root"="event.ecspect.enrichment_observation","descend"=[{"field"="data_json",}],},},},"record_references"=(import "experiment_node_3752.ncl"),}

@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "folder_query_query_result_folder_inventory.ncl") "records/folder_query_source_roots" "generating_rule" "ocsf.folder_query.query_info.generating_rule.folder_inventory"

@@ -1,0 +1,1 @@
+{"name"="related_event_context","instantiated_as"="related_event_context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.related_event_context.finding_ref","type"="keyword",}],}

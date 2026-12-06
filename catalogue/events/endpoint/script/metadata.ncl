@@ -1,0 +1,1 @@
+{"class"="script","domain"="endpoint","compatible_event_category"=["process"],"activities"=[{"name"="execute","description"="Exécution d'un bloc de script par un interpréteur.",},{"name"="deobfuscate","description"="Décodage d'un bloc obfusqué avant exécution.",}],}

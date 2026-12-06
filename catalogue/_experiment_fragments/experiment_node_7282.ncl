@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="indicator_email_address",},"target"={"root"="threat.indicator","descend"=[{"field"="email.address",}],"value_type"="string","alternatives"=[{"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="email.address",}],"value_type"="string",}],},}

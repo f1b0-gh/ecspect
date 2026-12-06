@@ -1,0 +1,22 @@
+{
+  "scope": "Primitive only; no registered class or physical peer association is qualified",
+  "oracle": "Explicit proxy counters and window, composed with independently authored cumulative oracle; no converter-produced result",
+  "related_proxy_event": "Fixture-only additional owner, not a proposed production field",
+  "inputs": {
+    "migration/network-traffic-cumulative/fixture/cumulative-declaration.json": "57835c7ea42e6e1728186e545ec3a88a241b2ecf6175d1a16c79df5208ad45da",
+    "migration/network-traffic-cumulative/fixture/expected.json": "a81d62cec6339e2c363458ea9ef9135ba3e7315afc5e0f9049476ce03b43e3f5",
+    "migration/network-traffic-cumulative/fixture/context.json": "819d4cc7af102e0448bb3e3a2c1ae9c33ee0bdfcf5459456b78b10f43fb46fb2",
+    "migration/network-traffic-cumulative/fixture/reference.json": "205fb4567839d08cac77ffc276e4d099d5f09f1f4e97a6ef9e92c82655a865fb",
+    "migration/network-traffic-cumulative/fixture/traffic-declaration.json": "eacc3ca7dca0bed4195b560ccaaa12f457636294fa31b9063963eb34a1d3ad37",
+    "migration/network-traffic-cumulative/fixture/provenance.json": "5bb202dde06d1e689e382aa9cdd5dd3ebd2e5818d8d0a9ae13e9fee5097d6329",
+    "migration/network-traffic-cumulative/fixture/source.json": "2b5dad4343fe06c377958c9e6b5d0f1fae865108056118792cdfe7656656cb5d",
+    "migration/network-traffic-cumulative/fixture/catalogue/cumulative-timespan.ncl": "0dfda8f3b6b1065be18880a7f67a72c3e00a8af4878db6c7ea3a9ec7993b53c0",
+    "migration/network-traffic-cumulative/fixture/catalogue/cumulative-links.ncl": "69c01e3e4a7b88abe11962ac2a05f1b6077814403ccdab1cd07b391b10f25d73",
+    "migration/network-traffic-cumulative/fixture/catalogue/manifest.ncl": "124fba54048993fa71af782d599b9b727db1cda395ee804a32add9047bf1f9f4",
+    "migration/network-traffic-cumulative/fixture/catalogue/record.ncl": "45f83e983ed41d7b8c2d17294180f58bbd968185a5f4a9aa6072177037c6bfbf",
+    "migration/network-traffic-cumulative/fixture/catalogue/related-owner.ncl": "303f82e76ce911de350938de3e3139e98634b511bb6bb2ceeba6c2806e2ba1c9",
+    "migration/network-traffic-cumulative/fixture/catalogue/traffic.ncl": "d17509d16b5732660cf087715fd8538d6eafec29fae5e52f391b79a24678e562",
+    "migration/network-traffic-cumulative/fixture/catalogue/cumulative.ncl": "8275d87d9347bca1f2c352b6abf624a1d6528fb840251e0818b7aff05171111b",
+    "migration/network-traffic-cumulative/fixture/catalogue/timespan.ncl": "4d5fb49ae0e4332f0a3ff1506ffa02cdc749de6595b2e0fad201bfd621997b4d"
+  }
+}

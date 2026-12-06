@@ -1,0 +1,1 @@
+{"name"="cloud_inventory_metadata","instantiated_as"="cloud","roles"=["target"],"state_graph"=false,"fields"=[{"path"="cloud.ecspect.cloud.partition","type"="keyword",},{"path"="cloud.target.ecspect.cloud.partition","type"="keyword",}],}

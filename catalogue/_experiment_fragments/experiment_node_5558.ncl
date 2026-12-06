@@ -1,0 +1,1 @@
+{"file_ref"={"root"="threat.indicator","descend"=[{"field"="file",}],},"certificate_ref"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="x509","variant"="digital_certificate",}],"unique"=true,"within"="file_ref",},"san_refs"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="x509","variant"="certificate_san",}],"within"="file_ref",},}

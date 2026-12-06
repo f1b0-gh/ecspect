@@ -1,0 +1,1 @@
+{"name"="tls_certificate_binding","instantiated_as"="certificate_binding","roles"=["target"],"state_graph"=false,"fields"=[{"path"="tls.ecspect.certificate_binding.peer","type"="keyword","allowed_values"=["client","server"],},{"path"="tls.ecspect.certificate_binding.certificate_ref","type"="keyword",}],}

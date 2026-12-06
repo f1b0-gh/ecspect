@@ -1,0 +1,1 @@
+{"source"={"root"="tls","descend"=[{"field"="client.x509","variant"="digital_certificate",},{"field"="ecspect.san_entries",},{"field"="name_ref",}],},"target"={"root"="tls","descend"=[{"field"="client.x509","variant"="digital_certificate",},{"field"="alternative_names",}],"value_type"="string",},"within"={"kind"="source_ancestor","depth"=1,},}

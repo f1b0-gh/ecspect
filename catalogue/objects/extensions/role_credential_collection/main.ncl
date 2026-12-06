@@ -1,0 +1,1 @@
+{"name"="role_credential_collection","instantiated_as"="credential_collection","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.credential_collection.refs","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"fields"={"ecspect.target.remediation"={"fields"={"description"={"cardinality"="scalar","required"=true,},"references"={"cardinality"="array",},"kb_articles"={"cardinality"="array",},"reported_kb_article_values"={"cardinality"="array",},},},},}

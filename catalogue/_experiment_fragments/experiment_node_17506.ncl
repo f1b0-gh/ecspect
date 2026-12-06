@@ -1,0 +1,1 @@
+{"root"="service","descend"=[{"field"="entity.relationships.depends_on.service.name",}],"value_type"="string","alternatives"=[{"root"="service.origin","descend"=[{"field"="entity.relationships.depends_on.service.name",}],"value_type"="string",},{"root"="service.target","descend"=[{"field"="entity.relationships.depends_on.service.name",}],"value_type"="string",}],}

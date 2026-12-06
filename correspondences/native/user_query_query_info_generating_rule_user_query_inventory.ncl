@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "user_query_query_result_user_query_inventory.ncl") "records/user_query_source_roots" "generating_rule" "ocsf.user_query.query_info.generating_rule.user_query_inventory"

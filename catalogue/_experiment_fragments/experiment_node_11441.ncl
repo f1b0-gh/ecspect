@@ -1,0 +1,1 @@
+{"ecspect.context.role"={"cardinality"="scalar",},"ecspect.http_request"={"fields"={"context"={"cardinality"="scalar","required"=true,},"owner_ref"={"cardinality"="scalar","required"=true,},},"variant"={"field"="context","cases"={"request_url"={},},},},"query"={},"original"={"cardinality"="scalar","min_length"=0,},"full"={},"port"={},}

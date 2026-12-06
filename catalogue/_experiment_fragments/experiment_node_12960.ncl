@@ -1,0 +1,1 @@
+{"ecspect.target.kernel"={"fields"={"system_call_ref"={"cardinality"="scalar",},"path"={"cardinality"="scalar",},"is_system"={"cardinality"="scalar",},},},"ecspect.target.kernel.unmapped_type_code"={"cardinality"="scalar","allowed_values"=[0,99],},"ecspect.target.kernel.type_label"={"cardinality"="scalar",},}

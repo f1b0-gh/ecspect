@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.indicator_signature","descend"=[{"field"="developer_ref",}],"variant"="non_binary",},"target"={"root"="entity.target","variant"="signature_developer","alternatives"=[{"root"="organization","variant"="signature_developer",}],},}

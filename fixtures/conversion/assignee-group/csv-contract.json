@@ -1,0 +1,78 @@
+{
+  "status": "independent_expected_rows_not_yet_exported",
+  "rows": [
+    {
+      "source": "assignee_group",
+      "target": "group",
+      "role": "record_fresh_root"
+    },
+    {
+      "source": "assignee_group",
+      "target": "event.ecspect.finding_context.assignee_group_ref",
+      "role": "record_fresh_reference"
+    },
+    {
+      "source": "assignee_group.name",
+      "target": "group.name",
+      "role": "record_fresh_member"
+    },
+    {
+      "source": "assignee_group.domain",
+      "target": "group.domain",
+      "role": "record_fresh_member"
+    },
+    {
+      "source": "assignee_group.desc",
+      "target": "group.ecspect.group.description",
+      "role": "record_fresh_member"
+    },
+    {
+      "source": "assignee_group.type",
+      "target": "group.ecspect.group.type",
+      "role": "record_fresh_member"
+    },
+    {
+      "source": "assignee_group.privileges",
+      "target": "group.ecspect.group.privileges",
+      "role": "record_fresh_member"
+    },
+    {
+      "source": "assignee_group.uid",
+      "target": "group.id",
+      "role": "record_fresh_identity"
+    },
+    {
+      "source": "assignee_group.uid_alt",
+      "target": "group.id",
+      "role": "record_fresh_identity"
+    },
+    {
+      "source": "assignee_group.uid_numeric",
+      "target": "group.id",
+      "role": "record_fresh_identity"
+    },
+    {
+      "source": "assignee_group.privileges",
+      "target": "group.ecspect.group.privilege_layout",
+      "role": "record_fresh_presence_constant"
+    }
+  ],
+  "authority": {
+    "role": {
+      "field": "group.ecspect.context.role",
+      "value": "assignee_group"
+    },
+    "binding": "finding_assignee_group",
+    "identity_layout": "group.ecspect.identity.layout",
+    "privilege_layout": "reported"
+  },
+  "classes": [
+    "application_security_posture_finding",
+    "compliance_finding",
+    "data_security_finding",
+    "detection_finding",
+    "iam_analysis_finding",
+    "incident_finding",
+    "vulnerability_finding"
+  ]
+}

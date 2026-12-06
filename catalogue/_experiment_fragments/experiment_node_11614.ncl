@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.http_request_observation","descend"=[{"field"="url_ref",}],},"target"={"root"="url","variant"="source_url","descend"=[{"field"="ecspect.http_request","variant"="request_url",}],},"within"={"kind"="target_reference","field"="owner_ref",},}

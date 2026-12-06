@@ -1,0 +1,1 @@
+{"name"="sbom_metadata","instantiated_as"="sbom","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.sbom.created_at","type"="date",},{"path"="ecspect.target.sbom.spec_version","type"="keyword",},{"path"="ecspect.target.sbom.created_time_dt_text","type"="keyword",}],}

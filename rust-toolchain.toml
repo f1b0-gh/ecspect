@@ -1,0 +1,4 @@
+[toolchain]
+# Stable publiée le 2026-10-15. Même version en local et en CI.
+channel = "1.99.1"
+components = ["rustfmt", "clippy"]

@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.user_source_observation","descend"=[{"field"="user","variant"="changed_user",},{"field"="risk_label_ref",}],},"target"={"root"="user.changes","descend"=[{"field"="risk.static_level",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="risk.static_level",},}

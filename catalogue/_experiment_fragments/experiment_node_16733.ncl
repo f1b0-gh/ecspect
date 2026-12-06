@@ -1,0 +1,1 @@
+{"fields"={"community_id"={"cardinality"="scalar",},"iana_number"={"cardinality"="scalar",},"transport"={"cardinality"="scalar",},"type"={"cardinality"="scalar",},"protocol"={"cardinality"="scalar",},"application"={"cardinality"="scalar",},"direction"={"cardinality"="scalar",},"bytes"={"cardinality"="native",},"packets"={"cardinality"="native",},"vlan.id"={},},}

@@ -1,0 +1,1 @@
+({"name"="network_application","classes"=["content"],"requirements"={"format_version"=1,"domain"="data"}}) & {schema={format_version=1,fields=import "../../../library/network-application-fields.ncl"}}

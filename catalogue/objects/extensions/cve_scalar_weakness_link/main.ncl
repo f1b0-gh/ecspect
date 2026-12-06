@@ -1,0 +1,1 @@
+{"name"="cve_scalar_weakness_link","instantiated_as"="cve_scalar_weakness_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.cve_scalar_weakness_link.cve_ref","type"="keyword",},{"path"="ecspect.target.cve_scalar_weakness_link.weakness_ref","type"="keyword",}],}

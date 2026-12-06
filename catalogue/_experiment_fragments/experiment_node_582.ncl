@@ -1,0 +1,1 @@
+{"ecspect.target.resource_discovery_rule_link"={"discovery_ref"={"root"="entity.target","descend"=[{"field"="ecspect.classification",},{"field"="discoveries",}],"unique"=true,},"rule_ref"={"root"="rule","variant"={"cases"=["generating_rule"],"untagged"=true,},},},"ecspect.target.resource_classification_policy_link"=(import "experiment_node_581.ncl"),}

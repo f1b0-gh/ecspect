@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","variant"={"cases"=["kb_article_product_definition","kb_article_observer_product","kb_article_collector_agent","kb_article_installed_package"],},"descend"=[{"field"="parent_ref",}],},"target"={"root"="entity.target","variant"="kb_article",},}

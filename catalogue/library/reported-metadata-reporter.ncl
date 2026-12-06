@@ -1,0 +1,4 @@
+
+let additions = {"ecspect.target.reported_reporter"={"fields"={"hostname"={"cardinality"="scalar"},"ip"={"cardinality"="scalar","lexical"="ocsf_ip"},"name"={"cardinality"="scalar"},"org"={"cardinality"="scalar","fields"={"name"={"cardinality"="scalar"},"ou_name"={"cardinality"="scalar"},"ou_uid"={"cardinality"="scalar"},"uid"={"cardinality"="scalar"},"uid_numeric"={"cardinality"="scalar"}},"any_of"=[["name"],["uid"]],"dependent_any_of"={"uid_numeric"=[["uid"]]}},"uid"={"cardinality"="scalar"},"uid_numeric"={"cardinality"="scalar"}},"any_of"=[["hostname"],["ip"],["name"],["uid"]],"dependent_any_of"={"uid_numeric"=[["uid"]]},"cardinality"="scalar"}} in
+let set = fun key val record => (std.record.remove key record) & {"%{key}" = val} in
+fun previous => set "schema" (set "fields" (previous.schema.fields & additions) previous.schema) previous

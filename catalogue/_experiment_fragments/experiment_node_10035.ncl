@@ -1,0 +1,1 @@
+{"fields"={"groups"={"cardinality"="array","fields"={"group_ref"={"cardinality"="scalar","required"=true,},"privilege_refs"={"cardinality"="array",},},},"directory_supervision_ref"={"cardinality"="scalar","required"=true,},},"forbidden"=["directory_manager_relation_ref"],}

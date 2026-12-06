@@ -1,0 +1,1 @@
+{"ecspect.proxy.layout"={"cardinality"="scalar",},"ecspect.proxy.network_scope"={"cardinality"="scalar",},"ecspect.proxy.network_scope_label"={"cardinality"="scalar",},"ecspect.proxy.unmapped_network_scope_code"={"cardinality"="scalar","allowed_values"=[0,99],},}

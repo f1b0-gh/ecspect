@@ -1,0 +1,1 @@
+{"name"="http_request_url_context","instantiated_as"="http_request","roles"=["target"],"state_graph"=false,"fields"=[{"path"="url.ecspect.http_request.context","type"="keyword","allowed_values"=["request_url"],},{"path"="url.ecspect.http_request.owner_ref","type"="keyword",}],}

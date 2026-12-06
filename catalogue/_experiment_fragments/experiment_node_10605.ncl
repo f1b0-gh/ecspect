@@ -1,0 +1,1 @@
+{"fields"={"id"={"cardinality"="scalar",},"raw.uid_numeric"={"cardinality"="scalar","raw_type"="long",},"raw.xattributes"={"cardinality"="scalar","raw_type"="object",},},"any_of"=[["id"],["raw.xattributes"]],"dependent_any_of"={"raw.uid_numeric"=[["id"]],},"forbidden"=(import "experiment_node_10604.ncl"),}

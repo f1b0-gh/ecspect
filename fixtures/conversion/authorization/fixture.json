@@ -1,0 +1,406 @@
+{
+  "selection": {
+    "kind": "event",
+    "definition": "events/identity/account_change",
+    "activity": "create",
+    "profiles": []
+  },
+  "source": {
+    "class_uid": 3001,
+    "activity_id": 1,
+    "authorizations": [
+      {
+        "decision": "permitted by policy",
+        "policy": {
+          "uid": "policy-1",
+          "uid_numeric": 9007199254740993,
+          "name": "policy name",
+          "type": "DLP",
+          "desc": "policy description",
+          "version": "v1",
+          "is_applied": false,
+          "data": {
+            "literal.key": "opaque",
+            "amount": 9007199254740993
+          },
+          "group": {
+            "uid": "group-1",
+            "uid_alt": "group-alt",
+            "uid_numeric": -9223372036854775808,
+            "name": "group name",
+            "domain": "EXAMPLE",
+            "desc": "group description",
+            "type": "access policy",
+            "privileges": [
+              "read",
+              "read",
+              "write"
+            ]
+          },
+          "vendor_hint": true
+        }
+      },
+      {
+        "decision": "needs manual review",
+        "policy": {
+          "uid": "policy-1",
+          "uid_numeric": 9007199254740993,
+          "name": "policy name",
+          "type": "DLP",
+          "desc": "policy description",
+          "version": "v1",
+          "is_applied": false,
+          "data": {
+            "literal.key": "opaque",
+            "amount": 9007199254740993
+          },
+          "group": {
+            "uid": "group-1",
+            "uid_alt": "group-alt",
+            "uid_numeric": -9223372036854775808,
+            "name": "group name",
+            "domain": "EXAMPLE",
+            "desc": "group description",
+            "type": "access policy",
+            "privileges": [
+              "read",
+              "read",
+              "write"
+            ]
+          },
+          "vendor_hint": true
+        }
+      }
+    ]
+  },
+  "context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "create",
+      "class": "account_change"
+    },
+    "event": {
+      "category": [
+        "iam"
+      ],
+      "dataset": "qualification.original_size.identity",
+      "kind": "event"
+    },
+    "user": {
+      "target": {
+        "name": "independently-qualified-subject"
+      }
+    }
+  },
+  "expected_decisions": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "create",
+      "class": "account_change"
+    },
+    "event": {
+      "category": [
+        "iam"
+      ],
+      "dataset": "qualification.original_size.identity",
+      "kind": "event",
+      "ecspect": {
+        "security_control": {
+          "authorizations": [
+            {
+              "decision": "permitted by policy"
+            },
+            {
+              "decision": "needs manual review"
+            }
+          ]
+        }
+      }
+    },
+    "user": {
+      "target": {
+        "name": "independently-qualified-subject"
+      }
+    }
+  },
+  "expected_full": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "create",
+      "class": "account_change",
+      "target": {
+        "classification_policy_group_link": [
+          {
+            "policy_ref": "/entity/target/0",
+            "group_ref": "/group/0"
+          },
+          {
+            "policy_ref": "/entity/target/1",
+            "group_ref": "/group/1"
+          }
+        ]
+      }
+    },
+    "event": {
+      "category": [
+        "iam"
+      ],
+      "dataset": "qualification.original_size.identity",
+      "kind": "event",
+      "ecspect": {
+        "security_control": {
+          "authorizations": [
+            {
+              "decision": "permitted by policy",
+              "policy_ref": "/entity/target/0"
+            },
+            {
+              "decision": "needs manual review",
+              "policy_ref": "/entity/target/1"
+            }
+          ]
+        }
+      }
+    },
+    "user": {
+      "target": {
+        "name": "independently-qualified-subject"
+      }
+    },
+    "entity": {
+      "target": [
+        {
+          "id": "policy-1",
+          "name": "policy name",
+          "sub_type": "DLP",
+          "raw": {
+            "uid_numeric": 9007199254740993
+          },
+          "ecspect": {
+            "context": {
+              "role": "classification_policy"
+            },
+            "policy": {
+              "description": "policy description",
+              "version": "v1",
+              "is_applied": false,
+              "data_json": "{\"amount\":9007199254740993,\"literal.key\":\"opaque\"}"
+            }
+          }
+        },
+        {
+          "id": "policy-1",
+          "name": "policy name",
+          "sub_type": "DLP",
+          "raw": {
+            "uid_numeric": 9007199254740993
+          },
+          "ecspect": {
+            "context": {
+              "role": "classification_policy"
+            },
+            "policy": {
+              "description": "policy description",
+              "version": "v1",
+              "is_applied": false,
+              "data_json": "{\"amount\":9007199254740993,\"literal.key\":\"opaque\"}"
+            }
+          }
+        }
+      ]
+    },
+    "group": [
+      {
+        "id": [
+          "group-1",
+          "group-alt",
+          "-9223372036854775808"
+        ],
+        "name": "group name",
+        "domain": "EXAMPLE",
+        "ecspect": {
+          "context": {
+            "role": "policy_group"
+          },
+          "identity": {
+            "layout": "producer_alternate_numeric"
+          },
+          "group": {
+            "description": "group description",
+            "type": "access policy",
+            "privileges": [
+              "read",
+              "read",
+              "write"
+            ],
+            "privilege_layout": "reported"
+          }
+        }
+      },
+      {
+        "id": [
+          "group-1",
+          "group-alt",
+          "-9223372036854775808"
+        ],
+        "name": "group name",
+        "domain": "EXAMPLE",
+        "ecspect": {
+          "context": {
+            "role": "policy_group"
+          },
+          "identity": {
+            "layout": "producer_alternate_numeric"
+          },
+          "group": {
+            "description": "group description",
+            "type": "access policy",
+            "privileges": [
+              "read",
+              "read",
+              "write"
+            ],
+            "privilege_layout": "reported"
+          }
+        }
+      }
+    ]
+  },
+  "decision_declaration": {
+    "source_path": [
+      "authorizations"
+    ],
+    "source_object": "authorization",
+    "target_collection": "event.ecspect.security_control.authorizations",
+    "fields": [
+      {
+        "source": "decision",
+        "target": "decision"
+      }
+    ],
+    "linked_records": []
+  },
+  "existing_link_attempt": {
+    "source_path": [
+      "authorizations"
+    ],
+    "source_object": "authorization",
+    "target_collection": "event.ecspect.security_control.authorizations",
+    "fields": [
+      {
+        "source": "decision",
+        "target": "decision"
+      }
+    ],
+    "linked_records": [
+      {
+        "source": "policy",
+        "source_record": "policy",
+        "target_collection": "entity.target",
+        "scope": [
+          "ecspect.context.role",
+          "classification_policy"
+        ],
+        "binding": "security_control_authorization_policy",
+        "owner_endpoint": "authorization_ref",
+        "target_endpoint": "policy_ref",
+        "fields": [
+          {
+            "source": "name",
+            "target": "name"
+          },
+          {
+            "source": "type",
+            "target": "sub_type"
+          },
+          {
+            "source": "desc",
+            "target": "ecspect.policy.description"
+          },
+          {
+            "source": "version",
+            "target": "ecspect.policy.version"
+          },
+          {
+            "source": "data",
+            "target": "ecspect.policy.data_json",
+            "source_encoding": {
+              "kind": "json_value",
+              "max_bytes": 65536
+            }
+          }
+        ],
+        "booleans": [
+          {
+            "source": "is_applied",
+            "target": "ecspect.policy.is_applied"
+          }
+        ],
+        "identity": {
+          "kind": "separate",
+          "target": "id",
+          "numeric_target": "raw.uid_numeric"
+        },
+        "linked_records": [
+          {
+            "source": "group",
+            "source_record": "group",
+            "target_collection": "group",
+            "scope": [
+              "ecspect.context.role",
+              "policy_group"
+            ],
+            "binding": "ecspect.target.classification_policy_group_link",
+            "owner_endpoint": "policy_ref",
+            "target_endpoint": "group_ref",
+            "fields": [
+              {
+                "source": "name",
+                "target": "name"
+              },
+              {
+                "source": "domain",
+                "target": "domain"
+              },
+              {
+                "source": "desc",
+                "target": "ecspect.group.description"
+              },
+              {
+                "source": "type",
+                "target": "ecspect.group.type"
+              },
+              {
+                "source": "privileges",
+                "target": "ecspect.group.privileges",
+                "source_encoding": {
+                  "kind": "text_array"
+                }
+              }
+            ],
+            "identity": {
+              "kind": "tuple",
+              "target": "id",
+              "layout": "ecspect.identity.layout",
+              "alternate": "uid_alt",
+              "tags": {
+                "producer": "producer",
+                "alternate": "alternate",
+                "producer_alternate": "producer_alternate",
+                "producer_numeric": "producer_numeric",
+                "producer_alternate_numeric": "producer_alternate_numeric"
+              }
+            },
+            "presence_constants": [
+              {
+                "source": "privileges",
+                "target": "ecspect.group.privilege_layout",
+                "value": "reported"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

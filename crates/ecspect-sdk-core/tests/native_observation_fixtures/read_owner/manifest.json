@@ -1,0 +1,42 @@
+[
+  {
+    "batches": 2,
+    "bytes": 5064,
+    "first_batch_end": 2688,
+    "name": "good",
+    "rows": 2,
+    "sha256": "fc76103f7f8ee4451cda0955441034d6f31c8ed7c605ab6a562f6cb00c3bca1d"
+  },
+  {
+    "batches": 2,
+    "bytes": 5064,
+    "first_batch_end": 2688,
+    "name": "conflict",
+    "rows": 2,
+    "sha256": "54c17e689a0dd9e69f70293924fd760c5cd5e674a37a8650da3e6ea7107ba671"
+  },
+  {
+    "batches": 1,
+    "bytes": 2696,
+    "first_batch_end": 2688,
+    "name": "missing",
+    "rows": 1,
+    "sha256": "1cb762f5a65dfa34e3046769110576e15a3c5e81d3dbf669bfb824538d75dc2f"
+  },
+  {
+    "batches": 2,
+    "bytes": 5064,
+    "first_batch_end": 2688,
+    "name": "schema",
+    "rows": 2,
+    "sha256": "ef6f8e6ffeb33a52654b6e40e32f18d243183174b007515c0e99fb290a1bba49"
+  },
+  {
+    "batches": 2,
+    "bytes": 5064,
+    "first_batch_end": 2688,
+    "name": "duplicates",
+    "rows": 2,
+    "sha256": "76380e2d7f2c363ff6a9c647086af2f1491a342a1ebdce3234f557b188cf97f2"
+  }
+]

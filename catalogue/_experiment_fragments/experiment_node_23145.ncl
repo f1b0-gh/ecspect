@@ -1,0 +1,1 @@
+{"native_source_url_ad16ad0ef09711da"={"source"={"root"="file","descend"=[{"field"="ecspect.classification",},{"field"="job_url_ref",}],},"target"={"root"="url","variant"={"untagged"=true,"cases"=["observed_original_url"],},"descend"=[{"field"="original",}],"value_type"="string",},},}

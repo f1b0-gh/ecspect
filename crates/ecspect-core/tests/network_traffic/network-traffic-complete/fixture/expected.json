@@ -1,0 +1,59 @@
+{
+  "source": {
+    "ip": "192.0.2.10",
+    "bytes": 9007199254740993,
+    "packets": 2
+  },
+  "destination": {
+    "ip": "198.51.100.20",
+    "bytes": 1,
+    "packets": 1
+  },
+  "network": {
+    "bytes": 9007199254740994,
+    "packets": 3
+  },
+  "observer": {
+    "name": "independent sensor"
+  },
+  "event": {
+    "sequence": 9007199254740993,
+    "reference": "/event/ecspect/traffic_observation/0",
+    "ecspect": {
+      "traffic_observation": [
+        {
+          "bytes_ref": "/network/bytes",
+          "bytes_in_ref": "/destination/bytes",
+          "bytes_out_ref": "/source/bytes",
+          "packets_ref": "/network/packets",
+          "packets_in_ref": "/destination/packets",
+          "packets_out_ref": "/source/packets",
+          "bytes_missed": 0,
+          "chunks": 3,
+          "chunks_in": 1,
+          "chunks_out": 2,
+          "start_millis": 1000,
+          "start_millis_datetime": "1970-01-01T00:00:01Z",
+          "end_millis": 2000,
+          "end_millis_datetime": "1970-01-01T00:00:02Z",
+          "timespan": {
+            "duration_milliseconds": 1,
+            "duration_seconds": 2,
+            "duration_minutes": 3,
+            "duration_hours": 4,
+            "duration_days": 5,
+            "duration_weeks": 6,
+            "duration_months": 7,
+            "duration_years_decimal": "9223372036854775808",
+            "start_millis": 1000,
+            "start_millis_datetime": "1970-01-01T00:00:01Z",
+            "end_millis": 2000,
+            "end_millis_datetime": "1970-01-01T00:00:02Z",
+            "span_type_unmapped_code": 99,
+            "span_type_label": "compound reported span"
+          }
+        }
+      ]
+    }
+  }
+}

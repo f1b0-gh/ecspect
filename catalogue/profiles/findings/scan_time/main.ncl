@@ -1,0 +1,1 @@
+{"name"="scan_time","classes"=["scan"],"requirements"={"domain"="findings","format_version"=1},"schema"={"format_version"=1,"fields"={"event.start"={"cardinality"="scalar"},"event.end"={"cardinality"="scalar"},"event.duration"={"cardinality"="scalar"}}}}

@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["crates/ecspect-core", "crates/ecspect-sdk-core", "crates/ecspect-cli"]
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.99.1"
+license = "Apache-2.0"
+[workspace.dependencies]
+tokio = { version = "1.54.1", default-features = false }
+antalya-rs = { version = "0.1.1", default-features = false, features = ["arrow"] }
+nickel-lang = "2.2.0"
+nickel-lang-parser = "=0.3.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["raw_value", "float_roundtrip"] }
+num-bigint = { version = "0.4.8", default-features = false, features = ["std"] }
+sha2 = "0.11.1"
+regex = "1.13.2"
+chrono = { version = "0.4.45", default-features = false, features = ["std"] }
+rustix = { version = "=1.1.6", default-features = false, features = ["std", "fs"] }
+arrow-array = "59.3.3"
+arrow-schema = "59.3.3"
+parquet = { version = "59.3.3", default-features = false, features = ["arrow", "zstd", "snap"] }
+[workspace.lints.rust]
+unsafe_code = "forbid"
+warnings = "deny"
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+[profile.dev]
+debug = 0
+incremental = false
+[profile.release]
+debug = 0
+strip = "symbols"
+incremental = false

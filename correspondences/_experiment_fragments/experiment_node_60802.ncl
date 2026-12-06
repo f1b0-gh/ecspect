@@ -1,0 +1,1 @@
+[{"context_fields"=[{"owner"="network","path"="network.protocol",}],"fields"={"ip-dst-nat"="destination.nat.ip","ip-src-nat"="source.nat.ip","network-transport"="network.transport",},"optional_fields"={"port-dst-nat"="destination.nat.port","port-src-nat"="source.nat.port",},"relation"="network_flow",}]

@@ -1,0 +1,1 @@
+{"name"="iam_policy_group_link","instantiated_as"="iam_policy_group_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.iam_policy_group_link.policy_ref","type"="keyword",},{"path"="event.ecspect.iam_policy_group_link.group_ref","type"="keyword",}],}

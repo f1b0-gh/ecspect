@@ -1,0 +1,31 @@
+{
+  "name": "ecspect-site",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "astro build",
+    "validate:okf": "node scripts/validate.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:browser": "node scripts/check-browser.mjs",
+    "test:observables": "node scripts/check-observables.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "prebuild": "npm run validate:okf"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "7.3.9",
+    "astro": "7.4.13",
+    "@astrokjs/astro": "0.1.0-beta.1",
+    "@astrokjs/okf": "0.1.0-beta.1",
+    "@astrokjs/theme": "0.1.0-beta.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@playwright/test": "1.64.1",
+    "typescript": "6.0.3"
+  }
+}

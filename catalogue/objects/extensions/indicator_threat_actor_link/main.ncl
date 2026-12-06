@@ -1,0 +1,1 @@
+{"name"="indicator_threat_actor_link","instantiated_as"="indicator_threat_actor_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.indicator_threat_actor_link.indicator_ref","type"="keyword",},{"path"="ecspect.target.indicator_threat_actor_link.threat_actor_ref","type"="keyword",}],}

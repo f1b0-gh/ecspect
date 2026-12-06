@@ -1,0 +1,1 @@
+{"name"="ecs_group_permissions","instantiated_as"="group_permissions","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.attributes.permissions","entity.target.attributes.permissions"],},"fields"=[],}

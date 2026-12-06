@@ -1,0 +1,1 @@
+{"name"="http_request_url","requirements"={"format_version"=1,"domain"="network","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"url.full"={"type"="wildcard",},"http.request.method"={"type"="keyword",},},},}

@@ -1,0 +1,72 @@
+{
+  "class_uid": 2004,
+  "activity_id": 1,
+  "metadata": {
+    "version": "1.9.0"
+  },
+  "attacks": [
+    {
+      "tactic": {
+        "uid": "TA0001"
+      }
+    }
+  ],
+  "finding_info": {
+    "uid": "independent-finding",
+    "attacks": [
+      {
+        "tactic": {
+          "uid": "TA0001"
+        }
+      }
+    ],
+    "related_events": [
+      {
+        "uid": "event-B",
+        "attacks": [
+          {
+            "tactic": {
+              "uid": "TA0004"
+            }
+          }
+        ]
+      },
+      {
+        "uid": "event-A",
+        "attacks": [
+          {
+            "tactic": {
+              "uid": "TA0001"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "osint": [
+    {
+      "uid": "ioc-B",
+      "type_id": 5,
+      "value": "https://b.example/path",
+      "attacks": [
+        {
+          "tactic": {
+            "uid": "TA0002"
+          }
+        }
+      ]
+    },
+    {
+      "uid": "ioc-A",
+      "type_id": 5,
+      "value": "https://a.example/path",
+      "attacks": [
+        {
+          "tactic": {
+            "uid": "TA0003"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"indicator_file_attributes"={"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.details.extended_attributes_json",}],},},"matched_file_attributes"={"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="ecspect.details.extended_attributes_json",}],},},}

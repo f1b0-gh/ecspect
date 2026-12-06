@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "peripheral_device_query_query_result_peripheral_inventory.ncl") "records/peripheral_device_query_source_roots" "query_span" "ocsf.peripheral_device_query.query_info.query_span.peripheral_inventory"

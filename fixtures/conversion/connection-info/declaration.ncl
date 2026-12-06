@@ -1,0 +1,33 @@
+# Reviewed ordinary network connection projection; not installed in the registry.
+{
+  source_path = ["connection_info"],
+  source_activity = 1,
+  target_class = "network",
+  target_activity = "connection_open",
+  target_collection = "ecspect.target.connection_observation",
+  network_path = "network",
+  entity_collection = "entity.target",
+  boundary_values = {
+    "1" = "localhost", "2" = "internal", "3" = "external",
+    "4" = "same_vpc", "5" = "internet_vpc_gateway", "6" = "virtual_private_gateway",
+    "7" = "intra_region_vpc", "8" = "inter_region_vpc", "9" = "local_gateway",
+    "10" = "gateway_vpc", "11" = "internet_gateway",
+  },
+  direction_values = {"1" = "inbound", "2" = "outbound", "3" = "internal"},
+  protocol_version_values = {"4" = "ipv4", "6" = "ipv6"},
+  bindings = {
+    network_ref = "finding_connection_network",
+    connection_owner_ref = "finding_connection_owner",
+    direction_ref = "finding_connection_direction",
+    community_uid_ref = "finding_connection_community_uid",
+    protocol_name_ref = "finding_connection_protocol_name",
+    protocol_num_ref = "finding_connection_protocol_num",
+    protocol_version_ref = "finding_connection_protocol_version",
+    uid_ref = "finding_connection_uid",
+    "session.session_ref" = "finding_connection_session",
+    "session.uid_ref" = "finding_connection_session_uid_ref",
+    "session.uuid_ref" = "finding_connection_session_uuid_ref",
+    "session.uid_alt_ref" = "finding_connection_session_uid_alt_ref",
+    "session.credential_uid_ref" = "finding_connection_session_credential_uid",
+  },
+}

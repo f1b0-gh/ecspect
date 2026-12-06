@@ -1,0 +1,1 @@
+[{"conditions"=[{"equals"="http_client","field"="event.ecspect.ja4_fingerprints.fingerprint_type",}],"context_fields"=(import "experiment_node_60297.ncl"),"fields"={"ja4-type"="event.ecspect.ja4_fingerprints.fingerprint_type","ja4-value"="event.ecspect.ja4_fingerprints.value",},}]

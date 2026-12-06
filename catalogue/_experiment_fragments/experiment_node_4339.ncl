@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"={"model.identifier"={"cardinality"="scalar",},"manufacturer"={"cardinality"="scalar",},"model.name"={"cardinality"="scalar",},"serial_number"={"cardinality"="scalar",},"vendor.name"={"cardinality"="scalar",},"type"={"cardinality"="native",},"vendor.id"={"cardinality"="array",},"id"={},},}

@@ -1,0 +1,1 @@
+{"name"="ecs_package","instantiated_as"="package","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["package.name","package.version","package.architecture","package.license","package.checksum","package.reference","package.build_version","package.path"],},"fields"=[],}

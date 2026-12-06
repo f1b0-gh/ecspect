@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"field"="code_signature","variant"={"cases"=["digital_signature"],"untagged"=true}} in
+[{"root"="process","descend"=[ecspect_shared_0,{"field"="team_id",}],"value_type"="string",},{"root"="process","descend"=[{"field"="parent",},ecspect_shared_0,{"field"="team_id",}],"value_type"="string",},{"root"="dll","descend"=[ecspect_shared_0,{"field"="team_id",}],"value_type"="string",},{"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},ecspect_shared_0,{"field"="team_id",}],"value_type"="string",}]

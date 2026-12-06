@@ -1,0 +1,1 @@
+{"name"="dns_endpoint_context","classes"=["dns"],"requirements"={"format_version"=1,"domain"="network",},"schema"={"format_version"=1,"fields"={"source"={"fields"={"ip"={},},},"destination"={"fields"={"ip"={},},},},"any_of"=[["source"],["destination"]],},}

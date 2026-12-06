@@ -1,0 +1,14 @@
+{
+  "source": {
+    "ip": "192.0.2.10"
+  },
+  "destination": {
+    "ip": "198.51.100.20"
+  },
+  "event": {
+    "sequence": 9007199254740993
+  },
+  "observer": {
+    "name": "independent sensor"
+  }
+}

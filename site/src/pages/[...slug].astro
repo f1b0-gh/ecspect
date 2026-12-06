@@ -1,0 +1,86 @@
+---
+import { presentation } from '../../scripts/presentation.mjs';
+import Inventory from '../components/Inventory.astro';
+import '@astrokjs/theme/tokens.css';
+export async function getStaticPaths() {
+  const base = import.meta.env.BASE_URL;
+  const { pages } = await presentation(base);
+  return pages.map(page => ({
+    params: { slug: decodeURIComponent(page.document.url.slice(base.length).replace(/\/$/, '')) || undefined },
+    props: page,
+  }));
+}
+const { document, hasObservables, html, inventory } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const correspondenceDetail = document.url.startsWith(`${base}correspondences/`) && /\/[a-f0-9]{64}\/rows\/[0-9]+\/$/.test(document.url);
+const observableDetail = (document.url.startsWith(`${base}observables/`) && document.url !== `${base}observables/`) || document.url.startsWith(`${base}ocsf-observables/`);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Catalogue Nickel ECSpect et état vérifiable des correspondances OCSF." />
+    <title>{document.title} · ECSpect</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">Aller au contenu</a>
+    <header>
+      <a class="brand" href={import.meta.env.BASE_URL}>ECSpect <span>Nickel catalogue</span></a>
+      <nav aria-label="Navigation principale"><a href={`${import.meta.env.BASE_URL}catalogue/`}>Définitions</a><a href={`${import.meta.env.BASE_URL}targets/`}>Champs</a>{hasObservables && <a href={`${import.meta.env.BASE_URL}observables/`}>Observables</a>}<a href={document.sourceUrl}>Source OKF</a></nav>
+    </header>
+    <main id="content">
+      <p class="status">Reconstruction · correspondances en qualification</p>
+      {inventory ? <Inventory html={html} inventory={inventory} /> : <>
+      {!observableDetail && !correspondenceDetail && <>
+        <label class="filter">Filtrer les lignes et les liens de cette page<input type="search" id="filter" placeholder="Champ, classe, observable, composant…" /></label>
+        <p id="filter-status" aria-live="polite"></p>
+      </>}
+      <article set:html={html} />
+      </>}
+    </main>
+    <footer>Nickel est la source du catalogue. Les liens structurels ne certifient pas une conversion sémantique.</footer>
+    <script>
+      const input = document.querySelector<HTMLInputElement>('#filter');
+      const status = document.querySelector('#filter-status');
+      const rows = Array.from(document.querySelectorAll<HTMLElement>('article tbody tr, article ul > li'));
+      if (!input?.closest('[data-inventory]')) input?.addEventListener('input', () => {
+        const term = input.value.trim().toLocaleLowerCase();
+        let count = 0;
+        for (const row of rows) {
+          row.hidden = !(row.textContent || '').toLocaleLowerCase().includes(term);
+          if (!row.hidden) count++;
+        }
+        if (status) status.textContent = term ? `${count} résultat(s) sur ${rows.length}` : '';
+      });
+      const field = new URLSearchParams(window.location.search).get('field');
+      if (input && !input.closest('[data-inventory]') && field && window.location.pathname.endsWith('/targets/')) {
+        input.value = field;
+        input.dispatchEvent(new Event('input'));
+      }
+    </script>
+  </body>
+</html>
+<style is:global>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+  a { color: var(--accent-text); text-underline-offset: 3px; }
+  header { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: center; padding: 1.2rem 4vw; border-bottom: 1px solid var(--hairline); background: var(--surface); }
+  .brand { font-size: 1.4rem; font-weight: 750; text-decoration: none; color: var(--ink); }
+  .brand span { display: block; font-size: .75rem; color: var(--ink-muted); font-weight: 400; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  main { padding: 2rem 4vw 4rem; max-width: 1600px; margin: auto; }
+  .status { color: var(--ink-muted); font-size: .85rem; }
+  h1 { font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.2; overflow-wrap: anywhere; }
+  h2 { margin-top: 2.5rem; }
+  article { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--surface); }
+  th, td { padding: .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); overflow-wrap: anywhere; min-width: 8rem; }
+  th { background: var(--surface-raised); }
+  input { display: block; width: min(100%, 36rem); padding: .7rem; margin-top: .4rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--control-border); border-radius: .4rem; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  footer { padding: 2rem 4vw; color: var(--ink-muted); border-top: 1px solid var(--hairline); }
+  .skip { position: absolute; left: -10000px; } .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem; }
+  [hidden] { display: none !important; }
+</style>

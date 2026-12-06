@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="ecspect.user",},{"field"="related_manager_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="related_manager",},"within"={"kind"="target_ancestor_reference","depth"=1,"field"="parent_ref",},}

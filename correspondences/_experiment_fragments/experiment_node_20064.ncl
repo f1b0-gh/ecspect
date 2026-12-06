@@ -1,0 +1,1 @@
+{"arrays"=["ecspect.target.host_observation"],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1records~1unclassified.yml","definition"="schema/records/unclassified.yml","definition_deprecated"=false,"pointer"="/schema/fields/ecspect.target.host_observation",}

@@ -1,0 +1,1 @@
+{"root"="user.entity.attributes.permissions","value_type"="string","alternatives"=[{"root"="user.target","descend"=[{"field"="entity.attributes.permissions",}],"value_type"="string",},{"root"="user.effective","descend"=[{"field"="entity.attributes.permissions",}],"value_type"="string",}],}

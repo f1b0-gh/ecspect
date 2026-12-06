@@ -1,0 +1,1 @@
+{"name"="indicator_file_certificate_fingerprints_link","instantiated_as"="indicator_file_certificate_fingerprints_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.indicator_file_certificate_fingerprints_link.certificate_ref","type"="keyword",},{"path"="ecspect.target.indicator_file_certificate_fingerprints_link.fingerprint_refs","type"="keyword",}],}

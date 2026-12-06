@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"user_ref"={"cardinality"="scalar",},"activity_ref"={"cardinality"="scalar",},"last_seen_time_ref"={"cardinality"="scalar",},"last_seen_time_dt_ref"={"cardinality"="scalar",},},"dependent_any_of"={"activity_ref"=[["user_ref"]],"last_seen_time_ref"=[["user_ref"]],"last_seen_time_dt_ref"=[["user_ref"]],},}

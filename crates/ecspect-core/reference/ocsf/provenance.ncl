@@ -1,0 +1,1 @@
+{"source_decoded_sha256"="b124383abb10ae01eaceae29e3ef19b94a032283506302c5360397192bc011ed","source_gzip_sha256"="f8d15e16d06f93761d15ae04baa3f4d9b6812fb5ff9479659210559d0a1c8044","upstream"="https://github.com/ocsf/ocsf-schema","version"="1.9.0"}

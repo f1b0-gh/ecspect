@@ -1,0 +1,1 @@
+{"name"="permission_policy_link","instantiated_as"="permission_policy_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.permission_policy_link.permission_ref","type"="keyword",},{"path"="event.ecspect.permission_policy_link.policy_ref","type"="keyword",}],}

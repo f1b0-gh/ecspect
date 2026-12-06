@@ -1,0 +1,1 @@
+{"name"="module_loading","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"ecspect.target.module.load_type"={"type"="keyword",},},{"ecspect.target.module.function_name"={"type"="keyword",},}],},}
