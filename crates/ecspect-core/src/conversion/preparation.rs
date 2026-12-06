@@ -575,10 +575,17 @@ impl<'a> Preparation<'a> {
                 | Rule::RawDataFingerprint(_)
                 | Rule::ReportedHassh(_) => None,
                 Rule::DnsResponseCode(r) => {
-                    if spec.source.class != "dns_activity" {
-                        return Err(invalid(
-                            "DNS response rule requires the pinned DNS Activity source",
-                        ));
+                    let dns_class = matches!(
+                        (
+                            self.release,
+                            spec.source.class.as_str(),
+                            spec.source.class_uid
+                        ),
+                        (_, "dns_activity", 4003)
+                            | (OcsfRelease::V1_10_0, "dns_zone_transfer_activity", 4015)
+                    );
+                    if !dns_class {
+                        return Err(invalid("DNS response rule requires a pinned DNS class"));
                     }
                     Some(enumeration::Prepared::compile_pair(
                         attributes,

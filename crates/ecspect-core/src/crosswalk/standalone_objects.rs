@@ -5,7 +5,7 @@ use crate::{
     catalogue::Catalogue,
     model::Definition,
     snapshot::Snapshot,
-    validation::{Selection, ValidationPlan},
+    validation::{LinkedRecordValue, Selection, ValidationPlan},
 };
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -110,6 +110,29 @@ pub(super) fn append(
             let descriptor = &source["objects"][owner]["attributes"][field];
             let kind = match descriptor["type"].as_str() {
                 Some("string_t") if plan.occurrence_scalar(&target, true) => "keyword",
+                Some("boolean_t")
+                    if descriptor.get("enum").is_none()
+                        && plan.linked_record_value(
+                            &mapping.root,
+                            path,
+                            &[],
+                            LinkedRecordValue::Boolean,
+                        ) =>
+                {
+                    "boolean"
+                }
+                Some("long_t")
+                    if descriptor.get("enum").is_none()
+                        && descriptor.get("range").is_none()
+                        && plan.linked_record_value(
+                            &mapping.root,
+                            path,
+                            &[],
+                            LinkedRecordValue::Integer,
+                        ) =>
+                {
+                    "long"
+                }
                 Some("integer_t") if plan.occurrence_scalar(&target, false) => {
                     let domain = descriptor["enum"].as_object().ok_or_else(|| {
                         invalid("standalone integer requires a pinned code domain")

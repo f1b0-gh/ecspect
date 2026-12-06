@@ -4,6 +4,8 @@ mod csv;
 mod native;
 mod native_worker;
 mod standalone_objects;
+#[cfg(test)]
+mod standalone_physical_site_tests;
 pub(crate) use native::iam_privilege_descriptions;
 pub(crate) mod scope;
 pub(crate) mod smb_dce_rpc_correspondences;

@@ -1,3 +1,4 @@
+(import "../../library/original-syslog-facility.ncl") (
 let definition = (
 let previous = (
 let previous = (
@@ -20,3 +21,4 @@ std.record.remove "schema" previous & {schema = model.extend previous.schema}
 ) in
 let admit = import "../../library/reported-event-severity.ncl" in
 admit definition
+)

@@ -22,6 +22,7 @@ pub(crate) mod proactive_scan;
 pub(crate) mod reported_http_responses;
 pub(crate) mod reported_proxy_http_request;
 pub(crate) mod reporting_metadata;
+mod syslog_facility;
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct FreshRecordGroup {
@@ -181,7 +182,7 @@ impl FreshRecordGroup {
         let Some(value) = self.records.get("reporting_metadata") else {
             return Ok(false);
         };
-        if value != true
+        if (value != true && !self.original_syslog_facility())
             || self
                 .records
                 .as_object()
@@ -192,6 +193,12 @@ impl FreshRecordGroup {
             ));
         }
         Ok(true)
+    }
+    pub(crate) fn original_syslog_facility(&self) -> bool {
+        self.records
+            .get("reporting_metadata")
+            .and_then(Value::as_str)
+            == Some("with_original_syslog_facility")
     }
     pub(crate) fn joint_roots(&self) -> Result<Option<&[Value]>, Error> {
         let Some(value) = self.records.get("append") else {
@@ -487,8 +494,12 @@ impl FreshRecordGroup {
             return Ok((
                 vec![reporting_metadata::ROOT.into()],
                 reporting_metadata::TARGET_OWNERS
-                    .iter()
-                    .map(|path| (*path).into())
+                    .into_iter()
+                    .chain(
+                        self.original_syslog_facility()
+                            .then_some("log.syslog.facility"),
+                    )
+                    .map(str::to_owned)
                     .collect(),
             ));
         }
@@ -726,7 +737,11 @@ pub(crate) fn descriptions(
                 return attestations::descriptions(reference, class);
             }
             if group.is_reporting_metadata()? {
-                return reporting_metadata::descriptions(reference, class);
+                return reporting_metadata::descriptions(
+                    reference,
+                    class,
+                    group.original_syslog_facility(),
+                );
             }
             if group.scan_placement()?.is_some() {
                 return proactive_scan::descriptions(reference, class);
@@ -909,7 +924,12 @@ impl Prepared {
         }
         if group.is_reporting_metadata()? {
             return Ok(Self::ReportingMetadata(
-                reporting_metadata::Prepared::compile(source, class, plans)?,
+                reporting_metadata::Prepared::compile(
+                    source,
+                    class,
+                    plans,
+                    group.original_syslog_facility(),
+                )?,
             ));
         }
         if let Some(placement) = group.scan_placement()? {

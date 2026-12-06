@@ -61,7 +61,8 @@ let extend = import "../../../library/reported-evidence-context.ncl" in
 extend previous
 ) in
 let model = import "../../../library/security-control-source-decisions.ncl" in
-std.record.remove "schema" previous & {schema = model.extend previous.schema}
+let risk = import "../../../library/reported-finding-risk-score.ncl" in
+std.record.remove "schema" previous & {schema = risk.extend (model.extend previous.schema)}
 
 ) in
 let admit = import "../../../library/reported-event-severity.ncl" in

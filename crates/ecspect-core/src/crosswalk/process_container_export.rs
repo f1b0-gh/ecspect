@@ -37,6 +37,16 @@ pub(super) fn append(
         role: ROLE,
         predicate: root,
     });
+    if rule.privileged {
+        let mut predicate = common.clone();
+        predicate["transformation"] = json!("exact_boolean_on_same_native_container");
+        rows.push(RecordProjectionBranch {
+            field: format!("{source}.{}", container::PRIVILEGED),
+            target: format!("{}.{}", container::POOL, container::SECURITY_CONTEXT),
+            role: ROLE,
+            predicate,
+        });
+    }
     for (member, target, reference, binding) in container::references() {
         let target = format!("{}.{target}", container::POOL);
         let mut predicate = common.clone();
