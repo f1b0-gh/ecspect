@@ -21,6 +21,9 @@ mod connection_export;
 #[path = "fresh_record_export.rs"]
 mod fresh_record_export;
 pub(crate) use fresh_record_export::iam_privilege_descriptions;
+#[cfg(test)]
+#[path = "peer_authority_tests.rs"]
+mod peer_authority_tests;
 #[path = "peer_export.rs"]
 mod peer_export;
 #[path = "query_parent_export.rs"]
@@ -1455,6 +1458,15 @@ fn collect_with_workers(
                 let authorities = record_authorities
                     .as_ref()
                     .ok_or_else(|| invalid("peer field authority missing"))?;
+                let containers = if peer.reported_details {
+                    let module = catalogue
+                        .entry(peer_export::DETAIL_OWNER)
+                        .and_then(|entry| entry.module.to_str())
+                        .ok_or_else(|| invalid("reported peer metadata owner missing"))?;
+                    peer_export::detail_containers(peer, authorities, module)?
+                } else {
+                    Default::default()
+                };
                 for branch in peer_export::branches(peer) {
                     let source_path = format!("class:{source_class}.{}", branch.field);
                     let resolved = resolve_source(source, &source_path).map_err(invalid)?;
@@ -1466,6 +1478,14 @@ fn collect_with_workers(
                         && branch.target == crate::conversion::PeerRecordGroup::OBSERVATION_TARGET
                     {
                         observation_endpoint_authority(authorities)?
+                    } else if branch.role == "reported_endpoint_detail"
+                        && let Some(module) = containers.get(&branch.target)
+                    {
+                        peer_export::object_authority(
+                            &branch.target,
+                            resolved_attribute(source, &resolved)?,
+                            module,
+                        )?
                     } else {
                         record_field_authority(&branch.target, authorities, &ecs, inputs)?
                     };
