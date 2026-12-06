@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import { chromium } from '@playwright/test';
+
+const base = new URL(process.env.ECSPECT_SITE_URL);
+assert.equal(base.hostname, '127.0.0.1');
+const active = process.env.ECSPECT_EXPECTED_OCSF_VERSION;
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
+const outcomes = [];
+try {
+  for (const javaScriptEnabled of [false,true]) {
+    const context = await browser.newContext({ javaScriptEnabled });
+    try {
+      const page = await context.newPage();
+      const downloads = [];
+      page.on('request', request => {
+        if (/\/search-index\/|mapping-review\.json|\/okf\/.*\.ncl$/.test(request.url())) downloads.push(request.url());
+      });
+      await page.goto(new URL('classes/authentication/', base).href);
+      const ownerLink = page.locator('#field-severity_id').getByRole('link', {name:'severity_id', exact:true});
+      await ownerLink.focus();
+      await page.keyboard.press('Enter');
+      await page.waitForURL(new URL('versions/' + active + '/dictionary/owners/classes/authentication/fields/severity_id/', base).href);
+      const answer = await page.locator('#value-4').innerText();
+      assert.match(answer, /High/);
+      assert.match(answer, /Action is required immediately\./);
+      for (const version of ['1.9.0','1.10.0']) {
+        await page.goto(new URL('versions/' + version + '/dictionary/', base).href);
+        if (javaScriptEnabled) await page.locator('#filter').fill('severity_id');
+        const exact = page.getByRole('link', {name:'severity_id', exact:true});
+        await exact.focus();
+        await page.keyboard.press('Enter');
+        assert.equal(await page.locator('article h1').innerText(), 'severity_id');
+        assert.match(await page.locator('#value-4').innerText(), /High/);
+      }
+      await page.goto(new URL('objects/occurrence_details/', base).href);
+      const mapping = page.locator('article a[href*="/mappings/"]').first();
+      const count = Number((await mapping.innerText()).match(/^\d+/)?.[0]);
+      assert.ok(count > 32);
+      await mapping.click();
+      assert.equal(await page.locator('article a[href*="/correspondences/"]').count(), count);
+      assert.deepEqual(downloads, []);
+      outcomes.push({javaScriptEnabled, active, same_owner_and_enum:true, historical_versions:2, mapping_links:count});
+    } finally { await context.close(); }
+  }
+  console.log(JSON.stringify({base:base.pathname,outcomes}));
+} finally { await browser.close(); }

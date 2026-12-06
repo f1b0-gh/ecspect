@@ -24,7 +24,7 @@ const { html, inventory } = Astro.props;
   </section>
 </section>
 <script>
-  import { searchInventoryIndexAsync } from '../../scripts/inventory-search-index.mjs';
+  import { inventorySize, searchInventoryIndexAsync } from '../../scripts/inventory-search-index.mjs';
   import { fetchInventoryIndex } from '../../scripts/inventory-transfer.mjs';
   const root = document.querySelector<HTMLElement>('[data-inventory]');
   if (root) {
@@ -44,7 +44,7 @@ const { html, inventory } = Astro.props;
       if (!pending) {
         pending = fetchInventoryIndex(root!.dataset.index!).then(index => {
           if (index.source_sha256 !== root!.dataset.source || index.root !== root!.dataset.root ||
-              index.rows?.length !== Number(root!.dataset.total)) throw new Error('index scope differs');
+              inventorySize(index) !== Number(root!.dataset.total)) throw new Error('index scope differs');
           return index;
         }).catch(error => { pending = undefined; throw error; });
       }
