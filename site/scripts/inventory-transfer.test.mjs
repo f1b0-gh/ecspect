@@ -42,3 +42,16 @@ test('refuses HTTP errors and corrupt gzip for the existing visible retry flow',
     request.mock.restore();
   }
 });
+
+test('streams a gzip signature split across network chunks', async t => {
+  const bytes = gzipSync(json);
+  const body = new ReadableStream({
+    start(controller) {
+      controller.enqueue(bytes.subarray(0, 1));
+      controller.enqueue(bytes.subarray(1));
+      controller.close();
+    },
+  });
+  t.mock.method(globalThis, 'fetch', async () => new Response(body));
+  assert.deepEqual(await fetchInventoryIndex(path), index);
+});

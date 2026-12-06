@@ -60,3 +60,27 @@ test('large searches release the UI thread and abandon a superseded query', asyn
   assert.deepEqual(await searchInventoryIndexAsync(index, 'field_12', 50, () => true),
     searchInventoryIndex(index, 'field_12', 50));
 });
+
+test('repeat searches preserve matches across cell boundaries and Unicode casing', () => {
+  const rows = entries(2);
+  rows[0] = { ...rows[0], label: 'ΟΣ', text: 'ΟΣ group' };
+  rows[1] = { ...rows[1], label: 'x', text: 'xDelta' };
+  const index = packInventoryIndex(rows, root);
+  for (const term of ['ς g', 'group', 'xdelta', 'grou', 'absent']) {
+    assert.deepEqual(searchInventoryIndex(index, term).items,
+      rows.filter(row => row.text.toLocaleLowerCase().includes(term)));
+  }
+});
+
+test('block boundaries never synthesize matches and embedded nulls remain searchable', async () => {
+  const { searchInventoryIndexAsync } = await import('./inventory-search-index.mjs');
+  const rows = entries(540);
+  rows[237].text = rows[237].label + '\0literal';
+  rows[238].text = rows[238].label + 'İΣΩ';
+  const index = packInventoryIndex(rows, root);
+  for (const term of ['\0literal', 'literal\0event', 'i\u0307σω', 'keyword', 'field_5', '', 'absent']) {
+    const expected = rows.filter(row => row.text.toLocaleLowerCase().includes(term));
+    const actual = await searchInventoryIndexAsync(index, term, 0, () => true);
+    assert.deepEqual(actual, { total: expected.length, items: expected.slice(0, 50) });
+  }
+});
