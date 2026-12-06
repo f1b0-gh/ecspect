@@ -1,5 +1,6 @@
 //! Short-lived native preparation for the audit's trusted evaluator process.
 use super::{Error, invalid};
+use crate::conversion::OcsfRelease;
 use crate::{
     catalogue::Catalogue,
     conversion::{
@@ -48,16 +49,20 @@ pub(super) struct Prepared {
 /// Internal CLI protocol: compile all validation routes before reporting metadata.
 /// This is a trusted same-binary worker receipt, not a signed attestation.
 pub(super) fn compile(root: &Path, id: &str) -> Result<Value, Error> {
-    let mut values = compile_many(root, &[id])?;
+    let mut values = compile_many(root, &[id], OcsfRelease::V1_9_0)?;
     values
         .pop()
         .ok_or_else(|| invalid("missing native worker receipt"))
 }
 
-pub(super) fn compile_many(root: &Path, ids: &[&str]) -> Result<Vec<Value>, Error> {
+pub(super) fn compile_many(
+    root: &Path,
+    ids: &[&str],
+    release: OcsfRelease,
+) -> Result<Vec<Value>, Error> {
     batch_limit(ids)?;
     let catalogue = Catalogue::load(root)?;
-    registry::load_many(&catalogue, ids)?
+    registry::load_many_for_release(&catalogue, ids, release)?
         .iter()
         .map(receipt)
         .collect()
@@ -136,15 +141,19 @@ fn decode_batch(bytes: &[u8], ids: &[&str]) -> Result<Vec<Value>, Error> {
         .collect()
 }
 
-fn prepare_many(root: &Path, evaluator: &Path, ids: &[&str]) -> Result<Vec<Value>, Error> {
+fn prepare_many(
+    root: &Path,
+    evaluator: &Path,
+    ids: &[&str],
+    release: OcsfRelease,
+) -> Result<Vec<Value>, Error> {
     let limit = batch_limit(ids)?;
-    let bytes = output_limit(
-        Command::new(evaluator)
-            .arg("crosswalk-native-prepare-batch")
-            .arg(root)
-            .args(ids),
-        limit,
-    )?;
+    let mut command = Command::new(evaluator);
+    command.arg("crosswalk-native-prepare-batch").arg(root);
+    if release != OcsfRelease::V1_9_0 {
+        command.arg("--ocsf-version").arg(release.version());
+    }
+    let bytes = output_limit(command.args(ids), limit)?;
     decode_batch(&bytes, ids)
 }
 
@@ -155,6 +164,7 @@ pub(super) fn ordered_batches<'a>(
     root: &'a Path,
     evaluator: &'a Path,
     parallel: bool,
+    release: OcsfRelease,
 ) -> impl Iterator<Item = PreparedBatch<'a>> + 'a {
     let width = if parallel {
         2 * BATCH_ITEMS
@@ -165,7 +175,7 @@ pub(super) fn ordered_batches<'a>(
         let (first, second) = window.split_at(window.len().min(BATCH_ITEMS));
         let prepare = |chunk: &[registry::Entry]| {
             let ids: Vec<_> = chunk.iter().map(|entry| entry.id.as_str()).collect();
-            prepare_many(root, evaluator, &ids)
+            prepare_many(root, evaluator, &ids, release)
         };
         if second.is_empty() {
             return vec![(first, prepare(first))];

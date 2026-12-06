@@ -13,6 +13,29 @@ mod data_validation;
 mod model_check;
 mod schema_export;
 
+fn audit_options(
+    options: &[String],
+) -> Result<(ecspect_core::conversion::OcsfRelease, bool), Error> {
+    use ecspect_core::conversion::OcsfRelease;
+    let (version, parallel) = match options {
+        [] => return Ok((OcsfRelease::V1_9_0, false)),
+        [parallel] if parallel == "--parallel-native" => return Ok((OcsfRelease::V1_9_0, true)),
+        [flag, version] if flag == "--ocsf-version" => (version, false),
+        [flag, version, parallel]
+            if flag == "--ocsf-version" && parallel == "--parallel-native" =>
+        {
+            (version, true)
+        }
+        [parallel, flag, version]
+            if parallel == "--parallel-native" && flag == "--ocsf-version" =>
+        {
+            (version, true)
+        }
+        _ => return Err(Error::Invalid("invalid crosswalk audit options".into())),
+    };
+    Ok((OcsfRelease::parse(version)?, parallel))
+}
+
 fn run() -> Result<ExitCode, Error> {
     let args = env::args_os()
         .skip(1)
@@ -89,21 +112,21 @@ fn run() -> Result<ExitCode, Error> {
             json!({"binding_admission":true,"full_catalogue_validation":false})
         },
         [op, root, id] if op == "crosswalk-native-prepare" => ecspect_core::crosswalk::prepare_native(Path::new(root), id)?,
+        [op, root, flag, version, ids @ ..] if op == "crosswalk-native-prepare-batch" && flag == "--ocsf-version" => {
+            let release = ecspect_core::conversion::OcsfRelease::parse(version)?;
+            ecspect_core::crosswalk::prepare_native_batch_for_release(Path::new(root), &ids.iter().map(String::as_str).collect::<Vec<_>>(), release)?
+        },
         [op, root, ids @ ..] if op == "crosswalk-native-prepare-batch" => ecspect_core::crosswalk::prepare_native_batch(Path::new(root), &ids.iter().map(String::as_str).collect::<Vec<_>>())?,
-        [op, root, output, options @ ..] if op == "crosswalk-audit"
-            && (options.is_empty() || options == ["--parallel-native"]) => {
-            let audit = if options.is_empty() {
-                ecspect_core::crosswalk::audit
-            } else {
-                ecspect_core::crosswalk::audit_parallel_native
-            };
-            audit(Path::new(root), &env::current_exe()?, Path::new(output))?
+        [op, root, output, options @ ..] if op == "crosswalk-audit" => {
+            let (release, parallel) = audit_options(options)?;
+            ecspect_core::crosswalk::audit_for_release(Path::new(root), &env::current_exe()?, Path::new(output), release, parallel)?
         },
         [op, root, audit, output] if op == "site-export" => ecspect_core::site_export::export(Path::new(root), Path::new(audit), Path::new(output))?,
+        [op, root, audit, output, flag, version] if op == "site-export" && flag == "--ocsf-version" => ecspect_core::site_export::export_for_release(Path::new(root), Path::new(audit), Path::new(output), ecspect_core::conversion::OcsfRelease::parse(version)?)?,
         [op, details, term] if op == "crosswalk-lookup" => ecspect_core::crosswalk::lookup(Path::new(details), term)?,
         [op, path] if op == "pack-layout" => ecspect_core::compact::pack(&serde_json::from_slice(&fs::read(path)?)?)?,
         [op, path] if op == "unpack-layout" => ecspect_core::compact::unpack(&serde_json::from_slice(&fs::read(path)?)?)?,
-        _ => return Err(Error::Invalid("usage: ecspect check-data ROOT RELEASE_ID DATASET_ID SELECTION_ID INPUT.ndjson [--flat-keys] | inspect FILE.ncl [member] | export-yaml FILE.ncl [member] | export-json-schema ROOT SELECTION.json | catalogue-index ROOT | catalogue-model-check ROOT | catalogue-ecs-check ROOT | catalogue-get ROOT ID | ecs-field-doc ROOT PATH | catalogue-field ROOT ID PATH | check-bindings ROOT | crosswalk-audit ROOT OUTPUT [--parallel-native] | crosswalk-lookup DETAILS.json TERM | site-export ROOT AUDIT OUTPUT | pack-layout FILE.json | unpack-layout FILE.json\nReconstruction staging: native dataset validation checks structure; full catalogue and semantic equivalence are separate qualifications.".into())),
+        _ => return Err(Error::Invalid("usage: ecspect check-data ROOT RELEASE_ID DATASET_ID SELECTION_ID INPUT.ndjson [--flat-keys] | inspect FILE.ncl [member] | export-yaml FILE.ncl [member] | export-json-schema ROOT SELECTION.json | catalogue-index ROOT | catalogue-model-check ROOT | catalogue-ecs-check ROOT | catalogue-get ROOT ID | ecs-field-doc ROOT PATH | catalogue-field ROOT ID PATH | check-bindings ROOT | crosswalk-audit ROOT OUTPUT [--ocsf-version VERSION] [--parallel-native] | crosswalk-lookup DETAILS.json TERM | site-export ROOT AUDIT OUTPUT [--ocsf-version VERSION] | pack-layout FILE.json | unpack-layout FILE.json\nReconstruction staging: native dataset validation checks structure; full catalogue and semantic equivalence are separate qualifications.".into())),
     };
     let stdout = io::stdout();
     let mut out = stdout.lock();

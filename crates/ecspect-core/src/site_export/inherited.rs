@@ -66,7 +66,7 @@ mod tests {
             "child":{"extends":"parent","attributes":{"id":{"type":"string_t"}}},
             "parent":{"attributes":{"id":{"type":"string_t"}}}
         }});
-        let scope = DeliveryScope::new(&source)?;
+        let scope = DeliveryScope::new(&source, crate::conversion::OcsfRelease::V1_9_0)?;
         let child = "objects.child.attributes.id";
         let parent = "objects.parent.attributes.id";
         let mut row = json!({"id":9,"source":"object:child.id","canonical":child,

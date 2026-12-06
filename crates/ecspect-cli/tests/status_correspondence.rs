@@ -1209,3 +1209,131 @@ mod uid_reference;
 
 #[path = "status_correspondence/geographic.rs"]
 mod geographic;
+
+#[test]
+fn release_selector_binds_audit_workers_source_scope_and_site() -> Result<(), Error> {
+    let fixture = Fixture::new()?;
+    let root = &fixture.0;
+    let maintained = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let new_reference = "reference/ocsf/1.10.0.ncl";
+    let new_scope = "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl";
+    for path in [new_reference, new_scope] {
+        fs::copy(maintained.join(path), root.join(path))?;
+    }
+    let registry = "correspondences/native/1.10.0";
+    fs::create_dir(root.join(registry))?;
+    fixture.write("correspondences/standalone-objects.ncl", &json!([]))?;
+    fs::write(
+        root.join("correspondences/standalone-objects-1.10.0.ncl"),
+        r#"import "standalone-objects.ncl""#,
+    )?;
+    let pin = snapshot::capture(root)?;
+    let source_sha = pin
+        .files
+        .get(new_reference)
+        .ok_or("missing release reference")?;
+    let mut entry = ecspect_core::evaluate(&root.join("correspondences/native/ecs.ncl"), None)?;
+    entry["source"]["version"] = json!("1.10.0");
+    entry["source"]["nickel_sha256"] = json!(source_sha);
+    fixture.write(&format!("{registry}/ecs.ncl"), &entry)?;
+    fixture.write(
+        &format!("{registry}/manifest.ncl"),
+        &json!({
+            "format_version":1,"entries":[{"id":entry["id"],"file":"ecs.ncl"}]
+        }),
+    )?;
+    let invoke = |args: &[&str]| -> Result<std::process::Output, Error> {
+        Ok(Command::new(env!("CARGO_BIN_EXE_ecspect"))
+            .current_dir(root)
+            .args(args)
+            .output()?)
+    };
+    let run = invoke(&[
+        "crosswalk-audit",
+        ".",
+        "audit-new",
+        "--parallel-native",
+        "--ocsf-version",
+        "1.10.0",
+    ])?;
+    assert!(
+        run.status.success(),
+        "{}",
+        String::from_utf8_lossy(&run.stderr)
+    );
+    let summary: Value = serde_json::from_slice(&run.stdout)?;
+    assert_eq!(summary["ocsf_version"], "1.10.0");
+    assert_eq!(summary["ocsf_source"]["sha256"], *source_sha);
+    assert_eq!(summary["ocsf_source"]["scope_path"], new_scope);
+    assert_eq!(summary["legacy_correspondence_version"], "1.9.0");
+    let rows: Vec<Value> = serde_json::from_slice(&fs::read(root.join("audit-new/fields.json"))?)?;
+    assert_eq!(rows.len(), 3);
+    assert!(
+        rows.iter()
+            .all(|row| row["group"] == "native:ocsf.authentication.ecs_status")
+    );
+    let site = invoke(&[
+        "site-export",
+        ".",
+        "audit-new",
+        "site-new",
+        "--ocsf-version",
+        "1.10.0",
+    ])?;
+    assert!(
+        site.status.success(),
+        "{}",
+        String::from_utf8_lossy(&site.stderr)
+    );
+    assert!(fs::read_to_string(root.join("site-new/knowledge/index.md"))?.contains("OCSF 1.10.0"));
+    for args in [
+        vec![
+            "site-export",
+            ".",
+            "audit-new",
+            "wrong",
+            "--ocsf-version",
+            "1.9.0",
+        ],
+        vec![
+            "crosswalk-audit",
+            ".",
+            "wrong",
+            "--ocsf-version",
+            "1.11.0-dev",
+        ],
+        vec![
+            "crosswalk-audit",
+            ".",
+            "wrong",
+            "--ocsf-version",
+            "1.9.0",
+            "--ocsf-version",
+            "1.10.0",
+        ],
+    ] {
+        assert!(!invoke(&args)?.status.success());
+        assert!(!root.join("wrong").exists());
+    }
+    let path = root.join("audit-new/summary.json");
+    let mut tampered = summary.clone();
+    tampered["ocsf_source"]["sha256"] = json!(pin.files["reference/ocsf/1.9.0.ncl"]);
+    fs::write(&path, serde_json::to_vec(&tampered)?)?;
+    assert!(
+        !invoke(&["site-export", ".", "audit-new", "wrong"])?
+            .status
+            .success()
+    );
+    assert!(!root.join("wrong").exists());
+    fs::copy(
+        root.join("reference/ocsf/1.9.0.ncl"),
+        root.join(new_reference),
+    )?;
+    assert!(
+        !invoke(&["crosswalk-audit", ".", "wrong", "--ocsf-version", "1.10.0"])?
+            .status
+            .success()
+    );
+    assert!(!root.join("wrong").exists());
+    Ok(())
+}

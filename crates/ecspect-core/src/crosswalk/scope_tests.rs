@@ -13,6 +13,7 @@ fn excluded_class_routes_need_no_native_target_and_are_not_missing() -> Result<(
         {"ocsf_classe": "inside", "ocsf_class_uid": "1", "ecspect_definition": ""}]);
     let result = classification(
         &source,
+        &scope::DeliveryScope::new(&source, OcsfRelease::V1_9_0)?,
         &rows,
         &BTreeMap::new(),
         Path::new("absent-catalogue"),
@@ -116,7 +117,12 @@ fn inherited_inventory_rows_preserve_direct_links_and_respect_scope() -> Result<
     let aviation = "objects.location.attributes.aerial_height";
     let direct = BTreeMap::from([(endpoint.into(), vec![4])]);
     let inherited = BTreeMap::from([(endpoint.into(), vec![2, 4]), (aviation.into(), vec![2])]);
-    let report = inventory_with_inheritance(&source, &direct, &inherited)?;
+    let report = inventory_with_inheritance(
+        &source,
+        &direct,
+        &inherited,
+        &scope::DeliveryScope::new(&source, OcsfRelease::V1_9_0)?,
+    )?;
     assert_eq!(report["linked_attributes"], 1);
     assert_eq!(report["excluded_attributes"], 1);
     let entries = array(&report["source_inventory"])?;

@@ -1,13 +1,39 @@
 //! Delivery scope is independent of source-path resolution and semantic proof.
 use super::{Error, invalid, object, text};
+use crate::{conversion::OcsfRelease, snapshot::Snapshot};
 use serde::Deserialize;
 use serde_json::{Value, json};
-use std::{
-    collections::{BTreeMap, BTreeSet},
-    path::Path,
-};
+use std::collections::{BTreeMap, BTreeSet};
 
-const POLICY: &str = include_str!("../../reference/ocsf-scope.ncl");
+fn policy_source(release: OcsfRelease) -> (&'static str, &'static str) {
+    match release {
+        OcsfRelease::V1_9_0 => (
+            "crates/ecspect-core/reference/ocsf-scope.ncl",
+            include_str!("../../reference/ocsf-scope.ncl"),
+        ),
+        OcsfRelease::V1_10_0 => (
+            "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl",
+            include_str!("../../reference/ocsf-scope-1.10.0.ncl"),
+        ),
+    }
+}
+
+/// Identify independently admitted source and scope bytes within this audit snapshot.
+pub(crate) fn source_identity(release: OcsfRelease, inputs: &Snapshot) -> Result<Value, Error> {
+    let path = release.reference_path();
+    let (scope_path, scope_bytes) = policy_source(release);
+    let scope_sha = crate::conversion::hash(scope_bytes.as_bytes());
+    if inputs.files.get(path).map(String::as_str) != Some(release.nickel_sha256())
+        || inputs.files.get(scope_path) != Some(&scope_sha)
+    {
+        return Err(invalid(
+            "selected OCSF reference or scope differs from its release pin",
+        ));
+    }
+    Ok(
+        json!({"path":path,"sha256":release.nickel_sha256(),"scope_path":scope_path,"scope_sha256":scope_sha}),
+    )
+}
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -23,21 +49,24 @@ pub(crate) struct DeliveryScope {
     fields: BTreeSet<String>,
 }
 
-fn load_policy() -> Result<Policy, Error> {
-    let policy: Policy = serde_json::from_value(crate::evaluate_expression(POLICY)?)?;
-    if policy.format_version != 1 || policy.ocsf_version != "1.9.0" {
+fn load_policy(release: OcsfRelease) -> Result<Policy, Error> {
+    let (_, bytes) = policy_source(release);
+    let policy: Policy = serde_json::from_value(crate::evaluate_expression(bytes)?)?;
+    if policy.format_version != 1 || policy.ocsf_version != release.version() {
         return Err(invalid("unsupported OCSF scope policy"));
     }
     Ok(policy)
 }
 
-pub(crate) fn excluded_shared_ocsf_attributes() -> Result<BTreeSet<String>, Error> {
-    Ok(load_policy()?.excluded_shared_attributes)
+pub(crate) fn excluded_shared_ocsf_attributes_for_release(
+    release: OcsfRelease,
+) -> Result<BTreeSet<String>, Error> {
+    Ok(load_policy(release)?.excluded_shared_attributes)
 }
 
 impl DeliveryScope {
-    pub fn new(source: &Value) -> Result<Self, Error> {
-        let policy = load_policy()?;
+    pub fn new(source: &Value, release: OcsfRelease) -> Result<Self, Error> {
+        let policy = load_policy(release)?;
         let mut definitions = BTreeSet::new();
         let mut owners = BTreeMap::<String, BTreeSet<String>>::new();
         let mut excluded_classes = BTreeSet::new();
@@ -72,17 +101,6 @@ impl DeliveryScope {
             definitions,
             fields: policy.excluded_shared_attributes,
         })
-    }
-
-    pub fn verify_root(root: &Path) -> Result<(), Error> {
-        let value = crate::evaluate(
-            &root.join("crates/ecspect-core/reference/ocsf-scope.ncl"),
-            None,
-        )?;
-        if value != crate::evaluate_expression(POLICY)? {
-            return Err(invalid("root OCSF scope policy differs from compiled SDK"));
-        }
-        Ok(())
     }
 
     pub fn attribute_reason(&self, canonical: &str) -> Option<&'static str> {
@@ -138,7 +156,7 @@ mod tests {
             "air": {"category": "unmanned_systems", "attributes": {"user": {"object_type": "user"}}},
             "inside": {"attributes": {"user": {"object_type": "user"}}}},
             "objects": {"user": {"attributes": {"name": {"type": "string_t"}}}}});
-        let scope = DeliveryScope::new(&source)?;
+        let scope = DeliveryScope::new(&source, OcsfRelease::V1_9_0)?;
         for (path, excluded) in [
             ("class:air.user.name", true),
             ("air.user.name", true),
@@ -165,7 +183,7 @@ mod tests {
                 "a": {"attributes": {"child": {"object_type": "b"}}},
                 "b": {"attributes": {"child": {"object_type": "a"}}},
                 "orphan": {"attributes": {"name": {"type": "string_t"}}}}});
-        let scope = DeliveryScope::new(&source)?;
+        let scope = DeliveryScope::new(&source, OcsfRelease::V1_9_0)?;
         assert_eq!(
             scope.definitions,
             BTreeSet::from([("classes".into(), "air".into())])

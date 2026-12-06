@@ -7,8 +7,8 @@ mod standalone_objects;
 pub(crate) use native::iam_privilege_descriptions;
 pub(crate) mod scope;
 pub(crate) mod smb_dce_rpc_correspondences;
-use crate::{Error, ecs::EcsReference};
-pub(crate) use scope::excluded_shared_ocsf_attributes;
+use crate::{Error, conversion::OcsfRelease, ecs::EcsReference};
+pub(crate) use scope::excluded_shared_ocsf_attributes_for_release;
 use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -20,6 +20,10 @@ use std::{
 
 type Check<T> = Result<T, String>;
 
+pub(crate) fn excluded_shared_ocsf_attributes() -> Result<BTreeSet<String>, Error> {
+    excluded_shared_ocsf_attributes_for_release(OcsfRelease::V1_9_0)
+}
+
 /// Compile one native correspondence in a disposable trusted CLI process.
 /// The audit verifies this bounded metadata receipt against its source snapshot.
 /// This does not serialize a reusable validation plan or certify a whole class.
@@ -29,7 +33,17 @@ pub fn prepare_native(root: &Path, id: &str) -> Result<Value, Error> {
 
 /// Internal bounded batch protocol; emits receipts only after all bindings pass.
 pub fn prepare_native_batch(root: &Path, ids: &[&str]) -> Result<Value, Error> {
-    Ok(Value::Array(native_worker::compile_many(root, ids)?))
+    prepare_native_batch_for_release(root, ids, OcsfRelease::V1_9_0)
+}
+
+pub fn prepare_native_batch_for_release(
+    root: &Path,
+    ids: &[&str],
+    release: OcsfRelease,
+) -> Result<Value, Error> {
+    Ok(Value::Array(native_worker::compile_many(
+        root, ids, release,
+    )?))
 }
 
 /// Inventory the full pinned reference and distinguish retained work from exclusions.
@@ -37,15 +51,20 @@ pub fn inventory_source(
     source: &Value,
     references: &BTreeMap<String, Vec<usize>>,
 ) -> Result<Value, Error> {
-    inventory_with_inheritance(source, references, &BTreeMap::new())
+    let release = match source.get("version") {
+        Some(version) => OcsfRelease::parse(text(version))?,
+        None => OcsfRelease::V1_9_0,
+    };
+    let scope = scope::DeliveryScope::new(source, release)?;
+    inventory_with_inheritance(source, references, &BTreeMap::new(), &scope)
 }
 
 fn inventory_with_inheritance(
     source: &Value,
     references: &BTreeMap<String, Vec<usize>>,
     inherited_references: &BTreeMap<String, Vec<usize>>,
+    scope: &scope::DeliveryScope,
 ) -> Result<Value, Error> {
-    let scope = scope::DeliveryScope::new(source)?;
     let historical = &scope.definitions;
     let mut inventory = Vec::new();
     let mut coverage = Vec::new();
@@ -177,11 +196,6 @@ fn evaluated(binary: &Path, path: &Path) -> Result<Value, Error> {
         )));
     }
     Ok(serde_json::from_slice(&result.stdout)?)
-}
-
-fn pinned_reference(path: &Path, pin: &str) -> Result<Value, Error> {
-    let bytes = crate::packages::files::read(path, 8 * 1024 * 1024)?;
-    crate::conversion::evaluate_verified(&bytes, pin)
 }
 
 /// Attribute inheritance is structural and conditional on the concrete mapping.
@@ -354,6 +368,7 @@ pub fn schema_selection(definition: &Value, target: &str, pointer: &str) -> Chec
 
 fn classification(
     source: &Value,
+    scope: &scope::DeliveryScope,
     rows: &Value,
     entries: &BTreeMap<String, String>,
     catalogue: &Path,
@@ -362,7 +377,6 @@ fn classification(
     let mut cache = BTreeMap::new();
     let mut results = Vec::new();
     let mut covered = BTreeSet::new();
-    let scope = scope::DeliveryScope::new(source)?;
     let mut routes = 0;
     for row in array(rows)? {
         let name = text(&row["ocsf_classe"]);
@@ -584,37 +598,35 @@ fn checked_entries(
 }
 
 pub fn audit(root: &Path, evaluator: &Path, output: &Path) -> Result<Value, Error> {
-    audit_impl(root, evaluator, output, false)
+    audit_for_release(root, evaluator, output, OcsfRelease::V1_9_0, false)
 }
 
 /// Audit with at most two concurrent native preparation processes.
 pub fn audit_parallel_native(root: &Path, evaluator: &Path, output: &Path) -> Result<Value, Error> {
-    audit_impl(root, evaluator, output, true)
+    audit_for_release(root, evaluator, output, OcsfRelease::V1_9_0, true)
 }
 
-fn audit_impl(
+/// Audit structural correspondence paths using independently pinned release inputs.
+pub fn audit_for_release(
     root: &Path,
     evaluator: &Path,
     output: &Path,
+    release: OcsfRelease,
     parallel_native: bool,
 ) -> Result<Value, Error> {
     EcsReference::check_root(root)?;
-    scope::DeliveryScope::verify_root(root)?;
     let inputs = crate::snapshot::capture(root)?;
+    let source_identity = scope::source_identity(release, &inputs)?;
+    let source = release.load(root)?;
+    let delivery_scope = scope::DeliveryScope::new(&source, release)?;
     fs::create_dir(output)?;
     let registry = root.join("correspondences");
     let catalogue = root.join("catalogue");
     let load = |name: &str| evaluated(evaluator, &registry.join(format!("{name}.ncl")));
     let metadata = load("metadata")?;
-    let source_name = "reference/ocsf/1.9.0.ncl";
-    let source = pinned_reference(
-        &root.join(source_name),
-        inputs
-            .files
-            .get(source_name)
-            .ok_or_else(|| invalid("missing reference pin"))?,
-    )?;
-    let delivery_scope = scope::DeliveryScope::new(&source)?;
+    if metadata["ocsf_version"] != OcsfRelease::V1_9_0.version() {
+        return Err(invalid("unrecognized historical correspondence source"));
+    }
     let rows = load("fields")?;
     let mut rows = array(&rows)?.clone();
     let mut delivery_groups = BTreeMap::<String, bool>::new();
@@ -633,7 +645,14 @@ fn audit_impl(
         .collect();
     let entries = checked_entries(&manifest, &declared)?;
     let native = EcsReference::load()?;
-    let class_report = classification(&source, &load("classes")?, &entries, &catalogue, evaluator)?;
+    let class_report = classification(
+        &source,
+        &delivery_scope,
+        &load("classes")?,
+        &entries,
+        &catalogue,
+        evaluator,
+    )?;
     let observable_report = observable_links(
         &source,
         &load("observables")?,
@@ -853,18 +872,16 @@ fn audit_impl(
     }
     for row in &mut checked {
         row["origin"] = json!("legacy_import");
+        row["legacy_source_version"] = metadata["ocsf_version"].clone();
     }
-    let collect = if parallel_native {
-        native::collect_parallel
-    } else {
-        native::collect
-    };
-    let mut native_links = collect(
+    let mut native_links = native::collect(
         &loaded_catalogue,
         &source,
         checked.len(),
         evaluator,
         &inputs,
+        release,
+        parallel_native,
     )?;
     standalone_objects::append(
         &loaded_catalogue,
@@ -872,6 +889,7 @@ fn audit_impl(
         &inputs,
         checked.len(),
         &mut native_links,
+        release,
     )?;
     let native_mapping_rows = native_links.rows.len();
     let mut selected_modules = native_links.selected_modules;
@@ -938,7 +956,7 @@ fn audit_impl(
         }
     }
     let mut inventory_report =
-        inventory_with_inheritance(&source, &references, &inherited_references)?;
+        inventory_with_inheritance(&source, &references, &inherited_references, &delivery_scope)?;
     let remaining = inventory_report["unlinked_attributes"]
         .as_u64()
         .ok_or_else(|| invalid("missing unlinked count"))?;
@@ -1021,7 +1039,7 @@ fn audit_impl(
         .keys()
         .filter(|id| !known_groups.contains(id.as_str()))
         .count();
-    let summary = json!({"ocsf_version":metadata["ocsf_version"],"source_classes":object(&source["classes"])?.len(),"source_objects":object(&source["objects"])?.len(),"source_attributes":inventory.len(),"in_scope_attributes":inventory_report["in_scope_attributes"],"linked_attributes":inventory_report["linked_attributes"],"unlinked_attributes":remaining,"excluded_attributes":inventory_report["excluded_attributes"],"in_scope_mapping_rows":checked.len()-excluded_rows,"excluded_mapping_rows":excluded_rows,"historically_excluded_attributes":historically_excluded,"mapping_rows":checked.len(),"historical_mapping_rows":rows.len(),"native_mapping_rows":native_mapping_rows,"compiled_native_projection_groups":native_links.groups.len(),"verified_rows":verified,"review_rows":rejected,"groups":known_groups.len(),"in_scope_groups":retained_group_count,"excluded_groups":excluded_group_count,"unreferenced_groups":unreferenced_group_count,"unregistered_mapping_groups":unregistered_group_count,"verified_groups":groups.iter().filter(|(id,valid)|**valid && delivery_groups.get(*id)==Some(&true)).count(),"nickel_object_definitions":definitions,"nickel_fields":targets.len(),"nickel_fields_with_source_links":reverse.len(),"selected_schema_definitions":selected_modules.len(),"review_families":review_families.len(),"class_routes":class_report,"observable_links":observable_report,"semantic_equivalence":"not_certified","runtime_inputs":"evaluated Nickel only; no catalogue YAML or JSON Schema loader","scope":"finite class/object attribute declarations; not recursively expanded event occurrences","legacy_counts":metadata["legacy_counts"]});
+    let summary = json!({"ocsf_version":release.version(),"ocsf_source":source_identity,"legacy_correspondence_version":metadata["ocsf_version"],"source_classes":object(&source["classes"])?.len(),"source_objects":object(&source["objects"])?.len(),"source_attributes":inventory.len(),"in_scope_attributes":inventory_report["in_scope_attributes"],"linked_attributes":inventory_report["linked_attributes"],"unlinked_attributes":remaining,"excluded_attributes":inventory_report["excluded_attributes"],"in_scope_mapping_rows":checked.len()-excluded_rows,"excluded_mapping_rows":excluded_rows,"historically_excluded_attributes":historically_excluded,"mapping_rows":checked.len(),"historical_mapping_rows":rows.len(),"native_mapping_rows":native_mapping_rows,"compiled_native_projection_groups":native_links.groups.len(),"verified_rows":verified,"review_rows":rejected,"groups":known_groups.len(),"in_scope_groups":retained_group_count,"excluded_groups":excluded_group_count,"unreferenced_groups":unreferenced_group_count,"unregistered_mapping_groups":unregistered_group_count,"verified_groups":groups.iter().filter(|(id,valid)|**valid && delivery_groups.get(*id)==Some(&true)).count(),"nickel_object_definitions":definitions,"nickel_fields":targets.len(),"nickel_fields_with_source_links":reverse.len(),"selected_schema_definitions":selected_modules.len(),"review_families":review_families.len(),"class_routes":class_report,"observable_links":observable_report,"semantic_equivalence":"not_certified","runtime_inputs":"evaluated Nickel only; no catalogue YAML or JSON Schema loader","scope":"finite class/object attribute declarations; not recursively expanded event occurrences","legacy_counts":metadata["legacy_counts"]});
     if inputs != crate::snapshot::capture(root)? {
         return Err(invalid(
             "Nickel sources changed during correspondence audit",
@@ -1039,22 +1057,13 @@ fn audit_impl(
 mod tests {
     #[test]
     fn review_reference_caption_substitution_cannot_keep_the_original_pin() -> Result<(), Error> {
-        use sha2::{Digest, Sha256};
-        let parent =
-            std::env::var_os("ECSPECT_TEST_RUN").ok_or_else(|| invalid("test run required"))?;
-        let path = std::path::PathBuf::from(parent)
-            .join(format!("audit-reference-{}.ncl", std::process::id()));
-        let original = b"{ enum = { \"2\" = { caption = \"Kerberos\", description = \"Original meaning\" } } }";
-        let pin: String = Sha256::digest(original)
-            .iter()
-            .map(|b| format!("{b:02x}"))
-            .collect();
-        fs::write(&path, original)?;
-        let admitted = pinned_reference(&path, &pin)?;
+        let original =
+            br#"{ enum = { "2" = { caption = "Kerberos", description = "Original meaning" } } }"#;
+        let replacement = br#"{ enum = { "2" = { caption = "Changed caption", description = "Changed meaning" } } }"#;
+        let pin = crate::conversion::hash(original);
+        let admitted = crate::conversion::evaluate_verified(original, &pin)?;
         assert_eq!(admitted["enum"]["2"]["caption"], "Kerberos");
-        fs::write(&path, b"{ enum = { \"2\" = { caption = \"Changed caption\", description = \"Changed meaning\" } } }")?;
-        let replaced = pinned_reference(&path, &pin);
-        fs::remove_file(&path)?;
+        let replaced = crate::conversion::evaluate_verified(replacement, &pin);
         assert!(
             replaced.is_err(),
             "changed reference accepted under the original pin"
@@ -1100,7 +1109,7 @@ mod tests {
         let child = |name: &str| json!({"attributes":{"child":{"object_type":name}}});
         let source = json!({"classes":{"inside":child("shared"),"outside":{"category":"unmanned_systems","attributes":{"a":{"object_type":"shared"},"b":{"object_type":"only_outside"}}}},"objects":{"shared":child("shared"),"only_outside":{"attributes":{}},"unreachable":{"attributes":{}}}});
         assert_eq!(
-            scope::DeliveryScope::new(&source)?.definitions,
+            scope::DeliveryScope::new(&source, OcsfRelease::V1_9_0)?.definitions,
             BTreeSet::from([
                 ("classes".into(), "outside".into()),
                 ("objects".into(), "only_outside".into())

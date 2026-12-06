@@ -390,7 +390,7 @@ pub(super) fn append(
                 body.push_str(&format!("- [{}](../observables/{name}.md)\n", escape(name)));
             }
             body.push_str(&format!(
-                "\nSource : correspondences/observables.ncl, OCSF 1.9.0.\n\n{provenance}\n"
+                "\nSource : correspondences/observables.ncl (OCSF 1.9.0). Référence vérifiée : OCSF {}.\n\n{provenance}\n", text(&source["version"])?
             ));
             pages.insert(
                 format!("ocsf-observables/{id}.md"),

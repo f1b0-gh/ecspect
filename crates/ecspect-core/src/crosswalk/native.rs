@@ -73,26 +73,7 @@ pub(super) fn collect(
     first_id: usize,
     evaluator: &Path,
     inputs: &crate::snapshot::Snapshot,
-) -> Result<Links, Error> {
-    collect_with_workers(catalogue, source, first_id, evaluator, inputs, false)
-}
-
-pub(super) fn collect_parallel(
-    catalogue: &Catalogue,
-    source: &Value,
-    first_id: usize,
-    evaluator: &Path,
-    inputs: &crate::snapshot::Snapshot,
-) -> Result<Links, Error> {
-    collect_with_workers(catalogue, source, first_id, evaluator, inputs, true)
-}
-
-fn collect_with_workers(
-    catalogue: &Catalogue,
-    source: &Value,
-    first_id: usize,
-    evaluator: &Path,
-    inputs: &crate::snapshot::Snapshot,
+    release: crate::conversion::OcsfRelease,
     parallel_native: bool,
 ) -> Result<Links, Error> {
     let ecs = crate::ecs::EcsReference::load()?;
@@ -109,21 +90,32 @@ fn collect_with_workers(
             .ok_or_else(|| invalid("missing native correspondence module"))
     };
     let mut record_authorities = None;
-    let entries = registry::list(catalogue)?;
+    let entries = registry::list_for_release(catalogue, release)?;
     let repository = catalogue.repository_root()?;
     // Each worker admits declarations in order. Verify and emit each batch
     // in registry order, even when workers finish in a different order.
-    for (chunk, receipts) in
-        super::native_worker::ordered_batches(&entries, repository, evaluator, parallel_native)
-    {
+    for (chunk, receipts) in super::native_worker::ordered_batches(
+        &entries,
+        repository,
+        evaluator,
+        parallel_native,
+        release,
+    ) {
         for (entry, receipt) in chunk.iter().zip(receipts?) {
             let group = format!("native:{}", entry.id);
-            let path = format!("correspondences/native/{}", entry.file);
+            let path = format!("{}/{}", release.registry_directory(), entry.file);
             let rule_sha = inputs
                 .files
                 .get(&path)
                 .ok_or_else(|| invalid("native declaration missing from snapshot"))?;
             let declaration = read_declaration(catalogue.repository_root()?, inputs, &path)?;
+            if declaration["source"]["version"] != release.version()
+                || declaration["source"]["nickel_sha256"] != release.nickel_sha256()
+            {
+                return Err(invalid(
+                    "native declaration does not match the selected release",
+                ));
+            }
             let plan = super::native_worker::verify(
                 &receipt,
                 &entry.id,

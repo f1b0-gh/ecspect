@@ -10,8 +10,8 @@ mod package_docs;
 use crate::{
     Error,
     catalogue::Catalogue,
-    crosswalk::scope::DeliveryScope,
-    evaluate,
+    conversion::OcsfRelease,
+    crosswalk::scope::{self, DeliveryScope},
     snapshot::{self, Snapshot},
 };
 use serde_json::{Value, json};
@@ -104,6 +104,25 @@ fn page(title: &str, body: &str) -> String {
 /// Export only into a fresh directory after checking the source and audit links.
 /// Missing mappings stay visible. Structural checks never imply semantic parity.
 pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> {
+    export_selected(root, audit, output, None)
+}
+
+/// Require a particular release when publishing source-bound audit documents.
+pub fn export_for_release(
+    root: &Path,
+    audit: &Path,
+    output: &Path,
+    release: OcsfRelease,
+) -> Result<Value, Error> {
+    export_selected(root, audit, output, Some(release))
+}
+
+fn export_selected(
+    root: &Path,
+    audit: &Path,
+    output: &Path,
+    requested: Option<OcsfRelease>,
+) -> Result<Value, Error> {
     if output.symlink_metadata().is_ok() {
         return Err(invalid("export destination already exists"));
     }
@@ -111,21 +130,37 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
     if snapshot::capture(root)? != inputs {
         return Err(invalid("audit does not match current Nickel sources"));
     }
-    DeliveryScope::verify_root(root)?;
+    let summary = read(audit, "summary.json")?;
+    let release = OcsfRelease::parse(text(&summary["ocsf_version"])?)?;
+    if requested.is_some_and(|expected| expected != release)
+        || summary["semantic_equivalence"] != "not_certified"
+    {
+        return Err(invalid(
+            "audit release or qualification differs from requested export",
+        ));
+    }
+    let source_identity = scope::source_identity(release, &inputs)?;
+    // Historical 1.9.0 receipts predate the separate OCSF identity. Their
+    // snapshot still carries the independently checked reference and scope pins.
+    match summary.get("ocsf_source") {
+        Some(identity) if identity == &source_identity => {}
+        None if release == OcsfRelease::V1_9_0 => {}
+        _ => {
+            return Err(invalid(
+                "audit OCSF reference or scope identity differs from release",
+            ));
+        }
+    }
+    let source = release.load(root)?;
+    let scope = DeliveryScope::new(&source, release)?;
     let composition = crate::packages::verify(root)?;
     let catalogue = Catalogue::load(root)?;
-    let summary = read(audit, "summary.json")?;
-    if summary["ocsf_version"] != "1.9.0" || summary["semantic_equivalence"] != "not_certified" {
-        return Err(invalid("unsupported audit scope or qualification"));
-    }
     let inventory = read(audit, "source_inventory.json")?;
     let inventory = array(&inventory)?;
     let fields = read(audit, "fields.json")?;
     let fields = array(&fields)?;
     let reverse = read(audit, "nickel_inventory.json")?;
     let reverse = array(&reverse)?;
-    let source = evaluate(&root.join("reference/ocsf/1.9.0.ncl"), None)?;
-    let scope = DeliveryScope::new(&source)?;
     let modules: BTreeMap<_, _> = catalogue
         .entries()
         .map(|e| (e.module.to_string_lossy().into_owned(), e.id.as_str()))
@@ -290,7 +325,8 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
     let correspondence_pages = correspondences::Documents::new(fields, &inputs.sha256)?;
     let mut pages = BTreeMap::<String, String>::new();
     let mut index_body = format!(
-        "Catalogue ECSpect en reconstruction. **Équivalence sémantique non certifiée.**\n\nOCSF 1.9.0 → ECS {} : **{} / {} attributs dans le périmètre** avec lien structurel vérifié ; **{} à établir**, **{} hors périmètre**. Un lien de chemin ne certifie ni conversion, ni cardinalité, ni unité.\n\nSources Nickel : `{}`.\n\n[Définitions Nickel](catalogue.md) · [Champs cibles](targets.md) · [Correspondances](correspondences.md) · [Observables](observables.md) · [Sources et exports](sources.md) · [Packages et dépréciations](packages.md)\n\n",
+        "Catalogue ECSpect en reconstruction. **Équivalence sémantique non certifiée.**\n\nOCSF {} → ECS {} : **{} / {} attributs dans le périmètre** avec lien structurel vérifié ; **{} à établir**, **{} hors périmètre**. Un lien de chemin ne certifie ni conversion, ni cardinalité, ni unité.\n\nSources Nickel : `{}`.\n\n[Définitions Nickel](catalogue.md) · [Champs cibles](targets.md) · [Correspondances](correspondences.md) · [Observables](observables.md) · [Sources et exports](sources.md) · [Packages et dépréciations](packages.md)\n\n",
+        release.version(),
         catalogue.ecs_version(),
         linked,
         in_scope,
@@ -465,8 +501,8 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
     let package_summary = package_docs::append(composition.as_ref(), &mut pages)?;
     correspondence_pages.append(&available_fields, &mut pages)?;
     downloads::append(&inputs, &mut pages)?;
-    // All semantic checks precede the first write. An I/O failure leaves a visibly
-    // incomplete directory without the completion receipt; it is never reused.
+    // The completion receipt is written last. A failed publication keeps its
+    // directory so the next attempt must use a fresh destination.
     fs::create_dir(output)?;
     for (path, contents) in &pages {
         let destination = output.join("knowledge").join(path);
@@ -496,7 +532,7 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
     }
     crate::packages::check_sources(root, composition.as_ref())?;
     let checked_summary = json!({
-        "ocsf_version":"1.9.0",
+        "ocsf_version":release.version(),"ocsf_source":source_identity,
         "source_attributes":inventory.len(),"in_scope_attributes":in_scope,
         "linked_attributes":linked,"unlinked_attributes":unlinked,"excluded_attributes":excluded,
         "mapping_rows":fields.len(),"in_scope_mapping_rows":in_scope_rows,
