@@ -242,6 +242,17 @@ sha256sum "$EVIDENCE/conversion-catalogue.tar.gz" > "$EVIDENCE/conversion-catalo
 
 Check the prepared declaration’s ID, source version, target owner and expected fields. Repeat with a retained mapping on the previous selector. For a newly introduced declaration, exercise its refusal on the old selector. Archive the matching CLI and collector alongside these receipts.
 
+Verify field documentation on the installed authoring package too. Use one custom field deployed by a consumer and one native ECS field. The 1.9 and 1.10 rehearsals looked up the File Inventory extension with the following command. Set `AUTHORING_ROOT` to the extracted authoring archive.
+
+```bash
+"$CANDIDATE_CLI" catalogue-field "$AUTHORING_ROOT" states/file_inventory ecspect.target.query.result \
+  > "$EVIDENCE/custom-field-consultation.json"
+jq -e '.documentation_status == "additive_definition_available" and .native == null and .additive != null' \
+  "$EVIDENCE/custom-field-consultation.json"
+```
+
+This lookup uses `reference/ecs/9.5.0-documentation.ncl`. The minimal 1.9 validation package omits that file. An I/O error when consulting that package leaves the field definition unverified. The full authoring package returned the extension definition and identified the owning dataset definition. [Worked installed-package result](migration/ocsf-1.10.0/custom-field-consultation.json)
+
 Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 24, regenerate the website data from the same compiled snapshots used in step 2.
 
 ```bash
