@@ -1,0 +1,83 @@
+{
+  "cli_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+  "pool": "ecspect-migration",
+  "ready_unique_instances": 8,
+  "scope": "Complete compiled schema, source path resolution, registered declaration and class/activity checks. Native target preparation and event semantics have separate receipts.",
+  "unchanged_rule_payloads_except_source_version_and_pin": 2588,
+  "versions": {
+    "1.10.0": {
+      "canonical_sha256": "2cc1dd82e83a823b113142a0d513ddb9832d2b45478be40083634b4f292e5e7e",
+      "class_activity_mismatches": 0,
+      "class_and_object_attribute_occurrences": 8353,
+      "class_count": 88,
+      "mapping_rows": 74816,
+      "mapping_source_status_by_previous_disposition": {
+        "excluded": {
+          "historical_exclusion": 196
+        },
+        "paths_verified": {
+          "changed": 137,
+          "unchanged": 74637
+        },
+        "review_required": {
+          "unchanged": 8,
+          "unresolved": 34
+        }
+      },
+      "object_count": 201,
+      "old_scope_exclusions": 196,
+      "receipt_sha256": {
+        "1.10.0-0.json": "9afe978c48c73e287d251f6ad0013674f4d205883f8fbe13671de65d34f50444",
+        "1.10.0-1.json": "23c5e66bec4050aed8b9302b1113bf65ca420af0ddd3062d7e5fb0c9d76bcd6e",
+        "1.10.0-2.json": "f70dc5138ef46a05ee632c23f4d87dbda93db747cc6d0fd9ba2fc09fe5b10c01",
+        "1.10.0-3.json": "1abcac9e1c677ce292aefdaad6c6972dd96e8dbe557a314689dcf059a87c8fa9",
+        "mappings-1.10.0-0.ndjson.gz": "8de30a73aa855a10e876387faaa65a1b81b835b1b482f15e463a10a3e7e4b380",
+        "mappings-1.10.0-1.ndjson.gz": "bdda1d3c7ffc4762ddff05eb4befa7170e6f10199f6619e250f2ed2fb5409d1b",
+        "mappings-1.10.0-2.ndjson.gz": "0aaf964f53d2083636978be2f8ea3cabd77cf8ec14d1c2b95df47db56b4384b8",
+        "mappings-1.10.0-3.ndjson.gz": "39712eb73ef1d85fe7f9c0fc3f796b5c346edd1f668f8c60ef0d1682a4aa9479",
+        "registry-1.10.0-0.ndjson": "6097dd37d2cca9fd9037e601c82f5ef5bc336ef179847d75f3d26880e67e7a78",
+        "registry-1.10.0-1.ndjson": "72353bf29dfba6cb1914cab1ba55fd274903a4875278c93ca21c5fe20d0087f4",
+        "registry-1.10.0-2.ndjson": "64d1b25395816baa5438cb0ca820cdde57734158178903e244efaf7ae65c81fc",
+        "registry-1.10.0-3.ndjson": "3633dbb2776dae41d7632cf481ad1070961ad059fcce990b6b883e5ec8fc9db9"
+      },
+      "registrations": 2588
+    },
+    "1.9.0": {
+      "canonical_sha256": "b246764d43d036fa875df643fd28496815e98050ccf93fa6edec0f8b47b1debf",
+      "class_activity_mismatches": 0,
+      "class_and_object_attribute_occurrences": 7904,
+      "class_count": 87,
+      "mapping_rows": 74816,
+      "mapping_source_status_by_previous_disposition": {
+        "excluded": {
+          "historical_exclusion": 196
+        },
+        "paths_verified": {
+          "unchanged": 74774
+        },
+        "review_required": {
+          "unchanged": 8,
+          "unresolved": 34
+        }
+      },
+      "object_count": 194,
+      "old_scope_exclusions": 196,
+      "receipt_sha256": {
+        "1.9.0-0.json": "d535e23a6d3647fe4f1ca0fc537defca54587e7149bbfbe04a86f66cb4d41736",
+        "1.9.0-1.json": "a85dc768ca8b1135da123738d0c836955ec46c2ee9e836d52e0f3d2c85d1e34c",
+        "1.9.0-2.json": "6cb628760787155539232fbb1c8222123bc9db35c98dff8e966383080afcc2c5",
+        "1.9.0-3.json": "1bd7aa2d87ec438162c257ff0887c3466c7b231d1d661532e18955cf0863cbaa",
+        "mappings-1.9.0-0.ndjson.gz": "ae9e8e614c34aac0ba966e114da45b9cd34114e02f90b34cbee2e298095a86b5",
+        "mappings-1.9.0-1.ndjson.gz": "447196039415042b6ce96ff35c15ba41f86550693b2acac14a517c37e98ef31b",
+        "mappings-1.9.0-2.ndjson.gz": "aea4a4ba1fa4eccb84e1ce8c1f1193391fb56bdce54e3f5bd373a634126b0408",
+        "mappings-1.9.0-3.ndjson.gz": "38cef584132e8175d1e777c4a5e196b6bed76d96b358ef93e39a629bd490772a",
+        "registry-1.9.0-0.ndjson": "defbe5f953c0cccd73d802721a21ffe46b089180cb8e1662f567f5dff79b171a",
+        "registry-1.9.0-1.ndjson": "272f1e1f74df4bcfdddf6fbe0b27683df343fb4050a8af43976dba63a8109828",
+        "registry-1.9.0-2.ndjson": "47e4bb7233b6b18164c325862fa62ead47a5a4466528a80f7201b5a6047f0ac5",
+        "registry-1.9.0-3.ndjson": "b2f6461440acff725d089eadcabaa6bdaedf1be5fdcd1c15bad6a5951baf7f3f"
+      },
+      "registrations": 2588
+    }
+  },
+  "zone": "fr-par-1"
+}

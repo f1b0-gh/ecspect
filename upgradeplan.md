@@ -69,6 +69,10 @@ For comparison with the ECSpect reference, obtain the all-profile, all-platform 
 
 **Verified starting point.** Both release commits compile. Their complete compiled JSON documents equal the corresponding upstream v2 exports. The decoded ECSpect 1.9.0 Nickel reference also matches the 1.9.0 export. The upstream compatibility validator passed all five checks for the two release commits. The run produced a downloadable source diff and retained both sets of hashes. [Full upstream source comparison](https://github.com/ocsf/ocsf-schema/compare/856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba...2d209039d9c476ab76e83fb58b6f99374d40a994) · [Version and hash receipt](migration/ocsf-1.10.0/ocsf-versions.json) · [Validator output](migration/ocsf-1.10.0/ocsf-upstream-compatibility.log)
 
+Run `python3 migration/ocsf-1.10.0/schema_diff.py "$evidence_dir/1.9.0.compiled.json" "$evidence_dir/1.10.0.compiled.json" "$evidence_dir/comparison"` to generate the typed diff. The last argument must be a new directory. Its manifest gives the version and canonical hash at both ends, with pages of up to 100 changes. Each change includes its JSON Pointer, operation, and previous or new value. The published pair has 1,369 changes. Applying them forward and backward reconstructed each complete release. [Comparison manifest](migration/ocsf-1.10.0/comparison/manifest.json)
+
+The eight-node replay resolved every historical mapping source on both references. On 1.10.0, 74,637 previously verified rows retained the same source resolution and 137 changed. Of 42 existing review rows, eight still resolve structurally and 34 remain unresolved. All 2,588 registered declarations per release referenced valid classes and activities. Native conversion receipts separately check whether each target plan prepares and behaves as declared. [Sharded qualification receipt](migration/ocsf-1.10.0/lab-verification.json)
+
 The complete upstream inventories include ECSpect's excluded scope.
 
 | Compiled inventory | 1.9.0 | 1.10.0 |
@@ -115,7 +119,7 @@ On 6 December the enrolled OpenTofu stack created the private eight-node pool. T
 
 ### How to run an ECSpect upgrade rehearsal
 
-The upstream tag alone cannot upgrade an ECSpect installation. The existing ECSpect release embeds 1.9.0 reference and scope checks. Complete the version-selection work above and obtain the candidate ECSpect commit before running the following checks. Use clean, separate checkouts at the control and candidate ECSpect commits. The candidate must include the 1.10.0 Nickel reference, provenance, scope policy and reviewed mapping changes. Check the release manifest and source hashes before accepting any generated result.
+The control ECSpect release embeds 1.9.0. Use the candidate ECSpect commit that includes both version-aware admission and the audit/site selector. The tested implementation sequence is available in [SDK version admission](https://github.com/f1b0-gh/ecspect/pull/20), [candidate catalogue registrations](https://github.com/f1b0-gh/ecspect/pull/21) and [version-aware audit and export](https://github.com/f1b0-gh/ecspect/pull/22). Use clean, separate checkouts. For a fresh 1.9.0 rehearsal, set the control checkout to `025f806539d4ef48e8f75c9ac5a9227ab8e4fcf2`. It retains the catalogue of `f396bab` and fixes that binary’s refusal of valid inherited placements in the full site export. Record the control exporter commit and keep the original deployed binary in the rollback capture. [Control exporter fix](https://github.com/f1b0-gh/ecspect/pull/17) The candidate must include the 1.10.0 Nickel reference, provenance, scope policy and reviewed mapping changes. Check the release manifest and source hashes before accepting any generated result.
 
 1. Make a private capture of the deployed release commit, catalogue archive hash, package manifests, consumer contract pins and destination receipts. Restore that capture into an isolated control environment and run one known event end to end. Preserve this result for the final rollback comparison.
 2. Set `CONTROL_ROOT` and `CANDIDATE_ROOT` to the two absolute checkout paths. Set `UPGRADE_RESULTS` to the absolute path of a new evidence directory and `UPGRADE_EVENTS` to an absolute path containing known-good NDJSON for the selection below. Keep acceptance and intentional refusal fixtures in separate files so unexpected rejection cannot pass the positive check. Run from a fresh Bash shell with Rust 1.99.1 and sufficient build space.
@@ -129,7 +133,15 @@ build_scratch=$(mktemp -d /tmp/ecspect/ocsf-upgrade-build.XXXXXXXX)
 trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$build_scratch"' EXIT
 for profile in control candidate; do
   root=$CONTROL_ROOT
-  if [[ $profile == candidate ]]; then root=$CANDIDATE_ROOT; fi
+  release=release
+  dataset=datasets/pipeline/sysmon_process_access
+  version_options=()
+  if [[ $profile == candidate ]]; then
+    root=$CANDIDATE_ROOT
+    release=release/ocsf_1_10_0
+    dataset=datasets/ocsf_1_10_0/pipeline/sysmon_process_access
+    version_options=(--ocsf-version 1.10.0)
+  fi
   (
     cd "$root"
     git rev-parse HEAD > "$UPGRADE_RESULTS/$profile.commit"
@@ -140,11 +152,11 @@ for profile in control candidate; do
     install -m 755 "$build_scratch/$profile/release/ecspect" "$cli"
     sha256sum "$cli" > "$UPGRADE_RESULTS/$profile.binary.sha256"
     "$cli" check-bindings "$root" > "$UPGRADE_RESULTS/$profile.bindings.json"
-    "$cli" check-data "$root" release datasets/pipeline/sysmon_process_access process_access \
+    "$cli" check-data "$root" "$release" "$dataset" process_access \
       "$UPGRADE_EVENTS" > "$UPGRADE_RESULTS/$profile.accepted.ndjson"
-    "$cli" crosswalk-audit "$root" "$UPGRADE_RESULTS/$profile.audit" \
+    "$cli" crosswalk-audit "$root" "$UPGRADE_RESULTS/$profile.audit" "${version_options[@]}" \
       > "$UPGRADE_RESULTS/$profile.audit-run.json"
-    "$cli" site-export "$root" "$UPGRADE_RESULTS/$profile.audit" "$UPGRADE_RESULTS/$profile.site-input" \
+    "$cli" site-export "$root" "$UPGRADE_RESULTS/$profile.audit" "$UPGRADE_RESULTS/$profile.site-input" "${version_options[@]}" \
       > "$UPGRADE_RESULTS/$profile.site-run.json"
   )
 done
@@ -172,6 +184,8 @@ for version in 1.9.0 1.10.0; do
     "$scratch/$version" > "$evidence_dir/$version.with-extensions.json"
 done
 ```
+
+Use the same diff command on the two `with-extensions.json` outputs, supplying a new private result directory. To isolate changes introduced by the extension on one base version, compare that release's compiled base with its combined schema. Keep all four input hashes and both extension versions in the deployment record.
 
 The example extension `upgrade_demo` compiled against both releases with the same namespaced object, required UID field, field type and extension identity. The receipt includes both JSON input files. Its UID is local to this test. Use your organization's registered identity for deployment. [Worked extension example](migration/ocsf-1.10.0/ocsf-extension-example.json)
 

@@ -1,0 +1,128 @@
+{
+  "format_version": 1,
+  "from_version": "1.9.0",
+  "to_version": "1.10.0",
+  "before_sha256": "b246764d43d036fa875df643fd28496815e98050ccf93fa6edec0f8b47b1debf",
+  "after_sha256": "2cc1dd82e83a823b113142a0d513ddb9832d2b45478be40083634b4f292e5e7e",
+  "total": 1369,
+  "sections": {
+    "classes": {
+      "total": 1046,
+      "ops": {
+        "add": 211,
+        "remove": 0,
+        "replace": 835
+      },
+      "kinds": {
+        "editorial": 637,
+        "schema": 409
+      },
+      "files": [
+        "classes-0001.json",
+        "classes-0002.json",
+        "classes-0003.json",
+        "classes-0004.json",
+        "classes-0005.json",
+        "classes-0006.json",
+        "classes-0007.json",
+        "classes-0008.json",
+        "classes-0009.json",
+        "classes-0010.json",
+        "classes-0011.json"
+      ]
+    },
+    "dictionary": {
+      "total": 104,
+      "ops": {
+        "add": 93,
+        "remove": 0,
+        "replace": 11
+      },
+      "kinds": {
+        "editorial": 6,
+        "schema": 98
+      },
+      "files": [
+        "dictionary-0001.json",
+        "dictionary-0002.json"
+      ]
+    },
+    "extensions": {
+      "total": 3,
+      "ops": {
+        "add": 0,
+        "remove": 0,
+        "replace": 3
+      },
+      "kinds": {
+        "editorial": 0,
+        "schema": 3
+      },
+      "files": [
+        "extensions-0001.json"
+      ]
+    },
+    "metadata": {
+      "total": 1,
+      "ops": {
+        "add": 0,
+        "remove": 0,
+        "replace": 1
+      },
+      "kinds": {
+        "editorial": 0,
+        "schema": 1
+      },
+      "files": [
+        "metadata-0001.json"
+      ]
+    },
+    "objects": {
+      "total": 210,
+      "ops": {
+        "add": 84,
+        "remove": 2,
+        "replace": 124
+      },
+      "kinds": {
+        "editorial": 17,
+        "schema": 193
+      },
+      "files": [
+        "objects-0001.json",
+        "objects-0002.json",
+        "objects-0003.json"
+      ]
+    },
+    "observables": {
+      "total": 3,
+      "ops": {
+        "add": 0,
+        "remove": 0,
+        "replace": 3
+      },
+      "kinds": {
+        "editorial": 3,
+        "schema": 0
+      },
+      "files": [
+        "observables-0001.json"
+      ]
+    },
+    "profiles": {
+      "total": 2,
+      "ops": {
+        "add": 1,
+        "remove": 0,
+        "replace": 1
+      },
+      "kinds": {
+        "editorial": 1,
+        "schema": 1
+      },
+      "files": [
+        "profiles-0001.json"
+      ]
+    }
+  }
+}
