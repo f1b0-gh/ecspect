@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import test from 'node:test';
@@ -66,5 +67,31 @@ test('retains existing URLs, sources and prospective occurrences when another pa
     assert.throws(() => readPairRegistry(file,root),/directory/i);
     write(file,{format_version:1,pairs:[releases[0],{...releases[0],directory:'two'}]});
     assert.throws(() => readPairRegistry(file,root),/repeated comparison/i);
+  } finally { rmSync(root,{recursive:true,force:true}); }
+});
+
+test('serves the reconciled mapping report only for its registered release and digest', () => {
+  const root = mkdtempSync(join(process.env.ECSPECT_TEST_RUN,'mapping-review-'));
+  try {
+    const [first, second] = releases;
+    publishFixture(root, first, hash('a'), hash('b'), false);
+    publishFixture(root, second, hash('b'), hash('c'), true);
+    const file = join(root,'pairs.json');
+    const report = join(root,'one','mapping-review.json');
+    write(report, {ocsf_version:first.to_version, attributes:[], historical:[]});
+    const raw = readFileSync(report,'utf8');
+    const pin = createHash('sha256').update(raw).digest('hex');
+    write(file,{format_version:1,pairs:[{...first,mapping_review_sha256:pin},second]});
+    const registered = readPairRegistry(file,root);
+    const results = loadComparisons(registered);
+    assert.equal(results[0].files.get('mapping-review.json'),raw);
+    assert.equal(results[1].files.has('mapping-review.json'),false);
+    write(report, {ocsf_version:second.to_version, attributes:[], historical:[]});
+    assert.throws(() => loadComparisons(registered),/mapping review digest/i);
+    const otherPin = createHash('sha256').update(readFileSync(report)).digest('hex');
+    write(file,{format_version:1,pairs:[{...first,mapping_review_sha256:otherPin}]});
+    assert.throws(() => loadComparisons(readPairRegistry(file,root)),/mapping review release/i);
+    write(file,{format_version:1,pairs:[{...first,mapping_review_sha256:'incorrect'}]});
+    assert.throws(() => readPairRegistry(file,root),/mapping review digest/i);
   } finally { rmSync(root,{recursive:true,force:true}); }
 });

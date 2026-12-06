@@ -79,13 +79,22 @@ export function readComparison(root = join(registeredPairs().at(-1).directory, '
 /** @param {ReturnType<typeof registeredPairs>} pairs @returns {ReturnType<typeof readComparison>[]} */
 export function loadComparisons(pairs) {
   const digests = new Map();
-  return pairs.map(({pair, directory}) => {
+  return pairs.map(({pair, directory, mapping_review_sha256}) => {
     const report = readComparison(join(directory,'comparison'));
     if (report.pair !== pair) throw new Error('Registered pair differs from comparison manifest: ' + pair);
     const {from_version, to_version, before_sha256, after_sha256} = report.manifest;
     for (const [version, digest] of [[from_version,before_sha256],[to_version,after_sha256]]) {
       if (digests.has(version) && digests.get(version) !== digest) throw new Error('Comparison source digest differs: ' + version);
       digests.set(version,digest);
+    }
+    if (mapping_review_sha256) {
+      const file = 'mapping-review.json';
+      const raw = readFileSync(join(directory, file), 'utf8');
+      if (createHash('sha256').update(raw).digest('hex') !== mapping_review_sha256) {
+        throw new Error('Mapping review digest differs: ' + pair);
+      }
+      if (JSON.parse(raw).ocsf_version !== to_version) throw new Error('Mapping review release differs: ' + pair);
+      report.files.set(file, raw);
     }
     return report;
   });
