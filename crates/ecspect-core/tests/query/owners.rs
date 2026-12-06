@@ -10,63 +10,9 @@ use std::sync::OnceLock;
 const ANCHOR: &str = "ecspect.target.query_info_observation";
 const POINTER: &str = "/ecspect/target/query_info_observation";
 
-// Evaluate the maintained definition before its outer grouping operation. This
-// preserves the full leaf-contract comparison without retaining an old checkout.
-fn unwrapped_definition(path: &std::path::Path) -> Result<Value, Error> {
-    use std::{
-        fs,
-        sync::atomic::{AtomicUsize, Ordering},
-    };
-    static NEXT: AtomicUsize = AtomicUsize::new(0);
-    let source = fs::read_to_string(path)?;
-    let expression = source
-        .strip_prefix("(import \"../../library/query-native-owners.ncl\") (\n")
-        .and_then(|body| body.strip_suffix(")\n"))
-        .ok_or_else(|| Error::Invalid("explicit query owner wrapper required".into()))?;
-    let parent = path
-        .parent()
-        .ok_or_else(|| Error::Invalid("definition parent required".into()))?;
-    let imports = regex::Regex::new(r#"import\s+"([^"]+)""#)
-        .map_err(|error| Error::Invalid(error.to_string()))?;
-    let mut resolved = String::new();
-    let mut offset = 0;
-    for capture in imports.captures_iter(expression) {
-        let whole = capture
-            .get(0)
-            .ok_or_else(|| Error::Invalid("import match required".into()))?;
-        let relative = capture
-            .get(1)
-            .ok_or_else(|| Error::Invalid("import path required".into()))?;
-        let imported = parent.join(relative.as_str()).canonicalize()?;
-        let text = imported
-            .to_str()
-            .ok_or_else(|| Error::Invalid("UTF-8 import required".into()))?;
-        resolved.push_str(&expression[offset..whole.start()]);
-        resolved.push_str("import ");
-        resolved.push_str(&serde_json::to_string(text)?);
-        offset = whole.end();
-    }
-    resolved.push_str(&expression[offset..]);
-    let directory = std::env::var_os("ECSPECT_TEST_RUN")
-        .map(std::path::PathBuf::from)
-        .unwrap_or_else(std::env::temp_dir)
-        .join(format!(
-            "query-owner-contract-{}-{}",
-            std::process::id(),
-            NEXT.fetch_add(1, Ordering::Relaxed)
-        ));
-    fs::create_dir(&directory)?;
-    struct Scratch(std::path::PathBuf);
-    impl Drop for Scratch {
-        fn drop(&mut self) {
-            let _ = fs::remove_dir_all(&self.0);
-        }
-    }
-    let scratch = Scratch(directory);
-    let input = scratch.0.join("definition.ncl");
-    fs::write(&input, resolved)?;
-    ecspect_core::evaluate(&input, None)
-}
+#[path = "owner_contract.rs"]
+mod owner_contract;
+
 fn plan() -> Result<&'static ValidationPlan, Error> {
     static PLAN: OnceLock<Result<ValidationPlan, Error>> = OnceLock::new();
     PLAN.get_or_init(|| {
@@ -339,29 +285,7 @@ mod states {
 
     #[test]
     fn remaining_query_consumers_preserve_every_expanded_leaf_contract() -> Result<(), Error> {
-        let root = super::super::catalogue_root();
-        for definition in DEFINITIONS {
-            let relative = format!("catalogue/{definition}/main.ncl");
-            let mut original = super::unwrapped_definition(&root.join(&relative))?;
-            let updated = ecspect_core::evaluate(&root.join(&relative), None)?;
-            for (flat, parent, child) in [
-                ("event.action", "event", "action"),
-                ("span.id", "span", "id"),
-            ] {
-                assert!(original["schema"]["fields"].get(parent).is_none());
-                let leaf = original["schema"]["fields"]
-                    .as_object_mut()
-                    .and_then(|fields| fields.remove(flat))
-                    .ok_or_else(|| Error::Invalid("original contract required".into()))?;
-                let required = leaf.get("required").cloned().unwrap_or(json!(false));
-                original["schema"]["fields"][parent] =
-                    json!({"cardinality":"scalar", "required":required, "fields":{child:leaf}});
-            }
-            original["schema"]["record_json_text"]["query_info_data"]["mode"] =
-                json!("value_exact");
-            assert_eq!(updated, original, "{definition}");
-        }
-        Ok(())
+        super::owner_contract::check(&super::super::catalogue_root(), DEFINITIONS)
     }
 }
 
@@ -480,28 +404,6 @@ mod records {
 
     #[test]
     fn remaining_query_consumers_preserve_every_expanded_leaf_contract() -> Result<(), Error> {
-        let root = super::super::catalogue_root();
-        for definition in DEFINITIONS {
-            let relative = format!("catalogue/{definition}/main.ncl");
-            let mut original = super::unwrapped_definition(&root.join(&relative))?;
-            let updated = ecspect_core::evaluate(&root.join(&relative), None)?;
-            for (flat, parent, child) in [
-                ("event.action", "event", "action"),
-                ("span.id", "span", "id"),
-            ] {
-                assert!(original["schema"]["fields"].get(parent).is_none());
-                let leaf = original["schema"]["fields"]
-                    .as_object_mut()
-                    .and_then(|fields| fields.remove(flat))
-                    .ok_or_else(|| Error::Invalid("original contract required".into()))?;
-                let required = leaf.get("required").cloned().unwrap_or(json!(false));
-                original["schema"]["fields"][parent] =
-                    json!({"cardinality":"scalar", "required":required, "fields":{child:leaf}});
-            }
-            original["schema"]["record_json_text"]["query_info_data"]["mode"] =
-                json!("value_exact");
-            assert_eq!(updated, original, "{definition}");
-        }
-        Ok(())
+        super::owner_contract::check(&super::super::catalogue_root(), DEFINITIONS)
     }
 }
