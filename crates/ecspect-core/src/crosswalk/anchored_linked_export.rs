@@ -418,7 +418,11 @@ pub(super) fn identity_branches(
                 field: uid.clone(),
                 target: format!("{target}.{text_field}"),
                 role: "record_linked_identity",
-                predicate: json!({}),
+                predicate: if text_field == "raw.uid" {
+                    json!({"source_encoding":"scalar_text","target_encoding":"raw_keyword"})
+                } else {
+                    json!({})
+                },
             },
             RecordProjectionBranch {
                 field: numeric,
@@ -919,6 +923,13 @@ pub(super) fn member_authority(
         && branch.predicate["source_encoding"]["kind"] == "text"
         && branch.predicate["target_encoding"] == "scalar_text";
     let raw_uid_carrier = match path.as_str() {
+        "entity.target.raw.uid"
+            if branch.role == "record_fresh_identity"
+                && branch.predicate["source_encoding"] == "scalar_text"
+                && branch.predicate["target_encoding"] == "raw_keyword" =>
+        {
+            Some("entity.target.raw")
+        }
         "entity.raw.uid_alt" if text_member => Some("entity.raw"),
         "entity.target.raw.uid_alt"
             if text_member
@@ -938,7 +949,7 @@ pub(super) fn member_authority(
         let carrier = ecs
             .field_provenance(carrier, inputs)?
             .filter(|carrier| matches!(carrier["type"].as_str(), Some("object" | "flattened")))
-            .ok_or_else(|| invalid("alternate UID requires the ECS raw object carrier"))?;
+            .ok_or_else(|| invalid("raw UID requires the ECS raw object carrier"))?;
         return Ok((
             "keyword".into(),
             Vec::new(),
@@ -980,6 +991,10 @@ pub(super) fn member_authority(
     let (kind, definitions) = record_field_authority(path, authorities, ecs, inputs)?;
     Ok((kind, definitions, None))
 }
+
+#[cfg(test)]
+#[path = "raw_identity_authority_tests.rs"]
+mod raw_identity_authority_tests;
 
 #[cfg(test)]
 #[path = "linked_array_export_tests.rs"]
