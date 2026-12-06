@@ -7,14 +7,13 @@ declared dependencies.
 Verified so far: independent source loading and bindings, preservation of all
 1,092 definitions, strict typed decoding of 1,087 supported declarations,
 type checks across 3,418 ECS paths, source-bound structural OCSF audit, bounded
-Elastic plans. See the [typed model scope and memory boundary](migration/native-model.md).
+Elastic plans. The [core crate](crates/ecspect-core/src/lib.rs) exposes the typed model.
 Native FieldSchema compilation and event-data validation are implemented in
 `ecspect-core::validation`: all 244 complete field schemas in the qualified
 corpus compile, including their six relation categories. This is not complete
 semantic OCSF conversion or publication qualification;
 destination adapters are assembled in the working tree, while their combined
-qualification and active consumer cutover remain pending. See the
-[current delivery status](migration/current-delivery.md).
+qualification and active consumer cutover remain pending.
 The SDK now exposes selected native validation plans
 (event/activity/profiles, state, record), alongside bounded publication primitives.
 Native dataset plans now resolve named selections and release pins, impose the
@@ -30,30 +29,26 @@ including required incident status IDs. Their shared native target preserves
 workflow meaning independently of activity outcome; actual CSV correspondences
 and independent expected results are qualified together.
 
-- [Remaining work and completion order](migration/remaining-work-plan.md)
-- [Project purpose and required scope](knowledge/spec.okf.md)
-- [Invariant responsibilities, code and tests](knowledge/invariants.okf.md)
-- [Preparation measurements and qualification](migration/preparation-plan.md)
-- [Native dataset/release plans](migration/dataset-validation-plan.md)
-- [Integrated status projections and qualification](migration/status-main-integration-reproduction.md)
-- [Integrated finding/incident lifecycle projections](migration/lifecycle-main-integration-reproduction.md)
-- [Dataset roles and profile class references](migration/sdk-reference-validation.md)
-- [Source contracts and shared dataset preparation](migration/source-contracts-validation.md)
-- [Native package verification and dataset provenance](migration/package-validation.md)
-- [Package qualification, resources and retained evidence](migration/package-qualification.md)
-- [Read-only audit before custom field retirement](migration/custom-retirement-audit.md)
-- [Selected native validation plans](migration/selected-validation-plan.md)
-- [Previous consultation milestone closeout](migration/catalogue-consultation-closeout.md)
-- [Plan and cutover gates](migration/plan.md)
-- [Static ECS compatibility scope](migration/static-compatibility.md)
-- [Native role reuse and ancestor-chain qualification](migration/native-roles.md)
-- [Actual progress and rulings](migration/progress.md)
-- [Consumer migration](migration/consumer-matrix.md)
-- [Reproduction](migration/reproduce.md)
-- [Dependency qualification](knowledge/dependencies.md)
+## Explore the source
 
-The [current delivery status](migration/current-delivery.md) records the last
-reconciled structural counts and remaining gaps. The pinned OCSF reference
+- The [project specification](knowledge/spec.okf.md) and [invariant index](knowledge/invariants.okf.md) describe the catalogue and its contracts.
+- The [Nickel catalogue](catalogue/manifest.ncl) and [native correspondence registry](correspondences/native/manifest.ncl) are the entry points for definitions and mappings.
+- The [Rust SDK](crates/ecspect-sdk-core/src/lib.rs) uses the [validation plans](crates/ecspect-core/src/validation.rs) and [crosswalk audit](crates/ecspect-core/src/crosswalk.rs).
+- The [fresh-root conversion guide](knowledge/fresh-root-conversion.md) links a declaration to its input, expected output and fixture.
+- The [dependency inventory](knowledge/dependencies.md) documents the Rust workspace dependencies.
+
+## Build and verify
+
+The repository pins Rust in [rust-toolchain.toml](rust-toolchain.toml). From the repository root, build all three crates and check their formatting with these commands.
+
+```sh
+cargo build --locked --workspace --all-features
+cargo fmt -p ecspect-core -p ecspect-sdk-core -p ecspect-cli -- --check
+```
+
+The [qualification workflow](.github/workflows/rust.yml) lists the source-independence checks, native fixtures and workspace tests.
+
+The pinned OCSF reference
 retains the complete corpus. The delivery audit applies the
 [scope policy](knowledge/ocsf-scope.okf.md), which excludes aviation and Unmanned
 Systems. Each cumulative export establishes structural coverage for its exact
@@ -62,10 +57,4 @@ source snapshot. Conversion replays establish behavior for their tested cases.
 The source index evaluates trusted local Nickel programs. It is not a sandbox.
 Generated JSON reports and web OKF are derived outputs, not authoring inputs.
 
-The current static preview is retained in `site/dist` (base `/ecspect/`); run
-`python3 site/scripts/preview.py --directory site/dist --base /ecspect/ --port 8787`
-from this repository, then open http://127.0.0.1:8787/ecspect/.
-Build caches and Node dependencies were cleaned after qualification.
-
-The retained site preview uses the earlier source snapshot; adding the independent
-Nickel compatibility policy requires a fresh crosswalk/site export before cutover.
+To build the catalogue website, generate a native site export from a matching source snapshot and audit. The [site README](site/README.md) gives the export requirements and build commands.
