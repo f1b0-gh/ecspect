@@ -1,0 +1,176 @@
+{
+  "members": [
+    {
+      "member": "aggregate-cases.json",
+      "sha256": "e71fce914e3cf5bdf3ca1f8aeb0839ddae60e6172e371a9109eb6a5eb4735620",
+      "source": {
+        "path": "migration/fixtures/aggregate-primary-window-cases.json",
+        "sha256": "e71fce914e3cf5bdf3ca1f8aeb0839ddae60e6172e371a9109eb6a5eb4735620"
+      }
+    },
+    {
+      "member": "aggregate-contexts.json",
+      "sha256": "77d5eb5f0fc970f42efd9c9675aea0a9fffffc053c7828fa40cf4517beee507d",
+      "producer": {
+        "path": "migration/stage_aggregate_contexts.py",
+        "sha256": "becb3a0718ca1efbfdcb9514475760ba0c3c3bfa428ec86a5a03991ae5b14149"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      },
+      "additional_input": {
+        "path": "evidence/temporal/aggregate-route-review.json",
+        "sha256": "3e0de9ec32faf56ecad8d889430edb297227f3c529da147b5aaa9d6a78735175"
+      },
+      "ordinary_inventory": {
+        "path": "evidence/temporal/ordinary-route-inventory.json",
+        "sha256": "573a9532c6df800dac92409e0cfb9f64db529044adc6b8d8dc2aa12c8c80d6d1"
+      },
+      "historical_output_pin": {
+        "path": "evidence/temporal/aggregate-contexts-prepared.json",
+        "sha256": "db22ae60640391244775957b741664e3d0c63dc6f3ff0e2f17a58ca45cf27cda"
+      }
+    },
+    {
+      "member": "batch-inputs.json",
+      "sha256": "38ed10843cbe6fd83c65f077f07be1caabf472e7974bd86d8984da66c9b2d16d",
+      "source": {
+        "path": "evidence/audit-worker/maintained-witness-inputs.json",
+        "sha256": "38ed10843cbe6fd83c65f077f07be1caabf472e7974bd86d8984da66c9b2d16d"
+      }
+    },
+    {
+      "member": "creation-contexts.json",
+      "sha256": "16374329b366dc37e964112dd2829f990e922e0362cf4d6be8512375cb626c23",
+      "producer": {
+        "path": "migration/stage_creation_contexts.py",
+        "sha256": "9606587d274a02d47b9f41c6a58e31d42615bf9c9f6def26bddcbef9d4185b33"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      },
+      "additional_input": {
+        "path": "evidence/temporal/creation-authoring-observation.json",
+        "sha256": "492d591afbd175ca574c42f1bf169bf126902b09e4876df6ac008e5a7559b882"
+      }
+    },
+    {
+      "member": "finding-contexts.json",
+      "sha256": "299f57ac450d2c6bebbcb23117d7627c9498ab8f6ac5f67f2a87ee823f3455c1",
+      "producer": {
+        "path": "migration/stage_finding_contexts.py",
+        "sha256": "04b6b0db0449bea2a4706e349a5ba3bbc921c8c88cc1741f046868e6f53dd8f0"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      },
+      "additional_input": {
+        "path": "evidence/status-enumeration/finding-preparation.json",
+        "sha256": "ad0d5f8c28ac1210af13d0277e8a3d6a86094de156224da26674d876ae530de6"
+      }
+    },
+    {
+      "member": "fingerprint-contexts.json",
+      "sha256": "c23611a9e94b693b483f1944e5bfc18aca6de08131ee94848685c5b930ef3910",
+      "producer": {
+        "path": "migration/restore_fingerprint_contexts.py",
+        "sha256": "5a93565441664c9b21a8bfa6c6c363f3f79b4f62d2e188008b9fd76bc76835e0"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      },
+      "reproduction": "The historical restorer validates the complete decoded output digest before writing it."
+    },
+    {
+      "member": "incident-contexts.json",
+      "sha256": "e69964d480eeaca5e1c815624974ea44b46ad5470e1f6889d53b544c179bcf65",
+      "producer": {
+        "path": "migration/stage_incident_contexts.py",
+        "sha256": "9cfa067d646c0f2429ef992f186392e4db78d302a8f1b318419c7f9c001b26ec"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      }
+    },
+    {
+      "member": "remediation-contexts.json",
+      "sha256": "5b569253a613cb53aaaed6fd6cca48a8c587795739f47f5e83c5f1cc89a37fd3",
+      "producer": {
+        "path": "migration/stage_remediation_contexts.py",
+        "sha256": "f047e0dcc298e5efdcf869cab813d363388f4b710c4f485e3e09465405843125"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      }
+    },
+    {
+      "member": "scan-cases.json",
+      "sha256": "ae4f652bb4c2286a68c83ba083d3984a7eb36dde5447cc69a993d6cb8b6c2ae1",
+      "source": {
+        "path": "migration/fixtures/scan-window-cases.json",
+        "sha256": "ae4f652bb4c2286a68c83ba083d3984a7eb36dde5447cc69a993d6cb8b6c2ae1"
+      }
+    },
+    {
+      "member": "scan-contexts.json",
+      "sha256": "46a45fec3a959ebf7dd9fa7e2e4c7798feb6b242dae0dd370695aad9adb4450e",
+      "producer": {
+        "path": "migration/stage_scan_contexts.py",
+        "sha256": "3f2c99bba937eacf3df5e6d4b4ba432b1f4853ee9936136530837e78c76a554c"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      }
+    },
+    {
+      "member": "status-contexts.json",
+      "sha256": "707de0d7cfe0b71e38d22c3015934de740ec4d2e4ef89e42e9147b6a2e0b5659",
+      "producer": {
+        "path": "migration/stage_status_contexts.py",
+        "sha256": "1cfb8864fd551908ed68e6dc62aec8a94ddb5b747673be24ca9c2fbdc4680de4"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      },
+      "additional_input": {
+        "path": "evidence/status-enumeration/ordinary-route-inventory.json",
+        "sha256": "50db2abd3a07f927abc2d602e6f1d1f019ca4b1936e00fd4280557b2105d2cf1"
+      }
+    },
+    {
+      "member": "temporal-contexts.json",
+      "sha256": "349ef346433d1401734e8ef41ceb8c2695a430a90edcbcb7d418af76a23e26f8",
+      "producer": {
+        "path": "migration/stage_temporal_contexts.py",
+        "sha256": "5fe8a2dbd08aab61f7aa3600fcb404d25f788ff868320cbd4b1110d79d48884b"
+      },
+      "witness_archive": {
+        "path": "evidence/unmapped/final-family.tar.xz",
+        "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c"
+      },
+      "additional_input": {
+        "path": "evidence/temporal/ordinary-route-inventory.json",
+        "sha256": "573a9532c6df800dac92409e0cfb9f64db529044adc6b8d8dc2aa12c8c80d6d1"
+      }
+    }
+  ],
+  "supplemental_members": [
+    {
+      "member": "timezone-cases.json",
+      "sha256": "ed1b7eae186cc50e9c0c419b9d664b91715619514fadbf2b3c59b3fc2ccb116e",
+      "source": {
+        "path": "migration/fixtures/timezone-cases.json",
+        "sha256": "ed1b7eae186cc50e9c0c419b9d664b91715619514fadbf2b3c59b3fc2ccb116e"
+      },
+      "required_by": "crates/ecspect-core/tests/conversion/timezone_family_cases.rs#load"
+    }
+  ]
+}
