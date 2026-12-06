@@ -91,5 +91,21 @@
       "exact modern decimal and exponent tokens",
       "no partial candidate on refusal"
     ]
+  },
+  "custom_package_rehearsal": {
+    "worker_source_commit": "d83b5e968c82930e816a58dc2bddea1f7c10c275",
+    "package": "ecspect-core",
+    "integration_test": "packages",
+    "passed_by_module": {
+      "retirement": 6,
+      "transition": 13,
+      "cleanup": 10
+    },
+    "log_sha256": "5e31079da8c0d7de086605d54a323d4270cd1678e19fcdb71b2e33233d26a8cd",
+    "assertions": [
+      "Retirement reports exact source and successor occurrences, including leaf arrays, and preserves manual intent.",
+      "Transitions require matching package selections, declared ownership, release pins and validating examples. A conflict refuses the complete operation.",
+      "Cleanup review traces transitive evidence and retention holds. Uncertain inventory and unknown retention keys refuse eligibility."
+    ]
   }
 }
