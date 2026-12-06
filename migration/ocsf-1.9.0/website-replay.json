@@ -1,0 +1,259 @@
+{
+  "ocsf_version": "1.9.0",
+  "native_commit": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+  "website_commit": "60195fe2ff45f037961a7a8296dd6429fa808dfd",
+  "description": "Browser and inventory checks against the archived 1.9.0 static website from the private dual-version migration rehearsal.",
+  "controls": "Inventory source hashes checked against the native receipt; retained full Markdown and partition compared using identical literal-URL and straight-quote renderer settings, with exact HTML for every row. Row totals obtained independently from rendered data-total. Keyboard and result navigation preserve unmodified assertions.",
+  "bases": [
+    {
+      "base": "/",
+      "native_inventory_counts": [
+        [
+          "targets",
+          25343
+        ],
+        [
+          "catalogue",
+          1380
+        ]
+      ],
+      "exact_rows": true,
+      "search_comparisons": 48,
+      "keyboard": [
+        {
+          "javaScriptEnabled": true,
+          "mobile": false,
+          "colorScheme": "light",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": true,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/",
+          "retainedRows": 80
+        },
+        {
+          "javaScriptEnabled": true,
+          "mobile": true,
+          "colorScheme": "dark",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": true,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/",
+          "retainedRows": 80
+        },
+        {
+          "javaScriptEnabled": false,
+          "mobile": false,
+          "colorScheme": "light",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": false,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/",
+          "retainedRows": 80
+        },
+        {
+          "javaScriptEnabled": false,
+          "mobile": true,
+          "colorScheme": "dark",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": false,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/",
+          "retainedRows": 80
+        }
+      ],
+      "result_navigation": {
+        "status": "same_page_result_navigation_passed",
+        "base": "/",
+        "cases": [
+          {
+            "inventory": "targets/",
+            "method": "click",
+            "already_same_fragment": false
+          },
+          {
+            "inventory": "targets/",
+            "method": "keyboard",
+            "already_same_fragment": true
+          },
+          {
+            "inventory": "targets/",
+            "method": "click",
+            "destination_page": 2
+          },
+          {
+            "inventory": "catalogue/",
+            "method": "click",
+            "already_same_fragment": false
+          },
+          {
+            "inventory": "catalogue/",
+            "method": "keyboard",
+            "already_same_fragment": true
+          },
+          {
+            "inventory": "catalogue/",
+            "method": "click",
+            "destination_page": 2
+          }
+        ]
+      },
+      "observable": {
+        "base": "/",
+        "cases": [
+          {
+            "javaScriptEnabled": false,
+            "version": "1.9.0",
+            "same_occurrence": "ip-port",
+            "field": "source.nat.ip",
+            "href": "/targets/page/447/#entry-22335",
+            "raw_source_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+          },
+          {
+            "javaScriptEnabled": true,
+            "version": "1.9.0",
+            "same_occurrence": "ip-port",
+            "field": "source.nat.ip",
+            "href": "/targets/page/447/#entry-22335",
+            "raw_source_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+          }
+        ]
+      },
+      "replay_evidence_sha256": "2d1cce086445c50b188c3ecb87ead3b15966b38f1ef3ae05888062d5ff88ed03",
+      "static_site_archive_sha256": "05d590c30ecc2d31396a0055cfd9712393ea71f9a8a610a97d15e317f626d100",
+      "static_site_tree_sha256": "b208979aa8617b8a238d69d71d789e24e240c42dd0cd5775f4ed287682711a17"
+    },
+    {
+      "base": "/ecspect/",
+      "native_inventory_counts": [
+        [
+          "targets",
+          25343
+        ],
+        [
+          "catalogue",
+          1380
+        ]
+      ],
+      "exact_rows": true,
+      "search_comparisons": 48,
+      "keyboard": [
+        {
+          "javaScriptEnabled": true,
+          "mobile": false,
+          "colorScheme": "light",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": true,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/ecspect/",
+          "retainedRows": 80
+        },
+        {
+          "javaScriptEnabled": true,
+          "mobile": true,
+          "colorScheme": "dark",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": true,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/ecspect/",
+          "retainedRows": 80
+        },
+        {
+          "javaScriptEnabled": false,
+          "mobile": false,
+          "colorScheme": "light",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": false,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/ecspect/",
+          "retainedRows": 80
+        },
+        {
+          "javaScriptEnabled": false,
+          "mobile": true,
+          "colorScheme": "dark",
+          "skip": true,
+          "visibleFocus": true,
+          "forwardAndReverseTab": true,
+          "keyboardFilter": false,
+          "definitionsAndFieldsNavigation": true,
+          "deploymentBase": "/ecspect/",
+          "retainedRows": 80
+        }
+      ],
+      "result_navigation": {
+        "status": "same_page_result_navigation_passed",
+        "base": "/ecspect/",
+        "cases": [
+          {
+            "inventory": "targets/",
+            "method": "click",
+            "already_same_fragment": false
+          },
+          {
+            "inventory": "targets/",
+            "method": "keyboard",
+            "already_same_fragment": true
+          },
+          {
+            "inventory": "targets/",
+            "method": "click",
+            "destination_page": 2
+          },
+          {
+            "inventory": "catalogue/",
+            "method": "click",
+            "already_same_fragment": false
+          },
+          {
+            "inventory": "catalogue/",
+            "method": "keyboard",
+            "already_same_fragment": true
+          },
+          {
+            "inventory": "catalogue/",
+            "method": "click",
+            "destination_page": 2
+          }
+        ]
+      },
+      "observable": {
+        "base": "/ecspect/",
+        "cases": [
+          {
+            "javaScriptEnabled": false,
+            "version": "1.9.0",
+            "same_occurrence": "ip-port",
+            "field": "source.nat.ip",
+            "href": "/ecspect/targets/page/447/#entry-22335",
+            "raw_source_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+          },
+          {
+            "javaScriptEnabled": true,
+            "version": "1.9.0",
+            "same_occurrence": "ip-port",
+            "field": "source.nat.ip",
+            "href": "/ecspect/targets/page/447/#entry-22335",
+            "raw_source_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+          }
+        ]
+      },
+      "replay_evidence_sha256": "a61192f35a17cf752b662a233748e0f4a4369e7d5d745d36a7f66846119e9def",
+      "static_site_archive_sha256": "bbacea3f3138381d8c78b68d68d4f2b8446454364005b5a982cc78aad6e476cd",
+      "static_site_tree_sha256": "0e1e22843cc0ef4992f2bb6e516e22dc435525e5a632a9b126c86c31e87d644b"
+    }
+  ]
+}
