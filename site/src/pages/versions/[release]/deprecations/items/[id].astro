@@ -1,19 +1,22 @@
 ---
 import Version from '../../../../../layouts/Version.astro';
-import { deprecations, deprecationRoot, itemUrl, targetUrl, manifestPath, kindLabels, statusLabels, messageParts, successorMessage } from '../../../../../../scripts/deprecations.mjs';
+import { deprecations, deprecationRoot, itemUrl, targetUrl, pairManifest, kindLabels, statusLabels, messageParts, successorMessage } from '../../../../../../scripts/deprecations.mjs';
 export function getStaticPaths() {
   return deprecations().releases.flatMap(release => [...release.entries.values()].map(entry => ({
-    params:{release:'ocsf-' + release.version,id:entry.id},props:{version:release.version,other:release.other,entry},
+    params:{release:'ocsf-' + release.version,id:entry.id},props:{version:release.version,neighbors:release.neighbors,entry},
   })));
 }
-const {version,other,entry} = Astro.props;
+const {version,neighbors,entry} = Astro.props;
 const base = import.meta.env.BASE_URL;
-const {before:previous,after:next} = deprecations();
+const history = deprecations();
+const otherVersions = neighbors.filter(other => history.release(other).entries.has(entry.pointer));
+const origin = entry.history[0];
+if (!origin) throw new Error('Missing deprecation history for ' + entry.pointer);
 const source = entry.annotation;
-const absent = entry.status === 'added_occurrence' && version === previous ? 'This occurrence did not exist in this release.'
-  : entry.status === 'item_removed' && version !== previous ? 'This item was removed from this release.' : 'This item has no deprecation annotation in this release.';
+const absent = entry.history.some(h => h.status === 'added_occurrence' && version === h.from) ? 'This occurrence did not exist in this release.'
+  : entry.history.some(h => h.status === 'item_removed' && version === h.to) ? 'This item was removed from this release.' : 'This item has no deprecation annotation in this release.';
 ---
-<Version title={entry.pointer} sourceUrl={base + manifestPath} crumbs={[{title:`OCSF ${version} deprecations`,href:deprecationRoot(base,version)}]}>
+<Version title={entry.pointer} sourceUrl={base + pairManifest(origin.pair)} crumbs={[{title:`OCSF ${version} deprecations`,href:deprecationRoot(base,version)}]}>
   <p>{kindLabels[entry.kind]} · OCSF {version}</p>
   {source ? <>
     <h2>Deprecated since OCSF {source.since}</h2>
@@ -24,8 +27,10 @@ const absent = entry.status === 'added_occurrence' && version === previous ? 'Th
       : <><code>{successor.reference}</code> · No unique target in the compiled release.</>}</li>)}</ul> : <p>{successorMessage(source)}</p>}
   </> : <p>{absent}</p>}
   <h2>Release history</h2>
-  <p>{statusLabels[entry.status]} in the {previous} → {next} comparison.</p>
-  {entry.prior_dictionary_pointer && <p>This occurrence inherits a deprecation already present on the dictionary attribute in OCSF {previous}.
-    {' '}<a href={itemUrl(base, previous, entry.prior_dictionary_pointer)}><code>{entry.prior_dictionary_pointer}</code></a></p>}
-  <p><a href={itemUrl(base, other, entry.pointer)}>View this item in OCSF {other}</a></p>
+  {entry.history.map(record => <>
+    <p>{statusLabels[record.status]} in the <a href={`${base}versions/${record.pair}/`}>{record.from} → {record.to} comparison</a>.</p>
+    {record.prior_dictionary_pointer && <p>This occurrence inherits a deprecation already present on the dictionary attribute in OCSF {record.from}.
+      {' '}<a href={itemUrl(base,record.from,record.prior_dictionary_pointer)}><code>{record.prior_dictionary_pointer}</code></a></p>}
+  </>)}
+  {otherVersions.map(other => <p><a href={itemUrl(base,other,entry.pointer)}>View this item in OCSF {other}</a></p>)}
 </Version>

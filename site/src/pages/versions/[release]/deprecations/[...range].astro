@@ -1,23 +1,23 @@
 ---
 import Version from '../../../../layouts/Version.astro';
-import { deprecations, deprecationRoot, itemUrl, manifestPath, kindLabels, statusLabels, pageSize, pageUrl } from '../../../../../scripts/deprecations.mjs';
+import { deprecations, deprecationRoot, itemUrl, pairManifest, kindLabels, statusLabels, pageSize, pageUrl } from '../../../../../scripts/deprecations.mjs';
 export function getStaticPaths() {
   return deprecations().releases.flatMap(release => {
     const count = Math.max(1, Math.ceil(release.active.length / pageSize));
     return Array.from({length:count}, (_, index) => ({
       params:{release:'ocsf-' + release.version,range:index ? `page/${index + 1}` : undefined},
-      props:{version:release.version,other:release.other,page:index + 1,count,total:release.active.length,
+      props:{version:release.version,neighbors:release.neighbors,pair:release.pair,page:index + 1,count,total:release.active.length,
         rows:release.active.slice(index * pageSize, (index + 1) * pageSize)},
     }));
   });
 }
-const {version,other,page,count,total,rows} = Astro.props;
+const {version,neighbors,pair,page,count,total,rows} = Astro.props;
 const base = import.meta.env.BASE_URL;
 const root = deprecationRoot(base,version);
 ---
-<Version title={`OCSF ${version} deprecations`} sourceUrl={base + manifestPath} crumbs={[]}>
+<Version title={`OCSF ${version} deprecations`} sourceUrl={base + pairManifest(pair)} crumbs={[]}>
   <p>{total} deprecated definitions, attributes and enum values in this compiled release.</p>
-  <p><a href={deprecationRoot(base,other)}>OCSF {other} deprecations</a></p>
+  {neighbors.map(other => <p><a href={deprecationRoot(base,other)}>OCSF {other} deprecations</a></p>)}
   <table><thead><tr><th>Source item</th><th>Kind</th><th>Deprecated since</th><th>Comparison status</th></tr></thead>
     <tbody>{rows.map(row => <tr><th><a href={itemUrl(base,version,row.pointer)}><code>{row.pointer}</code></a></th>
       <td>{kindLabels[row.kind]}</td><td>{row.annotation?.since}</td><td>{statusLabels[row.status]}</td></tr>)}</tbody>

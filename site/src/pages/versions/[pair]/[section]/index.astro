@@ -1,14 +1,13 @@
 ---
 import Version from '../../../../layouts/Version.astro';
 import { receipt } from '../../../../../scripts/inputs.mjs';
-import { comparison, sectionNames } from '../../../../../scripts/version-comparison.mjs';
+import { comparison, comparisons, sectionNames } from '../../../../../scripts/version-comparison.mjs';
 export function getStaticPaths() {
-  const { pair, bySection } = comparison();
-  return bySection.map(section => ({ params: { pair, section: section.key }, props: { section } }));
+  return comparisons().flatMap(({pair, bySection}) => bySection.map(section => ({ params: { pair, section: section.key }, props: { section } })));
 }
 const { section } = Astro.props;
 const prefix = `${import.meta.env.BASE_URL}versions/${Astro.params.pair}/`;
-const { from_version, to_version } = comparison().manifest;
+const { from_version, to_version } = comparison(Astro.params.pair).manifest;
 ---
 <Version title={sectionNames[section.key]} sourceUrl={`${prefix}data/manifest.json`} crumbs={[]}>
   <p>OCSF {from_version} → {to_version} · {section.info.total} changes.</p>

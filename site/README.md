@@ -87,3 +87,41 @@ against a preview. Set `ECSPECT_EXPECTED_OCSF_VERSION=1.10.0` and
 
 Set `ECSPECT_MEASURE_DEPRECATIONS=1` to include the active deprecation index,
 new inherited occurrence and resolved successor page in the cold-load budget.
+
+### Register another OCSF comparison
+
+Keep each published migration directory and the existing entries in
+`ocsf-comparisons.json`. The last entry supplies the comparison shown at
+`/versions/`. Each pair, release, pointer and downloadable input also has a
+stable versioned URL.
+
+1. Complete the upstream comparison and deprecation checks in
+   [the operator procedure](../UPGRADING.md). Under a new
+   `migration/<directory>/`, retain the generated `comparison/` directory,
+   `deprecations.json` and `ocsf-versions.json` release pins. Both versions
+   and the digests of the exact compiled inputs must match the verified run.
+2. From `site/`, generate the scoped successor values from those pinned files.
+
+   ```sh
+   pair_dir="../migration/$PAIR_DIRECTORY"
+   node scripts/generate-deprecation-targets.mjs "$BEFORE_COMPILED" "$AFTER_COMPILED" \
+     "$pair_dir/deprecations.json" "$pair_dir/ocsf-versions.json" "$pair_dir/deprecation-targets.json"
+   ```
+
+3. Append one object containing `from_version`, `to_version` and `directory`
+   to `site/ocsf-comparisons.json`. The directory is one name relative to
+   `migration/`. An overlapping release must have identical source hashes,
+   annotations and successor values across both pairs.
+4. Set `ECSPECT_TEST_RUN` to an owned temporary directory, run `npm test`,
+   then run `npm run check` and `npm run build` with the complete active
+   `ECSPECT_SITE_EXPORT`. Against the staging preview run
+   `scripts/check-versions.mjs` and `scripts/check-deprecations.mjs` with
+   `node` and `ECSPECT_SITE_URL` set. Repeat for the deployment subpath.
+   These checks visit historical comparisons and verify their exact downloads.
+   Retain the previous built site and its release inputs for rollback.
+
+All URLs below are relative to the configured site base. The original
+`versions/deprecations.json` download remains tied to the first published pair.
+Use `versions/ocsf-<from>-to-<to>/deprecations.json` for a specific comparison.
+Release-bound successor source pages remain under
+`versions/ocsf-<version>/deprecations/targets/`.

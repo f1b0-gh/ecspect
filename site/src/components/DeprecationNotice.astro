@@ -10,7 +10,7 @@ const entries = nativeOccurrences(base, Astro.props.url, version);
   <h2>Deprecations in this definition</h2>
   <ul>{entries.map(entry => <li><a href={itemUrl(base, version, entry.pointer)}><code>{entry.pointer}</code></a>
     {' · '}{kindLabels[entry.kind]} deprecated since OCSF {entry.annotation?.since}
-    {entry.status === 'added_occurrence' && ' · Inherited deprecation on this new occurrence'}</li>)}</ul>
+    {entry.history.some(record => record.to === version && record.prior_dictionary_pointer) && ' · Inherited deprecation on this new occurrence'}</li>)}</ul>
   <a href={deprecationRoot(base, version)}>All OCSF {version} deprecations</a>
 </aside>}
 <style is:global>

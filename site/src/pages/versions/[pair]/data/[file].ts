@@ -1,9 +1,8 @@
 import type { APIRoute } from 'astro';
-import { comparison } from '../../../../../scripts/version-comparison.mjs';
+import { comparisons } from '../../../../../scripts/version-comparison.mjs';
 
 export function getStaticPaths() {
-  const { pair, files } = comparison();
-  return [...files].map(([file, raw]) => ({ params: { pair, file }, props: { raw } }));
+  return comparisons().flatMap(({pair, files}) => [...files].map(([file, raw]) => ({params:{pair,file},props:{raw}})));
 }
 
 export const GET: APIRoute = ({ props }) =>

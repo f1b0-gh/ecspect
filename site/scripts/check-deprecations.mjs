@@ -64,6 +64,13 @@ try {
     assert.ok(requests.every(url => !url.endsWith('/versions/deprecations.json')));
     assert.deepEqual(errors,[]);
     evidence.push({javaScriptEnabled, before:191,after:192,exactMessages:true,allSuccessors:true,inherited:true,history:true,source:true});
+    for (const {pair,raw} of report.reports) {
+      const file = await context.request.get(new URL(`versions/${pair}/deprecations.json`,base).href);
+      assert.equal(file.status(),200);
+      assert.deepEqual(await file.body(),Buffer.from(raw));
+    }
+    const original = await context.request.get(new URL('versions/deprecations.json',base).href);
+    assert.deepEqual(await original.body(),Buffer.from(report.reports[0].raw));
     await context.close();
   }
   console.log(JSON.stringify({base:base.pathname, browser:browser.version(),evidence}));

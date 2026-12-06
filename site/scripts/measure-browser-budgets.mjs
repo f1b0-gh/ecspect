@@ -20,8 +20,8 @@ if (process.env.ECSPECT_MEASURE_VERSIONS === '1') {
   if (changes.length) routes.push(changes.reduce((largest, change) => change.bytes > largest.bytes ? change : largest).url);
 }
 if (process.env.ECSPECT_MEASURE_DEPRECATIONS === '1') {
-  const {deprecations, deprecationRoot, itemUrl, targetUrl} = await import('./deprecations.mjs');
-  const {after} = deprecations();
+  const {deprecationRoot, itemUrl, targetUrl} = await import('./deprecations.mjs');
+  const after = '1.10.0';
   const occurrence = '/classes/dns_zone_transfer_activity/attributes/proxy';
   routes.push(deprecationRoot('',after),itemUrl('',after,occurrence),targetUrl('',after,occurrence + '_endpoint'));
 }

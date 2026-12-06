@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { join } from 'node:path';
+import {registeredPairs, isVersion} from './release-pairs.mjs';
 import { createHash } from 'node:crypto';
 
 /** @typedef {'classes'|'objects'|'profiles'|'dictionary'|'categories'|'extensions'|'observables'|'metadata'} SectionKey */
@@ -11,13 +12,11 @@ import { createHash } from 'node:crypto';
 /** @typedef {{key:SectionKey, info:Summary, groups:Definition[], changes:Change[]}} Section */
 /** @typedef {{format_version:number, from_version:string, to_version:string, before_sha256:string, after_sha256:string, total:number, sections:Partial<Record<SectionKey,Summary>>}} Manifest */
 
-const directory = resolve('../migration/ocsf-1.10.0/comparison');
 /** @type {SectionKey[]} */
 const sections = ['classes', 'objects', 'profiles', 'dictionary', 'categories', 'extensions', 'observables', 'metadata'];
 const ops = ['add', 'remove', 'replace'];
 const kinds = ['editorial', 'schema'];
 const digest = value => createHash('sha256').update(value).digest('hex');
-const isVersion = s => /^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(s);
 const segment = s => s.replaceAll('~1', '/').replaceAll('~0', '~');
 
 function definitionFor(pointer) {
@@ -27,7 +26,7 @@ function definitionFor(pointer) {
 }
 
 /** @returns {{manifest:Manifest, pair:string, bySection:Section[], files:Map<string,string>}} */
-export function readComparison(root = directory) {
+export function readComparison(root = join(registeredPairs().at(-1).directory, 'comparison')) {
   const files = new Map();
   function read(name) {
     const raw = readFileSync(join(root, name), 'utf8');
@@ -77,9 +76,31 @@ export function readComparison(root = directory) {
   return { manifest, pair, bySection, files };
 }
 
-/** @type {ReturnType<typeof readComparison> | undefined} */
+/** @param {ReturnType<typeof registeredPairs>} pairs @returns {ReturnType<typeof readComparison>[]} */
+export function loadComparisons(pairs) {
+  const digests = new Map();
+  return pairs.map(({pair, directory}) => {
+    const report = readComparison(join(directory,'comparison'));
+    if (report.pair !== pair) throw new Error('Registered pair differs from comparison manifest: ' + pair);
+    const {from_version, to_version, before_sha256, after_sha256} = report.manifest;
+    for (const [version, digest] of [[from_version,before_sha256],[to_version,after_sha256]]) {
+      if (digests.has(version) && digests.get(version) !== digest) throw new Error('Comparison source digest differs: ' + version);
+      digests.set(version,digest);
+    }
+    return report;
+  });
+}
+
+/** @type {ReturnType<typeof readComparison>[] | undefined} */
 let cached;
-export const comparison = () => cached ??= readComparison();
+/** @returns {ReturnType<typeof readComparison>[]} */
+export const comparisons = () => cached ??= loadComparisons(registeredPairs());
+/** @param {string|undefined} [pair] @returns {ReturnType<typeof readComparison>} */
+export function comparison(pair = comparisons().at(-1).pair) {
+  const report = comparisons().find(item => item.pair === pair);
+  if (!report) throw new Error('Unknown OCSF comparison: ' + pair);
+  return report;
+}
 
 export const sectionNames = { classes: 'Classes', objects: 'Objects', profiles: 'Profiles', dictionary: 'Dictionary',
   categories: 'Categories', extensions: 'Extensions', observables: 'OCSF observables', metadata: 'Metadata' };
