@@ -32,6 +32,11 @@ Admission of a recipe is distinct from semantic conversion or historical-search
 qualification. Content is readable without JavaScript. Assets and filtering are
 local; no remote application service, font or analytics is loaded.
 
+The browser fetches an inventory’s search index on its first query. Static builds
+include `.json.gz` for browsers with gzip stream support and `.json` for older
+browsers. Publish both files under `search-index/`. Long searches yield between
+batches so that a new query or navigation can interrupt an earlier search.
+
 After a build, preview locally without a Node server:
 
 ```

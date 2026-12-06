@@ -62,16 +62,36 @@ export function* inventoryEntries(index) {
   }
 }
 
-export function searchInventoryIndex(index, query, offset = 0) {
+function* scanInventoryIndex(index, query, offset) {
   if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid search offset');
   const term = query.trim().toLocaleLowerCase();
   const items = [];
   let total = 0;
+  let scanned = 0;
   for (const row of inventoryEntries(index)) {
     if (row.text.toLocaleLowerCase().includes(term)) {
       if (total >= offset && items.length < PAGE_SIZE) items.push(row);
       total++;
     }
+    if (++scanned % 1024 === 0) yield;
   }
   return { total, items };
+}
+
+export function searchInventoryIndex(index, query, offset = 0) {
+  const scan = scanInventoryIndex(index, query, offset);
+  let step = scan.next();
+  while (!step.done) step = scan.next();
+  return step.value;
+}
+
+export async function searchInventoryIndexAsync(index, query, offset, isCurrent) {
+  const scan = scanInventoryIndex(index, query, offset);
+  let step = scan.next();
+  while (!step.done) {
+    await new Promise(resolve => setTimeout(resolve, 0));
+    if (!isCurrent()) return null;
+    step = scan.next();
+  }
+  return step.value;
 }

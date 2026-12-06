@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { gunzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 const base = new URL(process.env.ECSPECT_SITE_URL);
 assert.equal(base.hostname, '127.0.0.1');
@@ -17,7 +18,7 @@ try {
       signal = () => { clearTimeout(timeout); resolve(); };
     });
     const gate = new Promise(resolve => { release = resolve; });
-    await page.route('**/search-index/*.json', async route => {
+    await page.route('**/search-index/*', async route => {
       signal();
       await gate;
       await route.continue();
@@ -56,9 +57,10 @@ try {
     const context = await browser.newContext();
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(String(error)));
-    await page.route('**/search-index/*.json', async route => {
+    await page.route('**/search-index/*', async route => {
       const response = await route.fetch();
-      const index = await response.json();
+      const body = await response.body();
+      const index = JSON.parse((body[0] === 0x1f && body[1] === 0x8b ? gunzipSync(body) : body).toString('utf8'));
       if (mutation === 'source') index.source_sha256 = '0'.repeat(64);
       if (mutation === 'root') index.root = '/different/';
       if (mutation === 'count') index.rows.pop();

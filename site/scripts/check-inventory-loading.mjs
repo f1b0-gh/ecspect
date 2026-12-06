@@ -46,7 +46,7 @@ try {
   const failure = await browser.newContext();
   const retryPage = await failure.newPage();
   let requests = 0;
-  await retryPage.route('**/search-index/*.json', async route => {
+  await retryPage.route('**/search-index/*', async route => {
     requests++;
     if (requests === 1) return route.fulfill({ status: 503, body: 'unavailable' });
     return route.continue();

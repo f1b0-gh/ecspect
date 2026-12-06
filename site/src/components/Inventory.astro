@@ -24,7 +24,8 @@ const { html, inventory } = Astro.props;
   </section>
 </section>
 <script>
-  import { searchInventoryIndex } from '../../scripts/inventory-search-index.mjs';
+  import { searchInventoryIndexAsync } from '../../scripts/inventory-search-index.mjs';
+  import { fetchInventoryIndex } from '../../scripts/inventory-transfer.mjs';
   const root = document.querySelector<HTMLElement>('[data-inventory]');
   if (root) {
     const input = root.querySelector<HTMLInputElement>('#filter')!;
@@ -41,9 +42,7 @@ const { html, inventory } = Astro.props;
     let offset = 0;
     async function load() {
       if (!pending) {
-        pending = fetch(root!.dataset.index!).then(async response => {
-          if (!response.ok) throw new Error('index request failed');
-          const index = await response.json();
+        pending = fetchInventoryIndex(root!.dataset.index!).then(index => {
           if (index.source_sha256 !== root!.dataset.source || index.root !== root!.dataset.root ||
               index.rows?.length !== Number(root!.dataset.total)) throw new Error('index scope differs');
           return index;
@@ -64,7 +63,8 @@ const { html, inventory } = Astro.props;
       try {
         const index = await load();
         if (current !== generation) return;
-        const found = searchInventoryIndex(index, term, offset);
+        const found = await searchInventoryIndexAsync(index, term, offset, () => current === generation);
+        if (!found || current !== generation) return;
         for (const item of found.items) {
           const row = document.createElement('li');
           const link = document.createElement('a');
