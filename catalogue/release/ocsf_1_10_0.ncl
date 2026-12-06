@@ -23,6 +23,11 @@
       disposition = "excluded",
       reason = "The delivery scope excludes these OCSF definitions.",
       impact = "Excluded source paths retain their reason in the audit.",
+    }, {
+      scope = "OCSF 1.10 conversion and destination qualification",
+      disposition = "pending",
+      reason = "Source-owner changes and new attributes require conversion and consumer replay.",
+      impact = "Use the candidate in rehearsal until the release gates pass.",
     }],
   },
 }
