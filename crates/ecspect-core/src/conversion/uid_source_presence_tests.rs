@@ -125,12 +125,30 @@ fn unsupported_constraints_domains_arrays_and_recursive_definitions_are_refused(
         json!({"at_least_one":[]}),
         json!({"at_least_one":["application","application"]}),
         json!({"at_least_one":["missing"]}),
-        json!({"just_one":["application","service"]}),
+        json!({"just_one":[]}),
+        json!({"just_one":["application","application"]}),
+        json!({"just_one":["missing"]}),
+        json!({"unsupported":["application","service"]}),
         json!(null),
     ] {
         let mut source = objects();
         source["message_context"]["constraints"] = constraints;
         assert!(Plan::compile(&source, "message_context", &[]).is_err());
+    }
+    let mut source = objects();
+    source["message_context"]["constraints"] = json!({"just_one":["application","service"]});
+    let plan = Plan::compile(&source, "message_context", &[])?;
+    for (input, valid) in [
+        (r#"{}"#, false),
+        (r#"{"application":{"uid":"app"}}"#, true),
+        (r#"{"service":{"uid":"svc"}}"#, true),
+        (
+            r#"{"application":{"uid":"app"},"service":{"uid":"svc"}}"#,
+            false,
+        ),
+    ] {
+        let doc = RawDocument::parse(input.as_bytes())?;
+        assert_eq!(plan.validate(doc.root()).is_ok(), valid, "{input}");
     }
     for attr in [
         json!({"type":"object_t","object_type":"missing","requirement":"required"}),
