@@ -11,7 +11,7 @@
   "clickhouse_image_id": "sha256:f54afc69b02969f2f5ff65f67ac57be457e784e678e2cec5d99082db2158e96d",
   "clickhouse_response_sha256": "0adf78afe9eab4e5720e3e694a403aff9189342a755452c13258b6b014f94382",
   "cross_source_coverage_failures": 8,
-  "evidence_archive_sha256": "23f7bd6259de08aefc9d42d8b1c7079853b7059157a9376a9648062cfd9fc58b",
+  "evidence_archive_sha256": "7d9820dee556a7d4d331a181a07ad7a45aabf4b74475b1043f66745d396952c9",
   "fixture_only_commit": "6bfa0f881153c758d434774b923d8648ead243d6",
   "fixture_sha256": {
     "conflict.arrow": "e4c6ee19d89edd4461be75b47f76093cac85102ded6ef5120a5864dc09010e4f",
@@ -37,6 +37,7 @@
     "debug/original-cargo-receipt.json": "0adf66f4c5a0061b44d85410f3ff34341c29c392caaedea0eb9818d573498939",
     "debug/original-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
     "debug/original-tests.log": "cfe952d926ba4b28840fb74f8845d565f87faeda6455872eaf61cea20fe97349",
+    "debug/original-workspace-dependencies-replay.tgz": "6085ca90fa6203c7afcc9fa418a648cbf7a3e608cec860ba5bc6a027b4353388",
     "engine-command.json": "fcce7ef8504053d572272abddb3d381aebb1d2a75c9df85cab6a6195aa2ded42",
     "engine-fixture-receipt.json": "ccb95cd0705dfc235dbbdd5f61015791087ae395fe1770ea6c034399f61b37d6",
     "engine-response.jsonl": "0adf78afe9eab4e5720e3e694a403aff9189342a755452c13258b6b014f94382",
@@ -61,6 +62,7 @@
     "release/original-cargo-receipt.json": "74a51a076840137f295ced4aeac906c774df8b7e3fddf1582a4d161667fb2f88",
     "release/original-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
     "release/original-tests.log": "3e8393e65f5fcc9f16f4780c77412489a9c76ea89505876164b45843238e689b",
+    "release/original-workspace-dependencies-replay.tgz": "6df5be4b351d67234a1089032df3e9241e5eac764df13d24d44782ac99e0739c",
     "sdk-export.json": "8b1b25759ff0652811444d16900e5b7105bf9fcb7681ff2dafd2482e251b4309"
   },
   "original_source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
@@ -75,6 +77,7 @@
       "corrected_failed": 0,
       "corrected_passed": 9,
       "corrected_status": 0,
+      "exact_cargo_dependencies_replay_sha256": "6085ca90fa6203c7afcc9fa418a648cbf7a3e608cec860ba5bc6a027b4353388",
       "executable_sha256": {
         "corrected": "ec1812cae20ecbe340e6d563acc8a44588f1e2ac507f1ee8dba1b3b78ed5070a",
         "original": "8776c40341a05bdde35746f02893cf46046f10d14266fa434660d7db030e08d3"
@@ -91,6 +94,7 @@
       "corrected_failed": 0,
       "corrected_passed": 9,
       "corrected_status": 0,
+      "exact_cargo_dependencies_replay_sha256": "6df5be4b351d67234a1089032df3e9241e5eac764df13d24d44782ac99e0739c",
       "executable_sha256": {
         "corrected": "0bb5e3444d0be24303e1839597130f55afcc8d576898cfc423d541ff371af642",
         "original": "d6a4c1dd29998ae4fc64b151c5d4b4e9b1c1d275d834b6e46e15d225ec8ebafe"

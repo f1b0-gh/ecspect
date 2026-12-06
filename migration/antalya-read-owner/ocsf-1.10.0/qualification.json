@@ -11,7 +11,7 @@
   "clickhouse_image_id": "sha256:f54afc69b02969f2f5ff65f67ac57be457e784e678e2cec5d99082db2158e96d",
   "clickhouse_response_sha256": "4c15fe77214d7b9dc591b67cba59a77986e303299a92ba90039e45999c528731",
   "cross_source_coverage_failures": 8,
-  "evidence_archive_sha256": "e53c67a2e1125dd9557c24054855ff869f1315b85686a95466216897fd56886a",
+  "evidence_archive_sha256": "6516443fd98583faf735c22743b4b1c8d66fcf68486b92fbd233e964b2b92b1e",
   "fixture_only_commit": "879a146076ca62463ef86e69ed50df4badb2d844",
   "fixture_sha256": {
     "conflict.arrow": "d5ced23c945c4505fc1cf1c05d1121aa468dd8c6cc4f8b24b004e8e3a0cfc3e9",
@@ -28,6 +28,8 @@
     "cross-source-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
     "cross-source-tests.log": "87c9b66a69ac8d8d7a2d51a0a5769f65702a651e3c477ce8671bc1722bdca143",
     "cross-source.json": "e1da353efe18012edd7afc47efb73891aaf42ffc196b8af92c22d06d72422b26",
+    "debug/candidate-cargo-reconciliation.json": "bd7c2df235002e8697557089c846e5436d38aa0ef298b71610b5f782a4ddaa3c",
+    "debug/candidate-cargo-replay.tgz": "9fc522c354b0f5311ef4ba27317d91bc329b6d03de8a9c3e704601bbac73d816",
     "debug/corrected-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
     "debug/corrected-tests.log": "8219d64e8e64149012ff1d7e25894ae5c3cfa698d057317e27c77d5bfc2b7bc3",
     "debug/harness-evidence.json": "06acafa1030568ecb63120c462457b85a7dbfe49a63ce2c31bf19d37194ea5c4",
@@ -47,10 +49,14 @@
     "regenerated/manifest.json": "8cd28a73c2e201cf75ae79842d76e14e182c20619984bbf2a476ff9d80b190f8",
     "regenerated/missing.arrow": "eefbfdc6f5d9b095d6971e680bc009bc12d0aeae520c3b34e1dc8d065cc72bc8",
     "regenerated/schema.arrow": "c1d4f375429210a9ae1bdcdee373c4ca4e0a73bd0dc36e2192f0ab7e7eab4192",
+    "release/candidate-cargo-reconciliation.json": "f374c4f13c1e8c42b4d5a7c40830c6879ce4f06a8dcfc14914a0874c4c3d7426",
+    "release/candidate-cargo-replay.tgz": "f4303da24885814d79ff4904713b1b545e66c156cba4b30fb81fc7c3b930a06b",
     "release/corrected-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
     "release/corrected-tests.log": "d1c509e1d14098058c2e44b7d16565628575f8a29629f1585e4b9b50eed03ae1",
     "release/harness-evidence.json": "8bd50f9a4a28a0b24a1ec94f1edd57ecd00be98628c8550eb3c81099a36cdc4d",
     "release/harness-through-both-states.tgz": "9fbe506be0365008111e23516cb173683ffccd9216e59ff6de3722a1ab3d23f9",
+    "release/original-cargo-output.tgz": "9fa0c30b0e1b9c8015edbe5a842291f3a8de602ff0dc7f6061503282d9e74278",
+    "release/original-cargo-receipt.json": "1e40141905fc2fa496d0a04fcd1e49243f09c572a32237d81607ad5fb93dbb4f",
     "release/original-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
     "release/original-tests.log": "2d2773ce6e0a9d3bbc1400a9bfd31d49d1fe82215ab7aad074ea29288a3f1a23",
     "sdk-export.json": "f6a5601cb0a43e0b3cb72b2ad1d349c3a93959e9c70c327a45bff7be91f06f89"
@@ -64,6 +70,7 @@
   },
   "profiles": {
     "debug": {
+      "candidate_workspace_replay_sha256": "9fc522c354b0f5311ef4ba27317d91bc329b6d03de8a9c3e704601bbac73d816",
       "corrected_failed": 0,
       "corrected_passed": 9,
       "corrected_status": 0,
@@ -80,6 +87,7 @@
       "pod_uid": "6290962f-717d-4a24-9ad2-36c633f506cc"
     },
     "release": {
+      "candidate_workspace_replay_sha256": "f4303da24885814d79ff4904713b1b545e66c156cba4b30fb81fc7c3b930a06b",
       "corrected_failed": 0,
       "corrected_passed": 9,
       "corrected_status": 0,
@@ -89,6 +97,7 @@
       },
       "harness_archive_sha256": "9fbe506be0365008111e23516cb173683ffccd9216e59ff6de3722a1ab3d23f9",
       "node": "scw-testarchi-ursus-ecspect-migration-b5991e67",
+      "original_cargo_archive_sha256": "9fa0c30b0e1b9c8015edbe5a842291f3a8de602ff0dc7f6061503282d9e74278",
       "original_failed": 8,
       "original_passed": 1,
       "original_status": 101,
