@@ -1,0 +1,796 @@
+{
+  "historical_app_git": "1f10e8e197623f9d0c48f2257eb25f3382a92677",
+  "probe_sha256": "fa2dbb736db887c5e23904549673945d6a5bcc5140af8b92f57947a60822621b",
+  "probe_support_sha256": "6114e6ce3e3a4736145710452d8fab37d2c91a2cf5b8a3faaa7a53b00f87d0d6",
+  "serving_driver_sha256": "3eb42c68fdbca0369011a956f9f810d4728a172a50811791c91310e43cc5e767",
+  "native_git": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+  "observed_raw_sha256": "3b297b8711c65c79352678edea8d693629576993452f736f5fa97da25367abf8",
+  "visits": 100,
+  "groups": [
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "highlighted-raw",
+      "url": "http://127.0.0.1:8540/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "desktop",
+      "samples": 10,
+      "content_encodings": [
+        null
+      ],
+      "p75": {
+        "encoded_body_bytes": 307463,
+        "decoded_body_bytes": 307463,
+        "transfer_bytes": 307763,
+        "ttfb_ms": 2,
+        "html_complete_ms": 292.5,
+        "dom_content_loaded_ms": 331.5999999977648,
+        "load_ms": 333.0999999977648,
+        "dom_elements": 8302,
+        "lcp_ms": 92,
+        "cls": 0,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 89.80000000074506
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "highlighted-raw",
+      "url": "http://127.0.0.1:8540/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "mobile",
+      "samples": 10,
+      "content_encodings": [
+        null
+      ],
+      "p75": {
+        "encoded_body_bytes": 307463,
+        "decoded_body_bytes": 307463,
+        "transfer_bytes": 307763,
+        "ttfb_ms": 2.300000000745058,
+        "html_complete_ms": 1695.2000000029802,
+        "dom_content_loaded_ms": 1853,
+        "load_ms": 1855.300000000745,
+        "dom_elements": 8302,
+        "lcp_ms": 244,
+        "cls": 0,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 241.69999999925494
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "plain-raw",
+      "url": "http://127.0.0.1:8541/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "desktop",
+      "samples": 10,
+      "content_encodings": [
+        null
+      ],
+      "p75": {
+        "encoded_body_bytes": 146234,
+        "decoded_body_bytes": 146234,
+        "transfer_bytes": 146534,
+        "ttfb_ms": 2.199999999254942,
+        "html_complete_ms": 160.69999999925494,
+        "dom_content_loaded_ms": 183.30000000074506,
+        "load_ms": 183.39999999850988,
+        "dom_elements": 44,
+        "lcp_ms": 88,
+        "cls": 0,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 86
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "plain-raw",
+      "url": "http://127.0.0.1:8541/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "mobile",
+      "samples": 10,
+      "content_encodings": [
+        null
+      ],
+      "p75": {
+        "encoded_body_bytes": 146234,
+        "decoded_body_bytes": 146234,
+        "transfer_bytes": 146534,
+        "ttfb_ms": 2.400000002235174,
+        "html_complete_ms": 885.5999999977648,
+        "dom_content_loaded_ms": 992.5,
+        "load_ms": 993.3000000007451,
+        "dom_elements": 44,
+        "lcp_ms": 260,
+        "cls": 0,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 257.5999999977648
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "highlighted-gzip",
+      "url": "http://127.0.0.1:8542/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "desktop",
+      "samples": 10,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 9125,
+        "decoded_body_bytes": 307463,
+        "transfer_bytes": 9425,
+        "ttfb_ms": 2.100000001490116,
+        "html_complete_ms": 51.69999999925494,
+        "dom_content_loaded_ms": 67.5,
+        "load_ms": 80.30000000074506,
+        "dom_elements": 8302,
+        "lcp_ms": 168,
+        "cls": 0,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 165.5
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "highlighted-gzip",
+      "url": "http://127.0.0.1:8542/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "mobile",
+      "samples": 10,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 9125,
+        "decoded_body_bytes": 307463,
+        "transfer_bytes": 9425,
+        "ttfb_ms": 2.300000000745058,
+        "html_complete_ms": 204,
+        "dom_content_loaded_ms": 525.4000000022352,
+        "load_ms": 534.5,
+        "dom_elements": 8302,
+        "lcp_ms": 300,
+        "cls": 0,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 297.9000000022352
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "plain-gzip",
+      "url": "http://127.0.0.1:8543/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "desktop",
+      "samples": 10,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 6969,
+        "decoded_body_bytes": 146234,
+        "transfer_bytes": 7269,
+        "ttfb_ms": 2,
+        "html_complete_ms": 49.399999998509884,
+        "dom_content_loaded_ms": 57.600000001490116,
+        "load_ms": 58.19999999925494,
+        "dom_elements": 44,
+        "lcp_ms": 124,
+        "cls": 0,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 122.19999999925494
+      }
+    },
+    {
+      "workflow": "mapping_row_28214",
+      "origin": "plain-gzip",
+      "url": "http://127.0.0.1:8543/ecspect/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/",
+      "profile": "mobile",
+      "samples": 10,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 6969,
+        "decoded_body_bytes": 146234,
+        "transfer_bytes": 7269,
+        "ttfb_ms": 2.100000001490116,
+        "html_complete_ms": 188.59999999776483,
+        "dom_content_loaded_ms": 342.80000000074506,
+        "load_ms": 343,
+        "dom_elements": 44,
+        "lcp_ms": 372,
+        "cls": 0,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 369.9000000022352
+      }
+    },
+    {
+      "workflow": "public_encoding_home",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 8103,
+        "decoded_body_bytes": 47394,
+        "transfer_bytes": 8403,
+        "ttfb_ms": 546,
+        "html_complete_ms": 553.5,
+        "dom_content_loaded_ms": 2173.2999999970198,
+        "load_ms": 2349.7999999970198,
+        "dom_elements": 497,
+        "lcp_ms": 1848,
+        "cls": 0.0014351837875189524,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1302
+      }
+    },
+    {
+      "workflow": "public_encoding_home",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 8103,
+        "decoded_body_bytes": 47394,
+        "transfer_bytes": 8403,
+        "ttfb_ms": 502.1000000014901,
+        "html_complete_ms": 542.6000000014901,
+        "dom_content_loaded_ms": 5263.10000000149,
+        "load_ms": 5655.89999999851,
+        "dom_elements": 497,
+        "lcp_ms": 3596,
+        "cls": 2.548494833034713e-06,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 3093.89999999851
+      }
+    },
+    {
+      "workflow": "public_encoding_authentication",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/classes/authentication",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 17979,
+        "decoded_body_bytes": 83411,
+        "transfer_bytes": 18279,
+        "ttfb_ms": 1577.7000000029802,
+        "html_complete_ms": 1601.4000000022352,
+        "dom_content_loaded_ms": 3223.60000000149,
+        "load_ms": 3352.400000002235,
+        "dom_elements": 1323,
+        "lcp_ms": 2960,
+        "cls": 0.02854450478082218,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1382.2999999970198
+      }
+    },
+    {
+      "workflow": "public_encoding_authentication",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/classes/authentication",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 17979,
+        "decoded_body_bytes": 83411,
+        "transfer_bytes": 18279,
+        "ttfb_ms": 1453.1000000014901,
+        "html_complete_ms": 1548.199999999255,
+        "dom_content_loaded_ms": 6382.800000000745,
+        "load_ms": 7292.199999999255,
+        "dom_elements": 1323,
+        "lcp_ms": 4632,
+        "cls": 0.010013232094286104,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 3178.89999999851
+      }
+    },
+    {
+      "workflow": "public_encoding_occurrence_details",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/objects/occurrence_details",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 7381,
+        "decoded_body_bytes": 28306,
+        "transfer_bytes": 7681,
+        "ttfb_ms": 1316.199999999255,
+        "html_complete_ms": 1325.699999999255,
+        "dom_content_loaded_ms": 2920.89999999851,
+        "load_ms": 3263.599999997765,
+        "dom_elements": 319,
+        "lcp_ms": 2664,
+        "cls": 0.009425995577749102,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1347.800000000745
+      }
+    },
+    {
+      "workflow": "public_encoding_occurrence_details",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/objects/occurrence_details",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 7381,
+        "decoded_body_bytes": 28306,
+        "transfer_bytes": 7681,
+        "ttfb_ms": 1401.2999999970198,
+        "html_complete_ms": 1441.5,
+        "dom_content_loaded_ms": 6597.29999999702,
+        "load_ms": 7144.39999999851,
+        "dom_elements": 319,
+        "lcp_ms": 4608,
+        "cls": 0.019570578553141735,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 3206.7000000029802
+      }
+    },
+    {
+      "workflow": "public_encoding_observable_object",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/objects/observable",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 12929,
+        "decoded_body_bytes": 62243,
+        "transfer_bytes": 13229,
+        "ttfb_ms": 1376.3999999985099,
+        "html_complete_ms": 1387.800000000745,
+        "dom_content_loaded_ms": 2922.39999999851,
+        "load_ms": 3154.800000000745,
+        "dom_elements": 1114,
+        "lcp_ms": 2828,
+        "cls": 0.007541711579797516,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1451.6000000014901
+      }
+    },
+    {
+      "workflow": "public_encoding_observable_object",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/objects/observable",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 12929,
+        "decoded_body_bytes": 62243,
+        "transfer_bytes": 13229,
+        "ttfb_ms": 1435.6000000014901,
+        "html_complete_ms": 1502.4000000022352,
+        "dom_content_loaded_ms": 6470.60000000149,
+        "load_ms": 6763.60000000149,
+        "dom_elements": 1114,
+        "lcp_ms": 4668,
+        "cls": 0.01869525623648722,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 3232.39999999851
+      }
+    },
+    {
+      "workflow": "public_encoding_dictionary",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/dictionary",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 179798,
+        "decoded_body_bytes": 1296767,
+        "transfer_bytes": 180098,
+        "ttfb_ms": 1879.699999999255,
+        "html_complete_ms": 2278.699999999255,
+        "dom_content_loaded_ms": 3694.300000000745,
+        "load_ms": 3837,
+        "dom_elements": 21882,
+        "lcp_ms": 3304,
+        "cls": 0.0056872953816635135,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1424.300000000745
+      }
+    },
+    {
+      "workflow": "public_encoding_dictionary",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.9.0/dictionary",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 179798,
+        "decoded_body_bytes": 1296767,
+        "transfer_bytes": 180098,
+        "ttfb_ms": 2139.39999999851,
+        "html_complete_ms": 4229.699999999255,
+        "dom_content_loaded_ms": 8363.60000000149,
+        "load_ms": 8392.800000000745,
+        "dom_elements": 21882,
+        "lcp_ms": 6072,
+        "cls": 0.008189054284883712,
+        "inp_upper_ms": 112,
+        "lcp_minus_ttfb_ms": 3932.60000000149
+      }
+    },
+    {
+      "workflow": "public_encoding_home",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 8240,
+        "decoded_body_bytes": 49366,
+        "transfer_bytes": 8540,
+        "ttfb_ms": 529.1000000014901,
+        "html_complete_ms": 539.5,
+        "dom_content_loaded_ms": 2125.800000000745,
+        "load_ms": 2287.89999999851,
+        "dom_elements": 504,
+        "lcp_ms": 1832,
+        "cls": 0.0014281730936950717,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1302.8999999985099
+      }
+    },
+    {
+      "workflow": "public_encoding_home",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 8240,
+        "decoded_body_bytes": 49366,
+        "transfer_bytes": 8540,
+        "ttfb_ms": 508.9000000022352,
+        "html_complete_ms": 547.3000000007451,
+        "dom_content_loaded_ms": 5161.60000000149,
+        "load_ms": 5660.10000000149,
+        "dom_elements": 504,
+        "lcp_ms": 3552,
+        "cls": 2.548494833034713e-06,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 3043.099999997765
+      }
+    },
+    {
+      "workflow": "public_encoding_authentication",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/classes/authentication",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 18077,
+        "decoded_body_bytes": 84043,
+        "transfer_bytes": 18377,
+        "ttfb_ms": 1516.300000000745,
+        "html_complete_ms": 1538,
+        "dom_content_loaded_ms": 3172.300000000745,
+        "load_ms": 3278.400000002235,
+        "dom_elements": 1330,
+        "lcp_ms": 3000,
+        "cls": 0.029725775067947546,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1483.699999999255
+      }
+    },
+    {
+      "workflow": "public_encoding_authentication",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/classes/authentication",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 18077,
+        "decoded_body_bytes": 84043,
+        "transfer_bytes": 18377,
+        "ttfb_ms": 1587,
+        "html_complete_ms": 1684.300000000745,
+        "dom_content_loaded_ms": 6885.89999999851,
+        "load_ms": 7457.699999999255,
+        "dom_elements": 1330,
+        "lcp_ms": 4920,
+        "cls": 0.16980757434306787,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 3333
+      }
+    },
+    {
+      "workflow": "public_encoding_occurrence_details",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/objects/occurrence_details",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 7455,
+        "decoded_body_bytes": 28791,
+        "transfer_bytes": 7755,
+        "ttfb_ms": 1406,
+        "html_complete_ms": 1417.699999999255,
+        "dom_content_loaded_ms": 3059.5,
+        "load_ms": 3344.10000000149,
+        "dom_elements": 323,
+        "lcp_ms": 2744,
+        "cls": 0.002869013564036315,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1338
+      }
+    },
+    {
+      "workflow": "public_encoding_occurrence_details",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/objects/occurrence_details",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 7455,
+        "decoded_body_bytes": 28791,
+        "transfer_bytes": 7755,
+        "ttfb_ms": 1335.6000000014901,
+        "html_complete_ms": 1377.300000000745,
+        "dom_content_loaded_ms": 6191.10000000149,
+        "load_ms": 7075.10000000149,
+        "dom_elements": 323,
+        "lcp_ms": 4388,
+        "cls": 0.019570578553141735,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 3052.39999999851
+      }
+    },
+    {
+      "workflow": "public_encoding_observable_object",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/objects/observable",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 13012,
+        "decoded_body_bytes": 62915,
+        "transfer_bytes": 13312,
+        "ttfb_ms": 1480.9000000022352,
+        "html_complete_ms": 1494.5,
+        "dom_content_loaded_ms": 2993.900000002235,
+        "load_ms": 3362,
+        "dom_elements": 1122,
+        "lcp_ms": 2844,
+        "cls": 0.007899689870092515,
+        "inp_upper_ms": 16,
+        "lcp_minus_ttfb_ms": 1363.0999999977648
+      }
+    },
+    {
+      "workflow": "public_encoding_observable_object",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/objects/observable",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 13012,
+        "decoded_body_bytes": 62915,
+        "transfer_bytes": 13312,
+        "ttfb_ms": 1534,
+        "html_complete_ms": 1602.300000000745,
+        "dom_content_loaded_ms": 6390.199999999255,
+        "load_ms": 6887.800000000745,
+        "dom_elements": 1122,
+        "lcp_ms": 4692,
+        "cls": 0.01869519971200569,
+        "inp_upper_ms": 32,
+        "lcp_minus_ttfb_ms": 3158
+      }
+    },
+    {
+      "workflow": "public_encoding_dictionary",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/dictionary",
+      "profile": "desktop",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 201362,
+        "decoded_body_bytes": 1448831,
+        "transfer_bytes": 201662,
+        "ttfb_ms": 2231.5,
+        "html_complete_ms": 2758.300000000745,
+        "dom_content_loaded_ms": 4042.800000000745,
+        "load_ms": 4150.599999997765,
+        "dom_elements": 24210,
+        "lcp_ms": 3684,
+        "cls": 0.005670370342417046,
+        "inp_upper_ms": 24,
+        "lcp_minus_ttfb_ms": 1452.5
+      }
+    },
+    {
+      "workflow": "public_encoding_dictionary",
+      "origin": "official",
+      "url": "https://schema.ocsf.io/1.10.0/dictionary",
+      "profile": "mobile",
+      "samples": 1,
+      "content_encodings": [
+        "gzip"
+      ],
+      "p75": {
+        "encoded_body_bytes": 201362,
+        "decoded_body_bytes": 1448831,
+        "transfer_bytes": 201662,
+        "ttfb_ms": 2043.4000000022352,
+        "html_complete_ms": 4723.900000002235,
+        "dom_content_loaded_ms": 11305.900000002235,
+        "load_ms": 11324.300000000745,
+        "dom_elements": 24210,
+        "lcp_ms": 6124,
+        "cls": 0.008153985934108305,
+        "inp_upper_ms": 192,
+        "lcp_minus_ttfb_ms": 4080.599999997765
+      }
+    }
+  ],
+  "source_proof": {
+    "rows": [
+      {
+        "id": 28214,
+        "relative": "correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/index.html",
+        "native_sha256": "e7bf26ab4da3a0e9db8249a891ae1f790fbd3f09d7383260ad51de01ccb7c100",
+        "headers_and_content_equal": true,
+        "anchors": [
+          "#content",
+          "/ecspect/",
+          "/ecspect/catalogue/",
+          "/ecspect/versions/1.9.0/dictionary/",
+          "/ecspect/targets/",
+          "/ecspect/observables/",
+          "/ecspect/versions/",
+          "/ecspect/okf/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214.md",
+          "/ecspect/correspondences/",
+          "/ecspect/targets/page/469/#entry-23426",
+          "/ecspect/classes/http_activity/"
+        ],
+        "evidence_utf8_sha256": [
+          "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+          "f067a8d04f5d361467e235fd95aa1f55875081c6f323e7f1082efb5288c5a596"
+        ],
+        "old": {
+          "raw": 307463,
+          "gzip_level_6": 9125,
+          "sha256": "fb0a8aa510b09d715b6faf28db64ab5418c73c98e9ac937fa3e566dce83519db",
+          "elements": 8302
+        },
+        "plain": {
+          "raw": 146234,
+          "gzip_level_6": 6969,
+          "sha256": "10e1bfe7ec09a49124d37ec33fa03bc38f9f12bbebf20981e2ad511be462cd82",
+          "elements": 44
+        }
+      },
+      {
+        "id": 28242,
+        "relative": "correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28242/index.html",
+        "native_sha256": "deeed106a6f3d59801b90480f4c3099740c29e4a0d09821e1a8800407840eaf2",
+        "headers_and_content_equal": true,
+        "anchors": [
+          "#content",
+          "/ecspect/",
+          "/ecspect/catalogue/",
+          "/ecspect/versions/1.9.0/dictionary/",
+          "/ecspect/targets/",
+          "/ecspect/observables/",
+          "/ecspect/versions/",
+          "/ecspect/okf/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28242.md",
+          "/ecspect/correspondences/",
+          "/ecspect/targets/page/11/#entry-542",
+          "/ecspect/objects/network_connection_info/"
+        ],
+        "evidence_utf8_sha256": [
+          "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+          "b9ebf146c61c5231080d4230efb77c8f0f199d14ed25a4865d1551900e29ee94"
+        ],
+        "old": {
+          "raw": 297524,
+          "gzip_level_6": 9348,
+          "sha256": "97e14d5b00db0ec2ad3cfc6535d39a567f7f410eb7a0400844e8ef75cbc4d780",
+          "elements": 8034
+        },
+        "plain": {
+          "raw": 141521,
+          "gzip_level_6": 7221,
+          "sha256": "bd037b54f12a0e4e99ddb9909e2772bd2c3a1c2c81ced2271b8ac7fde9664ef9",
+          "elements": 44
+        }
+      },
+      {
+        "id": 28241,
+        "relative": "correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28241/index.html",
+        "native_sha256": "3e1469e14c10b9efcda29eeb28e2a696da2a033811e5ab38915710f726569272",
+        "headers_and_content_equal": true,
+        "anchors": [
+          "#content",
+          "/ecspect/",
+          "/ecspect/catalogue/",
+          "/ecspect/versions/1.9.0/dictionary/",
+          "/ecspect/targets/",
+          "/ecspect/observables/",
+          "/ecspect/versions/",
+          "/ecspect/okf/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28241.md",
+          "/ecspect/correspondences/",
+          "/ecspect/targets/page/502/#entry-25092",
+          "/ecspect/objects/network_connection_info/"
+        ],
+        "evidence_utf8_sha256": [
+          "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+          "ec3301aeb326f5987c3b3e25947e56b2fcc42fa5c0c3f650d021184cfe93858c"
+        ],
+        "old": {
+          "raw": 296975,
+          "gzip_level_6": 9279,
+          "sha256": "db325d13be1e1653d8b98e94c64911fb9930360b880a3da930c1d1bc6f2c7b04",
+          "elements": 8030
+        },
+        "plain": {
+          "raw": 141050,
+          "gzip_level_6": 7152,
+          "sha256": "d7ad0b087be2cbbc19ee2fe092b320efd6f4a3fa37edc35f1e19928868dbee95",
+          "elements": 44
+        }
+      }
+    ]
+  },
+  "optimized_app_git": "3f0c389dd39201b6d39244c556286ada01a4f8cb",
+  "measurement_git": "3f0c389dd39201b6d39244c556286ada01a4f8cb",
+  "physical_host": "Same private machine and outbound path as the 1,300 primary visits",
+  "raw_ndjson_gzip_sha256": "04ad8c073a7fa1b93d24d5ac29ab245bd44dc1389ee3c5d94d1a3d0a058c1c61"
+}
