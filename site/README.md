@@ -63,3 +63,27 @@ receipt.
 Set `ECSPECT_MEASURE_VERSIONS=1` when measuring a build with the Versions entry.
 The same cold paint budget covers the comparison overview, upstream observable
 changes and the change with the largest combined before/after JSON values.
+
+Each OCSF release has a stable deprecation index under `versions/ocsf-VERSION/deprecations/`.
+Definition, attribute and enum-value pages retain the source version, deprecation date,
+message and complete ordered successor list. A newly inherited occurrence links to the
+historical dictionary annotation. A resolved successor links to its exact scoped value
+in that release. Unresolved names remain visible and an explicitly empty list is
+distinguished from an unspecified list. These pages use static HTML and support direct
+links with JavaScript disabled.
+
+To regenerate the scoped successor values, use the two original compiled snapshots
+whose byte digests appear in `ocsf-versions.json`. From `site/` run
+
+```
+node scripts/generate-deprecation-targets.mjs BEFORE.compiled.json AFTER.compiled.json \
+  ../migration/ocsf-1.10.0/deprecations.json ../migration/ocsf-1.10.0/ocsf-versions.json \
+  ../migration/ocsf-1.10.0/deprecation-targets.json
+```
+
+Run `ECSPECT_SITE_URL=http://127.0.0.1:8787/ecspect/ node scripts/check-deprecations.mjs`
+against a preview. Set `ECSPECT_EXPECTED_OCSF_VERSION=1.10.0` and
+`ECSPECT_TEST_NATIVE_DEPRECATIONS=1` to exercise the native DNS class field link.
+
+Set `ECSPECT_MEASURE_DEPRECATIONS=1` to include the active deprecation index,
+new inherited occurrence and resolved successor page in the cold-load budget.

@@ -6,6 +6,8 @@ import { literalUrlExamples } from './literal-url-examples.mjs';
 import { prepareInventory } from './inventory-pages.mjs';
 import { packInventoryIndex } from './inventory-search-index.mjs';
 
+import { nativeOccurrences, deprecationLinks, markDeprecatedRows } from './deprecations.mjs';
+
 /** @typedef {{root: string, indexUrl: string, sourceSha256: string, count: number,
  * start: number, total: number, pageIndex: number, pageCount: number,
  * previous: string | undefined, next: string | undefined}} InventoryPage */
@@ -27,7 +29,7 @@ export function presentation(base) {
 async function build(base) {
   const { documents } = await loadSite({ root: knowledgeRoot, base });
   const hasObservables = documents.some(document => document.url === `${base}observables/`);
-  const renderer = await createMarkdownProcessor({remarkPlugins:[literalUrlExamples]});
+  const renderer = await createMarkdownProcessor({ remarkPlugins: [literalUrlExamples], rehypePlugins: [markDeprecatedRows] });
   const pages = [];
   const indexes = [];
   const fields = new Map();
@@ -35,7 +37,10 @@ async function build(base) {
     const metadata = { title: document.title, url: document.url, sourceUrl: document.sourceUrl };
     const inventory = await prepareInventory(document, { base });
     if (!inventory) {
-      pages.push({ document: metadata, hasObservables, html: (await renderer.render(document.body)).code });
+      const version = receipt.summary?.ocsf_version;
+      const affected = nativeOccurrences(base, document.url, version);
+      const options = affected.length ? { frontmatter: { deprecationLinks: deprecationLinks(affected, base, version) } } : undefined;
+      pages.push({ document: metadata, hasObservables, html: (await renderer.render(document.body, options)).code });
       continue;
     }
     const payload = JSON.stringify({ ...packInventoryIndex(inventory.search, document.url), source_sha256: receipt.source_sha256 });

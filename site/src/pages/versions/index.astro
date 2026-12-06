@@ -1,5 +1,6 @@
 ---
 import Version from '../../layouts/Version.astro';
+import { deprecations, deprecationRoot } from '../../../scripts/deprecations.mjs';
 import { comparison, sectionNames } from '../../../scripts/version-comparison.mjs';
 import { receipt } from '../../../scripts/inputs.mjs';
 const { manifest, pair, bySection } = comparison();
@@ -20,6 +21,8 @@ const totals = [
       <td>{info.ops.add}</td><td>{info.ops.remove}</td><td>{info.ops.replace}</td><td>{info.kinds.schema}</td><td>{info.kinds.editorial}</td></tr>)}</tbody>
     <tfoot><tr><th>Total</th>{totals.map(value => <td>{value}</td>)}</tr></tfoot>
   </table>
+  <h2>Deprecations by release</h2>
+  <ul>{deprecations().releases.map(release => <li><a href={deprecationRoot(base, release.version)}>OCSF {release.version} deprecations</a> ({release.active.length})</li>)}</ul>
   <h2>Comparison sources</h2>
   <dl>{[[manifest.from_version, manifest.before_sha256], [manifest.to_version, manifest.after_sha256]].map(([version, hash]) =>
     <><dt>OCSF {version} · compiled schema SHA-256</dt><dd><code>{hash}</code></dd></>)}</dl>
