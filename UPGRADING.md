@@ -251,7 +251,7 @@ jq -e '.documentation_status == "additive_definition_available" and .native == n
   "$EVIDENCE/custom-field-consultation.json"
 ```
 
-This lookup uses `reference/ecs/9.5.0-documentation.ncl`. The minimal 1.9 validation package omits that file. An I/O error when consulting that package leaves the field definition unverified. The full authoring package returned the extension definition and identified the owning dataset definition. [Worked installed-package result](migration/ocsf-1.10.0/custom-field-consultation.json)
+This lookup uses `reference/ecs/9.5.0-documentation.ncl`. The minimal 1.9 validation package omits that file. An I/O error when consulting that package leaves the field definition unverified. The full authoring package returned the extension definition and identified the owning File Inventory state. [Worked installed-package result](migration/ocsf-1.10.0/custom-field-consultation.json)
 
 Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 24, regenerate the website data from the same compiled snapshots used in step 2.
 
