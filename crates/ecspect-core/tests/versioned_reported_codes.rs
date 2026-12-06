@@ -1,4 +1,4 @@
-//! Release-bound numeric reporting for process injection and databucket encryption.
+//! Release-bound API activity, process injection and databucket encryption codes.
 use ecspect_core::{
     Error,
     catalogue::Catalogue,
@@ -156,5 +156,46 @@ fn nested_file_encryption_codes_keep_the_fingerprint_owners_distinct() -> Result
         new["children"][1]["integers"],
         old["children"][1]["integers"]
     );
+    Ok(())
+}
+
+#[test]
+fn registered_api_list_keeps_the_producer_action() -> Result<(), Error> {
+    let catalogue = Catalogue::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))?;
+    for release in [OcsfRelease::V1_9_0, OcsfRelease::V1_10_0] {
+        let plan =
+            ConversionPlan::load_for_release(&catalogue, "ocsf.api_activity.event_time", release)?;
+        for (code, activity) in [(2, "read"), (5, "list")] {
+            let input = serde_json::to_vec(
+                &json!({"class_uid":6003,"activity_id":code,"metadata":{"version":release.version()},"time":1795176000000_i64}),
+            )?;
+            let context = json!({"@timestamp":"2026-11-20T12:00:00Z","event":{"dataset":"lab.api_activity","kind":"event","category":["api"],"action":"provider.enumerate_v2"},"source":{"ip":"192.0.2.10"},"ecspect":{"class":"api_activity","activity":activity}});
+            let ctx = serde_json::to_vec(&context)?;
+            let result = plan.project(&input, &ctx)?;
+            assert_eq!(result.original, input);
+            assert_eq!(result.context, ctx);
+            if code == 5 && release == OcsfRelease::V1_9_0 {
+                assert!(result.candidate.is_none());
+            } else {
+                let body = result.candidate.as_deref().ok_or_else(|| {
+                    Error::Invalid(format!(
+                        "{release:?} {code} refused: {:?}",
+                        result.report.refusal
+                    ))
+                })?;
+                let output: Value = serde_json::from_str(body)?;
+                assert_eq!(output["ecspect"]["activity"], activity);
+                assert_eq!(output["event"]["action"], "provider.enumerate_v2");
+                assert_eq!(output["source"]["ip"], "192.0.2.10");
+                let mut missing = context.clone();
+                missing["event"]
+                    .as_object_mut()
+                    .ok_or_else(|| Error::Invalid("event fixture is missing".into()))?
+                    .remove("action");
+                let missing = serde_json::to_vec(&missing)?;
+                assert!(plan.project(&input, &missing)?.candidate.is_none());
+            }
+        }
+    }
     Ok(())
 }
