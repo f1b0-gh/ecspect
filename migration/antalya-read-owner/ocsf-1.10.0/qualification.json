@@ -1,0 +1,105 @@
+{
+  "changed_paths": [
+    "crates/ecspect-sdk-core/tests/native_observation_fixtures/read_owner/conflict.arrow",
+    "crates/ecspect-sdk-core/tests/native_observation_fixtures/read_owner/duplicates.arrow",
+    "crates/ecspect-sdk-core/tests/native_observation_fixtures/read_owner/good.arrow",
+    "crates/ecspect-sdk-core/tests/native_observation_fixtures/read_owner/manifest.json",
+    "crates/ecspect-sdk-core/tests/native_observation_fixtures/read_owner/missing.arrow",
+    "crates/ecspect-sdk-core/tests/native_observation_fixtures/read_owner/schema.arrow"
+  ],
+  "clickhouse_image": "altinity/clickhouse-server@sha256:aec9534624af9142abe87aab1b51ff5bcca9e74ca3b7e58fead2c1ec5e157cdf",
+  "clickhouse_image_id": "sha256:f54afc69b02969f2f5ff65f67ac57be457e784e678e2cec5d99082db2158e96d",
+  "clickhouse_response_sha256": "4c15fe77214d7b9dc591b67cba59a77986e303299a92ba90039e45999c528731",
+  "cross_source_coverage_failures": 8,
+  "evidence_archive_sha256": "e53c67a2e1125dd9557c24054855ff869f1315b85686a95466216897fd56886a",
+  "fixture_only_commit": "879a146076ca62463ef86e69ed50df4badb2d844",
+  "fixture_sha256": {
+    "conflict.arrow": "d5ced23c945c4505fc1cf1c05d1121aa468dd8c6cc4f8b24b004e8e3a0cfc3e9",
+    "duplicates.arrow": "2ef155c3922c8f0ceea4e908150dbb800c5510e321e0836f0ba7ff4850cf0d4d",
+    "good.arrow": "b83a3d4360088860db0601a9f9647f652a31133b04595343524111af07a7bcc6",
+    "manifest.json": "8cd28a73c2e201cf75ae79842d76e14e182c20619984bbf2a476ff9d80b190f8",
+    "missing.arrow": "eefbfdc6f5d9b095d6971e680bc009bc12d0aeae520c3b34e1dc8d065cc72bc8",
+    "schema.arrow": "c1d4f375429210a9ae1bdcdee373c4ca4e0a73bd0dc36e2192f0ab7e7eab4192"
+  },
+  "foreign_source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+  "frozen_query_helper_sha256": "b692ade115041f2076836a3266dd43a4af412a999a311d16a8c57d98f7251b17",
+  "golden_generator_sha256": "0d5d26f66bf5ba40203b3eae57dd9cf6c130d98d13a9c61d57bd5edb5f0ad0d6",
+  "members_sha256": {
+    "cross-source-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
+    "cross-source-tests.log": "87c9b66a69ac8d8d7a2d51a0a5769f65702a651e3c477ce8671bc1722bdca143",
+    "cross-source.json": "e1da353efe18012edd7afc47efb73891aaf42ffc196b8af92c22d06d72422b26",
+    "debug/corrected-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
+    "debug/corrected-tests.log": "8219d64e8e64149012ff1d7e25894ae5c3cfa698d057317e27c77d5bfc2b7bc3",
+    "debug/harness-evidence.json": "06acafa1030568ecb63120c462457b85a7dbfe49a63ce2c31bf19d37194ea5c4",
+    "debug/harness-through-both-states.tgz": "56db783313e892655c95660f29edec55565d7b3eb1f1f5681781483cf91c041a",
+    "debug/original-cargo-output.tgz": "567c551dcb6785f39e24734477210a4f915f49f496400d42de29d48930a9dc5e",
+    "debug/original-cargo-receipt.json": "91130da1cab078b412b0c53aa63c86151ef7b534fefe2f5feab59918ec80f1a3",
+    "debug/original-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
+    "debug/original-tests.log": "75a9c551371c5807f895fb70eeed04b1e6d930bd57c42909beb506bbdd2bc380",
+    "engine-command.json": "17c5f128ef97367088f7b1c8e5e35e0976bb764cda4ca7661b2ec3fc6476fd83",
+    "engine-fixture-receipt.json": "739a4c16c727b9c8d970d6c4353a653bb893599b1a4eaf2005137933fe0b49e4",
+    "engine-response.jsonl": "4c15fe77214d7b9dc591b67cba59a77986e303299a92ba90039e45999c528731",
+    "fixture-commit.json": "871d0c88f8e8e280826b329381129ab58c1119279494ec51071b9e8f019bce32",
+    "public-driver-reproduction.json": "85050a819d2a5ff333359be7cc08fd1b92bde092b71e07b0c682d458418d467f",
+    "regenerated/conflict.arrow": "d5ced23c945c4505fc1cf1c05d1121aa468dd8c6cc4f8b24b004e8e3a0cfc3e9",
+    "regenerated/duplicates.arrow": "2ef155c3922c8f0ceea4e908150dbb800c5510e321e0836f0ba7ff4850cf0d4d",
+    "regenerated/good.arrow": "b83a3d4360088860db0601a9f9647f652a31133b04595343524111af07a7bcc6",
+    "regenerated/manifest.json": "8cd28a73c2e201cf75ae79842d76e14e182c20619984bbf2a476ff9d80b190f8",
+    "regenerated/missing.arrow": "eefbfdc6f5d9b095d6971e680bc009bc12d0aeae520c3b34e1dc8d065cc72bc8",
+    "regenerated/schema.arrow": "c1d4f375429210a9ae1bdcdee373c4ca4e0a73bd0dc36e2192f0ab7e7eab4192",
+    "release/corrected-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
+    "release/corrected-tests.log": "d1c509e1d14098058c2e44b7d16565628575f8a29629f1585e4b9b50eed03ae1",
+    "release/harness-evidence.json": "8bd50f9a4a28a0b24a1ec94f1edd57ecd00be98628c8550eb3c81099a36cdc4d",
+    "release/harness-through-both-states.tgz": "9fbe506be0365008111e23516cb173683ffccd9216e59ff6de3722a1ab3d23f9",
+    "release/original-lists.log": "76cba17f18078388c97348a565b183487581161bcaf1da2cdb856fe5c93f619c",
+    "release/original-tests.log": "2d2773ce6e0a9d3bbc1400a9bfd31d49d1fe82215ab7aad074ea29288a3f1a23",
+    "sdk-export.json": "f6a5601cb0a43e0b3cb72b2ad1d349c3a93959e9c70c327a45bff7be91f06f89"
+  },
+  "original_source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "physical_readback": {
+    "accepted": true,
+    "case": "exact",
+    "excess": 0,
+    "physical": 2
+  },
+  "profiles": {
+    "debug": {
+      "corrected_failed": 0,
+      "corrected_passed": 9,
+      "corrected_status": 0,
+      "executable_sha256": {
+        "corrected": "c96af8f092f06913872924f0a192a7856b0635735617d3d8111053da98e48910",
+        "original": "3b141d1178d4af90085f0b9e23efa8b8e1b25b7223f7a32fddf618a38c487e5e"
+      },
+      "harness_archive_sha256": "56db783313e892655c95660f29edec55565d7b3eb1f1f5681781483cf91c041a",
+      "node": "scw-testarchi-ursus-ecspect-migration-569771ce",
+      "original_cargo_archive_sha256": "567c551dcb6785f39e24734477210a4f915f49f496400d42de29d48930a9dc5e",
+      "original_failed": 8,
+      "original_passed": 1,
+      "original_status": 101,
+      "pod_uid": "6290962f-717d-4a24-9ad2-36c633f506cc"
+    },
+    "release": {
+      "corrected_failed": 0,
+      "corrected_passed": 9,
+      "corrected_status": 0,
+      "executable_sha256": {
+        "corrected": "3c9b9b3a4b628a6fc93fe6ec91d31bbb9713decb0a747a978fdd3a91d54f5fe9",
+        "original": "002b1af3d0635cc04549d6691a11920a12eac447ca98950723c259a560c7fb8e"
+      },
+      "harness_archive_sha256": "9fbe506be0365008111e23516cb173683ffccd9216e59ff6de3722a1ab3d23f9",
+      "node": "scw-testarchi-ursus-ecspect-migration-b5991e67",
+      "original_failed": 8,
+      "original_passed": 1,
+      "original_status": 101,
+      "pod_uid": "d57f93b1-9797-4dd7-bce5-c5d8418bfd6b"
+    }
+  },
+  "query_exporter_sha256": "bb44d86c7e2dab74b3092c9cbd3cc14a1ae27f0ae97d122cd4d926606e98fb00",
+  "rows_by_owner": {
+    "/dns/answers/0": "0a31ab9926b7890977a558de5c2de4d5e5192da9a8cc23bab14f1d3d0a99e24d",
+    "/dns/answers/1": "8bc83b8792d9b545097ccea17ef5ed95da80c9d7daff41b0d8e5bfe69468b816"
+  },
+  "source_archive_sha256": "ba7f95ab5c7aea464134827b77f32ea8cbafe1a946e5f8ecfd7d634dd47c7430",
+  "version": "1.10.0"
+}
