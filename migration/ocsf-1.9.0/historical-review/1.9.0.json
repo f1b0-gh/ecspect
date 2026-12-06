@@ -1,0 +1,1175 @@
+[
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+    "group_verified": false,
+    "id": 11855,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/resource/main.ncl",
+      "objects/native/target_connection/main.ncl",
+      "objects/native/target_session/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "database",
+    "source_resolution": null,
+    "target": "entity.target.type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+    "group_verified": false,
+    "id": 11856,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/resource/main.ncl",
+      "objects/native/target_connection/main.ncl",
+      "objects/native/target_session/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "databucket",
+    "source_resolution": null,
+    "target": "entity.target.type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "objects.resource_details.attributes.type",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+    "group_verified": false,
+    "id": 11857,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/resource/main.ncl",
+      "objects/native/target_connection/main.ncl",
+      "objects/native/target_session/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "resource_details.type",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.resource_details.attributes.type",
+      "owners": [
+        [
+          "objects",
+          "resource_details"
+        ]
+      ],
+      "profiles": [],
+      "type": "string_t"
+    },
+    "target": "entity.target.type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "absent or ambiguous root",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+    "group_verified": false,
+    "id": 11858,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/host_os_metadata/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+    "source_resolution": null,
+    "target": "ecspect.actor.host.os_service_pack",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "absent or ambiguous root",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+    "group_verified": false,
+    "id": 11859,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/host_os_metadata/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+    "source_resolution": null,
+    "target": "ecspect.actor.host.os_service_pack_version",
+    "target_context": {},
+    "target_type": "long"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "absent or ambiguous root",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+    "group_verified": false,
+    "id": 11860,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/host/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+    "source_resolution": null,
+    "target": "host.os.version",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1",
+    "group_verified": false,
+    "id": 11861,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "kb_article at_least_one(uid, src_url)",
+    "source_resolution": null,
+    "target": "entity.target[].id",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1",
+    "group_verified": false,
+    "id": 11862,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "kb_article at_least_one(uid, src_url)",
+    "source_resolution": null,
+    "target": "entity.target[].reference",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/2",
+    "group_verified": false,
+    "id": 11863,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "timespan at_least_one(duration, duration_days, duration_hours, duration_mins, duration_months, duration_secs, duration_weeks, duration_years, end_time, start_time)",
+    "source_resolution": null,
+    "target": "entity.target[].ecspect.patch_timespan",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8",
+    "group_verified": false,
+    "id": 11864,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/cloud_resource/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "database",
+    "source_resolution": null,
+    "target": "cloud.target.entity.type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8",
+    "group_verified": false,
+    "id": 11865,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/cloud_resource/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "databucket",
+    "source_resolution": null,
+    "target": "cloud.target.entity.type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "objects.resource_details.attributes.type",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+    "group_verified": false,
+    "id": 11866,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/cloud_resource/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "resource_details.type",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.resource_details.attributes.type",
+      "owners": [
+        [
+          "objects",
+          "resource_details"
+        ]
+      ],
+      "profiles": [],
+      "type": "string_t"
+    },
+    "target": "cloud.target.entity.sub_type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "objects.database.attributes.type_id",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+    "group_verified": false,
+    "id": 11867,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/cloud_resource/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "database.type_id",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.database.attributes.type_id",
+      "owners": [
+        [
+          "objects",
+          "database"
+        ]
+      ],
+      "profiles": [],
+      "type": "integer_t"
+    },
+    "target": "cloud.target.entity.sub_type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "objects.databucket.attributes.type_id",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+    "group_verified": false,
+    "id": 11868,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/cloud_resource/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "databucket.type_id",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.databucket.attributes.type_id",
+      "owners": [
+        [
+          "objects",
+          "databucket"
+        ]
+      ],
+      "profiles": [],
+      "type": "integer_t"
+    },
+    "target": "cloud.target.entity.sub_type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+    "group_verified": false,
+    "id": 11869,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/cloud_resource/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "table",
+    "source_resolution": null,
+    "target": "cloud.target.entity.sub_type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/0",
+    "group_verified": false,
+    "id": 11870,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/normalization_gap/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "normalization evidence for source attributes without an admitted value",
+    "source_resolution": null,
+    "target": "ecspect.normalization.unmapped.field",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/1",
+    "group_verified": false,
+    "id": 11871,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/normalization_gap/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "normalization evidence for source attributes without an admitted value",
+    "source_resolution": null,
+    "target": "ecspect.normalization.unmapped.reason",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/2",
+    "group_verified": false,
+    "id": 11872,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/normalization_gap/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "normalization evidence for source attributes without an admitted value",
+    "source_resolution": null,
+    "target": "ecspect.normalization.unmapped.source_field",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/3",
+    "group_verified": false,
+    "id": 11873,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/normalization_gap/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "normalization evidence for source attributes without an admitted value",
+    "source_resolution": null,
+    "target": "ecspect.normalization.unmapped.source_value",
+    "target_context": {},
+    "target_type": "wildcard"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/4",
+    "group_verified": false,
+    "id": 11874,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/normalization_gap/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "normalization evidence for source attributes without an admitted value",
+    "source_resolution": null,
+    "target": "ecspect.normalization.unmapped.source_label",
+    "target_context": {},
+    "target_type": "wildcard"
+  },
+  {
+    "canonical": "objects.policy.attributes.data",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.30.0.yml#/bindings/3",
+    "group_verified": false,
+    "id": 11875,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "policy.data",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.policy.attributes.data",
+      "owners": [
+        [
+          "objects",
+          "policy"
+        ]
+      ],
+      "profiles": [],
+      "type": "json_t"
+    },
+    "target": "entity.target.raw.data",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "group_verified": false,
+    "id": 11876,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/network/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "ftp_activity",
+    "source_resolution": null,
+    "target": "network.protocol",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "group_verified": false,
+    "id": 11877,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/network/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "ntp_activity",
+    "source_resolution": null,
+    "target": "network.protocol",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "group_verified": false,
+    "id": 11878,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/network/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "rdp_activity",
+    "source_resolution": null,
+    "target": "network.protocol",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "group_verified": false,
+    "id": 11879,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/network/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "ssh_activity",
+    "source_resolution": null,
+    "target": "network.protocol",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "group_verified": false,
+    "id": 11880,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/network/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "smb_activity",
+    "source_resolution": null,
+    "target": "network.protocol",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "group_verified": false,
+    "id": 11881,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/network/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "dhcp_activity",
+    "source_resolution": null,
+    "target": "network.protocol",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+    "group_verified": false,
+    "id": 11882,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "check",
+    "source_resolution": null,
+    "target": "entity.target",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+    "group_verified": false,
+    "id": 11883,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "assessment",
+    "source_resolution": null,
+    "target": "entity.target",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+    "group_verified": false,
+    "id": 11884,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "resource_details",
+    "source_resolution": null,
+    "target": "entity.target",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+    "group_verified": false,
+    "id": 11885,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "policy",
+    "source_resolution": null,
+    "target": "entity.target",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+    "group_verified": false,
+    "id": 11886,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "kb_article",
+    "source_resolution": null,
+    "target": "entity.target",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "invalid canonical path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.57.0.yml#/bindings/2",
+    "group_verified": false,
+    "id": 11887,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/native/malware/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "objects.malware",
+    "source_resolution": null,
+    "target": "threat.software.type",
+    "target_context": {},
+    "target_type": "keyword"
+  },
+  {
+    "canonical": "objects.file.attributes.uid",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+    "group_verified": false,
+    "id": 11888,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "osint.file.uid",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.file.attributes.uid",
+      "owners": [
+        [
+          "objects",
+          "osint"
+        ],
+        [
+          "objects",
+          "file"
+        ]
+      ],
+      "profiles": [],
+      "type": "string_t"
+    },
+    "target": "entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "objects.file.attributes.uid_numeric",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+    "group_verified": false,
+    "id": 11889,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "osint.file.uid_numeric",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.file.attributes.uid_numeric",
+      "owners": [
+        [
+          "objects",
+          "osint"
+        ],
+        [
+          "objects",
+          "file"
+        ]
+      ],
+      "profiles": [],
+      "type": "long_t"
+    },
+    "target": "entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "objects.file.attributes.xattributes",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+    "group_verified": false,
+    "id": 11890,
+    "in_scope": true,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "osint.file.xattributes",
+    "source_resolution": {
+      "arrays": [],
+      "canonical": "objects.file.attributes.xattributes",
+      "owners": [
+        [
+          "objects",
+          "osint"
+        ],
+        [
+          "objects",
+          "file"
+        ]
+      ],
+      "profiles": [],
+      "type": "object_t"
+    },
+    "target": "entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "invalid path expression",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.73.0.yml#/bindings/0",
+    "group_verified": false,
+    "id": 11891,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "process.uid/cpid/uid_numeric; process.parent_process identity",
+    "source_resolution": null,
+    "target": "process.entity_id or process.parent.entity_id, with local ecspect.identity.layout",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "invalid path expression",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/0",
+    "group_verified": false,
+    "id": 11892,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "user_query.user and user.ldap_person.manager",
+    "source_resolution": null,
+    "target": "native user occurrences tagged inventory_subject or directory_manager",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "invalid path expression",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/1",
+    "group_verified": false,
+    "id": 11893,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "user.ldap_person.manager relation",
+    "source_resolution": null,
+    "target": "manager occurrence user.entity.relationships.supervises.user and owner ecspect.directory.manager_ref",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "invalid path expression",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/2",
+    "group_verified": false,
+    "id": 11894,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "user.phone_number and user.forward_addr",
+    "source_resolution": null,
+    "target": "local user.ecspect.inventory.phone_number and forward_address",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "target type absent or changed in Nickel",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/3",
+    "group_verified": false,
+    "id": 11895,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "previously selected user and ldap_person fields",
+    "source_resolution": null,
+    "target": "existing native fields and user.ecspect.directory metadata",
+    "target_context": {},
+    "target_type": null
+  },
+  {
+    "canonical": "",
+    "delivery_in_scope": true,
+    "diagnostics": [
+      "not a field path",
+      "historical declaration still requires review"
+    ],
+    "exclusion_reason": null,
+    "group": "reference/ecs/ocsf-object-bindings-0.81.0.yml#/extensions/0",
+    "group_verified": false,
+    "id": 11896,
+    "in_scope": false,
+    "legacy_pin_status": "verified",
+    "legacy_source_version": "1.9.0",
+    "nickel_definitions": [
+      "objects/extensions/proxy_address_metadata/main.ncl"
+    ],
+    "origin": "legacy_import",
+    "path_verified": false,
+    "semantic_equivalence": "not_certified",
+    "source": "network_proxy",
+    "source_resolution": null,
+    "target": "related.ecspect.proxy.context",
+    "target_context": {},
+    "target_type": "keyword"
+  }
+]
