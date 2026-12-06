@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { runInNewContext } from 'node:vm';
 
-async function openPage(path, search = '') {
+async function openPage(path, search = '', lang = 'fr') {
   const script = await readFile(new URL('../src/scripts/page-filter.mjs', import.meta.url), 'utf8');
   const calls = { scans: 0, textReads: 0 };
   const rows = ['High severity', 'Device name'].map(value => ({
@@ -19,6 +19,7 @@ async function openPage(path, search = '') {
     },
   };
   const document = {
+    documentElement: { lang },
     getElementById(id) { return id === 'filter' ? input : status; },
     querySelectorAll() { calls.scans++; return rows; },
   };
@@ -47,4 +48,13 @@ test('applies a field deep link only on the target list at either deployment bas
   const other = await openPage('/ecspect/other/', '?field=device');
   assert.equal(other.input.value, '');
   assert.equal(other.calls.scans, 0);
+});
+
+test('announces the filtered count in the dictionary page language', async () => {
+  const { input, status } = await openPage('/versions/1.10.0/dictionary/', '', 'en');
+  for (const [value, expected] of [['device', '1 result of 2'], ['missing', '0 results of 2']]) {
+    input.value = value;
+    input.onInput();
+    assert.equal(status.textContent, expected);
+  }
 });

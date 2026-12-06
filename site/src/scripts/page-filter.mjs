@@ -15,7 +15,12 @@ function filterRows() {
     if (element.hidden !== hidden) element.hidden = hidden;
     if (!hidden) visible++;
   }
-  status.textContent = term ? `${visible} résultat(s) sur ${rows.length}` : '';
+  if (!term) status.textContent = '';
+  else if (document.documentElement.lang === 'en') {
+    status.textContent = `${visible} ${visible === 1 ? 'result' : 'results'} of ${rows.length}`;
+  } else {
+    status.textContent = `${visible} résultat(s) sur ${rows.length}`;
+  }
 }
 
 input.addEventListener('input', filterRows);
