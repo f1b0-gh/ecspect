@@ -10,7 +10,7 @@ On the collector host, run the preflight in the same environment that launches t
 
 ```sh
 python3 --version
-"$root/migration/ocsf-1.10.0/ordered_receipts.py" --help > /dev/null
+"$root/migration/ocsf-1.10.0/ordered_receipts.py" seal --help > /dev/null
 ```
 
 Generate the preparation groups from the release registry and store them as the plan's `groups` array. The scheduler groups declarations from the same source class into bounded batches so a worker can reuse class-specific preparation. The native collector still emits in original registry order.
