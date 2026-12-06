@@ -203,7 +203,10 @@ fn object_json_requires_unconditional_exact_object_validation() -> Result<(), Er
     fs::write(f.0.join("catalogue/auth.ncl"), nickel(&auth)?)?;
     match f.compile(&spec) {
         Err(Error::Invalid(message)) => {
-            assert!(message.contains("unconditional exact-object"), "{message}")
+            assert!(
+                message.contains("requires unconditional exact validation"),
+                "{message}"
+            )
         }
         _ => {
             return Err(Error::Invalid(
