@@ -57,6 +57,10 @@ Open the runbook against `main`. Open each following PR against the branch in th
 | 7 | Qualify the release package and consumer cutover | Exact binaries, locked dependencies, destination readbacks, duplicate protection and a rollback drill on the eight dedicated lab nodes |
 | 8 | Finish ECSpect and publish the release record | Full website journeys and timing distributions, observables with historical readback, accepted conversion coverage, reproducible installation and restored previous release |
 
+The 1.10.0 rehearsal recorded its first audit in [#41](https://github.com/f1b0-gh/ecspect/pull/41). The next four PRs add the review procedure, native field bindings, the cross-build 1.9 control and historical decision amendments. The website PR uses that stack for its native inputs. [Review procedure #42](https://github.com/f1b0-gh/ecspect/pull/42) · [Mappings #43](https://github.com/f1b0-gh/ecspect/pull/43) · [1.9 control #44](https://github.com/f1b0-gh/ecspect/pull/44) · [Amendments #45](https://github.com/f1b0-gh/ecspect/pull/45) · [Website #46](https://github.com/f1b0-gh/ecspect/pull/46)
+
+The original 1.9 checks have their own repair branch from `main` so reviewers can reproduce the historical failures. The dual-release package PR incorporates that repair and uses the website branch as its parent. The final ownership and migration qualification PR builds on the dual-release package PR. [Original workspace #47](https://github.com/f1b0-gh/ecspect/pull/47) · [Original package repair and corpus #48](https://github.com/f1b0-gh/ecspect/pull/48) · [Dual-release packages #49](https://github.com/f1b0-gh/ecspect/pull/49) · [Corrected native qualification #50](https://github.com/f1b0-gh/ecspect/pull/50)
+
 Keep infrastructure changes in Factory and ScaleOps. Link the reviewed infrastructure revision and node inventory from the ECSpect qualification PR. Keep deployment credentials and customer schema contents in their approved private stores.
 
 ## 1. Reproduce the upstream comparison
