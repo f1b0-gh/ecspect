@@ -7,3 +7,9 @@ The test now observes the input and output of the maintained operator in a tempo
 The original 1.9 release Cargo selection ran all 46 tests. Forty-four passed and the record and state contract tests each reported `explicit query owner wrapper required`. An independent worker reproduced the two failures. The source-specific corrected release harness retained the original 46-test listing and both changed tests passed. A separate frozen native CLI run compared all 35 expanded operator results and final maintained definitions. The attached archive contains the ordinary Cargo output, the two-test replay, the faithful dependency selection and the 35-definition comparison.
 
 [Original 1.9 release receipts](original-release.tgz) · [Frozen source and test commits](source-proofs.json)
+
+## Additional profile receipts
+
+The ordinary OCSF 1.10.0 candidate release run passed 44 of 46 tests. Both query-owner contract assertions failed on the frozen source. The corrected test harness retained the original listing and passed both affected cases with the same Cargo-selected dependencies.
+
+[OCSF 1.10.0 release Cargo output and corrected replay](successor-release.tgz)
