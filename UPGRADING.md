@@ -134,6 +134,15 @@ To publish the decisions on the static comparison page, copy the output to the p
 
 Record semantic readbacks alongside the relevant decision. Exercise equal-looking values from different owners, repeated occurrences, numeric boundaries and refusals as applicable. A retained historical exception stays visible through the original audit row and its diagnostic.
 
+Run the previous release selector against the same repaired checkout. Compare its sealed output with the archived control from before the upgrade. This checks every source attribute’s mapping row IDs and each mapping’s source, destination, type, audit group and structural status. The result includes the hashes of both independently verified archives.
+
+```bash
+python3 -B migration/ocsf/compare_control_audits.py --version "$FROM_VERSION" \
+  --baseline "$ORIGINAL_CONTROL_AUDIT" --baseline-sha256 "$ORIGINAL_CONTROL_SHA256" \
+  --audit "$REPLAYED_CONTROL_AUDIT" --audit-sha256 "$REPLAYED_CONTROL_SHA256" \
+  --output "$EVIDENCE/historical-compatibility.json"
+```
+
 ## 5. Exercise the exact packages
 
 Build the old and candidate locked workspaces in separate checkouts using their pinned toolchains and `cargo build --release --workspace --locked --all-features`. Verify and retain the binary hashes. Supply the absolute checkout and executable paths below. Set the release, dataset and selection IDs to those registered for this deployment. The example uses a three-record canary that must accept one record and refuse two with known diagnostics. Run it from the checkout containing this guide with `jq` available.

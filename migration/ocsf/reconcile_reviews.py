@@ -41,10 +41,19 @@ class Audit:
     review: dict
     verified: dict
     source_commit: str = ""
+    structural_sha256: str = ""
+
+
+STRUCTURAL_COLUMNS = (
+    "mapping_row_id", "ocsf_canonical", "ocsf_source_path", "ecspect_target", "target_type", "group",
+    "structural_status", "path_verified", "group_verified", "in_scope", "delivery_in_scope",
+    "legacy_pin_status", "origin", "exclusion_reason",
+)
 
 
 def read_fields(stream):
     fields = {}
+    structural = hashlib.sha256()
     exceptions = {"unlinked": set(), "excluded": set()}
     for row in csv.DictReader(codecs.getreader("utf-8")(stream), strict=True):
         kind = row["row_kind"]
@@ -57,6 +66,9 @@ def read_fields(stream):
             elif all(row[key] == "true" for key in ("in_scope", "group_verified", "path_verified")):
                 status = "paths_verified"
             require(status == row["structural_status"], f"CSV proof flags disagree for mapping {ident}")
+            values = [row[name] for name in STRUCTURAL_COLUMNS]
+            structural.update(json.dumps(values, ensure_ascii=False, separators=(",", ":")).encode())
+            structural.update(b"\n")
             fields[ident] = {"id": ident, "source": row["ocsf_source_path"], "target": row["ecspect_target"],
                              "group": row["group"], "status": status}
         else:
@@ -65,7 +77,7 @@ def read_fields(stream):
             path = row["ocsf_canonical"]
             require(path not in exceptions[status], f"Duplicate {kind} CSV row: {path}")
             exceptions[status].add(path)
-    return fields, exceptions
+    return fields, exceptions, structural.hexdigest()
 
 
 def read_audit(path, expected_digest, version):
@@ -73,7 +85,7 @@ def read_audit(path, expected_digest, version):
     json_names = {"audit/inputs.json", "audit/summary.json", "audit/source_inventory.json",
                   "csv-verification.json", "seal.json"}
     members = {}
-    fields, exceptions = {}, {}
+    fields, exceptions, structural_sha256 = {}, {}, ""
     with path.open("rb") as stream:
         require(hashlib.file_digest(stream, "sha256").hexdigest() == expected_digest,
                 f"Archive hash differs: {path}")
@@ -91,7 +103,7 @@ def read_audit(path, expected_digest, version):
                     members[member.name] = True
                     previous = csv.field_size_limit(member.size)
                     try:
-                        fields, exceptions = read_fields(raw)
+                        fields, exceptions, structural_sha256 = read_fields(raw)
                     finally:
                         csv.field_size_limit(previous)
     require(set(members) == json_names | {"audit/field-correspondences.csv"}, "Incomplete audit archive")
@@ -110,6 +122,7 @@ def read_audit(path, expected_digest, version):
         review={i: row for i, row in fields.items() if row["status"] == "review_required"},
         verified={i: row for i, row in fields.items() if row["status"] == "paths_verified"},
         source_commit=seal["source_commit"],
+        structural_sha256=structural_sha256,
     )
     counts = {"mapping_rows": len(fields), "source_attributes": len(inventory),
               "review_rows": len(audit.review), "verified_rows": len(audit.verified),

@@ -108,7 +108,8 @@ class ArchiveTests(unittest.TestCase):
         mapping = {"row_kind": "mapping", "mapping_row_id": "15", "ocsf_source_path": "object:container.uid",
                    "ocsf_canonical": FOREIGN, "ecspect_target": "container.id", "group": "native:container",
                    "structural_status": "paths_verified", "path_verified": "true", "group_verified": "true",
-                   "in_scope": "true", "delivery_in_scope": "true"}
+                   "in_scope": "true", "delivery_in_scope": "true", "target_type": "keyword",
+                   "legacy_pin_status": "verified", "origin": "native", "exclusion_reason": ""}
         unlinked = dict.fromkeys(mapping, "")
         unlinked.update(row_kind="source_unlinked", ocsf_canonical=FIELD,
                         structural_status="unlinked", delivery_in_scope="true")
@@ -137,6 +138,25 @@ class ArchiveTests(unittest.TestCase):
                 entry.size = len(body)
                 archive.addfile(entry, io.BytesIO(body))
         return path, hashlib.sha256(path.read_bytes()).hexdigest()
+
+    def test_control_replay_checks_each_typed_row_and_reference(self):
+        from compare_control_audits import compare
+
+        with tempfile.TemporaryDirectory() as temp:
+            path, digest = self.make_archive(Path(temp), lambda row, _: row.update(target_type="keyword"))
+            a, _, ref = read_audit(path, digest, "1.10.0")
+            self.assertEqual(compare(a, ref, a, ref)["structurally_verified_mapping_rows"], 1)
+            for column, value in (("target_type", "long"), ("ocsf_canonical", FIELD),
+                                  ("group", "native:other"), ("ecspect_target", "foreign.id")):
+                def change(row, _):
+                    row["target_type"] = "keyword"
+                    row[column] = value
+                path, sha = self.make_archive(Path(temp), change)
+                b, _, _ = read_audit(path, sha, "1.10.0")
+                with self.subTest(column=column), self.assertRaises(ValueError):
+                    compare(a, ref, b, ref)
+            with self.assertRaises(ValueError):
+                compare(a, ref, a, {"path": "different.ncl"})
 
     def test_digest_and_actual_csv_status_are_verified(self):
         with tempfile.TemporaryDirectory() as temp:
