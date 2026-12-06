@@ -487,43 +487,43 @@ mod inferred_absence_tests {
     {
         let compile = |variant| {
             let mut owner = serde_json::json!({"cardinality":"array","fields":{
-                "key":{"cardinality":"scalar","raw_type":"keyword"},
-                "kind":{"cardinality":"scalar","raw_type":"keyword"},
+                "name":{"cardinality":"scalar"},
+                "type":{"cardinality":"scalar"},
             }});
             if let Some(variant) = variant {
                 owner["variant"] = variant;
             }
             let schema = serde_json::from_value(serde_json::json!({
-                "format_version":1,"fields":{"rows": owner}
+                "format_version":1,"fields":{"dns.answers": owner}
             }))?;
             SchemaCompiler::new(Default::default())?.compile(schema)
         };
         let variant = |required| {
             serde_json::json!({
-                "field":"kind","required":required,"cases":{"marked":{}}
+                "field":"type","required":required,"cases":{"A":{}}
             })
         };
         let plain = compile(None)?;
         let optional = compile(Some(variant(false)))?;
         let required = compile(Some(variant(true)))?;
         assert_eq!(
-            plain.linked_record_accepts_untagged("rows", "kind"),
+            plain.linked_record_accepts_untagged("dns.answers", "type"),
             Some(true)
         );
         assert_eq!(
-            optional.linked_record_accepts_untagged("rows", "kind"),
+            optional.linked_record_accepts_untagged("dns.answers", "type"),
             Some(true)
         );
         assert_eq!(
-            optional.linked_record_accepts_untagged("rows", "typo"),
+            optional.linked_record_accepts_untagged("dns.answers", "typo"),
             Some(false)
         );
         assert_eq!(
-            required.linked_record_accepts_untagged("rows", "kind"),
+            required.linked_record_accepts_untagged("dns.answers", "type"),
             Some(false)
         );
         assert_eq!(
-            plain.linked_record_accepts_untagged("missing", "kind"),
+            plain.linked_record_accepts_untagged("missing", "type"),
             None
         );
         Ok(())
