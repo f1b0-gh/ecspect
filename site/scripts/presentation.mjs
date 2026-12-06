@@ -29,7 +29,7 @@ export function presentation(base) {
 async function build(base) {
   const { documents } = await loadSite({ root: knowledgeRoot, base });
   const hasObservables = documents.some(document => document.url === `${base}observables/`);
-  const renderer = await createMarkdownProcessor({ remarkPlugins: [literalUrlExamples], rehypePlugins: [markDeprecatedRows] });
+  const renderer = await createMarkdownProcessor({ smartypants: false, remarkPlugins: [literalUrlExamples], rehypePlugins: [markDeprecatedRows] });
   const pages = [];
   const indexes = [];
   const fields = new Map();

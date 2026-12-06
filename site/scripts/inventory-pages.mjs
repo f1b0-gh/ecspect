@@ -21,6 +21,7 @@ export async function prepareInventory(document, { base }) {
   if (!document.url.startsWith(base) || !inventories.has(document.url.slice(base.length))) return null;
   let table;
   const scanner = await createMarkdownProcessor({
+    smartypants: false,
     remarkPlugins: [literalUrlExamples, () => tree => {
       const tables = tree.children.filter(node => node.type === 'table');
       // The native exporter emits a plain notice when the catalogue has no
@@ -46,6 +47,7 @@ export async function prepareInventory(document, { base }) {
   const pages = [];
   const search = [];
   const renderer = await createMarkdownProcessor({
+    smartypants: false,
     remarkPlugins: [literalUrlExamples],
     rehypePlugins: [() => (tree, file) => {
       let index = file.data.astro.frontmatter.inventoryStart;
