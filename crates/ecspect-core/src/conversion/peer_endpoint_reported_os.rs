@@ -43,32 +43,30 @@ pub(super) fn validate_source(reference: &Value) -> Result<(), Error> {
     let attrs = reference["objects"]["os"]["attributes"]
         .as_object()
         .ok_or_else(|| invalid("reported peer OS definition missing"))?;
-    let conforms = |field: &str, kind: &str, requirement: &str| {
+    let release = crate::conversion::OcsfRelease::from_reference(reference)?;
+    let requirement = |field: &str| match (release, field) {
+        (_, "name" | "type_id") => "required",
+        (crate::conversion::OcsfRelease::V1_10_0, "sp_name" | "sp_ver" | "version") => {
+            "recommended"
+        }
+        _ => "optional",
+    };
+    let conforms = |field: &str, kind: &str| {
         attrs.get(field).is_some_and(|rule| {
             rule["type"] == kind
                 && matches!(rule.get("is_array"), None | Some(Value::Bool(false)))
-                && rule["requirement"] == requirement
+                && rule["requirement"] == requirement(field)
         })
     };
     if source["type"] != "object_t"
         || source["object_type"] != "os"
         || !matches!(source.get("is_array"), None | Some(Value::Bool(false)))
         || attrs.len() != TEXT.len() + INTEGER.len() + 1
-        || !TEXT.iter().all(|(field, _)| {
-            conforms(
-                field,
-                "string_t",
-                if *field == "name" {
-                    "required"
-                } else {
-                    "optional"
-                },
-            )
-        })
+        || !TEXT.iter().all(|(field, _)| conforms(field, "string_t"))
         || !INTEGER
             .iter()
-            .all(|(field, _, _, _)| conforms(field, "integer_t", "optional"))
-        || !conforms("type_id", "integer_t", "required")
+            .all(|(field, _, _, _)| conforms(field, "integer_t"))
+        || !conforms("type_id", "integer_t")
         || attrs["type_id"]["enum"]
             .as_object()
             .is_none_or(|enumeration| {
@@ -159,4 +157,48 @@ pub(super) fn collect(source: RawNode<'_>, output: &mut super::Report) -> Result
     }
     output.values.insert("os".into(), Value::Object(values));
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{conversion::OcsfRelease, raw_document::RawDocument};
+    use serde_json::json;
+    use std::path::Path;
+
+    #[test]
+    fn reported_os_recommendations_follow_the_source_release() -> Result<(), Error> {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        for (release, expected, other) in [
+            (OcsfRelease::V1_9_0, "optional", "recommended"),
+            (OcsfRelease::V1_10_0, "recommended", "optional"),
+        ] {
+            let mut reference = release.load(&root)?;
+            validate_source(&reference)?;
+            for field in ["sp_name", "sp_ver", "version"] {
+                let attributes = &mut reference["objects"]["os"]["attributes"];
+                assert_eq!(attributes[field]["requirement"], expected);
+                attributes[field]["requirement"] = json!(other);
+                assert!(validate_source(&reference).is_err());
+                reference["objects"]["os"]["attributes"][field]["requirement"] = json!(expected);
+            }
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn reported_os_keeps_present_recommendations_and_accepts_their_absence() -> Result<(), Error> {
+        for value in [
+            json!({"name":"Example OS","type_id":100}),
+            json!({"name":"Example OS","type_id":100,"sp_name":"Pack","sp_ver":0,"version":"2"}),
+        ] {
+            let bytes = serde_json::to_vec(&value)?;
+            let raw = RawDocument::parse(&bytes)?;
+            let mut report = super::super::Report::default();
+            collect(raw.root(), &mut report)
+                .map_err(|why| Error::Invalid(format!("OS refused: {why:?}")))?;
+            assert_eq!(report.values.get("os"), Some(&value));
+        }
+        Ok(())
+    }
 }
