@@ -2,13 +2,28 @@
 
 For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md).
 
-## Mapping review in progress
+## Native qualification of the OCSF 1.10 migration
 
-The ownership-corrected build `9cf38196ffbdad5c16266f31499387954047e9f4` prepared all 1,299 batches on eight dedicated nodes. Its 1.9 audit reproduced all 74,816 mapping rows from the baseline. The 1.10 collector stopped at `process.parent_process.container.is_privileged` because its prepared conversion omitted the source description. The correction takes this description from the pinned OCSF Container definition for the process and its parent. Both release audits must be rebuilt from the corrected executable. [Original 1.9 historical review](https://github.com/f1b0-gh/ecspect/tree/67749e56e712f33b2d279057ece967eca353d7ca/migration/ocsf-1.9.0/historical-review)
+Eight dedicated Scaleway workers prepared both registries using commit `e4c4576e52ce6e043906ded328a30153d7dadf76`. The collector authenticated the source, independently checked every exported CSV cell and reconciled the release decisions against the initial audit. The first repair passed registration preparation but its collector refused two missing physical-site ownership entries. The subsequent candidate reproduced the 1.9 audit, then its 1.10 collector found that the Process container privilege projection lacked its source description. The final candidate describes the flag on both owners. Comparing the complete prepared registrations with those of the preceding candidate found identical bytes throughout 1.9. In 1.10 only the Process Activity registration changed, adding the two object-level descriptions. The final candidate passed both ownership tests, the complete collector, release Clippy, both package installations and the 664-case observable replay. The receipts identify the executable SHA-256 values for this run. [Verification receipts](migration/ocsf-1.10.0/mapping-verification.json)
 
-The decisions submitted for verification cover all 454 initially unlinked OCSF 1.10 attributes. They propose 72 target mappings and preserve 382 attributes as source-only. The review of 66 historical assertions identifies 38 with scoped replacement evidence and retains 28 as historical-only. The final report requires both completed audits and independent comparison with the previous OCSF 1.9 control. [Attribute decisions](https://github.com/f1b0-gh/ecspect/pull/43) · [Historical review and amendments](https://github.com/f1b0-gh/ecspect/blob/66f8956bb07427017b6eed46285105d94c2dd1a5/migration/ocsf-1.10.0/historical-review/README.md)
+| Result | OCSF 1.9.0 | OCSF 1.10.0 |
+| --- | ---: | ---: |
+| Native declarations | 2,588 | 2,606 |
+| Completed preparation batches | 647 | 652 |
+| In-scope OCSF attributes | 7,708 | 8,154 |
+| Attributes with a verified structural link | 7,708 | 7,772 |
+| Reviewed source-only attributes | 0 | 382 |
+| Verified mapping rows | 74,774 | 75,163 |
+| Historical rows retaining a review flag | 42 | 66 |
+| Attributes outside delivery scope | 196 | 199 |
 
-## Rehearsal results on 6 December 2026
+Each of the 454 initially unlinked source attributes has an explicit, definition-pinned decision. 72 now have a verified target on the relevant occurrence. The other 382 retain the reported OCSF fact without assigning it a misleading target. The eight previously linked risk attributes are restored on all four finding classes. [Field-level decisions and evidence](migration/ocsf-1.10.0/mapping-review.json)
+
+All 66 historical assertions retain their original source, target and audit group. For 38, the report identifies the exact native scope and verified replacement rows. The other 28 remain historical-only. For example, the Compliance Finding remediation article preserves its individual timespan members, while the Patch State article has a distinct owner and lacks that conversion. [Historical review and amendments](migration/ocsf-1.10.0/historical-review/README.md)
+
+The historical 1.9 selector reproduced all 7,904 source inventory entries, 74,816 mapping rows, 9,043 groups and 100 class routes from the previous sealed control. The separate original-release workspace and explicit corpus checks use the 1.9-only source. [Cross-build control](migration/ocsf-1.10.0/historical-compatibility.json) · [Original 1.9 historical assertions](https://github.com/f1b0-gh/ecspect/blob/67749e56e712f33b2d279057ece967eca353d7ca/migration/ocsf-1.9.0/historical-review/README.md)
+
+## Initial rehearsal on 6 December 2026
 
 The eight-node private rehearsal completed on native commit `12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f`. Each release passed all 647 four-registration batches. Independent reconciliation checked every exported CSV cell. Production cutover remains open.
 
@@ -20,7 +35,7 @@ The eight-node private rehearsal completed on native commit `12276e4c3ba20dab9fe
 | Mapping rows under review | 42 | 66 |
 | Attributes excluded by scope | 196 | 199 |
 
-Of the 454 unlinked 1.10 attributes, 446 entered scope with this release. The other eight are `risk_details` and `risk_score` on four finding classes where OCSF removed the `security_control` profile binding. The same change moved 24 historical mapping rows into review. Record a disposition or supply evidence for each open mapping before claiming complete coverage. Semantic equivalence requires independent event and readback evidence. [Named paths, affected rows and audit hashes](migration/ocsf-1.10.0/native-crosswalk-public.json)
+Of the 454 unlinked 1.10 attributes, 446 entered scope with this release. The other eight are `risk_details` and `risk_score` on four finding classes where OCSF removed the `security_control` profile binding. The same change moved 24 historical mapping rows into review. These initial review items are resolved or explicitly retained in the native qualification above. Semantic equivalence requires independent event and readback evidence. [Named paths, affected rows and audit hashes](migration/ocsf-1.10.0/native-crosswalk-public.json)
 
 The packaged CLI passed the 1.9 → 1.10 → 1.9 rehearsal and reproduced the original 1.9 output byte for byte. The consumer rehearsal exercised Normalizr, Pipelinr, Detectr and Ursus with Elasticsearch, Antalya and Iceberg. The receipt identifies the test-specific Detectr binding and Iceberg v3 projection, and the PyIceberg 0.12.0 null-list readback limitation. Recovery of the original production installation still requires its retained checkout or release archive. [Consumer and destination evidence](migration/ocsf-1.10.0/consumer-upgrade-public.json)
 
@@ -255,6 +270,14 @@ Run one accepted event, one invalid event, one transient failure and one lost ac
 Two rehearsal cases need explicit coverage. Normalizr emits nanosecond UTC timestamps, while the tested Iceberg v2 importer refused that column. Test either an exact capable table/reader or an approved precision conversion. Also reopen a table through a deliberately stale handle after an ambiguous commit and verify the same file is referenced once. A successful retry through a fresh handle misses that failure mode.
 
 **Pass condition.** Each claimed success has the matching event, source pin, destination receipt and readback. Invalid input is distinguishable from retryable failure. Duplicate effect count is zero. [Consumer and destination contracts](knowledge/spec.okf.md)
+
+### Ursus Iceberg writer in the SDK
+
+The SDK writer is a proposal for a later decision. Its supported input schemas and any corresponding Ursus importer changes are still open.
+
+The existing v3 rehearsal used a test-specific, reversible projection. It recorded two snapshots and read 18 rows after rollback. The SDK's native Parquet fixture for findings has five events and 47 leaf columns under four top-level structures. The native Ursus v3 importer accepts flat primitive tables. Publishing the SDK's nested files directly requires support for those structures, their field IDs and list elements. The physical observable table also groups composite members by occurrence. [Rehearsal results](https://github.com/f1b0-gh/ecspect/blob/e4c4576e52ce6e043906ded328a30153d7dadf76/migration/ocsf-1.10.0/consumer-upgrade-public.json) · [Finding fixture](https://github.com/f1b0-gh/ecspect/blob/e4c4576e52ce6e043906ded328a30153d7dadf76/migration/ocsf-1.10.0/historical-review/finding.parquet) · [Ursus importer](https://github.com/f1b0-gh/ursus/blob/cd1e80a9b115e1b8165e2b691cb191061d26f7e2/tools/iceberg-v3/src/import.rs#L141-L150)
+
+For an SDK writer, qualify preparation and commit separately. Bind the input descriptor and file hashes to the registered table UUID and its base metadata. Save the prepared ticket before sending the commit. After a lost reply, recover using that same ticket, verify the snapshot ID and row count, then read the rows with a fresh process. Exercise concurrent commits, old and new custom descriptors, null versus empty lists and composite observable members from two different owners. Record how each supported warehouse and reader handles those cases. [Ursus publication and recovery](https://github.com/f1b0-gh/ursus/blob/cd1e80a9b115e1b8165e2b691cb191061d26f7e2/docs/query-planner/iceberg-v3.md)
 
 ## 6. Package, promote and roll back
 

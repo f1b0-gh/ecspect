@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "environment": "dedicated Scaleway migration lab",
+  "production_deployment": false,
+  "native_build": {
+    "catalogue_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "collector_sha256": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3",
+    "registry_sha256": {
+      "1.10.0": "40de1f618a52298aa08858a14f2f66e4123ad966911c0bb86734ef23e8ebce49",
+      "1.9.0": "a5f2ca394cda680f30661385bbc7679319d700a12af7d135c06de0982313a2f4"
+    },
+    "source_archive_sha256": "ba7f95ab5c7aea464134827b77f32ea8cbafe1a946e5f8ecfd7d634dd47c7430",
+    "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+    "worker_sha256": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94"
+  },
+  "dedicated_nodes": 8,
+  "versions": {
+    "1.9.0": {
+      "scheduled_and_completed_batches": 647,
+      "registrations": 2588,
+      "scope": {
+        "source_attributes": 7904,
+        "in_scope_attributes": 7708,
+        "linked_attributes": 7708,
+        "unlinked_attributes": 0,
+        "excluded_attributes": 196,
+        "verified_rows": 74774,
+        "review_rows": 42,
+        "native_mapping_rows": 62919,
+        "compiled_native_projection_groups": 2590,
+        "mapping_rows": 74816,
+        "semantic_equivalence": "not_certified"
+      },
+      "source_reference": {
+        "path": "reference/ocsf/1.9.0.ncl",
+        "scope_path": "crates/ecspect-core/reference/ocsf-scope.ncl",
+        "scope_sha256": "4844ff0786090a07ea23f82bd10b58b5e6b24ed6f439bcecae2426130d411961",
+        "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+      },
+      "route_verification": {
+        "failures": [],
+        "reference_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+        "registrations": 2588,
+        "version": "1.9.0"
+      },
+      "all_cells_match": true,
+      "csv_groups": 9043,
+      "csv_class_routes": 100,
+      "ledger_sha256": "df8a7b21d99ba20a03a1fb581d4c0f10d7a8b0c8dd9e99a064d8083e41cbc207",
+      "plan_sha256": "bdd7d97fe2af569780475886d6857113059e9a9f136228b3aff3302f89d0e496",
+      "archives_sha256": {
+        "audit": "333dbc50338f34ef6b23996ff5f41ad48e91d2a3e2b788ceb3afa53bc6a8103a",
+        "raw": "0970090ed1185308101d536821c55fe79676ee38bb937b27d61aceeb4e8012bd",
+        "site": "0ede4a61a49830045969c73c055ac17606bf9ab2ba1deaeb3cde2eb5089d6d4d"
+      }
+    },
+    "1.10.0": {
+      "scheduled_and_completed_batches": 652,
+      "registrations": 2606,
+      "scope": {
+        "source_attributes": 8353,
+        "in_scope_attributes": 8154,
+        "linked_attributes": 7772,
+        "unlinked_attributes": 382,
+        "excluded_attributes": 199,
+        "verified_rows": 75163,
+        "review_rows": 66,
+        "native_mapping_rows": 63332,
+        "compiled_native_projection_groups": 2609,
+        "mapping_rows": 75229,
+        "semantic_equivalence": "not_certified"
+      },
+      "source_reference": {
+        "path": "reference/ocsf/1.10.0.ncl",
+        "scope_path": "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl",
+        "scope_sha256": "378572caafbd9b7899b7c6421609782ad6ddfaec5dab953e137b243c0936ffd8",
+        "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697"
+      },
+      "route_verification": {
+        "failures": [],
+        "reference_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+        "registrations": 2606,
+        "version": "1.10.0"
+      },
+      "all_cells_match": true,
+      "csv_groups": 9062,
+      "csv_class_routes": 100,
+      "ledger_sha256": "8021dc3c54780f01da4b96df042ea0eb14aa4d7e52577d1440ecd06fb0a83951",
+      "plan_sha256": "e02281cb4f80ec5faca267b12e2afaeecb52f5f3aefc1212059f30c83ce70f16",
+      "archives_sha256": {
+        "audit": "e5c00eb8c244df569156887dc8535e561ef0d59e071fe9b9f482fa2aea8c1545",
+        "raw": "b870d6d1093674188f7a5b3158111ce5229d96d97f5db12e1eecc04e6aa0ef03",
+        "site": "10a639d088ce6dd857523259823b70fb3428d0dcf0b9233bbdd903e540221427"
+      }
+    }
+  },
+  "input_recovery": {
+    "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+    "sha256": "0b72ec5c096b32d1f182cb2fad58864db9de749cd82de559c4a1c9170e498f10",
+    "bytes": 33209504,
+    "members": {
+      "source.tgz": "ba7f95ab5c7aea464134827b77f32ea8cbafe1a946e5f8ecfd7d634dd47c7430",
+      "ecspect": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+      "ordered_crosswalk": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3",
+      "package/canary-proof.json": "d4cea66b8f0f8b472527be43c2310d13d2dc536953fff5ca4664bd427d298289",
+      "package/catalogue-native.tar.xz": "a32459f1ef9d2e286fc9e1a98ed973920e3e1ca1d9020dcdcd3f3926dfd818e9",
+      "package/runtime-package.json": "cab5a97209894c8941461ff90dd6b9721e6fab0fd4f8625c27cc67af0d70b9e9",
+      "package/lab-rollback.tgz": "b8396191000b3c5ec5bba321876f8c5c0f2ec116758d501598d10807108897c6",
+      "package/conversion-catalogue.json": "23ecbffce5e052a8b0dd5cdcb6ee4658a069c7a5cc6f2fdc6a1a11930c9fc77d",
+      "package/conversion-catalogue.tar.gz": "24826659d2f325625bfe62bfd2a8e944063b956ad50b98d6a7d2cae3959e1aab"
+    }
+  },
+  "installed_catalogue": {
+    "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+    "archive_sha256": "24826659d2f325625bfe62bfd2a8e944063b956ad50b98d6a7d2cae3959e1aab",
+    "bytes": 5612973,
+    "areas": [
+      "catalogue",
+      "correspondences",
+      "reference",
+      "crates/ecspect-core/reference"
+    ],
+    "catalogue_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "nickel_modules": 13972,
+    "selectors": {
+      "1.9.0": {
+        "declarations": [
+          "ocsf.compliance_finding.reported_risk_assessment"
+        ],
+        "response_sha256": "500b8b737f45746f46f46bcc0bbcdb41ce2ceeed60d8d23e913d28f60d61494a"
+      },
+      "1.10.0": {
+        "declarations": [
+          "ocsf.compliance_finding.reported_risk_assessment",
+          "ocsf.dns_zone_transfer_activity.response_code"
+        ],
+        "response_sha256": "fad3913aae8a00c40835c05b063935136bdea46c6f8e28b86b61d3141724fd69"
+      }
+    },
+    "previous_selector_refused_candidate_dns": true,
+    "reviewed_attributes": 454,
+    "reviewed_historical_rows": 66
+  },
+  "packaged_rollback": {
+    "campaign": "mapping-review-e4c4576e52ce",
+    "package_pins": {
+      "before-cli": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+      "after-cli": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+      "before.txz": "ad80e451835211bfabd65d49f53674316cb6330fb567609bb1747bd14c0762bd",
+      "after.txz": "a32459f1ef9d2e286fc9e1a98ed973920e3e1ca1d9020dcdcd3f3926dfd818e9"
+    },
+    "receipt": {
+      "status": "passed",
+      "steps": {
+        "before": {
+          "exit_code": 1,
+          "accepted": 1,
+          "refused": 2,
+          "release": {
+            "evaluated_sha256": "6904de9511c5268e4ad2b343ad929a6f9cf852dcb93dca2c8303687dc7ef9da9",
+            "id": "release",
+            "module": "release/main.ncl"
+          },
+          "configuration": {
+            "evaluated_sha256": "00ea975923c4a08d3a81fc920c949c28eef4878ee40efe75bc6063357fc5c966",
+            "id": "datasets/pipeline/sysmon_process_access",
+            "module": "datasets/pipeline/sysmon_process_access.ncl"
+          },
+          "stdout_sha256": "551cc6e0ca7cd43fca568c77b89e0e431b0bc35352e3dda27267b9501e3ae66d"
+        },
+        "candidate": {
+          "exit_code": 1,
+          "accepted": 1,
+          "refused": 2,
+          "release": {
+            "evaluated_sha256": "119533a1bbe2151dc0d5def64a29ed02a1b82f8180af744b8a5b448c745b8c96",
+            "id": "release/ocsf_1_10_0",
+            "module": "release/ocsf_1_10_0.ncl"
+          },
+          "configuration": {
+            "evaluated_sha256": "2565db60ad10bae4c00a9c1b09303f703e533c35918eb44596d46e7fbf85bb35",
+            "id": "datasets/ocsf_1_10_0/pipeline/sysmon_process_access",
+            "module": "datasets/ocsf_1_10_0/pipeline/sysmon_process_access.ncl"
+          },
+          "stdout_sha256": "95cf32c10d639127589ca861ac1d5819b3baa5811708e14d6056c0493d33a356"
+        },
+        "restored": {
+          "exit_code": 1,
+          "accepted": 1,
+          "refused": 2,
+          "release": {
+            "evaluated_sha256": "6904de9511c5268e4ad2b343ad929a6f9cf852dcb93dca2c8303687dc7ef9da9",
+            "id": "release",
+            "module": "release/main.ncl"
+          },
+          "configuration": {
+            "evaluated_sha256": "00ea975923c4a08d3a81fc920c949c28eef4878ee40efe75bc6063357fc5c966",
+            "id": "datasets/pipeline/sysmon_process_access",
+            "module": "datasets/pipeline/sysmon_process_access.ncl"
+          },
+          "stdout_sha256": "551cc6e0ca7cd43fca568c77b89e0e431b0bc35352e3dda27267b9501e3ae66d"
+        }
+      },
+      "events_sha256": "dce470d82be7a34ae5df3d3a561526750a963c46561eddfaab95e56ee945cfe8",
+      "expectations_sha256": "c9c9d3103fe36b374ce4a3a8892cdbca491805cb36ae09183d19888822fc6f1d"
+    }
+  },
+  "mapping_report_sha256": "a4eea35653742ae339d3215dc58ed1204a98335c0549223de99dbf8f4d74579f",
+  "historical_compatibility_sha256": "1159d3eaf7c045966715504d5110d2ec9bb981eb169950c076dfc6b1f9371963",
+  "attribute_decisions": {
+    "accepted_source_only": 382,
+    "mapped": 72
+  },
+  "historical_decisions": {
+    "mapped": 38,
+    "accepted_historical_only": 28
+  },
+  "previously_linked_attributes_restored": [
+    "classes.application_security_posture_finding.attributes.risk_details",
+    "classes.application_security_posture_finding.attributes.risk_score",
+    "classes.compliance_finding.attributes.risk_details",
+    "classes.compliance_finding.attributes.risk_score",
+    "classes.iam_analysis_finding.attributes.risk_details",
+    "classes.iam_analysis_finding.attributes.risk_score",
+    "classes.vulnerability_finding.attributes.risk_details",
+    "classes.vulnerability_finding.attributes.risk_score"
+  ],
+  "frozen_regressions": {
+    "native_test_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+    "source_archive_sha256": "ba7f95ab5c7aea464134827b77f32ea8cbafe1a946e5f8ecfd7d634dd47c7430",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "status": "passed",
+    "binaries": {
+      "ecspect": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+      "ordered_crosswalk": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3"
+    },
+    "clippy": [
+      "ecspect-core",
+      "ecspect-sdk-core",
+      "ecspect-cli"
+    ],
+    "regressions": [
+      "dns_zone_transfer",
+      "release_finding_risk",
+      "versioned_container_privilege",
+      "versioned_original_syslog_facility",
+      "unclassified_process_parentage",
+      "correspondence_ownership",
+      "maintained_correspondence_ownership",
+      "physical_site_registry_and_record",
+      "original_syslog_export_qualifies_only_its_two_new_branches"
+    ],
+    "installed_packages": {
+      "1.9.0": {
+        "acquisition_removed_before_replay": true,
+        "composed_payload_bytes": 52268189,
+        "composition_fingerprint": "71a9cd600cad6a052aa39221ed387b359c8d42d4f572460ea0772f8d93553b05",
+        "crossed_pin_refused": "definition package wrong/manifest.ncl: invalid package identity, compatibility, inventory or ownership declarations",
+        "dataset_seconds": 148.974265712,
+        "event_validation_without_sources": true,
+        "maintained_nickel_bytes": 52024223,
+        "maintained_nickel_files": 13972,
+        "ocsf_version": "1.9.0",
+        "package_release": "release",
+        "preparation_seconds": 48.567918721,
+        "replay_seconds": 55.980905484,
+        "scope": "single shared-host observation; composition preparation, not event throughput",
+        "verification_seconds": 61.359039161
+      },
+      "1.10.0": {
+        "acquisition_removed_before_replay": true,
+        "composed_payload_bytes": 52213993,
+        "composition_fingerprint": "471f11d73d510887b31bd8d2e1365c07549661d99fc304158d7f8553ae6cbe1c",
+        "crossed_pin_refused": "definition package wrong/manifest.ncl: invalid package identity, compatibility, inventory or ownership declarations",
+        "dataset_seconds": 141.522434489,
+        "event_validation_without_sources": true,
+        "maintained_nickel_bytes": 52024223,
+        "maintained_nickel_files": 13972,
+        "ocsf_version": "1.10.0",
+        "package_release": "release/ocsf_1_10_0",
+        "preparation_seconds": 51.114022809,
+        "replay_seconds": 56.377130045,
+        "scope": "single shared-host observation; composition preparation, not event throughput",
+        "verification_seconds": 61.902015578
+      }
+    },
+    "observables": {
+      "cases": {
+        "positive": 268,
+        "empty-control": 268,
+        "missing-required": 72,
+        "split-across-same-owner-array": 48,
+        "wrong-algorithm": 8
+      },
+      "rows": 664,
+      "probe_sha256": "1fe0179412cfcf5eab3dae26401e16656a103358e8b41102d1d2f774e7a6d61e",
+      "probe_binary_sha256": "06c5fd27cdd4ea8458dbf8db11d59c43a4b352f68517dd68d898406da17af0c2",
+      "input_sha256": "0d9324a58d7bc6225dc5d5b3be61b424412a6bb74783fc6c9472471a60677de4",
+      "output_sha256": "5ac2ad6e1c95c5943b84b385178750226afd0e7301892bb03924693355549ed8",
+      "identical_to_original_1_9": true,
+      "diagnostics": 0
+    },
+    "log_sha256": {
+      "ordinary-packages.log": "3863cfcddf01c17311dc00ad3f526531d0a679685d7ecb7c32ae0c8dc13f944b",
+      "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "clippy-ecspect-core.log": "492902a3d378f0f4831fdf414f620e794a7ae4accb5102a9be218a25e693953a",
+      "correspondence_ownership.log": "99b76a0063e458c796ec49513b892f82a2ceef89650ba2d3616c99aaa4df5772",
+      "original_syslog_export_qualifies_only_its_two_new_branches.log": "0ea142c0b69f0c1118aef23b51405c79352b3ad642143455076450a7658bf1fe",
+      "clippy-ecspect-sdk-core.log": "482a300dc5756295a7dd9ce867ebade47617a2ae4052f9f5d4b07f57f94ed8dd",
+      "versioned_container_privilege.log": "3be684b9ba4ff41e33e2f7435e729a9d31e05b0e479dedb8caf47b80c177370e",
+      "package-1.10.0.log": "d094d60bea3a2eb02338686578c18186b51fa6e334c522d5b32d08bfbb38b214",
+      "clippy-ecspect-cli.log": "33e1307bc8df1ec60fa59ad0ef467dde5ed5c97d07304ef31372c9d94ae24e23",
+      "dns_zone_transfer.log": "01a2f281c51ab0e163aa81e05d3dc3a8b63fd444d51e4fb0a0010d1980e46dab",
+      "physical_site_registry_and_record.log": "f32928156c06ab604e6b6f70e5178554a1151d0587b3c934315ff75ff9dc12ef",
+      "package-1.9.0.log": "a316c9cb35c511a3e6ea2e32171ece0e1c4fdb3425f67011b77439a0ff0b9b17",
+      "versioned_original_syslog_facility.log": "1ae96e5df9f98e0d8499ebdeaaf4e33f43b78f7e3ae30f5a2d736fed0d9f2efd",
+      "native-fixtures.log": "7150cc8556384a445b513ba37aaee074b295ddb8c59aa36df12a612afc514ed1",
+      "release_finding_risk.log": "6fa852f4b12ede91850efa89176be81483cd9121cced95570f39bb62033938d6",
+      "unclassified_process_parentage.log": "ddefdbb3a745376669bc0f2ce79492c5c93ee586daf9d2074b1078ff4c9fc4de",
+      "build-observable-probe.log": "0d3d178fdec1edee3cd155fdf519367274619dead1ab139fc6f69abadead54fe",
+      "maintained_correspondence_ownership.log": "92001d6388cd14b2d03b221d9c8de9e41f56a3642dbbd099a01961b66311c449"
+    },
+    "raw_archive_sha256": "05b7816304ccf7af9760fc328f0989f46af0df44904b26ecad6d3331ccfd6d99"
+  },
+  "previous_refused_run": {
+    "source_commit": "3dd586f1f62e225336c2c7f3e93e4a45ca89c72e",
+    "collector_error": "correspondence manifest does not cover catalogue ownership",
+    "versions": {
+      "1.9.0": {
+        "groups": 647,
+        "registrations": 2588,
+        "raw_sha256": "03d63da0a24f767b0d1e0b1ef111d074c0c7a1cb37c128f75f48b81fb51494ab",
+        "ledger_sha256": "58e42476bbb23db86beed08d1b474261d3f21bd1cd0a0d5df1698c8ce41f7e41"
+      },
+      "1.10.0": {
+        "groups": 652,
+        "registrations": 2606,
+        "raw_sha256": "90c862f04e33e87c8ee84eeb51c6ebebc25f2b17f3a5d82ab05093bcc47cd485",
+        "ledger_sha256": "32c4a00e26484e9b20a1647233dd23a49b87b85b10e6675039d1245a48fe0cf4"
+      }
+    }
+  },
+  "previous_source_description_refusal": {
+    "source_commit": "9cf38196ffbdad5c16266f31499387954047e9f4",
+    "ocsf_version": "1.10.0",
+    "collector_error": "Error: Invalid(\"fresh source meaning missing: class:process_activity.process.parent_process.container.is_privileged\")",
+    "raw_sha256": "61f124caa097e16932ec94a0f045401dff67386e2402ee6e1cd11b5cf50ddee7",
+    "ledger_sha256": "0b9564d51997d44486274babc5327606a6bf1768dcbc5cec06d8215d4bbd96c8",
+    "completed_batches": 652,
+    "registrations": 2606
+  },
+  "source_description_repair": {
+    "verified_registrations": {
+      "1.9.0": {
+        "meanings": {
+          "process.container.is_privileged": null,
+          "process.parent_process.container.is_privileged": null
+        },
+        "expected": "Indicates that the container runs in privileged mode. A privileged container gets all kernel capabilities and access to the host devices, and the runtime does not apply its default system call filter, AppArmor or SELinux confinement, so it is not isolated from the host in a meaningful way.",
+        "batch_stdout_sha256": "4d7937f6984fa8a5dd0e5cb70dac49b67ae1ea118cb6b2ea42d661218c499049",
+        "batch_receipt_sha256": "eeabde6022b5ba464527e4dcd848c09a3bc984f4c1558522105a0979776bab83",
+        "ordinal": 11,
+        "version": "1.9.0",
+        "source": "e4c4576e52ce6e043906ded328a30153d7dadf76"
+      },
+      "1.10.0": {
+        "meanings": {
+          "process.container.is_privileged": "Indicates that the container runs in privileged mode. A privileged container gets all kernel capabilities and access to the host devices, and the runtime does not apply its default system call filter, AppArmor or SELinux confinement, so it is not isolated from the host in a meaningful way.",
+          "process.parent_process.container.is_privileged": "Indicates that the container runs in privileged mode. A privileged container gets all kernel capabilities and access to the host devices, and the runtime does not apply its default system call filter, AppArmor or SELinux confinement, so it is not isolated from the host in a meaningful way."
+        },
+        "expected": "Indicates that the container runs in privileged mode. A privileged container gets all kernel capabilities and access to the host devices, and the runtime does not apply its default system call filter, AppArmor or SELinux confinement, so it is not isolated from the host in a meaningful way.",
+        "batch_stdout_sha256": "eeabc1b98532bcbace70e62ae65d06828a25bb2aba7c7f2785ead1cc8912efd0",
+        "batch_receipt_sha256": "3c6bc3c51199ae9914c0475da8eeb708dc5fd80646796d543494c47d71c68f3c",
+        "ordinal": 11,
+        "version": "1.10.0",
+        "source": "e4c4576e52ce6e043906ded328a30153d7dadf76"
+      }
+    },
+    "registered_body_comparison": {
+      "1.9.0": {
+        "ocsf_version": "1.9.0",
+        "baseline_source_commit": "9cf38196ffbdad5c16266f31499387954047e9f4",
+        "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+        "body_count": 2588,
+        "byte_identical": 2588,
+        "changed": {},
+        "ledger_sha256": {
+          "mapping-review-9cf38196ffbd": "bf6932997fa3d3efc96da4dfc926c0f98ee0990f3f2663f9b76b9bbf50f550f1",
+          "mapping-review-e4c4576e52ce": "df8a7b21d99ba20a03a1fb581d4c0f10d7a8b0c8dd9e99a064d8083e41cbc207"
+        }
+      },
+      "1.10.0": {
+        "ocsf_version": "1.10.0",
+        "baseline_source_commit": "9cf38196ffbdad5c16266f31499387954047e9f4",
+        "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+        "body_count": 2606,
+        "byte_identical": 2605,
+        "changed": {
+          "ocsf.process_activity.reported_process_identity": {
+            "source_paths": [
+              "process.container.is_privileged",
+              "process.parent_process.container.is_privileged"
+            ],
+            "meaning": "Indicates that the container runs in privileged mode. A privileged container gets all kernel capabilities and access to the host devices, and the runtime does not apply its default system call filter, AppArmor or SELinux confinement, so it is not isolated from the host in a meaningful way.",
+            "previous_body_sha256": "4b6c0184dd470ceadbe8509f3ebbaaf473b53f6f5f01661d1bfc6af44c1b0948",
+            "new_body_sha256": "9fd3dd3f6f6c326fee7b4910449b1d1ae13c1b4e83d4ac8fc96ac5aff13adc5f"
+          }
+        },
+        "ledger_sha256": {
+          "mapping-review-9cf38196ffbd": "0b9564d51997d44486274babc5327606a6bf1768dcbc5cec06d8215d4bbd96c8",
+          "mapping-review-e4c4576e52ce": "8021dc3c54780f01da4b96df042ea0eb14aa4d7e52577d1440ecd06fb0a83951"
+        }
+      }
+    },
+    "focused_regression_logs_sha256": {
+      "privileged-source-red.log": "56e7d3b6f7bf859a3a31245e5b6a4f739ac40d0dee3da9d14d3f0bab0987201e",
+      "privileged-source-green.log": "f1d5cc43bad615b0a82495c43e2953966c5610c568362a7693c33cd231f1323d"
+    }
+  },
+  "initial_fixture_launch": {
+    "initial_exit_code": 1,
+    "cause": "The first fixture launch observed the transferred CLI before its executable mode was set.",
+    "raw_archive_sha256": "752743205e965966d07dffe39fc72af200a4352b5553af74bc4a420c27be67e1",
+    "verified_replay": "frozen_regressions"
+  },
+  "historical_review_amendment_sha256": "4ebf5cbd51a2b2aef31f2a4721417921169a761908d453c739739542c3f19faa",
+  "custom_field_lookup": {
+    "query": "ecspect.target.query.result",
+    "documentation_status": "additive_definition_available",
+    "documentation_source_sha256": "141633b25c5e6c50f3acdfa175875834acb3dd48042e251d883077056ab1541b",
+    "installed_archive_sha256": "24826659d2f325625bfe62bfd2a8e944063b956ad50b98d6a7d2cae3959e1aab"
+  }
+}
