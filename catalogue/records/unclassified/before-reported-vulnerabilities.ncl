@@ -1,7 +1,7 @@
 (import "reported-cis-benchmark-reserved-rule.ncl") (
 # Admit the same benchmark fields and relations on the selected reserved record.
 let prior = (
-let previous = import "before-cis-benchmark-result.ncl" in
+let previous = import "before-process-image-path.ncl" in
 let with_image_path = (import "../../library/process-container-image-path-carrier.ncl") in
 (std.record.remove "schema" previous) & {schema = with_image_path previous.schema}
 ) in
