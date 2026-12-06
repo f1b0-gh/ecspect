@@ -1,0 +1,209 @@
+# ECSpect upgrade plan and operator runbook
+
+## Release decision
+
+Upgrade the OCSF source reference from **1.9.0 to the published 1.10.0 release**. Keep both versions addressable through qualification and rollback. ECSpect's maintained catalogue remains Nickel. The compiled upstream OCSF documents are reference inputs. Run deployment rehearsals against isolated destinations and retain the current consumer pins until the candidate passes the gates below.
+
+| Input | Exact revision |
+| --- | --- |
+| ECSpect control | `f396bab22c5414689788dae177a6a06076e7a522` |
+| OCSF 1.9.0 | Tag `1.9.0`, commit `856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba` |
+| OCSF 1.10.0 | Published tag **`1.10`**, commit `2d209039d9c476ab76e83fb58b6f99374d40a994` |
+| Historical 1.10.0-dev | `9f5fd5408fc05c44ffa5826956c07e84b0ef8963`, the release commit's parent. Use for development-to-release comparisons. |
+| Native toolchain and formats | Rust 1.99.1, Arrow/Parquet 59.3.3, ECS 9.5.0 |
+
+Read each checkout's `version.json` before using it. Upstream `main` already declares `1.11.0-dev`. The differently named tag `v1.10.0` also resolves to source declaring `1.11.0-dev`. [Published release](https://github.com/ocsf/ocsf-schema/releases/tag/1.10) · [Release version file](https://github.com/ocsf/ocsf-schema/blob/2d209039d9c476ab76e83fb58b6f99374d40a994/version.json)
+
+## ECSpect pull request stack
+
+Open the runbook against `main`. Open each following PR against the branch in the preceding row so its Files changed tab shows one review unit. Record the parent PR and exact head tested in each description. After merging the parent, retarget the child to `main` and check its diff and CI at the new head. Merge from the bottom of the dependency chain upward, starting with the runbook.
+
+| Order | ECSpect review unit | Evidence for review |
+| --- | --- | --- |
+| 1 | Upgrade runbook and lab procedure | Exact upstream revisions, operator commands, rollback and acceptance criteria |
+| 2 | Reproduce and retain the release comparison | Both schema fingerprints, upstream validator result, scoped path inventory and worked custom extension |
+| 3 | Resolve inherited source and target ownership during site export | Real control audit, inherited placement cases and refusal of forged references |
+| 4 | Improve catalogue search and exercise observable pages | Full-index transfer and latency, assembled-site journeys, search correctness and accessibility |
+| 5 | Register both OCSF references and select versions | Explicit per-version pins, historical replay and refusal of mixed versions |
+| 6 | Produce typed diffs and qualify mappings, observables and custom packages | Disposition of existing and new paths, independently checked conversions, collision and rollback fixtures |
+| 7 | Qualify the release package and consumer cutover | Exact binaries, locked dependencies, destination readbacks, duplicate protection and a rollback drill on the eight dedicated lab nodes |
+
+Keep infrastructure changes in Factory and ScaleOps. Link the reviewed infrastructure revision and node inventory from the ECSpect qualification PR. Keep deployment credentials and customer schema contents in their approved private stores.
+
+## 1. Reproduce the upstream comparison
+
+Run the following from the ECSpect checkout with Git, uv and Python available. It saves logs and the full source patch in a fresh evidence directory. The two compilers use separate Python environments because they support different interpreter versions. The temporary source trees are removed on exit.
+
+```bash
+set -euo pipefail
+evidence_dir=$(mktemp -d "$PWD/ocsf-upgrade-evidence.XXXXXXXX")
+mkdir -p /tmp/ecspect
+scratch=$(mktemp -d /tmp/ecspect/ocsf-upgrade.XXXXXXXX)
+trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$scratch"' EXIT
+old=856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba
+new=2d209039d9c476ab76e83fb58b6f99374d40a994
+git clone --quiet --branch 1.10 --single-branch https://github.com/ocsf/ocsf-schema.git "$scratch/repo"
+for pair in "1.9.0 $old" "1.10.0 $new"; do
+  read -r version revision <<< "$pair"
+  mkdir "$scratch/$version"
+  git -C "$scratch/repo" archive "$revision" | tar -xf - -C "$scratch/$version"
+  python3 -c 'import json,sys; assert json.load(open(sys.argv[1]))["version"] == sys.argv[2]' \
+    "$scratch/$version/version.json" "$version"
+done
+git -C "$scratch/repo" diff --find-renames "$old" "$new" > "$evidence_dir/upstream.patch"
+uv venv --python 3.13 "$scratch/validator"
+uv pip install --python "$scratch/validator/bin/python" 'ocsf-lib==0.10.4'
+uv venv --python 3.14 "$scratch/compiler"
+uv pip install --python "$scratch/compiler/bin/python" 'ocsf-schema-compiler==1.1.1'
+for version in 1.9.0 1.10.0; do
+  "$scratch/compiler/bin/ocsf-schema-compiler" "$scratch/$version" \
+    > "$evidence_dir/$version.compiled.json" 2> "$evidence_dir/$version.compiler.log"
+done
+"$scratch/validator/bin/python" -m ocsf.validate.compatibility \
+  "$scratch/1.9.0" "$scratch/1.10.0" 2>&1 | tee "$evidence_dir/compatibility.log"
+sha256sum "$evidence_dir"/*.compiled.json "$evidence_dir/upstream.patch" > "$evidence_dir/SHA256SUMS"
+```
+
+For comparison with the ECSpect reference, obtain the all-profile, all-platform documents from each release's `/export/v2/schema` endpoint. Preserve the URL, raw hash, canonical JSON hash and compiler version. The legacy export can reject an attribute supplied by multiple profiles. Preserve those profiles. [1.9.0 export](https://schema.ocsf.io/1.9.0/export/v2/schema) · [1.10.0 export](https://schema.ocsf.io/1.10.0/export/v2/schema)
+
+**Verified starting point.** Both release commits compile. Their complete compiled JSON documents equal the corresponding upstream v2 exports. The decoded ECSpect 1.9.0 Nickel reference also matches the 1.9.0 export. The upstream compatibility validator passed all five checks for the two release commits. The run produced a downloadable source diff and retained both sets of hashes. [Full upstream source comparison](https://github.com/ocsf/ocsf-schema/compare/856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba...2d209039d9c476ab76e83fb58b6f99374d40a994)
+
+The complete upstream inventories include ECSpect's excluded scope.
+
+| Compiled inventory | 1.9.0 | 1.10.0 |
+| --- | ---: | ---: |
+| Classes | 87 | 88 |
+| Objects | 194 | 201 |
+| Profiles | 15 | 16 |
+| Class attribute occurrences | 5,811 | 6,110 |
+| Object attribute occurrences | 2,093 | 2,243 |
+
+The new class is `dns_zone_transfer_activity` (UID 4015). The new profile is `physical_site`. Changes also reach existing classes through shared objects and profiles. The 1.9.0 ECSpect audit linked all 7,708 in-scope attributes and independently reconciled 74,816 mapping rows. Of those rows, 74,774 have verified paths and 42 carry a review flag. The CSV also records 196 excluded source attributes. Carry these statuses forward individually. [1.9.0 audit](https://github.com/f1b0-gh/ecspect/pull/12) · [Scope policy](knowledge/ocsf-scope.okf.md)
+
+Running ECSpect's scope policy on both compiled releases reproduced the control counts. **1.10.0 has 8,154 in-scope attribute paths, 86 classes and 617 class/activity pairs**. There are 446 added in-scope paths, zero retired paths and 199 excluded attributes. Give each new path a disposition. Also review changes to descriptors and behavior on retained paths.
+
+## 2. Add version selection and generate the ECSpect migration diff
+
+1. **Register the candidate alongside the control.** Pin the 1.10.0 reference and provenance, and add an explicit version selector to reference loading, conversion preparation, crosswalk audit and site export. Start with `catalogue/release/main.ncl`, both OCSF provenance copies, the compiled `SOURCE_SHA` in `crates/ecspect-core/src/conversion.rs`, conversion registration/preparation, the scope policy, and the audit/site readers. Record the upstream JSON and generated Nickel byte hashes separately. Existing callers and historical receipts must continue to resolve their original version. Test an event's reported schema version against the version selected for its source. Reject unknown versions, mismatched source hashes and mixed-version preparation batches.
+2. **Diff complete definitions.** Produce machine-readable before/after values and a browsable, paginated summary. Cover classes and activity UIDs, objects, attributes, profiles, types, enums, constraints, requirements, cardinality, ownership, extension namespaces, and observable IDs. Include additions, removals and changed meanings under stable IDs. Keep documentation-only changes identifiable. Record any proposed rename explicitly.
+3. **Replay the mappings.** Use the 1.9.0 audit as a control. Resolve every audited source path and activity against 1.10.0. Preserve the mapping row ID, provenance, source owner chain, array boundaries and target. Record revalidated, changed, unresolved and excluded rows with reasons. Recompute coverage of newly introduced source elements separately. Apply the existing Unmanned Systems and aviation exclusions against the new ownership graph.
+4. **Test behavior.** Reprepare the affected conversion plans on 1.10.0. For each changed family run independent acceptance and refusal fixtures through the SDK. Include unknown enum values, an invalid cardinality, a profile-dependent field, and a DNS zone transfer event. Record omissions and losses. Re-run the equivalent 1.9.0 fixtures. Compare outputs and diagnostics as well as schema acceptance.
+
+**Pass condition.** Every baseline row and every new in-scope item has a recorded disposition. Every claimed conversion has an independently checked runtime result. Both versions can run from a clean checkout with their own receipts. Publish uncovered branches and withhold promotion wherever a required contract still fails.
+
+### Prepare dedicated nodes in the Scaleway Ursus lab
+
+Use the existing private Kapsule cluster `testarchi-ursus` in `fr-par-1`. A read-only inventory on 6 December 2026 showed one Ready `ursus-controller` node and four Ready `ursus-workers` nodes. Factory's `ursus-perf.ncl` owns the infrastructure definition. ScaleOps holds the enrolled OpenTofu state and the `k` wrapper for bastion access. The similarly named Factory `benchmark-pool` command targets `testarchi-lookout`, a different cluster. The local operator guide is `../scaleops/.local-ops/testarchi-ursus/README.md`. [Factory Ursus lab configuration](https://github.com/f1b0-gh/factory/pull/4)
+
+1. **Capture the starting state.** From the ECSpect checkout run the commands below. Record the current cluster and pool IDs, node UIDs, provider IDs, zone, workload placement and any other booked lab trials. Use the same inventory at teardown.
+
+```bash
+set -euo pipefail
+lab=../scaleops/.local-ops/testarchi-ursus
+"$lab/k" get nodes -L k8s.scaleway.com/pool-name,topology.kubernetes.io/zone
+"$lab/k" get nodes -o custom-columns='NAME:.metadata.name,UID:.metadata.uid,PROVIDER:.spec.providerID'
+"$lab/k" get pods -A -o wide
+```
+
+2. **Provision a migration pool.** Add a separately named private pool to Factory's Ursus lab definition. Use eight private `PRO2-S` nodes in `ecspect-migration`. Reserve four for the 1.9.0 control and four for the 1.10.0 candidate, with one active verification worker per node. Inherit the lab network and private-node settings. Use the taint `workload=ecspect-migration:NoSchedule`. Confirm zonal quota and allocatable memory and disk for the catalogue audit, site export and destination tests. Render the updated stack into the enrolled ScaleOps lab environment and save an OpenTofu plan against `testarchi-ursus/infra`. Inspect the resource addresses, cluster ID, count and actions. Apply the saved plan only when it creates the intended migration resources and preserves the existing controller, workers, network and storage. Save the reviewed change summary and before/after counts in the run receipt. Keep the plan and state in the private operator directory.
+3. **Prove placement.** Wait for all eight migration nodes to be Ready and verify eight distinct provider Instance IDs. Give each job a selector `k8s.scaleway.com/pool-name=ecspect-migration` and an exact toleration for the migration taint. Use required pod anti-affinity on `kubernetes.io/hostname` for concurrent control and candidate workers. Use a run-specific namespace, destination tables and storage prefixes. Capture pod-to-node and node-to-Instance identities before and after each run. A larger pod count alone does not demonstrate separate machines. The reference timing protocol is in `../scaleops/docs/plans/2026-12-06-ursus-component-validation.md`.
+4. **Run the migration and rollback.** Replay the same frozen inputs on 1.9.0 and 1.10.0. Use the datasets, observables, consumer checks and receipt comparisons below. For performance measurements, reserve a timing window, match resource limits, then swap control and candidate across the two groups of four hosts. Record cache state, disk or memory pressure and retries. Preserve the catalogue, Parquet, snapshot, browser and rollback evidence outside node-local storage and verify its hashes before releasing capacity.
+5. **Return the lab to its recorded capacity.** At the end of the dedicated pool reservation, remove only the rehearsal's jobs and temporary storage after their readbacks complete. Remove the migration pool through the same Factory definition and enrolled ScaleOps state, reviewing the exact resource IDs in the teardown plan. Recheck the original pools, workloads and node counts and record resource release. The ScaleOps lab retirement procedure applies to retiring the entire environment.
+
+### How to run an ECSpect upgrade rehearsal
+
+The upstream tag alone cannot upgrade an ECSpect installation. The existing ECSpect release embeds 1.9.0 reference and scope checks. Complete the version-selection work above and obtain the candidate ECSpect commit before running the following checks. Use clean, separate checkouts at the control and candidate ECSpect commits. The candidate must include the 1.10.0 Nickel reference, provenance, scope policy and reviewed mapping changes. Check the release manifest and source hashes before accepting any generated result.
+
+1. Make a private capture of the deployed release commit, catalogue archive hash, package manifests, consumer contract pins and destination receipts. Restore that capture into an isolated control environment and run one known event end to end. Preserve this result for the final rollback comparison.
+2. Set `CONTROL_ROOT` and `CANDIDATE_ROOT` to the two absolute checkout paths. Set `UPGRADE_RESULTS` to the absolute path of a new evidence directory and `UPGRADE_EVENTS` to an absolute path containing known-good NDJSON for the selection below. Keep acceptance and intentional refusal fixtures in separate files so unexpected rejection cannot pass the positive check. Run from a fresh Bash shell with Rust 1.99.1 and sufficient build space.
+
+```bash
+set -euo pipefail
+: "${CONTROL_ROOT:?}" "${CANDIDATE_ROOT:?}" "${UPGRADE_RESULTS:?}" "${UPGRADE_EVENTS:?}"
+mkdir "$UPGRADE_RESULTS"
+mkdir -p /tmp/ecspect
+build_scratch=$(mktemp -d /tmp/ecspect/ocsf-upgrade-build.XXXXXXXX)
+trap 'python3 -c "import shutil,sys; shutil.rmtree(sys.argv[1])" "$build_scratch"' EXIT
+for profile in control candidate; do
+  root=$CONTROL_ROOT
+  if [[ $profile == candidate ]]; then root=$CANDIDATE_ROOT; fi
+  (
+    cd "$root"
+    git rev-parse HEAD > "$UPGRADE_RESULTS/$profile.commit"
+    cargo fmt -p ecspect-core -p ecspect-sdk-core -p ecspect-cli -- --check
+    cargo fetch --locked
+    CARGO_TARGET_DIR="$build_scratch/$profile" cargo build --release --workspace --locked --offline --all-features
+    cli="$UPGRADE_RESULTS/ecspect-$profile"
+    install -m 755 "$build_scratch/$profile/release/ecspect" "$cli"
+    sha256sum "$cli" > "$UPGRADE_RESULTS/$profile.binary.sha256"
+    "$cli" check-bindings "$root" > "$UPGRADE_RESULTS/$profile.bindings.json"
+    "$cli" check-data "$root" release datasets/pipeline/sysmon_process_access process_access \
+      "$UPGRADE_EVENTS" > "$UPGRADE_RESULTS/$profile.accepted.ndjson"
+    "$cli" crosswalk-audit "$root" "$UPGRADE_RESULTS/$profile.audit" \
+      > "$UPGRADE_RESULTS/$profile.audit-run.json"
+    "$cli" site-export "$root" "$UPGRADE_RESULTS/$profile.audit" "$UPGRADE_RESULTS/$profile.site-input" \
+      > "$UPGRADE_RESULTS/$profile.site-run.json"
+  )
+done
+```
+
+3. Check the actual version, catalogue fingerprint and dataset/source-contract fingerprint recorded by each run. Run the same command with the refusal fixtures and verify the exit status, affected record and expected diagnostic. Repeat for every deployed dataset/selection and custom package. Compare the two sets of audit rows by mapping identity and source/target occurrence. Retain the diff of expected changes alongside the observed diff.
+4. Build the site using its matching `site-input` export and the checked-in site recipe. Verify the destination matrix in step 5. Switch one isolated consumer to the candidate package and its newly admitted contract pin, publish a canary, reopen the destination and reconcile its receipt. Repeat for the remaining consumers before any production change.
+5. To roll back, restore the captured consumer configuration, the matching 1.9.0 CLI/package and site export as a unit. Rerun the original control event and confirm both historical and new records are handled by the correct reader. Recover the canary receipt before retrying an ambiguous append. Record the observed results and preserve both versions' descriptors.
+
+## 3. Upgrade custom schemas
+
+Inventory each private schema before changing it. Record its maintainer, name, namespace/UID, version, source digest, supported base versions, owning consumer, and representative valid and invalid events. Keep private schemas and their diffs inside the authorized environment.
+
+| What the operator owns | How to upgrade it | Evidence to retain |
+| --- | --- | --- |
+| An OCSF source extension | Pin its source in a separate directory. Compile it over each pinned upstream release with the default shadowing checks. Compare each combined schema with its base and with the preceding combined schema. Check namespace and UID collisions with upstream and with other installed extensions. | Extension identity and digest, typed diff, collision results, fixtures for both versions |
+| An ECSpect Nickel package | Update its declared base catalogue, ECS and OCSF compatibility through the native package contract. Recompute dependency and payload hashes, verify declared ownership, and stage composition against the exact base fingerprint. | Package and manifest identities, composition receipt, generated dataset/source-contract pins |
+| A custom field newly supplied by upstream | Review meaning, type, cardinality and occurrence ownership. Declare the replacement, reason, version and supported migration kind. Replay conflicting values, refusal and loss cases. Preserve customer data and old descriptors until all references can be retired. | Old/new field mapping, conversion or manual decision, per-record results, retention and rollback evidence |
+
+To compile a private extension, run this inside the scratch environment from step 1 before its shell exits. `OCSF_EXTENSIONS_DIR` is the parent of the extension directories, each with its own `extension.json`. Use a private evidence destination.
+
+```bash
+for version in 1.9.0 1.10.0; do
+  "$scratch/compiler/bin/ocsf-schema-compiler" -e "${OCSF_EXTENSIONS_DIR:?set the extensions parent directory}" \
+    "$scratch/$version" > "$evidence_dir/$version.with-extensions.json"
+done
+```
+
+The example extension `upgrade_demo` compiled against both releases with the same namespaced object, required UID field, field type and extension identity. The receipt includes both JSON input files. Its UID is local to this test. Use your organization's registered identity for deployment.
+
+Exercise each real private package with its owner's fixtures. Include a preserved custom field, a new native collision, two extensions claiming the same identity, a stale base fingerprint, a refused conversion and restoration of the previous contract. Publish only authorized examples. [OCSF extension layout](https://github.com/ocsf/ocsf-schema/blob/2d209039d9c476ab76e83fb58b6f99374d40a994/extensions/README.md) · [ECSpect package contract](crates/ecspect-core/src/packages/contract.rs)
+
+## 4. Qualify observables and the website
+
+- Compare the native simple and composite recipes and upstream observable types for both releases. Check field roles, per-occurrence ownership, provenance and links to mappings. Replay an event with two distinct records. Historical lookup must find each real composite and refuse a tuple assembled from different records.
+- Put the active schema version on the site and give each comparison a stable URL. Serve the version summary, filtered changes, individual field/observable pages and complete download independently. Preserve direct links and navigation with JavaScript disabled. Exercise the same journeys at `/` and `/ecspect/`.
+- Verify the final site with the real catalogue, including search for a rare result, an absent result and a composite observable. Measure cold home, first search, repeated search and detail navigation on desktop and a mobile viewport. Record browser version, CPU/network settings, compressed transfer, time to usable results, largest contentful paint, DOM size and heap. Test both a fresh cache and repeat navigation.
+- **Proposed acceptance budgets.** On a 10 Mbit/s connection with 40 ms RTT, target p75 cold LCP ≤2.5 s, first full-catalogue search results ≤2 s and subsequent searches ≤200 ms over at least ten runs per journey. The home page must request zero full-catalogue or search-index downloads. Test keyboard interaction during and after a search. Keep a slower-network measurement alongside the primary results.
+
+A Chromium comparison on the 74,816-row audit returned the same 5,170 matches in both runs. The original index transferred 12.05 MB in 12.61 s. The compressed index and interruptible search transferred 0.66 MB in 2.40 s. This single candidate measurement exceeds the proposed 2 s first-search budget. Repeat the measurement through the assembled site's normal search path and publish the p75 before accepting the optimization. [Site build instructions](site/README.md)
+
+## 5. Exercise consumers and destinations
+
+Run one accepted event, one invalid event, one transient failure and one lost acknowledgement through pinned consumer binaries using the same candidate catalogue. Use isolated indices, tables, tenant/source IDs and idempotency keys. Record receipts and read the results back after restarting the reader.
+
+| Path | Required observations |
+| --- | --- |
+| Normalizr → Pipelinr → Detectr | The admitted JSONL and Parquet carry the expected schema identity. The same receipt survives retry, with one publication. Detectr produces the expected findings and completes the zero-match case. |
+| Elastic Bulk | Per-item success and refusal match the input items. Verify partial failure, conflict, ambiguous acknowledgement, retry, and document readback. |
+| Parquet → Ursus/Iceberg | Verify field IDs, timestamps and precision, concurrent commit, snapshot readback, schema evolution, historical descriptors and retry after acknowledgement loss. Include nanosecond UTC data against the actual table format. Any precision conversion needs a declared rule and a loss test. |
+| Antalya/ClickHouse | Verify confirmed publication, tenant/source isolation, historical simple and composite lookup, replay and restart. Reconcile results with the original normalized events. |
+
+Two rehearsal cases need explicit coverage. Normalizr emits nanosecond UTC timestamps, while the tested Iceberg v2 importer refused that column. Test either an exact capable table/reader or an approved precision conversion. Also reopen a table through a deliberately stale handle after an ambiguous commit and verify the same file is referenced once. A successful retry through a fresh handle misses that failure mode.
+
+**Pass condition.** Each claimed success has the matching event, source pin, destination receipt and readback. Invalid input is distinguishable from retryable failure. Duplicate effect count is zero. [Consumer and destination contracts](knowledge/spec.okf.md)
+
+## 6. Package, promote and roll back
+
+1. Build the production catalogue, SDK and CLI from a clean candidate checkout with the locked dependencies. Compare the full and minimal catalogue on the same accepted/refused dataset fixtures. Verify both observable modules are present. Record catalogue archive bytes and SHA-256, CLI size and hash, release commit, and distinct profile-specific contract fingerprints.
+2. Run the existing GitHub workflow in debug and release. Require the workspace listing to reconcile with executed tests, then run all-target Clippy and the scoped Antislop scan. Record RustSec and npm results against the actual locks. Track an owner, remediation or documented release decision for each finding. The baseline Rust audit found `RUSTSEC-2026-0292` through Nickel; keep that visible through the release decision. [Workspace workflow](.github/workflows/rust.yml)
+3. Install 1.10.0 beside 1.9.0 in the rehearsal environment. Exercise representative publication and readback with candidate consumer pins. Capture the old pins, packages, site export, retained descriptors, credentials references and destination snapshot IDs. Verify the digest and restorability of the original legacy checkout or backup.
+4. Switch the rehearsal consumers to the candidate. Verify new writes, historical reads, observables and the site version link. Trigger rollback by restoring the old deployment and consumer pins. Read pre-upgrade data again and retry the interrupted publication with its original receipt. Verify effective writes, values and counts. Keep the candidate's committed data available to its matching reader.
+5. Promote only after the release owner reviews the diffs, migration exceptions, performance measurements, destination receipts and rollback result. Record the promoted commit and schema/package pins. Keep the previous reader, catalogue and site artifacts for the agreed retention window. Production renames, destructive data rewrites and deployment require a separate cutover decision.
+
+**Release record.** Attach the two source identities, qualified and open mapping counts, extension dispositions, per-consumer results, browser measurements, dependency findings and rollback evidence to the release. Preserve the original receipts and label each result by the commit and schema version it exercised. [Project specification](knowledge/spec.okf.md)
