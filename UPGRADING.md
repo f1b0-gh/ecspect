@@ -181,6 +181,8 @@ Run the repository's Rust workflow for the original source and the candidate in 
 
 For each ignored test, record its declared scope and required input or external service. Execute every applicable case by its full name with the release's authenticated fixtures. For provider tests, retain a readback from the actual destination. Keep the individual case results and the delivery-scope reason for each exclusion with the release evidence.
 
+The original 1.9 corpus is a reproducible example. Its inventory binds each test to the Rust source digest, exact libtest name, inputs and selectors. It records all 565 maintained cases and the separate authenticated Antalya run. When reproducing a historical failure, run the original inputs first. Record a revised DNS context or repaired package as a separate replay, and link both results to the same original case. Four DNS cases and one package case in this corpus include that evidence. [Original 1.9 inventory, fixtures and replay commands](https://github.com/f1b0-gh/ecspect/blob/55ab688d0cc2038e550ad5da834af7b2ac10b24d/migration/ocsf-1.9.0/explicit-tests/README.md)
+
 Build the old and candidate locked workspaces in separate checkouts using their pinned toolchains and `cargo build --release --workspace --locked --all-features`. Verify and retain the binary hashes. Supply the absolute checkout and executable paths below. Set the release, dataset and selection IDs to those registered for this deployment. The example uses a three-record canary that must accept one record and refuse two with known diagnostics. Run it from the checkout containing this guide with `jq` available.
 
 ```bash
