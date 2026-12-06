@@ -1,4 +1,5 @@
 ---
+import { isMappingEvidence } from '../../scripts/mapping-evidence.mjs';
 import { presentation } from '../../scripts/presentation.mjs';
 import pageFilterUrl from '../scripts/page-filter.mjs?url&no-inline';
 import Inventory from '../components/Inventory.astro';
@@ -14,7 +15,7 @@ export async function getStaticPaths() {
 }
 const { document, hasObservables, html, inventory } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const correspondenceDetail = document.url.startsWith(`${base}correspondences/`) && /\/[a-f0-9]{64}\/rows\/[0-9]+\/$/.test(document.url);
+const correspondenceDetail = isMappingEvidence(document.url, base);
 const observableDetail = (document.url.startsWith(`${base}observables/`) && document.url !== `${base}observables/`) || document.url.startsWith(`${base}ocsf-observables/`);
 ---
 <Catalogue title={document.title} sourceUrl={document.sourceUrl} hasObservables={hasObservables}>
