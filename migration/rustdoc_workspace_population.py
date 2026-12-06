@@ -18,7 +18,7 @@ def check_listed_population(listing, actual, baseline=''):
         header = re.fullmatch(r'\s*Doc-tests (\S+)\s*', line)
         if header:
             suite = 'doc-' + header[1]
-        test = re.fullmatch(r'(.+ - \(line [0-9]+\)): test(\n?)', line)
+        test = re.fullmatch(r'(.+ - (?:.+ )?\(line [0-9]+\)): test(\n?)', line)
         if suite is not None and test:
             for suffix in (' - compile', ' - compile fail'):
                 annotated = test[1] + suffix
