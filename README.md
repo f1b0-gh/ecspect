@@ -37,6 +37,10 @@ and independent expected results are qualified together.
 - The [fresh-root conversion guide](knowledge/fresh-root-conversion.md) links a declaration to its input, expected output and fixture.
 - The [dependency inventory](knowledge/dependencies.md) documents the Rust workspace dependencies.
 
+## Upgrade OCSF
+
+Follow the [upgrade procedure](UPGRADING.md) to compare releases, qualify custom schemas, switch consumers and rehearse rollback. The [1.10 migration plan](upgradeplan.md) records the current rehearsal and release gates.
+
 ## Build and verify
 
 The repository pins Rust in [rust-toolchain.toml](rust-toolchain.toml). From the repository root, build all three crates and check their formatting with these commands.
