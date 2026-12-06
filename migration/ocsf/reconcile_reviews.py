@@ -4,7 +4,8 @@ import argparse
 import codecs
 import csv
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ from check_routes import inspect
 
 
 def digest_json(value):
-    encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":"))
     return hashlib.sha256(encoded.encode()).hexdigest()
 
 
@@ -42,21 +43,91 @@ class Audit:
     verified: dict
     source_commit: str = ""
     structural_sha256: str = ""
+    inventory_sha256: str = ""
+    groups_sha256: str = ""
+    classes_sha256: str = ""
+    group_count: int = 0
+    class_count: int = 0
+    row_fingerprints: dict = field(default_factory=dict)
 
 
 STRUCTURAL_COLUMNS = (
-    "mapping_row_id", "ocsf_canonical", "ocsf_source_path", "ecspect_target", "target_type", "group",
-    "structural_status", "path_verified", "group_verified", "in_scope", "delivery_in_scope",
-    "legacy_pin_status", "origin", "exclusion_reason",
+    "row_kind", "mapping_row_id", "ocsf_canonical", "ocsf_source_path", "ecspect_target", "target_type",
+    "nickel_definitions_json", "group", "structural_status", "path_verified", "group_verified", "in_scope",
+    "legacy_pin_status", "source_resolution_json", "target_context_json", "diagnostics_json",
+    "semantic_equivalence", "source_attribute_json", "origin", "provenance_json", "delivery_in_scope",
+    "exclusion_reason",
 )
+GROUP_COLUMNS = ("group", "audit", "pointer", "legacy_pin_status", "declaration_json", "ancestor_context",
+                 "delivery_in_scope", "scope_status")
+CLASS_COLUMNS = ("source_class", "target_definition", "target", "status", "source_activities",
+                 "target_activities", "verified_declared_routes", "diagnostics", "conditions",
+                 "complete_equivalence", "delivery_in_scope", "exclusion_reason")
+CLASS_JSON = {"diagnostics", "conditions"}
 
 
-def read_fields(stream):
+def csv_rows(stream, columns):
+    reader = csv.DictReader(codecs.getreader("utf-8")(stream), strict=True)
+    require(reader.fieldnames and sorted(reader.fieldnames) == sorted(columns), "Unexpected CSV columns")
+    for row in reader:
+        require(None not in row and None not in row.values(), "Invalid CSV row width")
+        yield row
+
+
+def strict_record(pairs):
+    record = dict(pairs)
+    require(len(record) == len(pairs), "Duplicate JSON object key in audit")
+    return record
+
+
+def finite_float(token):
+    value = float(token)
+    require(Decimal(token) == Decimal(str(value)), f"Lossy JSON number in audit: {token}")
+    return value
+
+
+def hash_row(digest, row, columns, snapshot_pins):
+    values = []
+    for name in columns:
+        cell = row[name]
+        if name.endswith("_json") or name in CLASS_JSON:
+            if not cell:
+                values.append([])
+                continue
+            value = json.loads(cell, object_pairs_hook=strict_record, parse_float=finite_float)
+            if name == "provenance_json" and isinstance(value, dict):
+                # Native receipts bind the entire checkout, which may change between historical replays.
+                for owner in (value, value.get("identity")):
+                    if isinstance(owner, dict) and "catalogue_sha256" in owner:
+                        pin = owner["catalogue_sha256"]
+                        require(isinstance(pin, str), "Invalid native provenance snapshot pin")
+                        snapshot_pins.add(pin)
+                        owner["catalogue_sha256"] = "<authenticated input snapshot>"
+            values.append([value])
+        else:
+            values.append(cell)
+    encoded = json.dumps(values, ensure_ascii=False, sort_keys=True, allow_nan=False, separators=(",", ":")).encode()
+    digest.update(encoded)
+    digest.update(b"\n")
+    return hashlib.sha256(encoded).digest()
+
+
+def hash_table(stream, columns, snapshot_pins, fingerprints):
+    digest = hashlib.sha256()
+    for row in csv_rows(stream, columns):
+        label = row[columns[0]]
+        fingerprints.append((label, hash_row(digest, row, columns, snapshot_pins)))
+    return digest.hexdigest()
+
+
+def read_fields(stream, snapshot_pins, fingerprints):
     fields = {}
     structural = hashlib.sha256()
     exceptions = {"unlinked": set(), "excluded": set()}
-    for row in csv.DictReader(codecs.getreader("utf-8")(stream), strict=True):
+    for row in csv_rows(stream, STRUCTURAL_COLUMNS):
         kind = row["row_kind"]
+        label = f"{kind} {row['mapping_row_id'] or row['ocsf_canonical']}"
+        fingerprints.append((label, hash_row(structural, row, STRUCTURAL_COLUMNS, snapshot_pins)))
         if kind == "mapping":
             ident = int(row["mapping_row_id"])
             require(ident not in fields, f"Duplicate audited mapping {ident}")
@@ -66,9 +137,6 @@ def read_fields(stream):
             elif all(row[key] == "true" for key in ("in_scope", "group_verified", "path_verified")):
                 status = "paths_verified"
             require(status == row["structural_status"], f"CSV proof flags disagree for mapping {ident}")
-            values = [row[name] for name in STRUCTURAL_COLUMNS]
-            structural.update(json.dumps(values, ensure_ascii=False, separators=(",", ":")).encode())
-            structural.update(b"\n")
             fields[ident] = {"id": ident, "source": row["ocsf_source_path"], "target": row["ecspect_target"],
                              "group": row["group"], "status": status}
         else:
@@ -85,6 +153,11 @@ def read_audit(path, expected_digest, version):
     json_names = {"audit/inputs.json", "audit/summary.json", "audit/source_inventory.json",
                   "csv-verification.json", "seal.json"}
     members = {}
+    csv_tables = {"audit/field-correspondences.csv": STRUCTURAL_COLUMNS,
+                  "audit/correspondence-groups.csv": GROUP_COLUMNS, "audit/class-correspondences.csv": CLASS_COLUMNS}
+    snapshot_pins = set()
+    tables = {}
+    fingerprints = {table: [] for table in csv_tables}
     fields, exceptions, structural_sha256 = {}, {}, ""
     with path.open("rb") as stream:
         require(hashlib.file_digest(stream, "sha256").hexdigest() == expected_digest,
@@ -92,29 +165,36 @@ def read_audit(path, expected_digest, version):
         stream.seek(0)
         with tarfile.open(fileobj=stream, mode="r|gz") as archive:
             for member in archive:
-                if member.name not in json_names | {"audit/field-correspondences.csv"}:
+                if member.name not in json_names | csv_tables.keys():
                     continue
                 require(member.isfile() and member.name not in members,
                         f"Invalid or duplicate audit member: {member.name}")
                 raw = archive.extractfile(member)
                 if member.name in json_names:
-                    members[member.name] = json.load(raw)
+                    members[member.name] = json.load(raw, object_pairs_hook=strict_record, parse_float=finite_float)
                 else:
                     members[member.name] = True
                     previous = csv.field_size_limit(member.size)
                     try:
-                        fields, exceptions, structural_sha256 = read_fields(raw)
+                        if member.name == "audit/field-correspondences.csv":
+                            fields, exceptions, structural_sha256 = read_fields(raw, snapshot_pins, fingerprints[member.name])
+                        else:
+                            tables[member.name] = hash_table(raw, csv_tables[member.name], snapshot_pins, fingerprints[member.name])
                     finally:
                         csv.field_size_limit(previous)
-    require(set(members) == json_names | {"audit/field-correspondences.csv"}, "Incomplete audit archive")
+    require(set(members) == json_names | csv_tables.keys(), "Incomplete audit archive")
     summary = members["audit/summary.json"]
     verified_csv = members["csv-verification.json"]
     source_hash = members["audit/inputs.json"]["sha256"]
     seal = members["seal.json"]["metadata"]
+    require(snapshot_pins <= {source_hash}, "Native CSV provenance names a different input snapshot")
     require(seal["ocsf_version"] == summary["ocsf_version"] == verified_csv["ocsf_version"] == version
             and source_hash == verified_csv["input_snapshot_sha256"] == seal["catalogue_sha256"]
+            and summary["ocsf_source"] == verified_csv["ocsf_source"]
             and verified_csv["all_cells_match"] is True, "Inconsistent audit, CSV or seal identity")
     inventory = index(members["audit/source_inventory.json"], "canonical")
+    fingerprints["audit/source_inventory.json"] = [(name, bytes.fromhex(digest_json(row)))
+                                                    for name, row in sorted(inventory.items())]
     audit = Audit(
         links={name: row["mapping_rows"] for name, row in inventory.items()},
         unlinked={name for name, row in inventory.items() if row["status"] == "unlinked"},
@@ -122,12 +202,18 @@ def read_audit(path, expected_digest, version):
         review={i: row for i, row in fields.items() if row["status"] == "review_required"},
         verified={i: row for i, row in fields.items() if row["status"] == "paths_verified"},
         source_commit=seal["source_commit"],
-        structural_sha256=structural_sha256,
+        structural_sha256=structural_sha256, inventory_sha256=digest_json(inventory),
+        groups_sha256=tables["audit/correspondence-groups.csv"],
+        classes_sha256=tables["audit/class-correspondences.csv"],
+        group_count=len(fingerprints["audit/correspondence-groups.csv"]),
+        class_count=len(fingerprints["audit/class-correspondences.csv"]), row_fingerprints=fingerprints,
     )
     counts = {"mapping_rows": len(fields), "source_attributes": len(inventory),
               "review_rows": len(audit.review), "verified_rows": len(audit.verified),
               "unlinked_attributes": len(audit.unlinked), "excluded_attributes": len(audit.excluded)}
     require(all(summary[key] == count for key, count in counts.items()), "Audit populations differ")
+    require(verified_csv["groups"] == summary["groups"] == audit.group_count and
+            verified_csv["class_routes"] == audit.class_count, "Class or group CSV population differs")
     require(set(verified_csv["unlinked"]) == audit.unlinked == exceptions["unlinked"]
             and audit.excluded == exceptions["excluded"], "CSV and inventory disagree on source exceptions")
     return audit, source_hash, summary["ocsf_source"]

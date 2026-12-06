@@ -9,7 +9,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from reconcile_reviews import Audit, digest_json, read_audit, reconcile
+from compare_control_audits import compare
+from reconcile_reviews import Audit, CLASS_COLUMNS, GROUP_COLUMNS, STRUCTURAL_COLUMNS, digest_json, read_audit, reconcile
 
 FIELD = "objects.container.attributes.is_privileged"
 FOREIGN = "objects.container.attributes.uid"
@@ -103,36 +104,51 @@ class ReviewTests(unittest.TestCase):
 
 
 class ArchiveTests(unittest.TestCase):
-    def make_archive(self, root, mutate):
+    def make_archive(self, root, mutate=lambda *_: None, *, inventory_patch=None, class_patch=None, group_patch=None,
+                     snapshot="abc"):
+        def export(columns, rows):
+            stream = io.StringIO(newline="")
+            writer = csv.DictWriter(stream, fieldnames=columns)
+            writer.writeheader()
+            writer.writerows(rows)
+            return stream.getvalue().encode()
+
         path = root / "audit.tgz"
         mapping = {"row_kind": "mapping", "mapping_row_id": "15", "ocsf_source_path": "object:container.uid",
                    "ocsf_canonical": FOREIGN, "ecspect_target": "container.id", "group": "native:container",
                    "structural_status": "paths_verified", "path_verified": "true", "group_verified": "true",
                    "in_scope": "true", "delivery_in_scope": "true", "target_type": "keyword",
                    "legacy_pin_status": "verified", "origin": "native", "exclusion_reason": ""}
-        unlinked = dict.fromkeys(mapping, "")
+        mapping.update(source_resolution_json=json.dumps({"owners": [["objects", "container"]], "arrays": [],
+                       "type": "string_t", "profiles": []}),
+                       target_context_json=json.dumps({"predicate": {"origin": "original", "allow": [0, 1]}}),
+                       provenance_json=json.dumps({"identity": {"catalogue_sha256": snapshot, "rule_sha256": "rule"}}),
+                       semantic_equivalence="not_certified")
+        unlinked = dict.fromkeys(STRUCTURAL_COLUMNS, "")
         unlinked.update(row_kind="source_unlinked", ocsf_canonical=FIELD,
                         structural_status="unlinked", delivery_in_scope="true")
         mutate(mapping, unlinked)
-        rows = io.StringIO(newline="")
-        writer = csv.DictWriter(rows, fieldnames=mapping.keys())
-        writer.writeheader()
-        writer.writerows([mapping, unlinked])
+        class_row = {"source_class": "example", "target_definition": "event/process", "source_activities": "[1]",
+                     "conditions": '[{"role":"owner"}]', **(class_patch or {})}
+        group_row = {"group": "native:container", "delivery_in_scope": "true", "scope_status": "retained",
+                     "declaration_json": '{"routes":[{"activity":1}]}', **(group_patch or {})}
         version = "1.10.0"
-        members = {"audit/inputs.json": {"sha256": "abc"},
-                   "audit/summary.json": {"mapping_rows": 1, "verified_rows": 1,
+        members = {"audit/inputs.json": {"sha256": snapshot},
+                   "audit/summary.json": {"groups": 1, "mapping_rows": 1, "verified_rows": 1,
                                           "review_rows": 0, "source_attributes": 2,
                                           "excluded_attributes": 0, "unlinked_attributes": 1,
                                           "ocsf_version": version, "ocsf_source": {"path": "ocsf.ncl"}},
-                   "seal.json": {"metadata": {"catalogue_sha256": "abc", "ocsf_version": version, "source_commit": "c" * 40}},
-                   "csv-verification.json": {"input_snapshot_sha256": "abc", "all_cells_match": True,
+                   "seal.json": {"metadata": {"catalogue_sha256": snapshot, "ocsf_version": version, "source_commit": "c" * 40}},
+                   "csv-verification.json": {"ocsf_source": {"path": "ocsf.ncl"}, "groups": 1, "class_routes": 1, "input_snapshot_sha256": snapshot, "all_cells_match": True,
                                              "ocsf_version": version, "unlinked": [FIELD]},
                    "audit/source_inventory.json": [
                        {"canonical": FIELD, "mapping_rows": [], "status": "unlinked"},
-                       {"canonical": FOREIGN, "mapping_rows": [15], "status": "paths_verified"}]}
+                       {"canonical": FOREIGN, "mapping_rows": [15], "status": "paths_verified", **(inventory_patch or {})}]}
         with tarfile.open(path, "w:gz") as archive:
             bodies = {name: json.dumps(value).encode() for name, value in members.items()}
-            bodies["audit/field-correspondences.csv"] = rows.getvalue().encode()
+            bodies["audit/field-correspondences.csv"] = export(STRUCTURAL_COLUMNS, [mapping, unlinked])
+            bodies["audit/class-correspondences.csv"] = export(CLASS_COLUMNS, [class_row])
+            bodies["audit/correspondence-groups.csv"] = export(GROUP_COLUMNS, [group_row])
             for name, body in bodies.items():
                 entry = tarfile.TarInfo(name)
                 entry.size = len(body)
@@ -140,8 +156,6 @@ class ArchiveTests(unittest.TestCase):
         return path, hashlib.sha256(path.read_bytes()).hexdigest()
 
     def test_control_replay_checks_each_typed_row_and_reference(self):
-        from compare_control_audits import compare
-
         with tempfile.TemporaryDirectory() as temp:
             path, digest = self.make_archive(Path(temp), lambda row, _: row.update(target_type="keyword"))
             a, _, ref = read_audit(path, digest, "1.10.0")
@@ -157,6 +171,50 @@ class ArchiveTests(unittest.TestCase):
                     compare(a, ref, b, ref)
             with self.assertRaises(ValueError):
                 compare(a, ref, a, {"path": "different.ncl"})
+
+    def test_changed_owners_cardinality_scope_and_occurrence_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            def read(**changes):
+                path, sha = self.make_archive(root, **changes)
+                return read_audit(path, sha, "1.10.0")[0]
+
+            original = read()
+            def revised(column, changes):
+                def apply(row, _):
+                    descriptor = json.loads(row[column])
+                    descriptor.update(changes)
+                    row[column] = json.dumps(descriptor)
+                return {"mutate": apply}
+
+            changes = [revised("source_resolution_json", {key: value}) for key, value in (
+                ("owners", [["objects", "process"]]), ("type", "integer_t"),
+                ("arrays", ["containers"]), ("profiles", ["container"]))]
+            changes += [revised("target_context_json", {"predicate": {"origin": "relay", "allow": [0, 1]}}),
+                        {"mutate": lambda _, exc: exc.update(delivery_in_scope="false")},
+                        {"mutate": lambda _, exc: exc.update(exclusion_reason="reassigned")},
+                        {"mutate": lambda _, exc: exc.update(source_attribute_json='{"array":true}')},
+                        {"mutate": lambda row, _: row.update(semantic_equivalence="certified")},
+                        revised("target_context_json", {"predicate": {"origin": "original", "allow": [1, 0]}}),
+                        {"mutate": lambda row, _: row.update(mapping_row_id="42")},
+                        {"inventory_patch": {"array": True, "type": "integer_t"}},
+                        {"group_patch": {"declaration_json": '{"routes":[{"activity":2}]}'}},
+                        {"class_patch": {"conditions": '[{"role":"other"}]'}},
+                        revised("provenance_json", {"identity": {"catalogue_sha256": "abc", "rule_sha256": "other"}})]
+            for index, change in enumerate(changes):
+                with self.subTest(case=index), self.assertRaises(ValueError):
+                    compare(original, {}, read(**change), {})
+            with self.assertRaisesRegex(ValueError, "field-correspondences.csv differs at mapping 15"):
+                compare(original, {}, read(**changes[0]), {})
+            with self.assertRaisesRegex(ValueError, FOREIGN):
+                compare(original, {}, read(inventory_patch={"requirement": "required"}), {})
+            def reordered(row, _):
+                row["target_context_json"] = '{ "predicate": { "allow": [0,1], "origin": "original" }}'
+            compare(original, {}, read(mutate=reordered, snapshot="replayed"), {})
+            with self.assertRaisesRegex(ValueError, "different input snapshot"):
+                read(mutate=lambda row, _: row.update(provenance_json='{"catalogue_sha256":"foreign"}'))
+            with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
+                read(mutate=lambda row, _: row.update(target_context_json='{"role":1,"role":2}'))
 
     def test_digest_and_actual_csv_status_are_verified(self):
         with tempfile.TemporaryDirectory() as temp:
