@@ -112,7 +112,8 @@ async function visit(task, profileName) {
     cdp.on('Network.responseReceived', e => {
       const row = requests.get(e.requestId);
       if (row) Object.assign(row, {status:e.response.status, mime:e.response.mimeType,
-        protocol:e.response.protocol, remote_ip:e.response.remoteIPAddress, cached:e.response.fromDiskCache});
+        protocol:e.response.protocol, remote_ip:e.response.remoteIPAddress, cached:e.response.fromDiskCache,
+        content_encoding: Object.entries(e.response.headers).find(([name]) => name.toLowerCase() === 'content-encoding')?.[1] ?? null});
     });
     cdp.on('Network.loadingFinished', e => {
       const row = requests.get(e.requestId);
@@ -159,6 +160,7 @@ async function visit(task, profileName) {
       return { user_agent: navigator.userAgent, user_agent_mobile: navigator.userAgentData?.mobile,
         dom_elements: document.getElementsByTagName('*').length, initial_anchors: document.links.length,
         ttfb_ms: n.responseStart, html_complete_ms: n.responseEnd,
+        encoded_body_bytes: n.encodedBodySize, decoded_body_bytes: n.decodedBodySize, transfer_bytes: n.transferSize,
         dom_content_loaded_ms: n.domContentLoadedEventEnd, load_ms: n.loadEventEnd };
     });
     const heading = page.locator('main :is(h1,h2,h3), h1:visible, h2:visible, h3:visible').first();
@@ -189,6 +191,7 @@ async function visit(task, profileName) {
       const target = await page.evaluate(() => {
         const nav = performance.getEntriesByType('navigation')[0];
         return { ttfb_ms: nav.responseStart, html_complete_ms: nav.responseEnd,
+          encoded_body_bytes: nav.encodedBodySize, decoded_body_bytes: nav.decodedBodySize, transfer_bytes: nav.transferSize,
           dom_content_loaded_ms: nav.domContentLoadedEventEnd, load_ms: nav.loadEventEnd,
           dom_elements: document.getElementsByTagName('*').length, initial_anchors: document.links.length };
       });
