@@ -52,3 +52,14 @@ against a complete preview at each deployment base. The gate takes five cold
 Chromium samples per route on a 10 Mbit/s link with 40 ms configured latency.
 The p75 budgets are 2.5 seconds for largest contentful paint, 2 seconds for
 the first inventory query, and 200 milliseconds for repeated queries.
+
+The Versions entry reads the committed OCSF comparison under
+`migration/ocsf-1.10.0/comparison/` at build time. Its overview, sections,
+definitions and individual changes are static HTML. Each change shows its
+exact before and after values. The linked JSON downloads retain the original
+comparison bytes. The active catalogue version comes from the native export
+receipt.
+
+Set `ECSPECT_MEASURE_VERSIONS=1` when measuring a build with the Versions entry.
+The same cold paint budget covers the comparison overview, upstream observable
+changes and the change with the largest combined before/after JSON values.

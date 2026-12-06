@@ -1,0 +1,28 @@
+---
+import Version from '../../../../../layouts/Version.astro';
+import { comparison, sectionNames, operationNames, kindNames } from '../../../../../../scripts/version-comparison.mjs';
+import { receipt } from '../../../../../../scripts/inputs.mjs';
+export function getStaticPaths() {
+  const { pair, bySection } = comparison();
+  return bySection.flatMap(section => section.groups.map(group => ({
+    params: { pair, section: section.key, id: group.id }, props: { group, key: section.key },
+  })));
+}
+const { group, key } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const prefix = `${base}versions/${Astro.params.pair}/`;
+const section = `${prefix}${key}/`;
+const sources = [...new Set(group.changes.map(change => change.file))];
+const nativePath = group.pointer.slice(1).replaceAll('~1','/').replaceAll('~0','~');
+const hasNative = ['classes','objects'].includes(key) && Object.hasOwn(receipt.files, nativePath + '.md');
+---
+<Version title={group.label} sourceUrl={`${prefix}data/${sources.length === 1 ? group.file : 'manifest.json'}`} crumbs={[{ title: sectionNames[key], href: section }]}>
+  <p><code>{group.pointer}</code> · {group.changes.length} changes.</p>
+  {hasNative && <p><a href={`${base}${nativePath}/`}>Open the definition in the active catalogue</a></p>}
+  <table><thead><tr><th>JSON pointer</th><th>Operation</th><th>Change type</th></tr></thead>
+    <tbody>{group.changes.map(change => <tr><th><a href={`${section}changes/${change.id}/`}><code>{change.path}</code></a></th>
+      <td>{operationNames[change.op]}</td><td>{kindNames[change.kind]}</td></tr>)}</tbody>
+  </table>
+  {sources.length > 1 && <><h2>Source files</h2><ul>{sources.map(file =>
+    <li><a download href={`${prefix}data/${file}`}>{file}</a></li>)}</ul></>}
+</Version>

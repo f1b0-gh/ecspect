@@ -9,6 +9,16 @@ assert.ok(Number.isInteger(runs) && runs >= 3);
 const percentile = values => values.toSorted((a, b) => a - b)[Math.ceil(values.length * 0.75) - 1];
 const routes = ['', 'correspondences/', 'targets/', 'observables/', 'observables/ip-port/',
   'observables/geo-location/', 'objects/occurrence_details/'];
+if (process.env.ECSPECT_MEASURE_VERSIONS === '1') {
+  const { comparison } = await import('./version-comparison.mjs');
+  const { pair, bySection } = comparison();
+  const changes = bySection.flatMap(section => section.changes.map(change => ({
+    url: `versions/${pair}/${section.key}/changes/${change.id}/`,
+    bytes: Buffer.byteLength(JSON.stringify([change.before, change.after])),
+  })));
+  routes.push('versions/', `versions/${pair}/observables/`);
+  if (changes.length) routes.push(changes.reduce((largest, change) => change.bytes > largest.bytes ? change : largest).url);
+}
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true });
 const budgets = { lcp_ms: 2500, first_search_ms: 2000, repeat_search_ms: 200 };
 const measurements = [];
@@ -68,9 +78,11 @@ try {
         const navigation = performance.getEntriesByType('navigation')[0];
         const resources = performance.getEntriesByType('resource');
         return { lcp_ms: window.__lcp, initial_transfer_bytes: [navigation, ...resources].reduce((sum, item) => sum + item.transferSize, 0),
-          initial_index_requests: resources.filter(item => item.name.includes('/search-index/')).length };
+          initial_index_requests: resources.filter(item => item.name.includes('/search-index/')).length,
+          initial_data_requests: resources.filter(item => /\.(json|ncl|md)(\.gz)?$/.test(new URL(item.name).pathname)).length };
       });
       assert.equal(trial.initial_index_requests, 0);
+      assert.equal(trial.initial_data_requests, 0);
       if (await page.locator('[data-inventory]').count()) {
         trial.first_search_ms = await query(page, 'source.ip');
         trial.repeat_search_ms = [];
