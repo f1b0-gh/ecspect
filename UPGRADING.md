@@ -183,7 +183,7 @@ node site/scripts/generate-deprecation-targets.mjs \
   "$pair/deprecations.json" "$pair/ocsf-versions.json" "$pair/deprecation-targets.json"
 ```
 
-Open `versions/ocsf-VERSION/deprecations/` for both versions beneath the deployed base path. Follow one inherited annotation to its original release and every successor of a split field to its own scoped definition. Check the same URLs with JavaScript disabled. Preserve previously published release URLs when registering the next pair. [Website build and browser checks](site/README.md)
+Append the pair to `site/ocsf-comparisons.json` with its exact `from_version`, `to_version` and migration directory. Keep all earlier entries so historical links and downloads stay available. Open `versions/ocsf-VERSION/deprecations/` for both versions beneath the deployed base path. Follow one inherited annotation to its original release and every successor of a split field to its own scoped definition. Check the same URLs with JavaScript disabled. Verify the new pair’s raw report at `versions/ocsf-FROM-to-TO/deprecations.json`. [Register another OCSF comparison](site/README.md#register-another-ocsf-comparison)
 
 ## 6. Switch one consumer, verify, then promote
 
