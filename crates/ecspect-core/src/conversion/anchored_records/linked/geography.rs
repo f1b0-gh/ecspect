@@ -2,7 +2,9 @@
 use super::*;
 use crate::{
     conversion::{
-        geographic::GeographicSourcePlan,
+        geographic::{
+            GeographicSourcePlan, require_projectable_location, unprojected_physical_site,
+        },
         object_geographic::{self, Desired},
         source_presence,
     },
@@ -56,6 +58,7 @@ impl AnchoredLinkedGeographic {
 
 pub(super) struct Prepared {
     owner: String,
+    pub(super) refused_source: Option<String>,
     reader: GeographicSourcePlan,
     presence: source_presence::Plan,
 }
@@ -78,14 +81,27 @@ impl Prepared {
         let location = format!("{source}.{owner}");
         let path = location.split('.').collect::<Vec<_>>();
         object_geographic::check_fields("location", &path, reference, class)?;
+        let attributes = reference["objects"]["location"]["attributes"]
+            .as_object()
+            .ok_or_else(|| invalid("linked location attributes missing"))?;
+        let release = crate::conversion::OcsfRelease::from_reference(reference)?;
+        let refused_source =
+            unprojected_physical_site(release, attributes)?.map(|field| format!("{owner}.{field}"));
+        let members: Vec<_> = record.members().chain(refused_source.as_deref()).collect();
+        if has_overlap(&members) {
+            return Err(invalid(
+                "refused location member overlaps a linked projection",
+            ));
+        }
         fields::require_members(
-            &record.members().collect::<Vec<_>>(),
+            &members,
             &reference["objects"]["location"],
             &format!("{owner}."),
             fields::PresenceCoverage::ProjectAll,
         )?;
         Ok(Self {
             owner: owner.into(),
+            refused_source,
             reader: GeographicSourcePlan::new(SourceObjectSelector::from_reference(
                 reference, class, &path,
             )?)?,
@@ -103,6 +119,9 @@ impl Prepared {
         let Some(source) = fields::lookup(record, &self.owner)? else {
             return Ok(());
         };
+        if self.refused_source.is_some() {
+            require_projectable_location(source)?;
+        }
         self.presence
             .validate(source)
             .map_err(|_| Refusal::SourceValue)?;

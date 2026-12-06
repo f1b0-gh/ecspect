@@ -147,3 +147,62 @@ fn registered_location_members_preserve_each_contact_and_refuse_wrong_shapes() -
     );
     Ok(())
 }
+
+#[test]
+fn linked_contact_locations_bind_the_selected_release_and_refuse_unprojected_sites()
+-> Result<(), Error> {
+    use ecspect_core::conversion::{OcsfRelease, Refusal};
+    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let catalogue = Catalogue::load(&root)?;
+    let id = "ocsf.osint_inventory_info.whois.osint_inventory";
+    let context = json!({"@timestamp":"2026-11-27T12:00:00Z","event":{"kind":"enrichment","action":"log","dataset":"qualification.whois"}});
+    let source = json!({"class_uid":5021,"activity_id":1,"osint":[{"type_id":2,"value":"first.test","whois":{"domain":"first.test","domain_contacts":[
+        {"type_id":1,"name":"First","location":{"city":"Paris"}},
+        {"type_id":1,"name":"Second","location":{"country":"DE"}}
+    ]}}]});
+    for release in [OcsfRelease::V1_9_0, OcsfRelease::V1_10_0] {
+        let plan = ConversionPlan::load_for_release(&catalogue, id, release)?;
+        let result = project(&plan, &source, &context)?;
+        let document: Value =
+            serde_json::from_str(result.candidate.as_deref().ok_or_else(|| {
+                Error::Invalid(format!(
+                    "{id} {} refused: {:?}",
+                    release.version(),
+                    result.report.refusal
+                ))
+            })?)?;
+        let targets = &document["entity"]["target"];
+        assert_eq!(
+            targets[1]["ecspect"]["domain_contact"]["geo"]["city_name"],
+            "Paris"
+        );
+        assert_eq!(
+            targets[2]["ecspect"]["domain_contact"]["geo"]["country_iso_code"],
+            "DE"
+        );
+        if release == OcsfRelease::V1_10_0 {
+            for (location, well_formed) in [
+                (json!({"physical_site":{"uid":"site-1"}}), true),
+                (
+                    json!({"city":"Berlin","physical_site":{"name":"Office"}}),
+                    true,
+                ),
+                (json!({"country":"DE","physical_site":{}}), false),
+            ] {
+                let mut raw = source.clone();
+                raw["osint"][0]["whois"]["domain_contacts"][1]["location"] = location.clone();
+                let result = project(&plan, &raw, &context)?;
+                match (&result.report.refusal, well_formed) {
+                    (Some(Refusal::Representation), _) | (Some(Refusal::SourceValue), false) => {}
+                    (observed, _) => {
+                        return Err(Error::Invalid(format!(
+                            "{location} refused as {observed:?}"
+                        )));
+                    }
+                }
+                assert!(result.candidate.is_none());
+            }
+        }
+    }
+    Ok(())
+}
