@@ -1,38 +1,19 @@
+#[path = "../support/site_audit.rs"]
+mod site_audit;
+
 use super::support::{Fixture, hash};
-use ecspect_core::{Error, packages, site_export, snapshot};
+use ecspect_core::{Error, packages, site_export};
 use serde_json::{Value, json};
 use std::{fs, path::Path};
 
 fn fixture() -> Result<Fixture, Error> {
     let f = Fixture::new()?;
-    fs::create_dir_all(f.base().join("reference/ocsf"))?;
-    fs::write(
-        f.base().join("reference/ocsf/1.9.0.ncl"),
-        "{classes={},objects={}}",
-    )?;
+    site_audit::install_sources(&f.base())?;
     Ok(f)
 }
 
 fn audit(root: &Path, destination: &Path) -> Result<(), Error> {
-    fs::create_dir(destination)?;
-    for (name, value) in [
-        (
-            "inputs.json",
-            serde_json::to_value(snapshot::capture(root)?)?,
-        ),
-        (
-            "summary.json",
-            json!({"ocsf_version":"1.9.0","source_attributes":0,
-            "linked_attributes":0,"unlinked_attributes":0,"excluded_attributes":0,
-            "semantic_equivalence":"not_certified"}),
-        ),
-        ("source_inventory.json", json!([])),
-        ("fields.json", json!([])),
-        ("nickel_inventory.json", json!([])),
-    ] {
-        fs::write(destination.join(name), serde_json::to_vec(&value)?)?;
-    }
-    Ok(())
+    site_audit::write(root, destination, Vec::new(), json!([]))
 }
 
 #[test]

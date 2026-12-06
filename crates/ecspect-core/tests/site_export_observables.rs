@@ -1,3 +1,6 @@
+#[path = "support/site_audit.rs"]
+mod site_audit;
+
 use ecspect_core::{Error, catalogue::Catalogue, observables::Registry, site_export, snapshot};
 use serde_json::{Value, json};
 use std::{
@@ -72,47 +75,43 @@ impl Fixture {
             "endpoint":{"description":"Adresse et port dans une même occurrence","required_observables":["ip","port"],"linked_fields":[{"ip":"source.nat.ip","port":"source.nat.port"}]}
         }});
         fixture.write("catalogue/observables.ncl", &definitions)?;
-        fixture.write("reference/ocsf/1.9.0.ncl",&json!({"classes":{"sample":{"caption":"Sample","attributes":{"ip":{"type":"ip_t"}}}},"objects":{"observable":{"caption":"Observable","attributes":{"type_id":{"type":"integer_t","enum":{"1":{"caption":"IP Address"},"2":{"caption":"Port"}}}}}}}))?;
-        let forward = json!([
-            {"ocsf_type_id":1,"ocsf_caption":"IP Address","ocsf_properties":[],"ecspect_observables":["ip","endpoint"],"relation":"rapprochement_valeurs","resolution":"valeur_conditionnelle","ocsf_description":"Adresse IP native <code>OCSF</code>","conditions_and_limits":"Occurrence qualifiée requise","excluded_scope":"Port seul exclu"},
-            {"ocsf_type_id":2,"ocsf_caption":"Port","ocsf_properties":[],"ecspect_observables":["port","endpoint"],"relation":"rapprochement_valeurs","resolution":"valeur_conditionnelle"}
-        ]);
-        let reverse=[("ip",vec![1]),("port",vec![2]),("endpoint",vec![1,2])].into_iter().map(|(name,ids)|json!({
+        site_audit::install_sources(&fixture.0)?;
+        let mut forward = vec![
+            json!({"ocsf_type_id":2,"ocsf_caption":"IP Address","ocsf_properties":[],"ecspect_observables":["ip","endpoint"],"relation":"rapprochement_valeurs","resolution":"valeur_conditionnelle","ocsf_description":"Adresse IP native <code>OCSF</code>","conditions_and_limits":"Occurrence qualifiée requise","excluded_scope":"Port seul exclu"}),
+            json!({"ocsf_type_id":11,"ocsf_caption":"Port","ocsf_properties":[],"ecspect_observables":["port","endpoint"],"relation":"rapprochement_valeurs","resolution":"valeur_conditionnelle"}),
+        ];
+        let source = ecspect_core::evaluate(&fixture.0.join("reference/ocsf/1.9.0.ncl"), None)?;
+        let observed_types = source["objects"]["observable"]["attributes"]["type_id"]["enum"]
+            .as_object()
+            .ok_or_else(|| Error::Invalid("observable types missing".into()))?;
+        for (code, entry) in observed_types {
+            let id: u64 = code
+                .parse()
+                .map_err(|_| Error::Invalid("invalid observable type id".into()))?;
+            if !matches!(id, 2 | 11) {
+                forward.push(json!({"ocsf_type_id":id,"ocsf_caption":entry["caption"],
+                    "ecspect_observables":[],"ocsf_properties":[],"resolution":"hors du jeu de test"}));
+            }
+        }
+        let reverse=[("ip",vec![2]),("port",vec![11]),("endpoint",vec![2,11])].into_iter().map(|(name,ids)|json!({
             "ecspect_observable":name,"ecspect_definition":definitions["observables"][name],
-            "ocsf_correspondences":ids.into_iter().map(|id|json!({"ocsf_type_id":id,"complete_equivalence":"conditionnelle","conditions_and_limits":"Même occurrence uniquement","excluded_scope":"Aucune inférence de rôle","ocsf_properties":["classes.sample.attributes.ip"]})).collect::<Vec<_>>(),
+            "ocsf_correspondences":ids.into_iter().map(|id|json!({"ocsf_type_id":id,"complete_equivalence":"conditionnelle","conditions_and_limits":"Même occurrence uniquement","excluded_scope":"Aucune inférence de rôle","ocsf_properties":["objects.network_endpoint.attributes.ip"]})).collect::<Vec<_>>(),
             "exclusion_reason":"","status":"rapprochements_declares"
         })).collect::<Vec<_>>();
         fixture.write(
             "correspondences/observables.ncl",
             &json!({"ocsf_to_ecspect":forward,"ecspect_to_ocsf":reverse}),
         )?;
-        for (name, value) in [
-            (
-                "summary.json",
-                json!({"ocsf_version":"1.9.0","source_attributes":2,"linked_attributes":1,"unlinked_attributes":1,"excluded_attributes":0,"semantic_equivalence":"not_certified"}),
-            ),
-            (
-                "source_inventory.json",
-                json!([
-                    {"canonical":"classes.sample.attributes.ip","mapping_rows":[0],"status":"paths_verified"},
-                    {"canonical":"objects.observable.attributes.type_id","mapping_rows":[],"status":"unlinked"}
-                ]),
-            ),
-            (
-                "fields.json",
-                json!([{"id":0,"target":"source.nat.ip","source":"class:sample.ip","canonical":"classes.sample.attributes.ip","group_verified":true,"path_verified":true,"semantic_equivalence":"not_certified","nickel_definitions":[]}]),
-            ),
-            (
-                "nickel_inventory.json",
-                json!([{"nickel_field":"source.nat.ip","type":"ip","definitions":[],"mapping_rows":[0]}]),
-            ),
-        ] {
-            fs::write(
-                fixture.0.join("audit").join(name),
-                serde_json::to_vec(&value)?,
-            )?;
-        }
-        fixture.refresh()?;
+        site_audit::write(
+            &fixture.0,
+            &fixture.0.join("audit"),
+            vec![
+                json!({"id":0,"target":"source.nat.ip","target_type":"ip","source":"class:network_activity.src_endpoint.ip",
+                "canonical":"objects.network_endpoint.attributes.ip","group_verified":true,"path_verified":true,
+                "semantic_equivalence":"not_certified","nickel_definitions":[]}),
+            ],
+            json!([{"nickel_field":"source.nat.ip","type":"ip","definitions":[],"mapping_rows":[0]}]),
+        )?;
         Ok(fixture)
     }
     fn write(&self, path: &str, value: &Value) -> Result<(), Error> {
@@ -145,7 +144,7 @@ fn web_export_uses_admitted_recipes_and_preserves_composite_context_and_reverse_
         receipt["observables"]["registry_fingerprint"],
         registry.fingerprint()
     );
-    assert_eq!(receipt["observables"]["ocsf_types"], 2);
+    assert_eq!(receipt["observables"]["ocsf_types"], 52);
     let index = fs::read_to_string(out.join("knowledge/observables.md"))?;
     assert!(index.contains("Simple"));
     assert!(index.contains("Composite"));
@@ -163,12 +162,12 @@ fn web_export_uses_admitted_recipes_and_preserves_composite_context_and_reverse_
     assert!(composite.contains("../observables/ip.md"));
     assert!(composite.contains("../observables/port.md"));
     assert!(composite.contains("Même occurrence"));
-    assert!(composite.contains("../ocsf-observables/1.md"));
+    assert!(composite.contains("../ocsf-observables/2.md"));
     assert!(composite.contains("conversion"));
     assert!(composite.contains("Aucune inférence de rôle"));
-    assert!(composite.contains("classes.sample.attributes.ip"));
+    assert!(composite.contains("objects.network&#95;endpoint.attributes.ip"));
     assert!(composite.contains("historique"));
-    let reverse = fs::read_to_string(out.join("knowledge/ocsf-observables/1.md"))?;
+    let reverse = fs::read_to_string(out.join("knowledge/ocsf-observables/2.md"))?;
     assert!(reverse.contains("../observables/ip.md"));
     assert!(reverse.contains("../observables/endpoint.md"));
     assert!(reverse.contains("Occurrence qualifiée requise"));

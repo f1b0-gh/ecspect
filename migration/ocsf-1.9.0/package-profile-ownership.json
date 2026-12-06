@@ -1,0 +1,96 @@
+{
+  "source_commit_before_patch": "f396bab22c5414689788dae177a6a06076e7a522",
+  "test_only_parent": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+  "version": "1.9.0",
+  "source": {
+    "original_source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+    "source": {
+      "crates/ecspect-core/src/packages/admission.rs": {
+        "original": "6424f7d9c3461c598e4fe6f32369f406b61e316a1cd4d4bc22d57fe12b46c284",
+        "corrected": "583e6e5f49513c10655a82feee029de0d94e0e31e722e4db37cbfc5ea17acf4b"
+      },
+      "crates/ecspect-core/tests/packages/composition.rs": {
+        "original": "7b95f2fdee8c718ef958654956f500f388091c3f2444cf8cabbda68ec04cd5f8",
+        "corrected": "a282aeb882f209580c6ccadb1a587f16f2cc2425a011aa7ce3e60a1937036722"
+      }
+    }
+  },
+  "patch_sha256": "ce980900d47fbbbea4314b4d468c28aa2173cb3769cae4ec032323e3c9be40a4",
+  "original_whole_catalogue": {
+    "test": "full_catalogue::whole_catalogue_composition_replay_and_dataset",
+    "exit": 101,
+    "diagnostic": "profile ownership collision: aggregate_window",
+    "test_executable_sha256": "d7727e9474be22f1edf3ec0f8427be84b210324dad2846bd5eaeca93efc6d970",
+    "archive_sha256": "45a64823580a0fefa4443ac7e15f9a2fb73d2f451f67337ec42bb952c4c225e8"
+  },
+  "replay_archive_sha256": "517f0bc2c9fc09f0ed8c6589523769a3f9252e0bfc5cb8f371c8283246ef2e2c",
+  "regressions": {
+    "original-0": {
+      "test": "composition::composition_scopes_retained_profile_names_by_domain",
+      "exit": 101,
+      "log_sha256": "0acce9e59b088034b756589590ef186b7f8be8b0440aba4384a3cfd9d4bfca61"
+    },
+    "original-1": {
+      "test": "composition::composition_reserves_package_profile_names_across_domains",
+      "exit": 0,
+      "log_sha256": "f54d72596e3b909f2dc4ee8fd854f1531578de59d1af623216cd516c17e1099c"
+    },
+    "original-2": {
+      "test": "composition::composition_rejects_object_and_profile_name_collisions_with_distinct_ids",
+      "exit": 0,
+      "log_sha256": "5e0bc17709dfe27b7f69705a68aef9d93a28b7e15f04c63f94e0d341dcc840b1"
+    },
+    "corrected-0": {
+      "test": "composition::composition_scopes_retained_profile_names_by_domain",
+      "exit": 0,
+      "log_sha256": "4d22e0bd841e34cd711bc9e34f874900b25ebe8844878370ef4797178234d5d7"
+    },
+    "corrected-1": {
+      "test": "composition::composition_reserves_package_profile_names_across_domains",
+      "exit": 0,
+      "log_sha256": "8f8cecf14856d4cd15c71502de7f82336660e038d7c5939c664019512b25bbf5"
+    },
+    "corrected-2": {
+      "test": "composition::composition_rejects_object_and_profile_name_collisions_with_distinct_ids",
+      "exit": 0,
+      "log_sha256": "65ecba58f56a0880d84f9b7230d68e8350abc55562c5b2eed103ef0895539803"
+    },
+    "corrected-3": {
+      "test": "full_catalogue::whole_catalogue_composition_replay_and_dataset",
+      "exit": 0,
+      "log_sha256": "2fd04e1254d8e44bb9c4b9bcb843806739ccfc28118e6606b1334dd4a5b4d651"
+    }
+  },
+  "whole_catalogue_result": {
+    "acquisition_removed_before_replay": true,
+    "composed_payload_bytes": 46634476,
+    "composition_fingerprint": "9173f68f10b7a7ed37c079507a7575be2994fc689e9b306d16228b63ec914ba6",
+    "dataset_seconds": 95.038878708,
+    "event_validation_without_sources": true,
+    "maintained_nickel_bytes": 46391262,
+    "maintained_nickel_files": 11341,
+    "preparation_seconds": 27.761736929,
+    "replay_seconds": 32.922233877,
+    "scope": "single shared-host observation; composition preparation, not event throughput",
+    "verification_seconds": 36.200788802
+  },
+  "builds": {
+    "locked_dependencies_sha256": {
+      "chrono": "e555f62a7bea80d2f66ab7c769ef058cb6f865a92bedb1553c7a16bde126461c",
+      "ecspect_core": "387b0421bbaae5ee576fec2023ba9bff7b56cb461b402af7fa1925fbe58ba981",
+      "nickel_lang": "ce7a76c30e8ab00beb865c449e60ce063ee6370c374f65e4c8c83d75e1505c9c",
+      "nickel_lang_parser": "0a19ad1d8cc93f010292b3f278692e565282147c67c218387b213a7def2f7e92",
+      "num_bigint": "555c5d6a23d4f27015281328ff05490f42f4d70b918ba714ef387d61db44f909",
+      "regex": "8433998f4510b2e20eafc6fc12cf8eb7d8adf3563499336a84d60bdd3b25145c",
+      "rustix": "11684ce4ef3ff92ae168dd0aed6c2798d43e85a99ea3edf3e19849b015e275d6",
+      "serde": "b765c649b7250aff99f2c50d708573083b8af500beddc468a7f05f1aa007e9ee",
+      "serde_json": "abf2225b7376bc4ebff1bee179899ab26021a9d88bfb02567e0b32c78a2b20d9",
+      "sha2": "99e7e0e88bab41a643693f503081ae1120482e4aea244e94567e61876379c29b"
+    },
+    "original_core_sha256": "387b0421bbaae5ee576fec2023ba9bff7b56cb461b402af7fa1925fbe58ba981",
+    "original_f396_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+    "repaired_core_sha256": "bd3d5f180ff3cf0277160b8d2e06380a0e3c1f0da2d279cd50318aacc1d091d2",
+    "test_original_sha256": "0a81446636c075cd360117aff059b3dbeef0ed126495ba7c18ebf39eec37b3f0",
+    "test_repaired_sha256": "465ea7d74e8ece4c8a679d00a371ee23276ba158c20f3a505429db3e5ad7ef58"
+  }
+}

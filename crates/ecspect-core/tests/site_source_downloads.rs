@@ -1,3 +1,8 @@
+#[path = "support/site_audit.rs"]
+mod site_audit;
+#[path = "support/site_refusals.rs"]
+mod site_refusals;
+
 use ecspect_core::{Error, site_export, snapshot};
 use serde_json::json;
 use std::{env, fs, path::PathBuf};
@@ -27,43 +32,23 @@ fn source_downloads_preserve_exact_inputs_and_refuse_stale_audits() -> Result<()
         root.join("catalogue/object.ncl"),
         r#"{name="example", large=9007199254740993, value=import "shared.ncl"}"#,
     )?;
-    fs::write(
-        root.join("reference/ocsf/1.9.0.ncl"),
-        r#"{classes={sample={caption="Sample",attributes={x={type="string_t",description="<script>bad()</script>"},y={type="long_t"}}}},objects={}}"#,
-    )?;
+    site_audit::install_sources(&root)?;
     fs::write(root.join("catalogue/shared.ncl"), "{meaning=42}\n")?;
     fs::write(
         root.join("correspondences/example.ncl"),
         "{source=\"example\"}\n",
     )?;
     let audit = root.join("audit");
-    let files = [
-        (
-            "inputs.json",
-            serde_json::to_value(snapshot::capture(&root)?)?,
-        ),
-        (
-            "summary.json",
-            json!({"ocsf_version":"1.9.0","source_attributes":2,"linked_attributes":1,"unlinked_attributes":1,"excluded_attributes":0,"semantic_equivalence":"not_certified"}),
-        ),
-        (
-            "source_inventory.json",
-            json!([
-            {"canonical":"classes.sample.attributes.x","type":"string_t","mapping_rows":[0],"status":"paths_verified"},
-            {"canonical":"classes.sample.attributes.y","type":"long_t","mapping_rows":[],"status":"unlinked"}]),
-        ),
-        (
-            "fields.json",
-            json!([{"id":0,"target":"user.name","source":"class:sample.x","canonical":"classes.sample.attributes.x","group_verified":true,"path_verified":true,"semantic_equivalence":"not_certified","nickel_definitions":["object.ncl"]}]),
-        ),
-        (
-            "nickel_inventory.json",
-            json!([{"nickel_field":"user.name","type":"keyword","definitions":["object.ncl"],"mapping_rows":[0]}]),
-        ),
-    ];
-    for (name, value) in files {
-        fs::write(audit.join(name), serde_json::to_vec(&value)?)?;
-    }
+    site_audit::write(
+        &root,
+        &audit,
+        vec![
+            json!({"id":0,"target":"user.name","target_type":"keyword","source":"class:user_query.user.name",
+            "canonical":"objects.user.attributes.name","group_verified":true,"path_verified":true,
+            "semantic_equivalence":"not_certified","nickel_definitions":["object.ncl"]}),
+        ],
+        json!([{"nickel_field":"user.name","type":"keyword","definitions":["object.ncl"],"mapping_rows":[0]}]),
+    )?;
     let output = root.join("export");
     let receipt = site_export::export(&root, &audit, &output)?;
     assert_eq!(receipt["format_version"], 2);
@@ -105,47 +90,16 @@ fn source_downloads_preserve_exact_inputs_and_refuse_stale_audits() -> Result<()
             fs::read(root.join("second-export/knowledge").join(name))?
         );
     }
-    let page = fs::read_to_string(output.join("knowledge/classes/sample.md"))?;
+    let page = fs::read_to_string(output.join("knowledge/objects/user.md"))?;
     assert!(page.contains("type: reference"));
     assert!(!fs::read_to_string(output.join("knowledge/catalogue.md"))?.contains("../index.md"));
     assert!(page.contains("user.name"));
     assert!(page.contains("À établir"));
-    assert!(page.contains("&lt;script&gt;"));
-    assert!(!page.contains("<script>"));
+    assert!(page.contains("&lt;code&gt;"));
+    assert!(!page.contains("<code>"));
     assert!(fs::read_to_string(output.join("knowledge/index.md"))?.contains("non certifiée"));
     assert!(site_export::export(&root, &audit, &output).is_err());
-    for (name, value) in [
-        ("nickel_inventory.json", json!([])),
-        (
-            "nickel_inventory.json",
-            json!([{"nickel_field":"user.name","type":"keyword","definitions":["object.ncl"],"mapping_rows":[]}]),
-        ),
-        (
-            "nickel_inventory.json",
-            json!([{"nickel_field":"user.name","type":"keyword","definitions":["object.ncl"],"mapping_rows":[0,0]}]),
-        ),
-        (
-            "summary.json",
-            json!({"ocsf_version":"1.9.0","source_attributes":2,"linked_attributes":2,"unlinked_attributes":0,"excluded_attributes":0,"semantic_equivalence":"not_certified"}),
-        ),
-        (
-            "source_inventory.json",
-            json!([
-            {"canonical":"classes.sample.attributes.x","type":"string_t","mapping_rows":[999],"status":"paths_verified"},
-            {"canonical":"classes.sample.attributes.y","type":"long_t","mapping_rows":[],"status":"unlinked"}]),
-        ),
-        (
-            "fields.json",
-            json!([{"id":0,"target":"user.name","source":"class:sample.x","canonical":"classes.sample.attributes.x","group_verified":true,"path_verified":true,"semantic_equivalence":"not_certified","nickel_definitions":["missing.ncl"]}]),
-        ),
-    ] {
-        let original = fs::read(audit.join(name))?;
-        fs::write(audit.join(name), serde_json::to_vec(&value)?)?;
-        let bad = root.join("bad-export");
-        assert!(site_export::export(&root, &audit, &bad).is_err());
-        assert!(!bad.exists());
-        fs::write(audit.join(name), original)?;
-    }
+    site_refusals::check(&root, &audit)?;
     fs::write(root.join("catalogue/object.ncl"), r#"{name="changed"}"#)?;
     assert!(site_export::export(&root, &audit, &root.join("stale-export")).is_err());
     assert!(!root.join("stale-export").exists());
