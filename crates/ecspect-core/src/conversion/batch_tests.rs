@@ -263,7 +263,7 @@ fn batch_conversion_source_epoch_refuses_same_mtime_changes_between_bindings() -
         let f = Fixture::new()?;
         let cat = f.catalogue()?;
         let before = snapshot::capture(&f.0)?;
-        let mut preparation = Preparation::new(&cat, &before);
+        let mut preparation = Preparation::new(&cat, &before, OcsfRelease::V1_9_0);
         let bytes = nickel(&f.spec(0))?;
         preparation.compile(bytes.as_bytes(), decode_spec(bytes.as_bytes())?)?;
         let path = f.0.join(path);
@@ -324,3 +324,5 @@ fn batch_conversion_renews_selection_preparation_before_exceeding_64_routes() ->
 
 #[path = "maintained_batch_tests.rs"]
 mod maintained;
+
+mod dual_release;

@@ -23,16 +23,22 @@ fn check_epoch(root: &Path, before: &snapshot::Snapshot) -> Result<(), Error> {
 pub(super) struct Preparation<'a> {
     catalogue: &'a Catalogue,
     before: &'a snapshot::Snapshot,
+    release: OcsfRelease,
     source: Option<serde_json::Value>,
     reference: Option<EcsReference>,
     selection: Option<SelectionPreparation<'a>>,
     composition: Option<Arc<Composition>>,
 }
 impl<'a> Preparation<'a> {
-    pub(super) fn new(catalogue: &'a Catalogue, before: &'a snapshot::Snapshot) -> Self {
+    pub(super) fn new(
+        catalogue: &'a Catalogue,
+        before: &'a snapshot::Snapshot,
+        release: OcsfRelease,
+    ) -> Self {
         Self {
             catalogue,
             before,
+            release,
             source: None,
             reference: None,
             selection: None,
@@ -55,16 +61,14 @@ impl<'a> Preparation<'a> {
         let root = fresh.repository_root()?;
         let before = self.before;
         self.check_sources()?;
+        if spec.source.version != self.release.version()
+            || spec.source.nickel_sha256 != self.release.nickel_sha256()
+        {
+            return Err(invalid("OCSF reference differs from the pinned SDK source"));
+        }
         if self.source.is_none() {
             EcsReference::check_root(root)?;
-            let source_bytes =
-                files::read(&root.join("reference/ocsf/1.9.0.ncl"), 8 * 1024 * 1024)?;
-            if spec.source.nickel_sha256 != SOURCE_SHA {
-                return Err(invalid("OCSF reference differs from the pinned SDK source"));
-            }
-            self.source = Some(evaluate_verified(&source_bytes, SOURCE_SHA)?);
-        } else if spec.source.nickel_sha256 != SOURCE_SHA {
-            return Err(invalid("OCSF reference differs from the pinned SDK source"));
+            self.source = Some(self.release.load(root)?);
         }
         let source = self
             .source

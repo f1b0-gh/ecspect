@@ -1,10 +1,10 @@
 //! Pinned typed source-object traversal, without event normalization or association.
 
-use super::{SOURCE_SHA, evaluate_verified, invalid};
+use super::{OcsfRelease, invalid};
 use crate::{
     Error,
     catalogue::Catalogue,
-    packages::{files, transition::edit::Segment},
+    packages::transition::edit::Segment,
     raw_document::{Kind, Limits, RawDocument, RawNode},
 };
 use serde_json::Value;
@@ -17,6 +17,7 @@ struct Step {
 /// It validates traversal shape and the class UID, not all source constraints,
 /// activity routing, target association or normalization semantics.
 pub struct SourceObjectSelector {
+    release: OcsfRelease,
     class: String,
     uid: u64,
     object_type: String,
@@ -81,9 +82,20 @@ impl SourceObjectSelector {
     /// Refuses a changed reference pin, unknown class/object, non-object step,
     /// malformed cardinality or an empty/path-depth/name budget violation.
     pub fn compile(catalogue: &Catalogue, class: &str, path: &[&str]) -> Result<Self, Error> {
-        let root = catalogue.repository_root()?;
-        let bytes = files::read(&root.join("reference/ocsf/1.9.0.ncl"), 8 * 1024 * 1024)?;
-        let reference = evaluate_verified(&bytes, SOURCE_SHA)?;
+        Self::compile_for_release(catalogue, class, path, OcsfRelease::V1_9_0)
+    }
+
+    /// Compile a source path from the exact selected vocabulary.
+    ///
+    /// # Errors
+    /// Refuses changed source bytes and the path failures documented by [`Self::compile`].
+    pub fn compile_for_release(
+        catalogue: &Catalogue,
+        class: &str,
+        path: &[&str],
+        release: OcsfRelease,
+    ) -> Result<Self, Error> {
+        let reference = release.load(catalogue.repository_root()?)?;
         Self::from_reference(&reference, class, path)
     }
     pub(super) fn from_reference(
@@ -135,6 +147,7 @@ impl SourceObjectSelector {
             });
         }
         Ok(Self {
+            release: OcsfRelease::from_reference(reference)?,
             class: class.into(),
             uid,
             object_type: owner.into(),
@@ -145,7 +158,8 @@ impl SourceObjectSelector {
         self.steps.iter().all(|step| !step.array)
     }
     pub(super) fn has_immediate_parent(&self, parent: &Self) -> bool {
-        self.class == parent.class
+        self.release == parent.release
+            && self.class == parent.class
             && self.uid == parent.uid
             && self.steps.len() == parent.steps.len() + 1
             && self
@@ -166,7 +180,7 @@ impl SourceObjectSelector {
         &self.object_type
     }
     pub fn source_sha256(&self) -> &'static str {
-        SOURCE_SHA
+        self.release.nickel_sha256()
     }
 
     /// Preserve original source object order and full occurrence addresses.
@@ -179,6 +193,9 @@ impl SourceObjectSelector {
         input: &'a RawDocument<'_>,
     ) -> Result<SourceObjectSelection<'a>, Error> {
         let root = input.root();
+        if !super::release::accepts_metadata(root, self.release.version()) {
+            return Err(invalid("source occurrence OCSF metadata version differs"));
+        }
         if root.kind() != Kind::Object
             || root
                 .get("class_uid")

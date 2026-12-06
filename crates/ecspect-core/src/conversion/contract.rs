@@ -1450,7 +1450,7 @@ impl Spec {
             || self.id.is_empty()
             || self.id.len() > 256
             || self.id.chars().any(char::is_control)
-            || self.source.version != "1.9.0"
+            || super::OcsfRelease::parse(&self.source.version).is_err()
             // Canonical reference keys may be namespaced (e.g. win/...); they
             // are looked up in the pinned map, never resolved as file paths.
             || self.source.class.len() > 256
