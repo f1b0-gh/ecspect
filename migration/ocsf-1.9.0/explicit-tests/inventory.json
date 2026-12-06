@@ -1,0 +1,1546 @@
+{
+  "format": "ecspect.ocsf-explicit-test-campaign.v1",
+  "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+  "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+  "ocsf_version": "1.9.0",
+  "source_nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+  "fixture_archive_sha256": "4a0d0c47ec3b262257742b50a54f94f8f7692c115a685fad3e1b8ffe4b5e5a16",
+  "fixture_members": {
+    "aggregate-cases.json": "e71fce914e3cf5bdf3ca1f8aeb0839ddae60e6172e371a9109eb6a5eb4735620",
+    "aggregate-contexts.json": "77d5eb5f0fc970f42efd9c9675aea0a9fffffc053c7828fa40cf4517beee507d",
+    "batch-inputs.json": "38ed10843cbe6fd83c65f077f07be1caabf472e7974bd86d8984da66c9b2d16d",
+    "creation-contexts.json": "16374329b366dc37e964112dd2829f990e922e0362cf4d6be8512375cb626c23",
+    "finding-contexts.json": "299f57ac450d2c6bebbcb23117d7627c9498ab8f6ac5f67f2a87ee823f3455c1",
+    "fingerprint-contexts.json": "c23611a9e94b693b483f1944e5bfc18aca6de08131ee94848685c5b930ef3910",
+    "incident-contexts.json": "e69964d480eeaca5e1c815624974ea44b46ad5470e1f6889d53b544c179bcf65",
+    "remediation-contexts.json": "5b569253a613cb53aaaed6fd6cca48a8c587795739f47f5e83c5f1cc89a37fd3",
+    "scan-cases.json": "ae4f652bb4c2286a68c83ba083d3984a7eb36dde5447cc69a993d6cb8b6c2ae1",
+    "scan-contexts.json": "46a45fec3a959ebf7dd9fa7e2e4c7798feb6b242dae0dd370695aad9adb4450e",
+    "status-contexts.json": "707de0d7cfe0b71e38d22c3015934de740ec4d2e4ef89e42e9147b6a2e0b5659",
+    "temporal-contexts.json": "349ef346433d1401734e8ef41ceb8c2695a430a90edcbcb7d418af76a23e26f8"
+  },
+  "excluded_source_classes": [
+    "airborne_broadcast_activity",
+    "drone_flights_activity"
+  ],
+  "tests": [
+    {
+      "source": "crates/ecspect-core/src/conversion/maintained_batch_tests.rs",
+      "source_sha256": "5dfe8ef672e54596a3963d208e6c2fd8202b9b9b338c814d6e21668eb0795b38",
+      "line": 12,
+      "ignore_reason": "maintained four-binding batch; explicit independent witness corpus required",
+      "package": "ecspect-core",
+      "target_kind": "lib",
+      "target_name": "ecspect_core",
+      "exact_test_name": "conversion::batch_tests::maintained::maintained_batch_preserves_independent_candidates_and_refusals",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_BATCH_INPUTS": "{fixtures}/batch-inputs.json",
+        "ECSPECT_BATCH_REPORT": "{output}/report.json",
+        "ECSPECT_BATCH_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": [
+        "batch-inputs.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/src/conversion/raw_fingerprint_family.rs",
+      "source_sha256": "09241136ba779af633a5f6a2ad2afe31d686cbd88cb3a05c694fb9961c85874f",
+      "line": 205,
+      "ignore_reason": "maintained fingerprint family; explicit independent contexts and selected bindings required",
+      "package": "ecspect-core",
+      "target_kind": "lib",
+      "target_name": "ecspect_core",
+      "exact_test_name": "conversion::raw_fingerprint_family::maintained_fingerprint_routes_preserve_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_FINGERPRINT_CONTEXTS": "{fixtures}/fingerprint-contexts.json",
+        "ECSPECT_FINGERPRINT_REPORT": "{output}/report.json",
+        "ECSPECT_FINGERPRINT_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_FINGERPRINT_BINDINGS": [
+          "ocsf.authentication.raw_fingerprint,ocsf.base_event.raw_fingerprint,ocsf.inventory_info.raw_fingerprint,ocsf.role_management.raw_fingerprint",
+          "ocsf.user_management.raw_fingerprint,ocsf.web_resource_access_activity.raw_fingerprint,ocsf.account_change.raw_fingerprint,ocsf.authorize_session.raw_fingerprint",
+          "ocsf.entity_management.raw_fingerprint,ocsf.group_management.raw_fingerprint,ocsf.user_access.raw_fingerprint,ocsf.dns_activity.raw_fingerprint",
+          "ocsf.network_activity.raw_fingerprint,ocsf.dhcp_activity.raw_fingerprint,ocsf.rdp_activity.raw_fingerprint,ocsf.ntp_activity.raw_fingerprint",
+          "ocsf.ssh_activity.raw_fingerprint,ocsf.tunnel_activity.raw_fingerprint,ocsf.api_activity.raw_fingerprint,ocsf.http_activity.raw_fingerprint",
+          "ocsf.script_activity.raw_fingerprint,ocsf.module_activity.raw_fingerprint,ocsf.file_activity.raw_fingerprint,ocsf.kernel_extension_activity.raw_fingerprint",
+          "ocsf.kernel_activity.raw_fingerprint,ocsf.memory_activity.raw_fingerprint,ocsf.process_activity.raw_fingerprint,ocsf.scheduled_job_activity.raw_fingerprint",
+          "ocsf.event_log_actvity.raw_fingerprint,ocsf.peripheral_activity.raw_fingerprint,ocsf.device_power_state_activity.raw_fingerprint,ocsf.win/registry_value_activity.raw_fingerprint",
+          "ocsf.win/registry_key_activity.raw_fingerprint,ocsf.win/windows_service_activity.raw_fingerprint,ocsf.clipboard_activity.raw_fingerprint,ocsf.smb_activity.raw_fingerprint",
+          "ocsf.application_lifecycle.raw_fingerprint,ocsf.application_error.raw_fingerprint,ocsf.datastore_activity.raw_fingerprint,ocsf.file_hosting.raw_fingerprint",
+          "ocsf.network_remediation_activity.raw_fingerprint,ocsf.remediation_activity.raw_fingerprint,ocsf.file_remediation_activity.raw_fingerprint,ocsf.process_remediation_activity.raw_fingerprint",
+          "ocsf.email_activity.raw_fingerprint,ocsf.email_file_activity.raw_fingerprint,ocsf.email_url_activity.raw_fingerprint,ocsf.security_finding.raw_fingerprint",
+          "ocsf.incident_finding.raw_fingerprint,ocsf.data_security_finding.raw_fingerprint,ocsf.vulnerability_finding.raw_fingerprint,ocsf.compliance_finding.raw_fingerprint",
+          "ocsf.detection_finding.raw_fingerprint,ocsf.application_security_posture_finding.raw_fingerprint,ocsf.iam_analysis_finding.raw_fingerprint,ocsf.scan_activity.raw_fingerprint",
+          "ocsf.ftp_activity.raw_fingerprint,ocsf.network_file_activity.raw_fingerprint,ocsf.web_resources_activity.raw_fingerprint,ocsf.win/windows_resource_activity.raw_fingerprint",
+          "ocsf.admin_group_query.raw_fingerprint.admin_group_inventory,ocsf.cloud_resources_inventory_info.raw_fingerprint.cloud_resource_inventory,ocsf.config_state.raw_fingerprint.configuration_assessment,ocsf.config_state.raw_fingerprint.configuration_inventory",
+          "ocsf.network_connection_query.raw_fingerprint.connection_state,ocsf.device_config_state_change.raw_fingerprint.device_security_state_change,ocsf.file_query.raw_fingerprint.file_inventory,ocsf.folder_query.raw_fingerprint.folder_inventory",
+          "ocsf.job_query.raw_fingerprint.job_inventory,ocsf.kernel_object_query.raw_fingerprint.kernel_inventory,ocsf.evidence_info.raw_fingerprint.live_evidence,ocsf.evidence_info.raw_fingerprint.live_evidence_source",
+          "ocsf.module_query.raw_fingerprint.module_inventory,ocsf.networks_query.raw_fingerprint.network_interface_inventory,ocsf.osint_inventory_info.raw_fingerprint.osint_inventory,ocsf.patch_state.raw_fingerprint.patch_installation_event",
+          "ocsf.patch_state.raw_fingerprint.patch_installation_state,ocsf.peripheral_device_query.raw_fingerprint.peripheral_inventory,ocsf.win_prefetch_query.raw_fingerprint.prefetch_evidence,ocsf.process_query.raw_fingerprint.process_inventory",
+          "ocsf.win_registry_key_query.raw_fingerprint.registry_key_inventory,ocsf.win_registry_value_query.raw_fingerprint.registry_value_inventory,ocsf.service_query.raw_fingerprint.service_inventory,ocsf.session_query.raw_fingerprint.session_inventory",
+          "ocsf.software_info.raw_fingerprint.software_inventory,ocsf.software_info.raw_fingerprint.software_sbom_inventory,ocsf.startup_item_query.raw_fingerprint.startup_inventory,ocsf.startup_item_query.raw_fingerprint.startup_inventory_source",
+          "ocsf.user_inventory.raw_fingerprint.user_inventory,ocsf.user_query.raw_fingerprint.user_query_inventory"
+        ]
+      },
+      "input_files": [
+        "fingerprint-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/src/packages/imports.rs",
+      "source_sha256": "f30c7494ed580e9d43a267472c9549b6e6feb152c1f9a362e6f61eaddc7ee67c",
+      "line": 174,
+      "ignore_reason": "explicit whole-corpus import audit, outside the focused unit suite",
+      "package": "ecspect-core",
+      "target_kind": "lib",
+      "target_name": "ecspect_core",
+      "exact_test_name": "packages::imports::tests::base_corpus_imports_are_closed",
+      "disposition": "runnable",
+      "env": {},
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/aerial_contexts.rs",
+      "source_sha256": "9439b9ef897c98cd121e610df28c2b2b85e6da3b3c3d0bcc13ff0d35de32514b",
+      "line": 31,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "aerial_contexts",
+      "exact_test_name": "aerial_subjects_keep_identity_alternatives_and_occurrence_ownership",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/aggregate_window_projection.rs",
+      "source_sha256": "bc511d67a932e52a448cc781186ef2bc2cb36d681596f780b0fcf4d58156151f",
+      "line": 50,
+      "ignore_reason": "maintained aggregate window family; independent archived contexts and explicit expected edits",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "aggregate_window_projection",
+      "exact_test_name": "maintained_aggregate_window_preserves_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_AGGREGATE_CASES": "{fixtures}/aggregate-cases.json",
+        "ECSPECT_AGGREGATE_CONTEXTS": "{fixtures}/aggregate-contexts.json",
+        "ECSPECT_AGGREGATE_REPORT": "{output}/report.json",
+        "ECSPECT_AGGREGATE_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_AGGREGATE_BINDING": [
+          "ocsf.authentication.aggregate_window",
+          "ocsf.base_event.aggregate_window",
+          "ocsf.inventory_info.aggregate_window",
+          "ocsf.account_change.aggregate_window",
+          "ocsf.authorize_session.aggregate_window",
+          "ocsf.entity_management.aggregate_window",
+          "ocsf.group_management.aggregate_window",
+          "ocsf.role_management.aggregate_window",
+          "ocsf.user_access.aggregate_window",
+          "ocsf.user_management.aggregate_window",
+          "ocsf.web_resource_access_activity.aggregate_window",
+          "ocsf.api_activity.aggregate_window",
+          "ocsf.network_activity.aggregate_window",
+          "ocsf.dns_activity.aggregate_window",
+          "ocsf.dhcp_activity.aggregate_window",
+          "ocsf.rdp_activity.aggregate_window",
+          "ocsf.ssh_activity.aggregate_window",
+          "ocsf.ntp_activity.aggregate_window",
+          "ocsf.tunnel_activity.aggregate_window",
+          "ocsf.http_activity.aggregate_window",
+          "ocsf.file_activity.aggregate_window",
+          "ocsf.kernel_extension_activity.aggregate_window",
+          "ocsf.kernel_activity.aggregate_window",
+          "ocsf.memory_activity.aggregate_window",
+          "ocsf.module_activity.aggregate_window",
+          "ocsf.scheduled_job_activity.aggregate_window",
+          "ocsf.process_activity.aggregate_window",
+          "ocsf.event_log_actvity.aggregate_window",
+          "ocsf.script_activity.aggregate_window",
+          "ocsf.peripheral_activity.aggregate_window",
+          "ocsf.device_power_state_activity.aggregate_window",
+          "ocsf.clipboard_activity.aggregate_window",
+          "ocsf.smb_activity.aggregate_window",
+          "ocsf.application_lifecycle.aggregate_window",
+          "ocsf.application_error.aggregate_window",
+          "ocsf.win/registry_key_activity.aggregate_window",
+          "ocsf.win/registry_value_activity.aggregate_window",
+          "ocsf.win/windows_service_activity.aggregate_window",
+          "ocsf.security_finding.aggregate_window",
+          "ocsf.ftp_activity.aggregate_window",
+          "ocsf.email_activity.aggregate_window",
+          "ocsf.network_file_activity.aggregate_window",
+          "ocsf.email_file_activity.aggregate_window",
+          "ocsf.email_url_activity.aggregate_window",
+          "ocsf.web_resources_activity.aggregate_window",
+          "ocsf.datastore_activity.aggregate_window",
+          "ocsf.file_hosting.aggregate_window",
+          "ocsf.remediation_activity.aggregate_window",
+          "ocsf.file_remediation_activity.aggregate_window",
+          "ocsf.process_remediation_activity.aggregate_window",
+          "ocsf.network_remediation_activity.aggregate_window",
+          "ocsf.admin_group_query.aggregate_window.admin_group_inventory",
+          "ocsf.cloud_resources_inventory_info.aggregate_window.cloud_resource_inventory",
+          "ocsf.config_state.aggregate_window.configuration_assessment",
+          "ocsf.config_state.aggregate_window.configuration_inventory",
+          "ocsf.network_connection_query.aggregate_window.connection_state",
+          "ocsf.device_config_state_change.aggregate_window.device_security_state_change",
+          "ocsf.file_query.aggregate_window.file_inventory",
+          "ocsf.folder_query.aggregate_window.folder_inventory",
+          "ocsf.job_query.aggregate_window.job_inventory",
+          "ocsf.kernel_object_query.aggregate_window.kernel_inventory",
+          "ocsf.evidence_info.aggregate_window.live_evidence",
+          "ocsf.evidence_info.aggregate_window.live_evidence_source",
+          "ocsf.module_query.aggregate_window.module_inventory",
+          "ocsf.networks_query.aggregate_window.network_interface_inventory",
+          "ocsf.osint_inventory_info.aggregate_window.osint_inventory",
+          "ocsf.patch_state.aggregate_window.patch_installation_event",
+          "ocsf.patch_state.aggregate_window.patch_installation_state",
+          "ocsf.peripheral_device_query.aggregate_window.peripheral_inventory",
+          "ocsf.win_prefetch_query.aggregate_window.prefetch_evidence",
+          "ocsf.process_query.aggregate_window.process_inventory",
+          "ocsf.win_registry_key_query.aggregate_window.registry_key_inventory",
+          "ocsf.win_registry_value_query.aggregate_window.registry_value_inventory",
+          "ocsf.service_query.aggregate_window.service_inventory",
+          "ocsf.session_query.aggregate_window.session_inventory",
+          "ocsf.software_info.aggregate_window.software_inventory",
+          "ocsf.software_info.aggregate_window.software_sbom_inventory",
+          "ocsf.startup_item_query.aggregate_window.startup_inventory",
+          "ocsf.startup_item_query.aggregate_window.startup_inventory_source",
+          "ocsf.user_inventory.aggregate_window.user_inventory",
+          "ocsf.user_query.aggregate_window.user_query_inventory",
+          "ocsf.win/windows_resource_activity.aggregate_window"
+        ]
+      },
+      "input_files": [
+        "aggregate-cases.json",
+        "aggregate-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/aviation_risk_alert.rs",
+      "source_sha256": "e28b31b5ebab80076d5a960614d255bc2d17f3b795f9c7fa40454a1d433319d4",
+      "line": 164,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "aviation_risk_alert",
+      "exact_test_name": "drone_security_risk_preserves_flight_and_aircraft_context",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/aviation_risk_alert.rs",
+      "source_sha256": "e28b31b5ebab80076d5a960614d255bc2d17f3b795f9c7fa40454a1d433319d4",
+      "line": 170,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "aviation_risk_alert",
+      "exact_test_name": "airborne_security_risk_preserves_capture_and_record_context",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion.rs",
+      "source_sha256": "a49bb6a18e49c8c86e7eec5ff6fa1a2eafcb3eb11c9b8320faf02e5a18e3da44",
+      "line": 487,
+      "ignore_reason": "explicit maintained catalogue campaign; reuses the active run",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "maintained_authentication_routes_and_full_expected_candidates",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_CONVERSION_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/byte_count.rs",
+      "source_sha256": "6335aa70830ba1ab6e4e1cc92698dc0e76c1e5582b3442a3bc273f5fdc658415",
+      "line": 282,
+      "ignore_reason": "explicit maintained original-size campaign; writes compact witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "byte_count::maintained_original_size_routes_preserve_expected_candidates",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_CONVERSION_WITNESS": "{output}/report.json",
+        "ECSPECT_SIZE_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/byte_count.rs",
+      "source_sha256": "6335aa70830ba1ab6e4e1cc92698dc0e76c1e5582b3442a3bc273f5fdc658415",
+      "line": 505,
+      "ignore_reason": "explicit maintained original-size base/state campaign; compact witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "byte_count::maintained_original_size_base_and_inventory_preserve_independent_context",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_SIZE_ROOT": "{source}",
+        "ECSPECT_STATE_SIZE_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/count_family.rs",
+      "source_sha256": "934991bfc39e37493bdac715e982b7cf2ae5afe69b1677806827fd5216096060",
+      "line": 148,
+      "ignore_reason": "maintained count campaign; explicit root and independent witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "count_family::maintained_authentication_count_preserves_expected_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/count_family.rs",
+      "source_sha256": "934991bfc39e37493bdac715e982b7cf2ae5afe69b1677806827fd5216096060",
+      "line": 314,
+      "ignore_reason": "maintained count base and inventory routes with independent context",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "count_family::maintained_base_inventory_count_preserves_independent_context",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/creation_time.rs",
+      "source_sha256": "d9f7c573925f487c60bc35e3fd5d48bed1c0d90b040307f66f46b7ec28e1fba9",
+      "line": 20,
+      "ignore_reason": "maintained creation time family; independently qualified input contexts",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "creation_time::maintained_creation_time_preserves_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_CREATION_CONTEXTS": "{fixtures}/creation-contexts.json",
+        "ECSPECT_CREATION_REPORT": "{output}/report.json",
+        "ECSPECT_CREATION_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_CREATION_BINDING": [
+          "ocsf.vulnerability_finding.creation_time",
+          "ocsf.compliance_finding.creation_time",
+          "ocsf.detection_finding.creation_time",
+          "ocsf.incident_finding.creation_time",
+          "ocsf.data_security_finding.creation_time",
+          "ocsf.application_security_posture_finding.creation_time",
+          "ocsf.iam_analysis_finding.creation_time"
+        ]
+      },
+      "input_files": [
+        "creation-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/enumeration.rs",
+      "source_sha256": "9ff4908c1a1315dddd1354df8d0df198e722801d9bec1052b1e4fbf7b9334fd0",
+      "line": 333,
+      "ignore_reason": "explicit maintained enumeration campaign; reuses the active run",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "enumeration::maintained_enumeration_routes_candidates_and_native_branch_constraints",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_ENUMERATION_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_endpoint.rs",
+      "source_sha256": "81a234dcd99ff0302b80b30667a3686e484cfa8e2d4268b2e1554a1cd8656813",
+      "line": 260,
+      "ignore_reason": "explicit maintained endpoint size campaign; independent subject and route witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_endpoint::maintained_endpoint_original_size_routes_and_subjects",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_ENDPOINT_SIZE_WITNESS": "{output}/report.json",
+        "ECSPECT_SIZE_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_ENDPOINT_SIZE_CLASS": [
+          "file_activity",
+          "kernel_extension_activity",
+          "kernel_activity",
+          "memory_activity",
+          "module_activity",
+          "scheduled_job_activity",
+          "process_activity",
+          "event_log_actvity",
+          "script_activity",
+          "peripheral_activity",
+          "device_power_state_activity",
+          "clipboard_activity",
+          "smb_activity",
+          "application_lifecycle",
+          "application_error",
+          "win/registry_key_activity",
+          "win/registry_value_activity",
+          "win/windows_service_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_endpoint.rs",
+      "source_sha256": "81a234dcd99ff0302b80b30667a3686e484cfa8e2d4268b2e1554a1cd8656813",
+      "line": 273,
+      "ignore_reason": "maintained unmapped campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_endpoint::maintained_endpoint_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_UNMAPPED_CLASS": [
+          "file_activity",
+          "kernel_extension_activity",
+          "kernel_activity",
+          "memory_activity",
+          "module_activity",
+          "scheduled_job_activity",
+          "process_activity",
+          "event_log_actvity",
+          "script_activity",
+          "peripheral_activity",
+          "device_power_state_activity",
+          "clipboard_activity",
+          "smb_activity",
+          "application_lifecycle",
+          "application_error",
+          "win/registry_key_activity",
+          "win/registry_value_activity",
+          "win/windows_service_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_endpoint.rs",
+      "source_sha256": "81a234dcd99ff0302b80b30667a3686e484cfa8e2d4268b2e1554a1cd8656813",
+      "line": 279,
+      "ignore_reason": "maintained count campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_endpoint::maintained_endpoint_count_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_COUNT_CLASS": [
+          "file_activity",
+          "kernel_extension_activity",
+          "kernel_activity",
+          "memory_activity",
+          "module_activity",
+          "scheduled_job_activity",
+          "process_activity",
+          "event_log_actvity",
+          "script_activity",
+          "peripheral_activity",
+          "device_power_state_activity",
+          "clipboard_activity",
+          "smb_activity",
+          "application_lifecycle",
+          "application_error",
+          "win/registry_key_activity",
+          "win/registry_value_activity",
+          "win/windows_service_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_event_rest.rs",
+      "source_sha256": "e9f2aa0b110ed94afae64c725a1625335b5819f34805e84c71165cb6e67cba90",
+      "line": 378,
+      "ignore_reason": "explicit maintained findings/data/messaging/response size campaign",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_event_rest::maintained_remaining_event_original_size_routes_and_subjects",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_EVENT_REST_SIZE_WITNESS": "{output}/report.json",
+        "ECSPECT_SIZE_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_EVENT_REST_SIZE_CLASS": [
+          "security_finding",
+          "vulnerability_finding",
+          "compliance_finding",
+          "detection_finding",
+          "incident_finding",
+          "data_security_finding",
+          "application_security_posture_finding",
+          "iam_analysis_finding",
+          "scan_activity",
+          "ftp_activity",
+          "network_file_activity",
+          "web_resources_activity",
+          "datastore_activity",
+          "file_hosting",
+          "email_activity",
+          "email_file_activity",
+          "email_url_activity",
+          "remediation_activity",
+          "file_remediation_activity",
+          "process_remediation_activity",
+          "network_remediation_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_event_rest.rs",
+      "source_sha256": "e9f2aa0b110ed94afae64c725a1625335b5819f34805e84c71165cb6e67cba90",
+      "line": 391,
+      "ignore_reason": "maintained unmapped campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_event_rest::maintained_event_rest_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_UNMAPPED_CLASS": [
+          "security_finding",
+          "vulnerability_finding",
+          "compliance_finding",
+          "detection_finding",
+          "incident_finding",
+          "data_security_finding",
+          "application_security_posture_finding",
+          "iam_analysis_finding",
+          "scan_activity",
+          "ftp_activity",
+          "network_file_activity",
+          "web_resources_activity",
+          "datastore_activity",
+          "file_hosting",
+          "email_activity",
+          "email_file_activity",
+          "email_url_activity",
+          "remediation_activity",
+          "file_remediation_activity",
+          "process_remediation_activity",
+          "network_remediation_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_event_rest.rs",
+      "source_sha256": "e9f2aa0b110ed94afae64c725a1625335b5819f34805e84c71165cb6e67cba90",
+      "line": 397,
+      "ignore_reason": "maintained count campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_event_rest::maintained_event_rest_count_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_COUNT_CLASS": [
+          "security_finding",
+          "vulnerability_finding",
+          "compliance_finding",
+          "detection_finding",
+          "incident_finding",
+          "data_security_finding",
+          "application_security_posture_finding",
+          "iam_analysis_finding",
+          "scan_activity",
+          "ftp_activity",
+          "network_file_activity",
+          "web_resources_activity",
+          "datastore_activity",
+          "file_hosting",
+          "email_activity",
+          "email_file_activity",
+          "email_url_activity",
+          "remediation_activity",
+          "file_remediation_activity",
+          "process_remediation_activity",
+          "network_remediation_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_identity.rs",
+      "source_sha256": "0076b39dc0aa521c26b8540cfd38b6511cb901a31482830bb305737e4169741e",
+      "line": 106,
+      "ignore_reason": "explicit maintained identity size campaign; bounded independent witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_identity::maintained_identity_original_size_routes_and_independent_expected_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_IDENTITY_SIZE_WITNESS": "{output}/report.json",
+        "ECSPECT_SIZE_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_IDENTITY_SIZE_CLASS": [
+          "account_change",
+          "authorize_session",
+          "entity_management",
+          "group_management",
+          "role_management",
+          "user_access",
+          "user_management",
+          "web_resource_access_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_identity.rs",
+      "source_sha256": "0076b39dc0aa521c26b8540cfd38b6511cb901a31482830bb305737e4169741e",
+      "line": 120,
+      "ignore_reason": "maintained unmapped campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_identity::maintained_identity_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_UNMAPPED_CLASS": [
+          "account_change",
+          "authorize_session",
+          "entity_management",
+          "group_management",
+          "role_management",
+          "user_access",
+          "user_management",
+          "web_resource_access_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_identity.rs",
+      "source_sha256": "0076b39dc0aa521c26b8540cfd38b6511cb901a31482830bb305737e4169741e",
+      "line": 132,
+      "ignore_reason": "maintained count campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_identity::maintained_identity_count_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_COUNT_CLASS": [
+          "account_change",
+          "authorize_session",
+          "entity_management",
+          "group_management",
+          "role_management",
+          "user_access",
+          "user_management",
+          "web_resource_access_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_network.rs",
+      "source_sha256": "ff30f8a3dceeb388a6fdcdc41cb2d26842a044b2f520e064f1346d1a22c6635f",
+      "line": 240,
+      "ignore_reason": "explicit maintained cloud/network size campaign; independent contexts and guards",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_network::maintained_network_cloud_original_size_routes_and_context_guards",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_NETWORK_SIZE_WITNESS": "{output}/report.json",
+        "ECSPECT_SIZE_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_NETWORK_SIZE_CLASS": [
+          "api_activity",
+          "network_activity",
+          "dns_activity",
+          "dhcp_activity",
+          "rdp_activity",
+          "ssh_activity",
+          "ntp_activity",
+          "tunnel_activity",
+          "http_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_network.rs",
+      "source_sha256": "ff30f8a3dceeb388a6fdcdc41cb2d26842a044b2f520e064f1346d1a22c6635f",
+      "line": 253,
+      "ignore_reason": "maintained unmapped campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_network::maintained_network_cloud_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_UNMAPPED_CLASS": [
+          "api_activity",
+          "network_activity",
+          "dns_activity",
+          "dhcp_activity",
+          "rdp_activity",
+          "ssh_activity",
+          "ntp_activity",
+          "tunnel_activity",
+          "http_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_network.rs",
+      "source_sha256": "ff30f8a3dceeb388a6fdcdc41cb2d26842a044b2f520e064f1346d1a22c6635f",
+      "line": 259,
+      "ignore_reason": "maintained count campaign with independent contexts and explicit root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_network::maintained_network_cloud_count_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_COUNT_CLASS": [
+          "api_activity",
+          "network_activity",
+          "dns_activity",
+          "dhcp_activity",
+          "rdp_activity",
+          "ssh_activity",
+          "ntp_activity",
+          "tunnel_activity",
+          "http_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_special.rs",
+      "source_sha256": "b0de1646b3a82808dafbd970d2868cc893786d5822871b4fb2e52cb7898f3406",
+      "line": 23,
+      "ignore_reason": "maintained special class size campaign with independent native contexts",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_special::maintained_special_original_size_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_SIZE_ROOT": "{source}",
+        "ECSPECT_SPECIAL_SIZE_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_SPECIAL_SIZE_CLASS": [
+          "win/windows_resource_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_special.rs",
+      "source_sha256": "b0de1646b3a82808dafbd970d2868cc893786d5822871b4fb2e52cb7898f3406",
+      "line": 301,
+      "ignore_reason": "maintained unmapped special class campaign with independent subject fixtures",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_special::maintained_special_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_UNMAPPED_CLASS": [
+          "win/windows_resource_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_special.rs",
+      "source_sha256": "b0de1646b3a82808dafbd970d2868cc893786d5822871b4fb2e52cb7898f3406",
+      "line": 378,
+      "ignore_reason": "maintained count special class campaign with independent subject fixtures",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_special::maintained_special_count_routes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_COUNT_CLASS": [
+          "win/windows_resource_activity"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_states.rs",
+      "source_sha256": "bfa544f2bd8b580f07997034b2acdbe66980f6ed5a8237acaeb7b79de247d774",
+      "line": 149,
+      "ignore_reason": "explicit maintained State scope campaign; independent contexts and compact witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_states::original_size_states_preserve_explicit_scopes_and_context",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_SIZE_ROOT": "{source}",
+        "ECSPECT_STATE_SIZE_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_STATE_SIZE_SCOPE": [
+          "admin_group_inventory",
+          "cloud_resource_inventory",
+          "configuration_assessment",
+          "configuration_inventory",
+          "connection_state",
+          "device_security_state_change",
+          "file_inventory",
+          "folder_inventory",
+          "job_inventory",
+          "kernel_inventory",
+          "live_evidence",
+          "live_evidence_source",
+          "module_inventory",
+          "network_interface_inventory",
+          "osint_inventory",
+          "patch_installation_event",
+          "patch_installation_state",
+          "peripheral_inventory",
+          "prefetch_evidence",
+          "process_inventory",
+          "registry_key_inventory",
+          "registry_value_inventory",
+          "service_inventory",
+          "session_inventory",
+          "software_inventory",
+          "software_sbom_inventory",
+          "startup_inventory",
+          "startup_inventory_source",
+          "user_inventory",
+          "user_query_inventory"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_states.rs",
+      "source_sha256": "bfa544f2bd8b580f07997034b2acdbe66980f6ed5a8237acaeb7b79de247d774",
+      "line": 352,
+      "ignore_reason": "maintained unmapped State campaign with explicit scope and independent subjects",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_states::maintained_state_unmapped_scopes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_UNMAPPED_SCOPE": [
+          "admin_group_inventory",
+          "cloud_resource_inventory",
+          "configuration_assessment",
+          "configuration_inventory",
+          "connection_state",
+          "device_security_state_change",
+          "file_inventory",
+          "folder_inventory",
+          "job_inventory",
+          "kernel_inventory",
+          "live_evidence",
+          "live_evidence_source",
+          "module_inventory",
+          "network_interface_inventory",
+          "osint_inventory",
+          "patch_installation_event",
+          "patch_installation_state",
+          "peripheral_inventory",
+          "prefetch_evidence",
+          "process_inventory",
+          "registry_key_inventory",
+          "registry_value_inventory",
+          "service_inventory",
+          "session_inventory",
+          "software_inventory",
+          "software_sbom_inventory",
+          "startup_inventory",
+          "startup_inventory_source",
+          "user_inventory",
+          "user_query_inventory"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/original_size_states.rs",
+      "source_sha256": "bfa544f2bd8b580f07997034b2acdbe66980f6ed5a8237acaeb7b79de247d774",
+      "line": 484,
+      "ignore_reason": "maintained count State campaign with explicit scope and independent subjects",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "original_size_states::maintained_state_count_scopes_and_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_COUNT_ROOT": "{source}",
+        "ECSPECT_COUNT_WITNESS": "{output}/report.json"
+      },
+      "selectors": {
+        "ECSPECT_COUNT_SCOPE": [
+          "admin_group_inventory",
+          "cloud_resource_inventory",
+          "configuration_assessment",
+          "configuration_inventory",
+          "connection_state",
+          "device_security_state_change",
+          "file_inventory",
+          "folder_inventory",
+          "job_inventory",
+          "kernel_inventory",
+          "live_evidence",
+          "live_evidence_source",
+          "module_inventory",
+          "network_interface_inventory",
+          "osint_inventory",
+          "patch_installation_event",
+          "patch_installation_state",
+          "peripheral_inventory",
+          "prefetch_evidence",
+          "process_inventory",
+          "registry_key_inventory",
+          "registry_value_inventory",
+          "service_inventory",
+          "session_inventory",
+          "software_inventory",
+          "software_sbom_inventory",
+          "startup_inventory",
+          "startup_inventory_source",
+          "user_inventory",
+          "user_query_inventory"
+        ]
+      },
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/temporal_authentication.rs",
+      "source_sha256": "251093ef13d0eeef193ebd76357a994fbeb04e62f345b1fbe8bf714abb494b47",
+      "line": 44,
+      "ignore_reason": "maintained ordinary time pilot; explicit candidate and fresh witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "temporal_authentication::maintained_authentication_time_preserves_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_TEMPORAL_REPORT": "{output}/report.json",
+        "ECSPECT_TEMPORAL_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/temporal_family.rs",
+      "source_sha256": "aa50907be6446536bf78a3ca7bb3ecdd2f0b2a4bf081e5ed4d26f56f9f3fe021",
+      "line": 23,
+      "ignore_reason": "maintained ordinary time family; independently qualified input contexts",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "temporal_family::maintained_ordinary_time_and_timezone_preserve_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_TEMPORAL_CONTEXTS": "{fixtures}/temporal-contexts.json",
+        "ECSPECT_TEMPORAL_REPORT": "{output}/report.json",
+        "ECSPECT_TEMPORAL_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_TEMPORAL_BINDING": [
+          "ocsf.authentication.event_time",
+          "ocsf.base_event.event_time",
+          "ocsf.inventory_info.event_time",
+          "ocsf.account_change.event_time",
+          "ocsf.authorize_session.event_time",
+          "ocsf.entity_management.event_time",
+          "ocsf.group_management.event_time",
+          "ocsf.role_management.event_time",
+          "ocsf.user_access.event_time",
+          "ocsf.user_management.event_time",
+          "ocsf.web_resource_access_activity.event_time",
+          "ocsf.api_activity.event_time",
+          "ocsf.network_activity.event_time",
+          "ocsf.dns_activity.event_time",
+          "ocsf.dhcp_activity.event_time",
+          "ocsf.rdp_activity.event_time",
+          "ocsf.ssh_activity.event_time",
+          "ocsf.ntp_activity.event_time",
+          "ocsf.tunnel_activity.event_time",
+          "ocsf.http_activity.event_time",
+          "ocsf.file_activity.event_time",
+          "ocsf.kernel_extension_activity.event_time",
+          "ocsf.kernel_activity.event_time",
+          "ocsf.memory_activity.event_time",
+          "ocsf.module_activity.event_time",
+          "ocsf.scheduled_job_activity.event_time",
+          "ocsf.process_activity.event_time",
+          "ocsf.event_log_actvity.event_time",
+          "ocsf.script_activity.event_time",
+          "ocsf.peripheral_activity.event_time",
+          "ocsf.device_power_state_activity.event_time",
+          "ocsf.clipboard_activity.event_time",
+          "ocsf.smb_activity.event_time",
+          "ocsf.application_lifecycle.event_time",
+          "ocsf.application_error.event_time",
+          "ocsf.win/registry_key_activity.event_time",
+          "ocsf.win/registry_value_activity.event_time",
+          "ocsf.win/windows_service_activity.event_time",
+          "ocsf.security_finding.event_time",
+          "ocsf.ftp_activity.event_time",
+          "ocsf.email_activity.event_time",
+          "ocsf.network_file_activity.event_time",
+          "ocsf.email_file_activity.event_time",
+          "ocsf.email_url_activity.event_time",
+          "ocsf.web_resources_activity.event_time",
+          "ocsf.datastore_activity.event_time",
+          "ocsf.file_hosting.event_time",
+          "ocsf.scan_activity.event_time",
+          "ocsf.remediation_activity.event_time",
+          "ocsf.file_remediation_activity.event_time",
+          "ocsf.process_remediation_activity.event_time",
+          "ocsf.network_remediation_activity.event_time",
+          "ocsf.admin_group_query.event_time.admin_group_inventory",
+          "ocsf.cloud_resources_inventory_info.event_time.cloud_resource_inventory",
+          "ocsf.config_state.event_time.configuration_assessment",
+          "ocsf.config_state.event_time.configuration_inventory",
+          "ocsf.network_connection_query.event_time.connection_state",
+          "ocsf.device_config_state_change.event_time.device_security_state_change",
+          "ocsf.file_query.event_time.file_inventory",
+          "ocsf.folder_query.event_time.folder_inventory",
+          "ocsf.job_query.event_time.job_inventory",
+          "ocsf.kernel_object_query.event_time.kernel_inventory",
+          "ocsf.evidence_info.event_time.live_evidence",
+          "ocsf.evidence_info.event_time.live_evidence_source",
+          "ocsf.module_query.event_time.module_inventory",
+          "ocsf.networks_query.event_time.network_interface_inventory",
+          "ocsf.osint_inventory_info.event_time.osint_inventory",
+          "ocsf.patch_state.event_time.patch_installation_event",
+          "ocsf.patch_state.event_time.patch_installation_state",
+          "ocsf.peripheral_device_query.event_time.peripheral_inventory",
+          "ocsf.win_prefetch_query.event_time.prefetch_evidence",
+          "ocsf.process_query.event_time.process_inventory",
+          "ocsf.win_registry_key_query.event_time.registry_key_inventory",
+          "ocsf.win_registry_value_query.event_time.registry_value_inventory",
+          "ocsf.service_query.event_time.service_inventory",
+          "ocsf.session_query.event_time.session_inventory",
+          "ocsf.software_info.event_time.software_inventory",
+          "ocsf.software_info.event_time.software_sbom_inventory",
+          "ocsf.startup_item_query.event_time.startup_inventory",
+          "ocsf.startup_item_query.event_time.startup_inventory_source",
+          "ocsf.user_inventory.event_time.user_inventory",
+          "ocsf.user_query.event_time.user_query_inventory",
+          "ocsf.win/windows_resource_activity.event_time"
+        ]
+      },
+      "input_files": [
+        "temporal-contexts.json"
+      ],
+      "required_fixture_environment": {
+        "ECSPECT_TIMEZONE_CASES": "timezone-cases.json"
+      }
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/temporal_scan.rs",
+      "source_sha256": "40626d5860b5d81180e63b6eddefe9d168ce2ee5cef22be0f676be6cb1882b97",
+      "line": 50,
+      "ignore_reason": "maintained scan window family; independent archived contexts and explicit expected edits",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "temporal_scan::maintained_scan_window_preserves_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_SCAN_CASES": "{fixtures}/scan-cases.json",
+        "ECSPECT_SCAN_CONTEXTS": "{fixtures}/scan-contexts.json",
+        "ECSPECT_SCAN_REPORT": "{output}/report.json",
+        "ECSPECT_SCAN_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": [
+        "scan-cases.json",
+        "scan-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/unmapped_family.rs",
+      "source_sha256": "76469358b170b3695770f4714913dccaba0dc3b79bb7ca03d7803f77a90a23b5",
+      "line": 122,
+      "ignore_reason": "maintained unmapped family campaign; explicit root and witness required",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "unmapped_family::maintained_authentication_unmapped_preserves_independent_expected_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/conversion/unmapped_family.rs",
+      "source_sha256": "76469358b170b3695770f4714913dccaba0dc3b79bb7ca03d7803f77a90a23b5",
+      "line": 268,
+      "ignore_reason": "maintained unmapped base and inventory routes with independent context",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "conversion",
+      "exact_test_name": "unmapped_family::maintained_base_inventory_unmapped_preserves_independent_context",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_UNMAPPED_ROOT": "{source}",
+        "ECSPECT_UNMAPPED_WITNESS": "{output}/report.json"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/finding_status_projection.rs",
+      "source_sha256": "ec9d299bed7d10f268e68cc71f491cc2516b87091328a0b7e0343a3edf1596b9",
+      "line": 20,
+      "ignore_reason": "maintained finding lifecycle; explicit independent contexts and source root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "finding_status_projection",
+      "exact_test_name": "maintained_finding_lifecycle_preserves_context_and_activity_outcome",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_FINDING_CONTEXTS": "{fixtures}/finding-contexts.json",
+        "ECSPECT_FINDING_REPORT": "{output}/report.json",
+        "ECSPECT_FINDING_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_FINDING_BINDING": [
+          "ocsf.application_security_posture_finding.status",
+          "ocsf.compliance_finding.status",
+          "ocsf.data_security_finding.status",
+          "ocsf.detection_finding.status",
+          "ocsf.iam_analysis_finding.status",
+          "ocsf.vulnerability_finding.status"
+        ]
+      },
+      "input_files": [
+        "finding-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/geographic_uas.rs",
+      "source_sha256": "2862c0db51f2afd56166b43f5a7dbb9b3c22753b025d2a0cc2bb1fe185f7f9cb",
+      "line": 7,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "geographic_uas",
+      "exact_test_name": "maintained_uas_geography_preserves_area_role_and_composes_with_count",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/incident_status_projection.rs",
+      "source_sha256": "4016a6ffdee1f32a75ce8666d759103c79b58cb60e982540236842b68821e395",
+      "line": 20,
+      "ignore_reason": "maintained incident lifecycle; explicit independent contexts and source root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "incident_status_projection",
+      "exact_test_name": "maintained_incident_lifecycle_requires_source_id_and_preserves_context",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_INCIDENT_CONTEXTS": "{fixtures}/incident-contexts.json",
+        "ECSPECT_INCIDENT_REPORT": "{output}/report.json",
+        "ECSPECT_INCIDENT_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": [
+        "incident-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/native_object_selection.rs",
+      "source_sha256": "a9719d4727f9480244c1ddb2ddff9c3a79ac125279f897d701dc8bccb8fc29cc",
+      "line": 12,
+      "ignore_reason": "explicit maintained root; selected finding owner layouts",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "native_object_selection",
+      "exact_test_name": "maintained_anomaly_and_baseline_owners_preserve_occurrences",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_OBJECT_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/object_associations.rs",
+      "source_sha256": "dc28ae9dccda81159bf62a19262be35223c34b301f1329b99a972b9888ec4696",
+      "line": 20,
+      "ignore_reason": "explicit maintained root; raw/context-bound object associations",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "object_associations",
+      "exact_test_name": "maintained_observation_associations_preserve_duplicates_absence_and_parents",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_OBJECT_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/object_projection.rs",
+      "source_sha256": "7b43e987137dd99b82a515cfd939b3f44e9ee87d2f4ca68a1059775dedb58eb6",
+      "line": 48,
+      "ignore_reason": "explicit maintained root; all observation count activities and reference validation",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "object_projection",
+      "exact_test_name": "maintained_observation_counts_project_exactly_and_validate_every_route",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_OBJECT_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/packages/full_catalogue.rs",
+      "source_sha256": "6b682443e6c18916460f04e393c84bba3a07d2c40c0b18e893ea9c18233a4e73",
+      "line": 11,
+      "ignore_reason": "whole-corpus composition/replay resource campaign",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "packages",
+      "exact_test_name": "full_catalogue::whole_catalogue_composition_replay_and_dataset",
+      "disposition": "runnable",
+      "env": {},
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/remediation_status_projection.rs",
+      "source_sha256": "934548c07b436102248f45a65f6b1695958ee840bcef1dd2f33e6e68e66c7f21",
+      "line": 20,
+      "ignore_reason": "maintained remediation results; explicit independent contexts and source root",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "remediation_status_projection",
+      "exact_test_name": "maintained_remediation_results_preserve_details_and_independent_outcomes",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_REMEDIATION_CONTEXTS": "{fixtures}/remediation-contexts.json",
+        "ECSPECT_REMEDIATION_REPORT": "{output}/report.json",
+        "ECSPECT_REMEDIATION_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_REMEDIATION_BINDING": [
+          "ocsf.remediation_activity.status",
+          "ocsf.file_remediation_activity.status",
+          "ocsf.process_remediation_activity.status",
+          "ocsf.network_remediation_activity.status"
+        ]
+      },
+      "input_files": [
+        "remediation-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/risk_details.rs",
+      "source_sha256": "ed2544fc5ef83f6e55a395bfc9113897a7772497db76d230cd443e1825b155c3",
+      "line": 143,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "risk_details",
+      "exact_test_name": "airborne_risk_details_keep_source_explanation",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/risk_details.rs",
+      "source_sha256": "ed2544fc5ef83f6e55a395bfc9113897a7772497db76d230cd443e1825b155c3",
+      "line": 152,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "risk_details",
+      "exact_test_name": "drone_risk_details_keep_source_explanation",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/source_objects.rs",
+      "source_sha256": "d50c33c5f56b689566b73456dfafa69d759f336a550cd3fb929f5647a3908772",
+      "line": 13,
+      "ignore_reason": "explicit maintained OCSF root and exact source occurrence checks",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "source_objects",
+      "exact_test_name": "pinned_observation_usages_preserve_occurrences_and_absent_counts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_OBJECT_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/source_objects.rs",
+      "source_sha256": "d50c33c5f56b689566b73456dfafa69d759f336a550cd3fb929f5647a3908772",
+      "line": 90,
+      "ignore_reason": "explicit maintained OCSF root and scalar UAS object checks",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "source_objects",
+      "exact_test_name": "pinned_uas_usages_do_not_infer_array_or_aggregation_semantics",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-core/tests/status_family_projection.rs",
+      "source_sha256": "6a75d272f3daa82d8db189f9efb11d5e114fd593c19f9c8cc079c275b3259806",
+      "line": 25,
+      "ignore_reason": "maintained ordinary status family; explicit independent context fixtures",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "status_family_projection",
+      "exact_test_name": "maintained_ordinary_status_family_preserves_independent_contexts",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_STATUS_CONTEXTS": "{fixtures}/status-contexts.json",
+        "ECSPECT_STATUS_REPORT": "{output}/report.json",
+        "ECSPECT_STATUS_ROOT": "{source}"
+      },
+      "selectors": {
+        "ECSPECT_STATUS_BINDING": [
+          "ocsf.authentication.status",
+          "ocsf.base_event.status",
+          "ocsf.inventory_info.status",
+          "ocsf.account_change.status",
+          "ocsf.authorize_session.status",
+          "ocsf.entity_management.status",
+          "ocsf.group_management.status",
+          "ocsf.role_management.status",
+          "ocsf.user_access.status",
+          "ocsf.user_management.status",
+          "ocsf.web_resource_access_activity.status",
+          "ocsf.api_activity.status",
+          "ocsf.network_activity.status",
+          "ocsf.dns_activity.status",
+          "ocsf.dhcp_activity.status",
+          "ocsf.rdp_activity.status",
+          "ocsf.ssh_activity.status",
+          "ocsf.ntp_activity.status",
+          "ocsf.tunnel_activity.status",
+          "ocsf.http_activity.status",
+          "ocsf.file_activity.status",
+          "ocsf.kernel_extension_activity.status",
+          "ocsf.kernel_activity.status",
+          "ocsf.memory_activity.status",
+          "ocsf.module_activity.status",
+          "ocsf.scheduled_job_activity.status",
+          "ocsf.process_activity.status",
+          "ocsf.event_log_actvity.status",
+          "ocsf.script_activity.status",
+          "ocsf.peripheral_activity.status",
+          "ocsf.device_power_state_activity.status",
+          "ocsf.clipboard_activity.status",
+          "ocsf.smb_activity.status",
+          "ocsf.application_lifecycle.status",
+          "ocsf.application_error.status",
+          "ocsf.win/registry_key_activity.status",
+          "ocsf.win/registry_value_activity.status",
+          "ocsf.win/windows_service_activity.status",
+          "ocsf.security_finding.status",
+          "ocsf.ftp_activity.status",
+          "ocsf.email_activity.status",
+          "ocsf.network_file_activity.status",
+          "ocsf.email_file_activity.status",
+          "ocsf.email_url_activity.status",
+          "ocsf.web_resources_activity.status",
+          "ocsf.datastore_activity.status",
+          "ocsf.file_hosting.status",
+          "ocsf.scan_activity.status",
+          "ocsf.admin_group_query.status.admin_group_inventory",
+          "ocsf.cloud_resources_inventory_info.status.cloud_resource_inventory",
+          "ocsf.config_state.status.configuration_assessment",
+          "ocsf.config_state.status.configuration_inventory",
+          "ocsf.network_connection_query.status.connection_state",
+          "ocsf.device_config_state_change.status.device_security_state_change",
+          "ocsf.file_query.status.file_inventory",
+          "ocsf.folder_query.status.folder_inventory",
+          "ocsf.job_query.status.job_inventory",
+          "ocsf.kernel_object_query.status.kernel_inventory",
+          "ocsf.evidence_info.status.live_evidence",
+          "ocsf.evidence_info.status.live_evidence_source",
+          "ocsf.module_query.status.module_inventory",
+          "ocsf.networks_query.status.network_interface_inventory",
+          "ocsf.osint_inventory_info.status.osint_inventory",
+          "ocsf.patch_state.status.patch_installation_event",
+          "ocsf.patch_state.status.patch_installation_state",
+          "ocsf.peripheral_device_query.status.peripheral_inventory",
+          "ocsf.win_prefetch_query.status.prefetch_evidence",
+          "ocsf.process_query.status.process_inventory",
+          "ocsf.win_registry_key_query.status.registry_key_inventory",
+          "ocsf.win_registry_value_query.status.registry_value_inventory",
+          "ocsf.service_query.status.service_inventory",
+          "ocsf.session_query.status.session_inventory",
+          "ocsf.software_info.status.software_inventory",
+          "ocsf.software_info.status.software_sbom_inventory",
+          "ocsf.startup_item_query.status.startup_inventory",
+          "ocsf.startup_item_query.status.startup_inventory_source",
+          "ocsf.user_inventory.status.user_inventory",
+          "ocsf.user_query.status.user_query_inventory",
+          "ocsf.win/windows_resource_activity.status"
+        ]
+      },
+      "input_files": [
+        "status-contexts.json"
+      ]
+    },
+    {
+      "source": "crates/ecspect-core/tests/status_projection.rs",
+      "source_sha256": "e797453ca6e1438300e986829295035edc1a77719935c933ddc1023442c3d6b6",
+      "line": 48,
+      "ignore_reason": "maintained status pilot; explicit candidate and independent output witnesses",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "status_projection",
+      "exact_test_name": "maintained_authentication_status_preserves_results_and_context",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_STATUS_REPORT": "{output}/report.json",
+        "ECSPECT_STATUS_ROOT": "{source}"
+      },
+      "selectors": {},
+      "input_files": []
+    },
+    {
+      "source": "crates/ecspect-core/tests/uas_projection.rs",
+      "source_sha256": "16a1da342b07e9a5adbaff676b2108d773814117136a1dd90d21fb4ef487efb9",
+      "line": 7,
+      "ignore_reason": "outside delivery scope: aviation and Unmanned Systems; retained historical source only",
+      "package": "ecspect-core",
+      "target_kind": "test",
+      "target_name": "uas_projection",
+      "exact_test_name": "maintained_uas_counts_preserve_scoped_count_and_independent_context",
+      "disposition": "excluded_aviation_unmanned"
+    },
+    {
+      "source": "crates/ecspect-sdk-core/tests/native_antalya_live.rs",
+      "source_sha256": "35ee0bcd6e42d0009bd66b75fa87fe7758115a9d01015e01b0280bd83d605951",
+      "line": 115,
+      "ignore_reason": "requires the pinned disposable Antalya bearer fixture and ECSPECT_TEST_RUN",
+      "package": "ecspect-sdk-core",
+      "target_kind": "test",
+      "target_name": "native_antalya_live",
+      "exact_test_name": "real_metadata_append_and_readback_preserve_exact_native_occurrences",
+      "disposition": "authenticated_live_fixture",
+      "required_environment": [
+        "ANTALYA_TEST_URL",
+        "ANTALYA_TEST_TOKEN"
+      ],
+      "env": {},
+      "input_files": [],
+      "selectors": {}
+    },
+    {
+      "source": "crates/ecspect-sdk-core/tests/native_parquet_statistics.rs",
+      "source_sha256": "a4792fdf6ca9cd4cd2513586baf85ccd59b2c9db85c0404ecb458bc30ce58b22",
+      "line": 159,
+      "ignore_reason": "exports owned writer files for live importer qualification; requires ECSPECT_STATS_OUTPUT",
+      "package": "ecspect-sdk-core",
+      "target_kind": "test",
+      "target_name": "native_parquet_statistics",
+      "exact_test_name": "export_statistics_fixture",
+      "disposition": "runnable",
+      "env": {
+        "ECSPECT_STATS_OUTPUT": "{output}/statistics"
+      },
+      "selectors": {},
+      "input_files": []
+    }
+  ],
+  "supplemental_members": {
+    "timezone-cases.json": "ed1b7eae186cc50e9c0c419b9d664b91715619514fadbf2b3c59b3fc2ccb116e"
+  }
+}

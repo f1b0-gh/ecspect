@@ -1,0 +1,220 @@
+{
+  "format_version": 1,
+  "scope": "Literal raw fields and expected normalized edits, independent of generated bindings",
+  "context_archive_sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+  "context_fixture_sha256": "349ef346433d1401734e8ef41ceb8c2695a430a90edcbcb7d418af76a23e26f8",
+  "accepted_per_route": 12,
+  "refused_per_route": 18,
+  "cases": [
+    {
+      "name": "tz_zero",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":0",
+      "expected_set": {
+        "event.timezone": "+00:00"
+      }
+    },
+    {
+      "name": "tz_west",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":-300",
+      "expected_set": {
+        "event.timezone": "-05:00"
+      }
+    },
+    {
+      "name": "tz_east",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "expected_set": {
+        "event.timezone": "+05:45"
+      }
+    },
+    {
+      "name": "tz_east_limit",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":1080",
+      "expected_set": {
+        "event.timezone": "+18:00"
+      }
+    },
+    {
+      "name": "tz_west_limit",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":-1080",
+      "expected_set": {
+        "event.timezone": "-18:00"
+      }
+    },
+    {
+      "name": "tz_decimal_integer",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345.000",
+      "expected_set": {
+        "event.timezone": "+05:45"
+      }
+    },
+    {
+      "name": "tz_exponent_integer",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345000e-3",
+      "expected_set": {
+        "event.timezone": "+05:45"
+      }
+    },
+    {
+      "name": "tz_signed_zero",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":-0.0",
+      "expected_set": {
+        "event.timezone": "+00:00"
+      }
+    },
+    {
+      "name": "tz_matching_context",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_set": {
+        "event.timezone": "+05:45"
+      },
+      "expected_set": {
+        "event.timezone": "+05:45"
+      }
+    },
+    {
+      "name": "tz_source_datetime_alias",
+      "fields": "\"time\":1795176000000,\"time_dt\":\"2026-11-20T17:45:00+05:45\",\"timezone_offset\":345",
+      "expected_set": {
+        "event.timezone": "+05:45"
+      }
+    },
+    {
+      "name": "tz_independent_timestamp_zone",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":-300",
+      "context_set": {
+        "@timestamp": "2026-11-20T13:00:00+01:00"
+      },
+      "expected_set": {
+        "event.timezone": "-05:00"
+      }
+    },
+    {
+      "name": "tz_insert_both",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_remove": [
+        "@timestamp"
+      ],
+      "expected_set": {
+        "@timestamp": "2026-11-20T12:00:00.000Z",
+        "event.timezone": "+05:45"
+      }
+    },
+    {
+      "name": "tz_null",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":null",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_boolean",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":true",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_string",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":\"345\"",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_array",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":[345]",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_object",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":{}",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_fraction",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345.000000000000000001",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_above_range",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":1081",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_below_range",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":-1081",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_huge_integer",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":1e1000",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_context_conflict",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_set": {
+        "event.timezone": "+02:00"
+      },
+      "refusal": "target_conflict"
+    },
+    {
+      "name": "tz_iana_context",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_set": {
+        "event.timezone": "Asia/Kathmandu"
+      },
+      "refusal": "target_conflict"
+    },
+    {
+      "name": "tz_unknown_zero_context",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":0",
+      "context_set": {
+        "event.timezone": "-00:00"
+      },
+      "refusal": "target_conflict"
+    },
+    {
+      "name": "tz_source_missing_target",
+      "fields": "\"time\":1795176000000",
+      "context_set": {
+        "event.timezone": "+00:00"
+      },
+      "refusal": "target_without_source"
+    },
+    {
+      "name": "tz_atomic_timestamp_insertion",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_remove": [
+        "@timestamp"
+      ],
+      "context_set": {
+        "event.timezone": "+02:00"
+      },
+      "refusal": "target_conflict"
+    },
+    {
+      "name": "tz_primary_time_missing",
+      "fields": "\"timezone_offset\":345",
+      "refusal": "source_value"
+    },
+    {
+      "name": "tz_primary_pair_conflict",
+      "fields": "\"time\":1795176000000,\"time_dt\":\"2026-11-20T12:00:01Z\",\"timezone_offset\":345",
+      "refusal": "source_time_conflict"
+    },
+    {
+      "name": "tz_array_context",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_set": {
+        "event.timezone": [
+          "+05:45"
+        ]
+      },
+      "refusal": "target_conflict"
+    },
+    {
+      "name": "tz_null_context",
+      "fields": "\"time\":1795176000000,\"timezone_offset\":345",
+      "context_set": {
+        "event.timezone": null
+      },
+      "refusal": "target_conflict"
+    }
+  ]
+}

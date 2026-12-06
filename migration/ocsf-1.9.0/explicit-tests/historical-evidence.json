@@ -1,0 +1,734 @@
+{
+  "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+  "availability": "Archived evidence path and SHA identify private qualification artifacts. Previous revision artifacts provide historical context; the original-release replay has its own receipts.",
+  "tests": [
+    {
+      "exact_test_name": "conversion::batch_tests::maintained::maintained_batch_preserves_independent_candidates_and_refusals",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/audit-worker/maintained-witness-execution.log",
+          "sha256": "d49600dd942f1046b97fc6a3551ce09e0cf141aa4fdc0927c10304d1d7fd46be"
+        },
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/audit-worker/maintained-witness-verification.json",
+          "sha256": "932354452b140a65e6eed3277ae29398033476aed5b58b2051feeb1ce9a30c28"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "conversion::raw_fingerprint_family::maintained_fingerprint_routes_preserve_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/raw-fingerprint-campaign/scalar-pilot.log",
+          "sha256": "41c2e25f783701f4b8e880ad185a958f10e282b77b9166963519c1c06c293fa3"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/raw-fingerprint-campaign/family-reports.tar.xz",
+          "sha256": "296831c14bc6a20e8e62a380c39634e85b4e5c778ab5652346471070cc9ad4c3",
+          "distinct_passing_log_members": 23,
+          "first_member": "01.log",
+          "first_member_sha256": "6dff36398ae7109272e16aa4a1812149e9274b8d4dda625c0947c5c7ad39a7b5"
+        },
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/raw-fingerprint-campaign/family-reports.tar.xz",
+          "sha256": "296831c14bc6a20e8e62a380c39634e85b4e5c778ab5652346471070cc9ad4c3"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "packages::imports::tests::base_corpus_imports_are_closed",
+      "disposition": "runnable",
+      "external_evidence": []
+    },
+    {
+      "exact_test_name": "aerial_subjects_keep_identity_alternatives_and_occurrence_ownership",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": []
+    },
+    {
+      "exact_test_name": "maintained_aggregate_window_preserves_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/temporal/aggregate-primary-maintained-family-verification.json",
+          "sha256": "6c2c5bb55fc4cff6675e4a4bb57127eebd28dd7461d42887384f30e1f7d55ec3"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "drone_security_risk_preserves_flight_and_aircraft_context",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/findings-email-linked-workspace/release-population-resumed/tests.log",
+          "sha256": "2b8f7895829e5c26a11459c13824a0327a4f7d6b69df6c286fb84c3950012f29"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "airborne_security_risk_preserves_capture_and_record_context",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/findings-email-linked-workspace/release-population-resumed/tests.log",
+          "sha256": "2b8f7895829e5c26a11459c13824a0327a4f7d6b69df6c286fb84c3950012f29"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_authentication_routes_and_full_expected_candidates",
+      "disposition": "runnable",
+      "external_evidence": []
+    },
+    {
+      "exact_test_name": "byte_count::maintained_original_size_routes_preserve_expected_candidates",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 1,
+          "first_member": "run/evidence/family-authentication.log",
+          "first_member_sha256": "456329c467ef940c55a993a879483971ae5be1ded3966064a73b8804279bdb91"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "byte_count::maintained_original_size_base_and_inventory_preserve_independent_context",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 1,
+          "first_member": "run/evidence/family-base-inventory.log",
+          "first_member_sha256": "5757bb7aeaac8cf79b6e178a9cb4a8ffc898164775aa47dc1206ec1d8ee365ac"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "count_family::maintained_authentication_count_preserves_expected_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count/authentication-final.log",
+          "sha256": "86f0e306b4cd5165ddd1fad7649907510f1e3cde1d22b9d907f31e0a42d3e76b"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 1,
+          "first_member": "authentication.log",
+          "first_member_sha256": "5a5d880d1bd47e8abef41cdbde3e3337a1594d296eeb73ebd00b596ba3829ee7"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "count_family::maintained_base_inventory_count_preserves_independent_context",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 1,
+          "first_member": "base-inventory.log",
+          "first_member_sha256": "2f3fa4f31ee78b8b6a1922854bb6e4d6edd6b6ff87b50e8dabb3d5e7d655ec92"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "creation_time::maintained_creation_time_preserves_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/temporal/creation-complete-verification.json",
+          "sha256": "8201523855f955e2d1bb61b1a8232ee644eee842b72bc610f89703984c443bef"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "enumeration::maintained_enumeration_routes_candidates_and_native_branch_constraints",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/known-zero/existing-witness/maintained-enumeration.log",
+          "sha256": "f8d1456012a9e8f7b207630e868909f4bf2a9ab76431c157b92d44ff9246fd06"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_endpoint::maintained_endpoint_original_size_routes_and_subjects",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 18,
+          "first_member": "run/evidence/endpoint-by-class/script_activity.log",
+          "first_member_sha256": "593c53bbe79d8072da4bd2ab99f3898614667699ab4ed2ad2f011c74ff7d83b7"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_endpoint::maintained_endpoint_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 18,
+          "first_member": "family/endpoint-application_error.log",
+          "first_member_sha256": "eb5b675815df954d232c0c8463a122bf3060692bb8854f343025e5b797635b52"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_endpoint::maintained_endpoint_count_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 18,
+          "first_member": "endpoint-script_activity.log",
+          "first_member_sha256": "a099fbc0a9d1c164b5afeffae7d5580d0610d71ef915ba75ece3d79589fddf52"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_event_rest::maintained_remaining_event_original_size_routes_and_subjects",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 21,
+          "first_member": "run/evidence/event-rest-by-class/datastore_activity.log",
+          "first_member_sha256": "b9d6b8f2a44b9ea4d813acc8cb9635240bd18a379a207cb8d67fa6733e4038ee"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_event_rest::maintained_event_rest_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 21,
+          "first_member": "family/event-rest-application_security_posture_finding.log",
+          "first_member_sha256": "7a5a7b32e3059b51e984aa93b9fa95227a33d7635e912cbe25e8d4ebb9a55690"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_event_rest::maintained_event_rest_count_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 21,
+          "first_member": "event-rest-datastore_activity.log",
+          "first_member_sha256": "bcca2970176f3236f9ccad36ce304f37c66da7ccca784940922a5571f8b840ca"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_identity::maintained_identity_original_size_routes_and_independent_expected_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 8,
+          "first_member": "run/evidence/identity-by-class/role_management.log",
+          "first_member_sha256": "c6a016405ba598deae0b116dc3e70a538cc24898d291d85c8946d5e0de0fe342"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_identity::maintained_identity_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 8,
+          "first_member": "family/identity-account_change.log",
+          "first_member_sha256": "26363e0a5823f39d2d94fcad8828defcd157635183b9b07f924904cbc88ee013"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_identity::maintained_identity_count_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count/authorize-session.log",
+          "sha256": "d611a51ac382061ce4549c03ee145f16b54c6726df6164334509c94b2aad2b5c"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 8,
+          "first_member": "identity-role_management.log",
+          "first_member_sha256": "fbafd2fdb991ca48a0aaba7c151117a8cba223770abcbab602030d36b4c1008f"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_network::maintained_network_cloud_original_size_routes_and_context_guards",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/dns-traffic-registry/size.log",
+          "sha256": "9e9419ae2313944ea5b7b95882d127e1fc1ac99d57cbf481c18a653e284b5892"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 9,
+          "first_member": "run/evidence/network-cloud-by-class/dns_activity.log",
+          "first_member_sha256": "6bfde9bf08cd27c3613a0987c3feeea4de23479dca85367e7e73101d475f3dcb"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_network::maintained_network_cloud_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/dns-traffic-registry/unmapped.log",
+          "sha256": "c5dfe87e66470ce53a0cb558a516bb1ad5ff10b95661107aaab13715f4aae597"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 9,
+          "first_member": "family/network-cloud-api_activity.log",
+          "first_member_sha256": "4b64c4cf97145d55bceb770107b9ab8e89d12aa75c483afc6e2ae1a270bd8ffd"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_network::maintained_network_cloud_count_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count/context-dns.log",
+          "sha256": "9e323bf6b1ea6ad4cea53296b8231200ea8b01093daef749da6881c2b1d9aca6"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 9,
+          "first_member": "network-cloud-dns_activity.log",
+          "first_member_sha256": "9e323bf6b1ea6ad4cea53296b8231200ea8b01093daef749da6881c2b1d9aca6"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_special::maintained_special_original_size_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 3,
+          "first_member": "run/evidence/special-by-class/win~windows_resource_activity.log",
+          "first_member_sha256": "2a2adf1b9a88acc79b86976dad9541b7c1acb769357dcb6f5b5bd09e17341ad1"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_special::maintained_special_unmapped_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 3,
+          "first_member": "family/special-airborne_broadcast_activity.log",
+          "first_member_sha256": "7e581ca530636c9b735bc7b326101e08db4d04d708ab83201e1390c62ad75e9a"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_special::maintained_special_count_routes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count/airborne.log",
+          "sha256": "691ac53d9da333eb72bbb621c642fc71be2f590c33023e30b6dd383cc886df46"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 3,
+          "first_member": "special-win~windows_resource_activity.log",
+          "first_member_sha256": "352c7f67bf42a1b12df42d2bb09112d3740013345fe03e7b588cadc998cdbb8a"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_states::original_size_states_preserve_explicit_scopes_and_context",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/original-event-size/corrected-campaigns.tar.xz",
+          "sha256": "4aae05306683f234a1266e21fd89de3fc34fd7413c9217e578a5b0782bf53c95",
+          "distinct_passing_log_members": 30,
+          "first_member": "run/evidence/state-size-by-scope/startup_inventory_source.log",
+          "first_member_sha256": "4ed1e4e693847cf97b0c6e8881bd409db1983647d76583d9f68cc672406b0c8e"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_states::maintained_state_unmapped_scopes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 30,
+          "first_member": "family/state-admin_group_inventory.log",
+          "first_member_sha256": "47259f44ab123c2a00aad544f96ddf8ecb816d8568bea905e995dcf800886e7f"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "original_size_states::maintained_state_count_scopes_and_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count/state-live-evidence.log",
+          "sha256": "08c7ce63ded0ed4741c7ef57b7640884aa009dfff1c13d41dec29f7c0a2a289f"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count/final-class-family.tar.xz",
+          "sha256": "1cd7be5fc3bb983483f6e7e68ce1dd59c3600cd3ced1e1febf08e4153477b44f",
+          "distinct_passing_log_members": 30,
+          "first_member": "state-admin_group_inventory.log",
+          "first_member_sha256": "e91035cfdb995a0abfdffc2b081a162bb4e5fd95d8c6cc9b20786d9228542be7"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "temporal_authentication::maintained_authentication_time_preserves_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/temporal/authentication-green.log",
+          "sha256": "d075f635a131eb920ee3fddfc37ce5d83b6aa8e0f9c0a87945bfce4301ee49f1"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "temporal_family::maintained_ordinary_time_and_timezone_preserve_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/temporal/timezone-pilot-green.log",
+          "sha256": "299b1438526d5d312cb87cf2a54420c69d6a63647612b035343f88da3ebc11b4"
+        },
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/temporal/timezone-maintained-family-verification.json",
+          "sha256": "7f4880ab6dedd78c15864f85ba0c71028d0684e4a30cb422cd352efec9a66684"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "temporal_scan::maintained_scan_window_preserves_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/temporal/scan-pilot-recovery-family.log",
+          "sha256": "57aef2c26f0f8130e20e62662d1392d91d65195e535da1aa1f100c88559fe7d7"
+        },
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/temporal/scan-maintained-verification.json",
+          "sha256": "5299c4a95de17d4f1fcf92cb9fe097c16f117160630fe9bbd3ec86aaf4afbd7d"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "unmapped_family::maintained_authentication_unmapped_preserves_independent_expected_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 1,
+          "first_member": "family/authentication.log",
+          "first_member_sha256": "f7d5b72f2f22957a0cecff46f9710a0ca8459bbfad6ae6aa9f4d220566985035"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "unmapped_family::maintained_base_inventory_unmapped_preserves_independent_context",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/unmapped/final-family.tar.xz",
+          "sha256": "fac92002857852eea49b431d3d40e786d4b177ead60f22c88c8884859ad5ec3c",
+          "distinct_passing_log_members": 1,
+          "first_member": "family/base-inventory.log",
+          "first_member_sha256": "c6ca832c1e2f68f691f1831817de60d21450ed1cc380b37bac11dbf428173d96"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_finding_lifecycle_preserves_context_and_activity_outcome",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/status-enumeration/lifecycle-finding-qualification.json",
+          "sha256": "fc8987b57123d148187d029c8a23949fd028355521937283f243f80875c6103b"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_uas_geography_preserves_area_role_and_composes_with_count",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/common-query-workspace/debug-resumed/tests.log",
+          "sha256": "a25c7ac3d4d9eebd95fb921195806a405266baa3d95dc2c4681eea0a59e7f6a0"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_incident_lifecycle_requires_source_id_and_preserves_context",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/status-enumeration/lifecycle-incident-qualification.json",
+          "sha256": "ccf2aa3d22640f75ec13c6e4b73312a09a655d4b73fc3a7c6bfe95be59714168"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_anomaly_and_baseline_owners_preserve_occurrences",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count-objects/maintained-native-selector.log",
+          "sha256": "fef5a2d589f965b201ae93cae60be2614c159cdb916cafaa455936a78035abd7"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_observation_associations_preserve_duplicates_absence_and_parents",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count-objects/maintained-associations-green.log",
+          "sha256": "7237ab30ba69ace1b87867aecc5626d5399459ee0589568a8c8b967d57050ff7"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_observation_counts_project_exactly_and_validate_every_route",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count-objects/projection-object-projection-maintained-green.log",
+          "sha256": "af46b88024e6a2a428c582d9fa4639bafcec1c9ef42204c75195af106d9a9b1b"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count-objects/combined-workspace.tar.xz",
+          "sha256": "b26daf9c1706d10d509bc7c397a4b6cbbce8214ee97ab78c013c9262612033a8",
+          "distinct_passing_log_members": 1,
+          "first_member": "observations.log",
+          "first_member_sha256": "d36c0237a2a498c9dd1c10759203ee73af9a610df176f0977479053a5f1da541"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count-objects/projection-final.tar.xz",
+          "sha256": "ac05d0cf6d22abe46539b364b47a2bf208c4be91fc02a595b7fbbe0bf520d0f7",
+          "distinct_passing_log_members": 1,
+          "first_member": "maintained.log",
+          "first_member_sha256": "f12eaf862d53b9b5fac99da8b891fa7a46facca07a514985c783934607dfb73c"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "full_catalogue::whole_catalogue_composition_replay_and_dataset",
+      "disposition": "runnable",
+      "external_evidence": []
+    },
+    {
+      "exact_test_name": "maintained_remediation_results_preserve_details_and_independent_outcomes",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/status-enumeration/remediation-result-terminal.json",
+          "sha256": "88ff9b9b41dc5cc01cfa31ee1ff1e08f17b3d5498766b21e3c58209984a0a760"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "airborne_risk_details_keep_source_explanation",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/findings-email-linked-workspace/release-population-resumed/tests.log",
+          "sha256": "2b8f7895829e5c26a11459c13824a0327a4f7d6b69df6c286fb84c3950012f29"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "drone_risk_details_keep_source_explanation",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/findings-email-linked-workspace/release-population-resumed/tests.log",
+          "sha256": "2b8f7895829e5c26a11459c13824a0327a4f7d6b69df6c286fb84c3950012f29"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "pinned_observation_usages_preserve_occurrences_and_absent_counts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count-objects/pinned-source-objects.log",
+          "sha256": "854e3c1ecd5086e0438c9db7871cb2859567feb93f20053eef4810d13297965c"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "pinned_uas_usages_do_not_infer_array_or_aggregation_semantics",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count-objects/pinned-source-objects.log",
+          "sha256": "854e3c1ecd5086e0438c9db7871cb2859567feb93f20053eef4810d13297965c"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_ordinary_status_family_preserves_independent_contexts",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_campaign_receipt",
+          "path": "evidence/status-enumeration/contextual-family-qualification.json",
+          "sha256": "8401727427e0eb7680fce14994c8eab2683e97e955f70b8174adbdf28b1bd16a"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_authentication_status_preserves_results_and_context",
+      "disposition": "runnable",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/status-enumeration/contextual-authentication-final.log",
+          "sha256": "216b722eefdbe07cac020b7fbbbc327dfc4243db1e89d0c29b24c6ff4f85b4a1"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "maintained_uas_counts_preserve_scoped_count_and_independent_context",
+      "disposition": "excluded_aviation_unmanned",
+      "external_evidence": [
+        {
+          "kind": "predecessor_libtest_log",
+          "path": "evidence/count-objects/uas-maintained-green.log",
+          "sha256": "0aae68204a5918e6a28786a6a03c32fc93069c580456313604416d5ff6f5d436"
+        },
+        {
+          "kind": "predecessor_libtest_archive",
+          "path": "evidence/count-objects/combined-workspace.tar.xz",
+          "sha256": "b26daf9c1706d10d509bc7c397a4b6cbbce8214ee97ab78c013c9262612033a8",
+          "distinct_passing_log_members": 1,
+          "first_member": "uas.log",
+          "first_member_sha256": "ce3f81bdb6fba8835747db57b159ea66cd4e2b9aa05b9a0724dc0cced05e4c76"
+        }
+      ]
+    },
+    {
+      "exact_test_name": "real_metadata_append_and_readback_preserve_exact_native_occurrences",
+      "disposition": "authenticated_live_fixture",
+      "external_evidence": [
+        {
+          "kind": "exact_f396_authenticated_execution",
+          "path": "evidence/release-f396bab/destinations/antalya-historical-search.json",
+          "sha256": "a95bc9c279724df7aef69d36a8467fbf45b88f784955b2fd85d2964572d9ff0c",
+          "sdk_live_exit": 0,
+          "sdk_client": "antalya-rs 0.1.1 Arrow readback",
+          "engine_version": "26.6.8.20004.altinityantalya",
+          "physical_fixture_rows": 56,
+          "write_frames": 15
+        }
+      ]
+    },
+    {
+      "exact_test_name": "export_statistics_fixture",
+      "disposition": "runnable",
+      "external_evidence": []
+    }
+  ]
+}

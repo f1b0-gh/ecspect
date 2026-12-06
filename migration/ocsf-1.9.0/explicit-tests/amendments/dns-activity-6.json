@@ -1,0 +1,70 @@
+{
+  "id": "dns-activity-6",
+  "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+  "rationale": "The earlier independent context predates the registered DNS traffic record. The original 1.9 Rust conversion corpus selects DNS/traffic for DNS Activity 6, with network.protocol=dns. Its independently captured accepted unmapped witness supplies the complete target context.",
+  "source_class": "dns_activity",
+  "source_class_uid": 4003,
+  "activity": 6,
+  "authority": {
+    "release_source": "crates/ecspect-core/tests/conversion/original_size_network.rs",
+    "release_source_sha256": "ff30f8a3dceeb388a6fdcdc41cb2d26842a044b2f520e064f1346d1a22c6635f",
+    "qualified_witness": "evidence/dns-traffic-registry/unmapped-witness.json",
+    "qualified_witness_sha256": "c9a88eaae459f43feb83652c79eaea2a74990d4653fc48b22f03fe44c6d66eb2",
+    "witness_pointer": "/families/0/routes/2/witnesses/0/context"
+  },
+  "original_context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "traffic",
+      "class": "network"
+    },
+    "event": {
+      "category": [
+        "network"
+      ],
+      "dataset": "qualification.original_size.network_cloud",
+      "kind": "event"
+    },
+    "network": {
+      "protocol": "dns"
+    },
+    "source": {
+      "ip": "192.0.2.20"
+    }
+  },
+  "replacement_context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "traffic",
+      "class": "dns"
+    },
+    "event": {
+      "category": [
+        "network"
+      ],
+      "dataset": "qualification.original_size.network_cloud",
+      "kind": "event"
+    },
+    "network": {
+      "protocol": "dns"
+    }
+  },
+  "members": {
+    "aggregate-contexts.json": {
+      "original_sha256": "77d5eb5f0fc970f42efd9c9675aea0a9fffffc053c7828fa40cf4517beee507d",
+      "amended_sha256": "a73c52d6378ac68ab60fc92164a29ff6a9580c77e1075918963eebbf00df3a5e"
+    },
+    "fingerprint-contexts.json": {
+      "original_sha256": "c23611a9e94b693b483f1944e5bfc18aca6de08131ee94848685c5b930ef3910",
+      "amended_sha256": "056de3075ad4ad12dda3133724d6c22e591ba9d0e81aa0be89cc0fdbcc47b031"
+    },
+    "status-contexts.json": {
+      "original_sha256": "707de0d7cfe0b71e38d22c3015934de740ec4d2e4ef89e42e9147b6a2e0b5659",
+      "amended_sha256": "6628076f06437ed5e704a9a4e5322f21b314adc3a8954a2665c45ac8cda42d14"
+    },
+    "temporal-contexts.json": {
+      "original_sha256": "349ef346433d1401734e8ef41ceb8c2695a430a90edcbcb7d418af76a23e26f8",
+      "amended_sha256": "fdd2e3cbe7578dd410c2748f29a67c32fb5174cb924d8f9d315b6680f23e2994"
+    }
+  }
+}
