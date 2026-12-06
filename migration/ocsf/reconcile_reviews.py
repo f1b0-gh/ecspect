@@ -120,7 +120,7 @@ def hash_table(stream, columns, snapshot_pins, fingerprints):
     return digest.hexdigest()
 
 
-def read_fields(stream, snapshot_pins, fingerprints):
+def read_fields(stream, snapshot_pins, fingerprints, proof_targets):
     fields = {}
     structural = hashlib.sha256()
     exceptions = {"unlinked": set(), "excluded": set()}
@@ -139,6 +139,8 @@ def read_fields(stream, snapshot_pins, fingerprints):
             require(status == row["structural_status"], f"CSV proof flags disagree for mapping {ident}")
             fields[ident] = {"id": ident, "source": row["ocsf_source_path"], "target": row["ecspect_target"],
                              "group": row["group"], "status": status}
+            if status == "paths_verified" and (row["group"], row["ecspect_target"]) in proof_targets:
+                fields[ident]["proof"] = {key: json.loads(row[key]) for key in ("target_context_json", "provenance_json")}
         else:
             status = row["structural_status"]
             require(status in exceptions and kind == "source_" + status, f"Unknown CSV row kind: {kind}")
@@ -148,7 +150,7 @@ def read_fields(stream, snapshot_pins, fingerprints):
     return fields, exceptions, structural.hexdigest()
 
 
-def read_audit(path, expected_digest, version):
+def read_audit(path, expected_digest, version, proof_targets=()):
     """Stream the CSV and selected JSON members. Never unpack the full archive."""
     json_names = {"audit/inputs.json", "audit/summary.json", "audit/source_inventory.json",
                   "csv-verification.json", "seal.json"}
@@ -177,7 +179,7 @@ def read_audit(path, expected_digest, version):
                     previous = csv.field_size_limit(member.size)
                     try:
                         if member.name == "audit/field-correspondences.csv":
-                            fields, exceptions, structural_sha256 = read_fields(raw, snapshot_pins, fingerprints[member.name])
+                            fields, exceptions, structural_sha256 = read_fields(raw, snapshot_pins, fingerprints[member.name], proof_targets)
                         else:
                             tables[member.name] = hash_table(raw, csv_tables[member.name], snapshot_pins, fingerprints[member.name])
                     finally:
@@ -230,10 +232,30 @@ def check_explanation(root, decision):
                 f"Missing repo-relative evidence: {link}")
 
 
-def target_rows(audit, canonical, target, declaration=None):
+def amend_history(original, amendments, expected_digest):
+    require(isinstance(amendments, list) and amendments, "Expected a nonempty historical decision amendment")
+    require(digest_json(amendments) == expected_digest, "Evaluated amendment differs from its pinned digest")
+    rows = index(original, "id")
+    for ident, decision in index(amendments, "id").items():
+        require(ident in rows and all(rows[ident][key] == decision[key] for key in ("source", "target", "group")),
+                f"Amendment changes original historical identity: {ident}")
+        rows[ident] = decision
+    return list(rows.values())
+
+
+def matches_proof(actual, required):
+    if isinstance(required, dict):
+        return bool(required) and isinstance(actual, dict) and all(
+            key in actual and matches_proof(actual[key], value) for key, value in required.items())
+    # JSON equality keeps booleans distinct from numbers and preserves exact array order.
+    return digest_json(actual) == digest_json(required)
+
+
+def target_rows(audit, canonical, target, declaration=None, proof=None):
     rows = (audit.verified.get(ident) for ident in audit.links.get(canonical, ()))
     return sorted(row["id"] for row in rows if row and row["target"] == target
-                  and (declaration is None or row["group"] == "native:" + declaration))
+                  and (declaration is None or row["group"] == "native:" + declaration)
+                  and (proof is None or matches_proof(row.get("proof"), proof)))
 
 
 def reconcile(root, schema, before, after, attributes, historical):
@@ -280,7 +302,12 @@ def reconcile(root, schema, before, after, attributes, historical):
         if disposition == "mapped":
             require(replacements or ident in after.verified, f"No replacement or reverified row: {ident}")
             for item in replacements:
-                matches = target_rows(after, item["canonical"], item["target"], item["declaration"])
+                if "proof" in item:
+                    proof = item["proof"]
+                    require(isinstance(proof, dict) and isinstance(proof.get("target_context_json"), dict)
+                            and proof.keys() <= {"target_context_json", "provenance_json"},
+                            f"Invalid native row proof for historical row {ident}")
+                matches = target_rows(after, item["canonical"], item["target"], item["declaration"], item.get("proof"))
                 require(matches, f"Unsupported replacement for historical row {ident}: {item}")
                 proofs.update(matches)
             if ident in after.verified:
@@ -308,21 +335,41 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     for name in ("version", "baseline-sha256", "audit-sha256"):
         parser.add_argument("--" + name, required=True)
+    parser.add_argument("--amendments", type=Path, help="Nickel module of subsequently reviewed historical decisions")
+    parser.add_argument("--amendments-sha256", help="SHA-256 of the canonically encoded evaluated amendments")
     args = parser.parse_args()
+    require(bool(args.amendments) == bool(args.amendments_sha256), "Supply both amendment arguments together")
     root = args.root.resolve(strict=True)
     before, _, initial_reference = read_audit(args.baseline, args.baseline_sha256, args.version)
-    after, snapshot_id, reference = read_audit(args.audit, args.audit_sha256, args.version)
     snapshot = json.loads(subprocess.check_output([args.collector, "snapshot", root]))
+    module = args.decisions.resolve(strict=True)
+    require(module.relative_to(root).as_posix() in snapshot["files"], "Review module outside the audited catalogue")
+    review = inspect(args.binary, module)
+    history = review["historical"]
+    amendment_receipt = None
+    if args.amendments:
+        path = args.amendments.resolve(strict=True)
+        relative = path.relative_to(root).as_posix()
+        amendments = inspect(args.binary, path)
+        original = index(history, "id")
+        history = amend_history(history, amendments, args.amendments_sha256)
+        amendment_receipt = {"module": relative, "module_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                             "evaluated_sha256": args.amendments_sha256, "original_decisions": [
+                                 {"id": row["id"], "disposition": original[row["id"]]["disposition"],
+                                  "decision_sha256": digest_json(original[row["id"]])}
+                                 for row in sorted(amendments, key=lambda x: x["id"])]}
+    proof_targets = {("native:" + item["declaration"], item["target"]) for decision in history
+                     for item in decision.get("replacements", []) if "proof" in item}
+    after, snapshot_id, reference = read_audit(args.audit, args.audit_sha256, args.version, proof_targets)
     ref_path = reference["path"]
     require(snapshot["sha256"] == snapshot_id, "Current Nickel catalogue differs from the audited snapshot")
     require(reference == initial_reference and snapshot["files"][ref_path] == reference["sha256"],
             "OCSF reference differs between decisions and audit")
-    module = args.decisions.resolve(strict=True)
-    require(module.relative_to(root).as_posix() in snapshot["files"], "Review module outside the audited catalogue")
     schema = inspect(args.binary, root / ref_path)
-    review = inspect(args.binary, module)
     require(schema["version"] == review["version"] == args.version, "OCSF review version differs")
-    result = reconcile(root, schema, before, after, review["attributes"], review["historical"])
+    result = reconcile(root, schema, before, after, review["attributes"], history)
+    if amendment_receipt:
+        result["historical_review_amendment"] = amendment_receipt
     result.update(ocsf_version=args.version, reference=reference, catalogue_sha256=snapshot_id,
                   initial_source_commit=before.source_commit, source_commit=after.source_commit,
                   baseline_audit_sha256=args.baseline_sha256, audit_sha256=args.audit_sha256)

@@ -10,7 +10,7 @@ import tempfile
 import unittest
 
 from compare_control_audits import compare
-from reconcile_reviews import Audit, CLASS_COLUMNS, GROUP_COLUMNS, STRUCTURAL_COLUMNS, digest_json, read_audit, reconcile
+from reconcile_reviews import Audit, CLASS_COLUMNS, GROUP_COLUMNS, STRUCTURAL_COLUMNS, amend_history, digest_json, read_audit, reconcile
 
 FIELD = "objects.container.attributes.is_privileged"
 FOREIGN = "objects.container.attributes.uid"
@@ -91,6 +91,35 @@ class ReviewTests(unittest.TestCase):
             bad = copy.deepcopy(decision)
             bad["replacements"][0][key] = "unrelated"
             with self.subTest(key=key), self.assertRaises(ValueError):
+                self.check(historical=[bad])
+
+    def test_review_amendments_pin_evaluated_decisions_and_original_identity(self):
+        changed = {**self.historical, "reason": "The original declaration is preserved."}
+        pin = digest_json([changed])
+        self.assertEqual(amend_history([self.historical], [changed], pin), [changed])
+        for rows, value in (([changed], "a" * 64), ([changed, changed], None),
+                            ([{**changed, "group": "other"}], None), ([{**changed, "id": 999}], None)):
+            with self.subTest(rows=rows), self.assertRaises(ValueError):
+                amend_history([self.historical], rows, value or digest_json(rows))
+
+    def test_compound_replacement_checks_owner_predicate_and_rule_identity(self):
+        ctx = {"role": "software_owner", "predicate": {"markers": {"type": "Malware"},
+               "required": ["uid", "name"], "is_array": True}}
+        origin = {"identity": {"rule_sha256": "abc", "source": {"version": "1.10.0"}}}
+        self.link["proof"] = {"target_context_json": ctx, "provenance_json": origin}
+        proof = {"target_context_json": copy.deepcopy(ctx), "provenance_json": copy.deepcopy(origin)}
+        replacement = {"canonical": FIELD, "target": self.link["target"], "declaration": "process.container",
+                       "proof": proof}
+        decision = {**self.historical, "disposition": "mapped", "replacements": [replacement]}
+        self.assertEqual(self.check(historical=[decision])["historical"][0]["verified_row_ids"], [25])
+        for wrong in ({"target_context_json": {"role": "other"}}, {"target_context_json": {}},
+                      {"target_context_json": {"predicate": {"markers": {"type": "File"}}}},
+                      {"target_context_json": {"predicate": {"required": ["name", "uid"]}}},
+                      {"target_context_json": {"predicate": {"is_array": 1}}},
+                      {"target_context_json": {"role": "software_owner"},
+                       "provenance_json": {"identity": {"rule_sha256": "other"}}}, {}, {"undeclared": 1}):
+            bad = {**decision, "replacements": [{**replacement, "proof": wrong}]}
+            with self.subTest(proof=wrong), self.assertRaises(ValueError):
                 self.check(historical=[bad])
 
     def test_unreviewed_new_rows_and_changes_to_scope_are_refused(self):
@@ -215,6 +244,17 @@ class ArchiveTests(unittest.TestCase):
                 read(mutate=lambda row, _: row.update(provenance_json='{"catalogue_sha256":"foreign"}'))
             with self.assertRaisesRegex(ValueError, "Duplicate JSON"):
                 read(mutate=lambda row, _: row.update(target_context_json='{"role":1,"role":2}'))
+
+    def test_archive_extracts_proof_only_for_requested_verified_replacements(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path, sha = self.make_archive(Path(temp))
+            key = ("native:container", "container.id")
+            audit, _, _ = read_audit(path, sha, "1.10.0", {key})
+            proof = audit.verified[15]["proof"]
+            self.assertEqual(proof["target_context_json"]["predicate"]["allow"], [0, 1])
+            self.assertEqual(proof["provenance_json"]["identity"]["rule_sha256"], "rule")
+            other, _, _ = read_audit(path, sha, "1.10.0", {("native:other", "container.id")})
+            self.assertNotIn("proof", other.verified[15])
 
     def test_digest_and_actual_csv_status_are_verified(self):
         with tempfile.TemporaryDirectory() as temp:

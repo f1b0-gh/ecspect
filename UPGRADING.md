@@ -132,6 +132,14 @@ python3 -B migration/ocsf/reconcile_reviews.py \
   --decisions "$REVIEW_MODULE" --output "$EVIDENCE/mapping-review.json"
 ```
 
+If an audited compound conversion changes a historical decision, preserve the original reviewed Nickel module. Put the amended records in a release-specific Nickel module under `migration/`. Each record keeps its original source, target and audit group. For a compound replacement, provide its actual container row, canonical source and declaration, then specify the required fields under `proof.target_context_json` and `proof.provenance_json`. Include the owner, member value, conditions, ordered arrays and rule identity needed to establish the claim. An independently verified container only covers the members its declaration actually writes.
+
+Review and pin the amendment’s evaluated JSON before rerunning the command above with `--amendments "$AMENDMENTS" --amendments-sha256 "$AMENDMENT_SHA256"`. The report records both the module and evaluated-value hashes, and the previous disposition and digest of each amended decision. This command produces the evaluated-value hash used by the verifier.
+
+```bash
+"$CLI" inspect "$AMENDMENTS" | python3 -c 'import hashlib,json,sys; v=json.load(sys.stdin); print(hashlib.sha256(json.dumps(v,ensure_ascii=False,sort_keys=True,allow_nan=False,separators=(",",":")).encode()).hexdigest())'
+```
+
 To publish the decisions on the static comparison page, copy the output to the pair directory as `mapping-review.json` and set `mapping_review_sha256` in that pair’s `site/ocsf-comparisons.json` entry. Hash the exact file bytes with `sha256sum`. The website validates the digest and OCSF version before exposing the download.
 
 Record semantic readbacks alongside the relevant decision. Exercise equal-looking values from different owners, repeated occurrences, numeric boundaries and refusals as applicable. A retained historical exception stays visible through the original audit row and its diagnostic.
@@ -197,6 +205,8 @@ python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
 ```
 
 Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
+
+Benchmark the candidate against the official versioned OCSF Schema Browser. Open the same source class or object in both browsers, confirm the displayed release, and perform the same keyboard or pointer action. Run the prior ECSpect build alongside the candidate to attribute improvements. Record the exact URLs, hosting locations, browser, viewport, network and CPU settings, cache state, raw samples and p75 for desktop and mobile. Report LCP, CLS and measured interaction latency separately from the time until a query returns usable results. Label controlled browser timings as lab data. Record any workflow without an equivalent on the other site separately. [Official Schema Browser](https://schema.ocsf.io/)
 
 ```bash
 "$CANDIDATE_CLI" crosswalk-audit "$CANDIDATE_ROOT" "$EVIDENCE/candidate.audit" \
