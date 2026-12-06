@@ -67,11 +67,7 @@ jobs:
             --output "$ECSPECT_TEST_RUN/native-test-inputs" \
             --github-env "$GITHUB_ENV" | tee "$CI_LOG_DIR/native-test-inputs.json"
       - name: List and run workspace tests with all features
-        run: |
-          profile=()
-          if [[ "$CI_PROFILE" == release ]]; then profile=(--release); fi
-          cargo test --workspace --locked --offline --all-features "${profile[@]}" -- --list 2>&1 | tee "$CI_LOG_DIR/list.log"
-          cargo test --workspace --locked --offline --all-features "${profile[@]}" -- --test-threads=1 2>&1 | tee "$CI_LOG_DIR/tests.log"
+        run: python3 -Bu .github/scripts/workspace_tests.py
       - name: Reconcile executed tests with Cargo listing
         env:
           PYTHONPATH: migration
