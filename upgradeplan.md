@@ -2,6 +2,12 @@
 
 For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md).
 
+## Mapping review in progress
+
+The eight dedicated migration nodes are rebuilding both native audits at `9cf38196ffbdad5c16266f31499387954047e9f4`. The previous candidate prepared all 1,299 batches. Its collector then found two physical-site entries missing from the correspondence ownership manifest. The corrected manifest covers all 1,382 owners, and both ownership regression tests pass. [Ownership correction and test evidence](https://github.com/f1b0-gh/ecspect/blob/9cf38196ffbdad5c16266f31499387954047e9f4/migration/ocsf-1.10.0/catalogue-ownership.json)
+
+The decisions submitted for verification cover all 454 initially unlinked OCSF 1.10 attributes. They propose 72 target mappings and preserve 382 attributes as source-only. The review of 66 historical assertions identifies 38 with scoped replacement evidence and retains 28 as historical-only. The final report requires both completed audits and independent comparison with the previous OCSF 1.9 control. [Attribute decisions](https://github.com/f1b0-gh/ecspect/pull/43) · [Historical review and amendments](https://github.com/f1b0-gh/ecspect/blob/66f8956bb07427017b6eed46285105d94c2dd1a5/migration/ocsf-1.10.0/historical-review/README.md)
+
 ## Rehearsal results on 6 December 2026
 
 The eight-node private rehearsal completed on native commit `12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f`. Each release passed all 647 four-registration batches. Independent reconciliation checked every exported CSV cell. Production cutover remains open.
