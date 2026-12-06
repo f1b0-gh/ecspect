@@ -6,7 +6,13 @@ Build the release worker and collector against the qualification checkout. The c
 cargo build --locked --release -p ecspect-cli --bin ecspect --example ordered_crosswalk
 ```
 
-For each supported version, record an ordered plan from its Nickel registry. Each batch contains one to four unique declaration IDs. Run each batch on the pinned checkout and save stdout, stderr and the host receipt alongside one another. Each version has its own `plan.json` and `batches/000000.json`, `000000.stderr`, and `000000.receipt.json` files. The common `build.json` carries the source commit, worker and source archive hashes, whole-catalogue hash, and per-version registry hashes.
+Generate the preparation groups from the release registry and store them as the plan's `groups` array. The scheduler groups declarations from the same source class into bounded batches so a worker can reuse class-specific preparation. The native collector still emits in original registry order.
+
+```sh
+python3 "$root/migration/ocsf-1.10.0/ordered_receipts.py" schedule "$version" --root "$root" --binary "$worker"
+```
+
+Each batch contains one to four unique declaration IDs. Run each batch on the pinned checkout and save stdout, stderr and the host receipt alongside one another. Each version has its own `plan.json` and `batches/000000.json`, `000000.stderr`, and `000000.receipt.json` files. The common `build.json` carries the source commit, worker and source archive hashes, whole-catalogue hash, and per-version registry hashes.
 
 ```sh
 ecspect crosswalk-native-prepare-batch "$root" --ocsf-version "$version" "$id1" "$id2"

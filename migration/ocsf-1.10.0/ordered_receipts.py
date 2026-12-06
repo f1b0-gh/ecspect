@@ -39,6 +39,32 @@ def require_bindings(actual, expected):
         require(actual.get(key) == value, f"source binding differs in {key}")
 
 
+def grouped_preparation(identifiers):
+    """Reuse class-specific validation plans within each bounded SDK process."""
+    classes = {}
+    seen = set()
+    for identifier in identifiers:
+        parts = identifier.split(".", 2)
+        require(len(parts) == 3 and parts[0] == "ocsf" and parts[1] and parts[2]
+                and identifier not in seen, "invalid or duplicate OCSF class binding")
+        seen.add(identifier)
+        classes.setdefault(parts[1], []).append(identifier)
+    groups, remainder = [], []
+    for bindings in classes.values():
+        end = len(bindings) // 4 * 4
+        groups.extend(bindings[index:index + 4] for index in range(0, end, 4))
+        remainder.extend(bindings[end:])
+    groups.extend(remainder[index:index + 4] for index in range(0, len(remainder), 4))
+    return groups
+
+
+def check_schedule(groups, files):
+    flattened = [identifier for group in groups for identifier in group]
+    require(all(0 < len(group) <= 4 for group in groups)
+            and len(flattened) == len(files) and set(flattened) == set(files),
+            "fleet plan has missing, repeated or unknown declarations")
+
+
 def receipt_bodies(raw, ids):
     """Preserve exact SDK JSON including number spellings and member ordering."""
     require(0 < len(ids) <= 4 and len(set(ids)) == len(ids), "invalid batch identifiers")
@@ -105,8 +131,7 @@ def seal(args):
     files = {entry["id"]: inputs[reg + "/" + entry["file"]] for entry in entries}
     require(len(files) == len(entries), "duplicate registry identifiers")
     groups = plan["groups"]
-    require([identifier for group in groups for identifier in group] == list(files),
-            "fleet plan differs from declaration order")
+    check_schedule(groups, files)
     batches = version_dir / "batches"
     for suffix in (".json", ".stderr", ".receipt.json"):
         expected = {f"{i:06d}{suffix}" for i in range(len(groups))}
@@ -160,7 +185,16 @@ def serve(arguments):
 
 
 def main():
-    if len(sys.argv) > 1 and sys.argv[1] == "seal":
+    if len(sys.argv) > 1 and sys.argv[1] == "schedule":
+        parser = argparse.ArgumentParser(description="Group declarations by source class for native preparation")
+        parser.add_argument("version", choices=RELEASES)
+        parser.add_argument("--root", type=Path, required=True)
+        parser.add_argument("--binary", type=Path, required=True)
+        args = parser.parse_args(sys.argv[2:])
+        registry = args.root / RELEASES[args.version][0] / "manifest.ncl"
+        entries = json.loads(subprocess.check_output([args.binary, "inspect", registry]))["entries"]
+        print(json.dumps(grouped_preparation(entry["id"] for entry in entries)))
+    elif len(sys.argv) > 1 and sys.argv[1] == "seal":
         parser = argparse.ArgumentParser(description=__doc__)
         parser.add_argument("version", choices=RELEASES)
         for option in ("root", "fleet", "binary", "collector", "ledger"):

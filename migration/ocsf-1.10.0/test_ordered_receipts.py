@@ -12,6 +12,16 @@ import ordered_receipts as ordered
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_class_grouping_preserves_the_registry_population(self):
+        identifiers = [f"ocsf.{kind}.operation_{index}" for index in range(5) for kind in ("a", "b")]
+        groups = ordered.grouped_preparation(identifiers)
+        ordered.check_schedule(groups, identifiers)
+        self.assertEqual(groups, [identifiers[:8:2], identifiers[1:8:2], identifiers[8:]])
+        for bad in [groups[:-1], [identifiers], [groups[0], groups[0], groups[2]],
+                    [*groups, []], [groups[0], groups[1], ["ocsf.a.unknown", identifiers[-1]]]]:
+            with self.assertRaises(ValueError):
+                ordered.check_schedule(bad, identifiers)
+
     def test_exact_body_uses_original_decimal_and_unicode_bytes(self):
         raw = '[ {"identity":{"id":"b"},"n":1.230000000000000001,"text":"é"} ]'.encode("utf-8")
         (identity, body), = ordered.receipt_bodies(raw, ["b"])
