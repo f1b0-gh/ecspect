@@ -1,7 +1,9 @@
 //! Derived documentation from a completed source-bound structural audit.
 //! An audit is trusted local evidence, not a signature or semantic certificate.
+mod authority;
 mod correspondences;
 mod downloads;
+mod inherited;
 mod observables;
 mod package_docs;
 
@@ -154,19 +156,6 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
         if item["status"] != expected_status {
             return Err(invalid("inventory status disagrees with links"));
         }
-        for index in refs {
-            let index =
-                usize::try_from(count(index)?).map_err(|_| invalid("row index overflow"))?;
-            let row = fields
-                .get(index)
-                .ok_or_else(|| invalid("missing mapping row"))?;
-            if count(&row["id"])? != index as u64
-                || row["canonical"] != canonical
-                || !correspondences::verified(row)
-            {
-                return Err(invalid("invalid verified mapping reference"));
-            }
-        }
     }
     let in_scope = inventory.len() as u64 - excluded;
     let unlinked = in_scope - linked;
@@ -177,6 +166,7 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
         None
     };
     let mut ecs_authorities = BTreeMap::new();
+    let mut placement_objects = BTreeMap::new();
     let mut excluded_rows = 0_u64;
     for (index, row) in fields.iter().enumerate() {
         if count(&row["id"])? != index as u64 || row["semantic_equivalence"] != "not_certified" {
@@ -201,14 +191,20 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
             let field = text(&row["target"])?;
             match reference.field_provenance(field, &inputs)? {
                 Some(authority) => {
-                    if !array(&row["nickel_definitions"])?.is_empty()
-                        || row["target_context"]["ecs_reference"] != authority
+                    if row["target_context"]["ecs_reference"] != authority
                         || row["target_type"] != authority["type"]
                     {
                         return Err(invalid(
                             "native mapping ECS authority differs from reference",
                         ));
                     }
+                    authority::check_owners(
+                        row,
+                        &catalogue,
+                        &modules,
+                        &mut placement_objects,
+                        reference,
+                    )?;
                     ecs_authorities.insert(field, authority);
                 }
                 None if row["target_context"].get("ecs_reference").is_some() => {
@@ -219,11 +215,13 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
         }
     }
     let mut expected_source = BTreeMap::<&str, BTreeSet<u64>>::new();
+    let mut expected_inherited = BTreeMap::new();
     let mut expected_target = BTreeMap::<&str, BTreeSet<u64>>::new();
     let mut verified = 0_u64;
     for row in fields {
         if correspondences::verified(row) {
             verified += 1;
+            inherited::collect(row, &source, &scope, &mut expected_inherited)?;
             expected_source
                 .entry(text(&row["canonical"])?)
                 .or_default()
@@ -235,14 +233,13 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
         }
     }
     for (canonical, item) in &indexed {
-        let actual = unique_refs(&item["mapping_rows"])?;
-        if actual != expected_source.remove(canonical).unwrap_or_default() {
-            return Err(invalid(
-                "source inventory omits or duplicates verified links",
-            ));
-        }
+        inherited::check_links(
+            item,
+            expected_source.remove(canonical).unwrap_or_default(),
+            expected_inherited.remove(canonical).unwrap_or_default(),
+        )?;
     }
-    if !expected_source.is_empty() {
+    if !expected_source.is_empty() || !expected_inherited.is_empty() {
         return Err(invalid("verified source absent from inventory"));
     }
     let mut reverse_names = BTreeSet::new();
@@ -340,7 +337,14 @@ pub fn export(root: &Path, audit: &Path, output: &Path) -> Result<Value, Error> 
                     .map(|r| {
                         let i = usize::try_from(count(r)?)
                             .map_err(|_| invalid("row index overflow"))?;
-                        correspondence_pages.row_link(&fields[i], &prefix)
+                        let row = &fields[i];
+                        let link = correspondence_pages.row_link(row, &prefix)?;
+                        let direct = text(&row["canonical"])?;
+                        Ok(if direct == canonical {
+                            link
+                        } else {
+                            format!("{link} (via {})", escape(direct))
+                        })
                     })
                     .collect::<Result<BTreeSet<_>, Error>>()?
                     .into_iter()
