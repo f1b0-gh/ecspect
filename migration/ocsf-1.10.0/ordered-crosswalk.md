@@ -1,0 +1,28 @@
+# Collect distributed OCSF qualification receipts
+
+Build the release worker and collector against the qualification checkout. The collector calls the same native crosswalk as the CLI. Its worker adapter reads the exact bytes prepared across the fleet. Record the SHA-256 of both executables.
+
+```sh
+cargo build --locked --release -p ecspect-cli --bin ecspect --example ordered_crosswalk
+```
+
+For each supported version, record an ordered plan from its Nickel registry. Each batch contains one to four unique declaration IDs. Run each batch on the pinned checkout and save stdout, stderr and the host receipt alongside one another. Each version has its own `plan.json` and `batches/000000.json`, `000000.stderr`, and `000000.receipt.json` files. The common `build.json` carries the source commit, worker and source archive hashes, whole-catalogue hash, and per-version registry hashes.
+
+```sh
+ecspect crosswalk-native-prepare-batch "$root" --ocsf-version "$version" "$id1" "$id2"
+```
+
+Keep the immutable source tree, both executables and the new output paths available on the collector host. Set `worker` to the release ECSpect executable and `collector` to the built `ordered_crosswalk` example. The seal checks the declared worker, source, rule, version and published reference identities. Native collection then rechecks every body against its authored rule and the selected source. The CSV verifier compares every cell in all three exports and recounts scoped coverage.
+
+```sh
+tools="$root/migration/ocsf-1.10.0"
+python3 "$tools/ordered_receipts.py" seal "$version" --root "$root" --fleet "$fleet" \
+    --binary "$worker" --collector "$collector" --ledger "$run/receipts.sqlite"
+export ECSPECT_ORDERED_RECEIPTS="$run/receipts.sqlite"
+"$collector" "$root" "$version" "$run/audit" "$tools/ordered_receipts.py"
+python3 "$tools/verify_ordered_export.py" --root "$root" --audit "$run/audit" \
+    --binary "$worker" --collector "$collector" > "$run/csv-verification.json"
+"$worker" site-export "$root" "$run/audit" "$run/site" --ocsf-version "$version"
+```
+
+Retain the original batch files, build and plan, seal receipt, CSV verification output, site receipt and the selected version's audit summary. Paths in the ledger identify the collector's immutable source tree and evaluator. Use a fresh ledger when they change.
