@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { loadSite } from '@astrokjs/okf/site';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { knowledgeRoot, receipt } from './inputs.mjs';
+import { literalUrlExamples } from './literal-url-examples.mjs';
 import { prepareInventory } from './inventory-pages.mjs';
 import { packInventoryIndex } from './inventory-search-index.mjs';
 
@@ -26,7 +27,7 @@ export function presentation(base) {
 async function build(base) {
   const { documents } = await loadSite({ root: knowledgeRoot, base });
   const hasObservables = documents.some(document => document.url === `${base}observables/`);
-  const renderer = await createMarkdownProcessor();
+  const renderer = await createMarkdownProcessor({remarkPlugins:[literalUrlExamples]});
   const pages = [];
   const indexes = [];
   const fields = new Map();
