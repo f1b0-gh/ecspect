@@ -316,7 +316,9 @@ fn scalar_refinement_needs_unconditional_proof_and_scalar_ancestors() -> Result<
             Err(error) => error,
         };
         assert!(
-            error.to_string().contains("scalar parents and leaves"),
+            error
+                .to_string()
+                .contains("scalar owners and declared leaf cardinality"),
             "unexpected error: {error}"
         );
     }

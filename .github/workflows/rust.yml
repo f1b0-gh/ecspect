@@ -23,11 +23,7 @@ jobs:
     env:
       CARGO_BUILD_JOBS: "1"
       CARGO_TERM_COLOR: never
-      CARGO_TARGET_DIR: ${{ runner.temp }}/ecspect-target
       ECSPECT_NATIVE_CATALOGUE: ${{ github.workspace }}
-      ECSPECT_TEST_RUN: ${{ runner.temp }}/ecspect-tests
-      ECSPECT_SCRATCH_ROOT: ${{ runner.temp }}/ecspect-tests
-      CI_LOG_DIR: ${{ runner.temp }}/ecspect-logs
       CI_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -35,8 +31,14 @@ jobs:
           persist-credentials: false
       - name: Prepare isolated test and log directories
         run: |
-          mkdir -p "$ECSPECT_TEST_RUN" "$CI_LOG_DIR"
-          echo "TMPDIR=$ECSPECT_TEST_RUN" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/ecspect-tests" "$RUNNER_TEMP/ecspect-logs"
+          {
+            echo "CARGO_TARGET_DIR=$RUNNER_TEMP/ecspect-target"
+            echo "ECSPECT_TEST_RUN=$RUNNER_TEMP/ecspect-tests"
+            echo "ECSPECT_SCRATCH_ROOT=$RUNNER_TEMP/ecspect-tests"
+            echo "CI_LOG_DIR=$RUNNER_TEMP/ecspect-logs"
+            echo "TMPDIR=$RUNNER_TEMP/ecspect-tests"
+          } >> "$GITHUB_ENV"
       - name: Install the repository toolchain
         run: |
           rust_toolchain=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
@@ -65,11 +67,7 @@ jobs:
             --output "$ECSPECT_TEST_RUN/native-test-inputs" \
             --github-env "$GITHUB_ENV" | tee "$CI_LOG_DIR/native-test-inputs.json"
       - name: List and run workspace tests with all features
-        run: |
-          profile=()
-          if [[ "$CI_PROFILE" == release ]]; then profile=(--release); fi
-          cargo test --workspace --locked --offline --all-features "${profile[@]}" -- --list 2>&1 | tee "$CI_LOG_DIR/list.log"
-          cargo test --workspace --locked --offline --all-features "${profile[@]}" -- --test-threads=1 2>&1 | tee "$CI_LOG_DIR/tests.log"
+        run: python3 -Bu .github/scripts/workspace_tests.py
       - name: Reconcile executed tests with Cargo listing
         env:
           PYTHONPATH: migration

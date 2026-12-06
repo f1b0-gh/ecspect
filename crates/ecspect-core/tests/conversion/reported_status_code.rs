@@ -269,7 +269,9 @@ fn string_source_declared_as_array_refuses_at_admission() -> Result<(), Error> {
     spec["rules"][0]["source_field"] = json!("privileges");
     match f.compile(&spec) {
         Err(error) => assert!(
-            error.to_string().contains("scalar OCSF string"),
+            error
+                .to_string()
+                .contains("declared OCSF string cardinality"),
             "unexpected admission failure: {error}"
         ),
         Ok(_) => {

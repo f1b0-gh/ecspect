@@ -1128,7 +1128,7 @@ mod tests {
         ))?;
         admit(value.clone())?;
         for (pointer, replacement) in [
-            ("/0/target_collection", json!("outside.records")),
+            ("/0/target_collection", json!("outside..records")),
             ("/0/source_collection", json!("outside.records")),
             ("/0/fields/0/target", json!("count")),
             ("/0/fields/0/source", json!("count")),
