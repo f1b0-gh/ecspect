@@ -51,3 +51,11 @@ The retained 9,620-byte file contains five synthetic records. Read its physical 
 python3 migration/ocsf-1.10.0/historical-review/physical_columns.py \
     migration/ocsf-1.10.0/historical-review/finding.parquet
 ```
+
+## Frozen combined Parquet readback
+
+The repeat used Rust 1.99.1 and freshly compiled core and SDK libraries from `3dd586f1f62e225336c2c7f3e93e4a45ca89c72e`. The conversion loaded the unmodified frozen tree and produced native rule digest `da37dcc2c870853e2c07f3dd00791025fee0b46e2d901dc58a1091d212db69a6` against catalogue `d0648a033d019567db06cec578373804c0da64f2cfea8761dfcbffcb2540768a`. The separately registered synthetic dataset had compiled selection SHA-256 `41a5ec1ae82088eb0ac1851ae8c4aa5c395aec573a90d729f463da87ff714904`. The SDK wrote and reopened five complete projected documents using descriptor `42e43749ef1fd58e2b8d7c5dfcb015858f89d7505188e90954f93c9a24133f44`. [Measured projection, dataset, libraries and descriptor](qualification.json)
+
+An independent PyArrow 24.0.0 reader found distinct INT64 values 16,777,216 and 16,777,217, both signed 64-bit endpoints, and the out-of-range decimal text `18446744073709551617` on its separate BYTE_ARRAY column. Every row retained the original Unicode details. The Parquet SHA-256 is `044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d`. [Frozen combined Parquet fixture](finding-3dd586f1.parquet)
+
+Apply the retained patch to the probe in a separate build directory to rerun this version. Supply the immutable repository as the projection catalogue and register `finding-dataset.ncl` under the output directory’s `dataset-source` catalogue. [Probe delta for independent projection and dataset catalogues](frozen-catalogue-readback.patch)
