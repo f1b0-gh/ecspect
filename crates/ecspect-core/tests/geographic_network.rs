@@ -2,7 +2,7 @@
 use ecspect_core::{
     Error,
     catalogue::Catalogue,
-    conversion::{AssociationDeclaration, ConversionPlan, OccurrencePair},
+    conversion::{AssociationDeclaration, ConversionPlan, OccurrencePair, OcsfRelease},
     raw_document::RawDocument,
 };
 use serde_json::{Value, json};
@@ -258,6 +258,65 @@ fn maintained_network_geographic_routes_exact_axes_and_owner_refusals() -> Resul
         );
         assert_eq!(result.original, invalid.as_bytes());
         assert_eq!(result.context, ctx);
+    }
+    Ok(())
+}
+
+#[test]
+fn deprecated_coordinate_pair_and_successors_replay_on_both_registered_releases()
+-> Result<(), Error> {
+    let root = std::env::var_os("ECSPECT_GEOGRAPHIC_NETWORK_ROOT")
+        .map(PathBuf::from)
+        .unwrap_or_else(|| PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../.."));
+    let catalogue = Catalogue::load(&root)?;
+    let ctx = serde_json::to_vec(&context(1, "connection_open"))?;
+    for release in [OcsfRelease::V1_9_0, OcsfRelease::V1_10_0] {
+        let plan = ConversionPlan::load_for_release(
+            &catalogue,
+            "ocsf.network_activity.geographic_coordinates",
+            release,
+        )?;
+        for (fields, expected) in [
+            (r#""coordinates":[2,48]"#, Some(("2", "48"))),
+            (r#""lat":48.00,"long":2.0e0"#, Some(("2.0e0", "48.00"))),
+            (
+                r#""coordinates":[2,48],"lat":48.00,"long":2.0e0"#,
+                Some(("2.0e0", "48.00")),
+            ),
+            (r#""coordinates":[2,48],"lat":49,"long":2"#, None),
+            (r#""coordinates":[2,48],"lat":48,"long":3"#, None),
+            (r#""coordinates":null,"lat":48,"long":2"#, None),
+        ] {
+            let input = source(1, fields).replacen(
+                '{',
+                &format!(r#"{{"metadata":{{"version":"{}"}},"#, release.version()),
+                1,
+            );
+            let projection = plan.project_with_associations(
+                input.as_bytes(),
+                &ctx,
+                &associations(input.as_bytes(), &ctx),
+            )?;
+            assert_eq!(projection.original, input.as_bytes());
+            assert_eq!(projection.context, ctx);
+            let Some(candidate) = projection.candidate.as_deref() else {
+                assert!(expected.is_none(), "{} {fields}", release.version());
+                continue;
+            };
+            assert!(
+                expected.is_some(),
+                "{} accepted {fields}",
+                release.version()
+            );
+            let document = RawDocument::parse(candidate.as_bytes())?;
+            let position = document
+                .root()
+                .get("source")
+                .and_then(|v| v.get("geo"))
+                .and_then(|v| v.get("location"))
+                .and_then(|v| Some((v.at(0)?.number_token()?, v.at(1)?.number_token()?)));
+            assert_eq!(position, expected, "{} {fields}", release.version());
+        }
     }
     Ok(())
 }

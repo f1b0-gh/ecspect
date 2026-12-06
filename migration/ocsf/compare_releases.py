@@ -9,6 +9,7 @@ import sys
 import tarfile
 import tempfile
 
+from deprecations import write_deprecations
 from schema_diff import encoded, read_schema, write_comparison
 
 STRING_ESCAPES = {code: f"\\x{code:02x}" for code in range(32)}
@@ -129,9 +130,13 @@ def compare_pair(args, output, receipt):
                 combined[role] = base
         manifest = write_comparison(documents["before"], documents["after"], output / "comparison")
         receipt["base_changes"] = manifest["total"]
+        receipt["deprecations"] = write_deprecations(documents["before"], documents["after"], output / "deprecations.json")
         if args.before_extensions or args.after_extensions:
             extended = write_comparison(combined["before"], combined["after"], output / "combined-comparison")
             receipt["combined_changes"] = extended["total"]
+            receipt["combined_deprecations"] = write_deprecations(
+                combined["before"], combined["after"], output / "combined-deprecations.json"
+            )
         with (output / "upstream-compatibility.log").open("wb") as log:
             validation = subprocess.run(
                 [args.validator_python, "-m", "ocsf.validate.compatibility", scratch / "before", scratch / "after"],
