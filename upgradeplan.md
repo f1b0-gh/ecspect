@@ -256,6 +256,12 @@ Two rehearsal cases need explicit coverage. Normalizr emits nanosecond UTC times
 
 **Pass condition.** Each claimed success has the matching event, source pin, destination receipt and readback. Invalid input is distinguishable from retryable failure. Duplicate effect count is zero. [Consumer and destination contracts](knowledge/spec.okf.md)
 
+### Ursus Iceberg writer in the SDK
+
+The existing v3 rehearsal used a test-specific, reversible projection. It recorded two snapshots and read 18 rows after rollback. The SDK's native Parquet fixture for findings has five events and 47 leaf columns under four top-level structures. The native Ursus v3 importer accepts flat primitive tables. Publishing the SDK's nested files directly requires support for those structures, their field IDs and list elements. The physical observable table also groups composite members by occurrence. [Rehearsal results](https://github.com/f1b0-gh/ecspect/blob/e4c4576e52ce6e043906ded328a30153d7dadf76/migration/ocsf-1.10.0/consumer-upgrade-public.json) · [Finding fixture](https://github.com/f1b0-gh/ecspect/blob/e4c4576e52ce6e043906ded328a30153d7dadf76/migration/ocsf-1.10.0/historical-review/finding.parquet) · [Ursus importer](https://github.com/f1b0-gh/ursus/blob/cd1e80a9b115e1b8165e2b691cb191061d26f7e2/tools/iceberg-v3/src/import.rs#L141-L150)
+
+For an SDK writer, qualify preparation and commit separately. Bind the input descriptor and file hashes to the registered table UUID and its base metadata. Save the prepared ticket before sending the commit. After a lost reply, recover using that same ticket, verify the snapshot ID and row count, then read the rows with a fresh process. Exercise concurrent commits, old and new custom descriptors, null versus empty lists and composite observable members from two different owners. Record how each supported warehouse and reader handles those cases. [Ursus publication and recovery](https://github.com/f1b0-gh/ursus/blob/cd1e80a9b115e1b8165e2b691cb191061d26f7e2/docs/query-planner/iceberg-v3.md)
+
 ## 6. Package, promote and roll back
 
 1. Build the production catalogue, SDK and CLI from a clean candidate checkout with the locked dependencies. Compare the full and minimal catalogue on the same accepted/refused dataset fixtures. Verify both observable modules are present. Record catalogue archive bytes and SHA-256, CLI size and hash, release commit, and distinct profile-specific contract fingerprints.
