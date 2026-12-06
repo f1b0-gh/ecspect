@@ -74,6 +74,19 @@ For a **deprecated custom Nickel field**, declare its replacement, `since`, reas
 
 For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF compatibility, recompute its payload hashes, and prepare the package against the candidate base fingerprint. Save the new composition and dataset contract identities. Test a valid event, a refused event, duplicate ownership, stale pins and historical readback. The upstream extension comparison and native package admission exercise different contracts. [Native package contract](crates/ecspect-core/src/packages/contract.rs)
 
+Exercise the custom Nickel package on each registered base. Pin the package manifest's `compatibility.ocsf_version` and `compatibility.catalogue_version` to that base. For 1.10.0, the composition selects `base_release="release/ocsf_1_10_0"`, `base_catalogue_version="V20261206"` and the derived `catalogue_version="V20261206.1"`. Use the original release ID and catalogue version for the 1.9.0 arm. In the candidate checkout run both whole-catalogue tests explicitly.
+
+```bash
+for case in whole_catalogue_composition_replay_and_dataset \
+            whole_catalogue_ocsf_1_10_composition_replay_and_dataset
+do
+  cargo test --release --locked --offline --all-features -p ecspect-core \
+    --test packages -- "full_catalogue::$case" --exact --ignored --nocapture --test-threads=1
+done
+```
+
+Check that each pin admits its own package and refuses the other version. Verify and relocate the composed package, remove acquisition inputs, then replay an accepted and a refused event using the installed package alone. Save the two composition fingerprints and case logs. [Worked two-release package replay](migration/ocsf-1.10.0/custom-package-replay.json)
+
 ## 4. Register the candidate in ECSpect
 
 1. Add the compiled release as a pinned Nickel reference and record its upstream commit, decoded source SHA-256 and Nickel file SHA-256. Keep the previous reference, provenance and release record. Add the version to the SDK selector and register the scope policy for that exact version.
@@ -117,6 +130,15 @@ PYTHON
 ```
 
 ### Reconcile mapping decisions against the native audits
+
+Before dispatching either version to the lab, run both ownership tests from the frozen candidate checkout. They compare the complete native catalogue with its correspondence index, including modules introduced by the upgrade.
+
+```bash
+cargo test --release --locked --offline --all-features -p ecspect-core \
+  --test correspondence_ownership --test maintained_correspondence_ownership
+```
+
+If they report missing owners, register each corresponding module and alias in `correspondences/catalogue_manifest.ncl`, freeze the corrected source and rerun the tests. The 1.10 migration needed entries for both `objects/extensions/physical_site` and `records/physical_site`. Rebuild both release audits from that source. [Worked ownership correction](migration/ocsf-1.10.0/catalogue-ownership.json)
 
 Freeze the first complete audit of the new OCSF version before repairing its mappings. Keep the ordered audit archive and its independently recorded SHA-256. After the repairs, run the same release selector again and retain the second archive. Both archives include the sealed registration run, native inventory, field CSV and independent all-cell CSV verification. Use the same upstream OCSF reference and delivery scope for this comparison.
 
