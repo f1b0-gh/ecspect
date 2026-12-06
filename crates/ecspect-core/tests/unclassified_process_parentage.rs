@@ -11,6 +11,13 @@ use std::{collections::BTreeMap, path::Path};
 
 const LINEAGE: &str = "/process/ecspect/parentage/lineage_paths";
 
+fn digest(bytes: &[u8]) -> String {
+    Sha256::digest(bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
 #[test]
 fn unclassified_retains_the_process_carrier_and_independent_owners() -> Result<(), Error> {
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
@@ -88,8 +95,8 @@ fn process_lineage_preserves_order_on_create_unknown_and_other() -> Result<(), E
             let input = serde_json::to_vec(&json!({"class_uid": 1007, "activity_id": activity,
                 "process": {"pid": 42, "lineage": lineage}}))?;
             let proof = FreshRecordPreconditions {
-                source_sha256: format!("{:x}", Sha256::digest(&input)),
-                context_sha256: format!("{:x}", Sha256::digest(&context)),
+                source_sha256: digest(&input),
+                context_sha256: digest(&context),
             };
             let result =
                 plan.project_with_evidence(&input, &context, &BTreeMap::new(), Some(&proof))?;
