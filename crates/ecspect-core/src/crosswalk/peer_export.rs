@@ -1,7 +1,62 @@
 //! CSV branches of the compiled peer constructor.
-use super::RecordProjectionBranch;
+use super::{Error, RecordFieldAuthority, RecordProjectionBranch, invalid};
 use crate::conversion::PeerRecordGroup;
 use serde_json::json;
+use std::collections::{BTreeMap, BTreeSet};
+
+pub(super) const DETAIL_OWNER: &str = "objects/extensions/endpoint_reported_details";
+const DETAIL_ROOT: &str = "ecspect.target.endpoint_observation.reported_details";
+
+/// A prepared placement can describe a whole reported object and also enumerate
+/// its members. Only the terminal projections carry registered field metadata.
+/// Prove every terminal against the same owner before certifying any parent.
+pub(super) fn detail_containers<'a>(
+    group: &PeerRecordGroup,
+    authorities: &BTreeMap<String, RecordFieldAuthority>,
+    module: &'a str,
+) -> Result<BTreeMap<String, &'a str>, Error> {
+    let targets: BTreeSet<_> = group.detail_members().map(|(_, target)| target).collect();
+    let mut containers = BTreeMap::new();
+    for target in &targets {
+        let path = format!("{DETAIL_ROOT}.{target}");
+        let prefix = format!("{target}.");
+        let has_members = targets
+            .range(prefix.as_str()..)
+            .next()
+            .is_some_and(|next| next.starts_with(&prefix));
+        let authority = authorities.get(&path);
+        if has_members {
+            if authority.is_some() {
+                return Err(invalid(format!(
+                    "reported peer object {path} collides with field metadata"
+                )));
+            }
+            containers.insert(path, module);
+        } else if !authority.is_some_and(|a| {
+            a.definitions.len() == 1
+                && a.definitions.contains(module)
+                && !matches!(a.kind.as_str(), "object" | "nested")
+        }) {
+            return Err(invalid(format!(
+                "reported peer leaf {path} lacks its current owner"
+            )));
+        }
+    }
+    Ok(containers)
+}
+
+pub(super) fn object_authority(
+    target: &str,
+    attribute: &serde_json::Value,
+    module: &str,
+) -> Result<(String, Vec<String>), Error> {
+    if attribute["type"] != "object_t" {
+        return Err(invalid(format!(
+            "reported peer object {target} requires an object source"
+        )));
+    }
+    Ok(("object".to_owned(), vec![module.to_owned()]))
+}
 
 pub(super) fn branches(group: &PeerRecordGroup) -> Vec<RecordProjectionBranch> {
     let mut rows = Vec::new();
@@ -170,7 +225,7 @@ pub(super) fn branches(group: &PeerRecordGroup) -> Vec<RecordProjectionBranch> {
             }
             add(
                 source,
-                format!("{pool}.reported_details.{target}"),
+                format!("{DETAIL_ROOT}.{target}"),
                 "reported_endpoint_detail",
                 details,
             );
