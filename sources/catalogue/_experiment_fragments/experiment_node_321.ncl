@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"cardinality"="array","required"=true,"keyword_tuple"=["string"]} in
+{"field"="ecspect.ai_model.identity_layout","required"=false,"untagged"={"forbidden"=["id"],},"cases"={"uid"={"fields"={"id"=ecspect_shared_0,"raw.uid_numeric"={"cardinality"="scalar","raw_type"="long",},},"not_together"=[["id","raw.uid_numeric"]],},"uid_numeric"={"fields"={"id"=ecspect_shared_0,"raw.uid_numeric"={"cardinality"="scalar","raw_type"="long","required"=true,},},},},}

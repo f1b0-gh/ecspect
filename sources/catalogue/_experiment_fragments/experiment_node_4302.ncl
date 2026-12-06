@@ -1,0 +1,1 @@
+{"source"={"root"="group","variant"="resource_group","descend"=[{"field"="ecspect.group","variant"="native_service",},{"field"="privilege_refs",}],},"target"={"root"="service.entity.attributes.permissions","value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=1,"field"="permission_owner_ref","target_field"="entity.attributes.permissions",},}

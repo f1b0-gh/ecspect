@@ -1,0 +1,1 @@
+{"name"="memory_region","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"ecspect.target.memory.base_address"={"type"="keyword",},"ecspect.target.memory.size"={"type"="long",},},"any_of"=[{"process.entity_id"={"type"="keyword",},},{"process.pid"={"type"="long",},}],},}

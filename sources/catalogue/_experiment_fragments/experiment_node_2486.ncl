@@ -1,0 +1,1 @@
+["ecspect.project_account.kind","ecspect.project_account.type_label","ecspect.project_account.disabled","ecspect.project_account.locked","ecspect.project_account.on_premises_sync_enabled","ecspect.project_account.labels","ecspect.project_account.id_layout"]

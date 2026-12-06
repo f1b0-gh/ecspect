@@ -1,0 +1,1 @@
+{"name"="source_user_groups","instantiated_as"="groups","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.user_source_observation.user.groups.group_ref","type"="keyword",},{"path"="event.ecspect.user_source_observation.user.groups.privilege_refs","type"="keyword",}],"within"=["user_source_observation","source_user_observation"],}

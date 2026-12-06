@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_transformation","descend"=[{"field"="url_ref",}],},"target"={"root"="url","variant"="source_url","descend"=[{"field"="full",}],"value_type"="string","alternatives"=[{"root"="url","descend"=[{"field"="original",}],"variant"={"untagged"=true,"cases"=["observed_original_url"],},"value_type"="string",}],},}

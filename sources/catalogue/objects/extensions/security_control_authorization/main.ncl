@@ -1,0 +1,1 @@
+{"name"="security_control_authorization","instantiated_as"="authorizations","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.security_control.authorizations.decision","type"="keyword",},{"path"="event.ecspect.security_control.authorizations.policy_ref","type"="keyword",}],"within"=["security_control"],}

@@ -1,0 +1,1 @@
+{"name"="ecs_device","instantiated_as"="device","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["device.manufacturer","device.model.name","device.model.identifier","device.serial_number","device.type","device.vendor.id","device.vendor.name"],},"fields"=[],}

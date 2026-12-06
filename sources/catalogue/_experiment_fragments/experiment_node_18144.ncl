@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="uid_ref",}],"variant"={"cases"=["pipeline_observer_product","logger_observer_product","transformation_observer_product","cve_observer_product","kb_article_observer_product"],},},"target"={"root"="ecspect.target.observer.product_uid","value_type"="string",},}

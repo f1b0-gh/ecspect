@@ -1,0 +1,1 @@
+{"name"="entity_resource_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.resource.unmapped.criticality_code","type"="long",},{"path"="entity.target.ecspect.resource.unmapped.event_role_code","type"="long",}],"within"=["entity_resource_metadata"],}

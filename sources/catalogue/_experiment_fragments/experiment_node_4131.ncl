@@ -1,0 +1,1 @@
+{"certificate_ref"={"root"="file","variant"={"cases"=["infected_file","source_file","related_file"],"untagged"=true,},"descend"=[{"field"="x509","variant"="digital_certificate",}],"unique"=true,},"fingerprint_refs"={"root"="file","variant"="certificate_fingerprint",},}

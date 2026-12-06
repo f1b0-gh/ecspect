@@ -1,0 +1,1 @@
+{"name"="dns_opcode_source_link","instantiated_as"="dns_opcode_source_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.dns_opcode_source_link.dns_ref","type"="keyword",},{"path"="ecspect.target.dns_opcode_source_link.header_ref","type"="keyword",},{"path"="ecspect.target.dns_opcode_source_link.value_ref","type"="keyword",}],}

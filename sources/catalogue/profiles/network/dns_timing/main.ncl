@@ -1,0 +1,1 @@
+{"name"="dns_timing","classes"=["dns"],"requirements"={"format_version"=1,"domain"="network"},"schema"={"format_version"=1,"fields"={"event.ecspect.dns_timing.query_time"={"cardinality"="scalar"},"event.ecspect.dns_timing.response_time"={"cardinality"="scalar"}}}}

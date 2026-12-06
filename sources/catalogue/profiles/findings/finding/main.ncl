@@ -1,0 +1,1 @@
+{"name"="finding","requirements"={"format_version"=1,"domain"="findings","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"event.kind"={"type"="keyword","allowed_values"=["alert"],},"rule.id"={"type"="keyword",},},},}

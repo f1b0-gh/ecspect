@@ -1,0 +1,1 @@
+{"name"="file_certificate_identity_link","instantiated_as"="file_certificate_identity_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.file_certificate_identity_link.certificate_ref","type"="keyword",},{"path"="ecspect.target.file_certificate_identity_link.identity_ref","type"="keyword",}],}

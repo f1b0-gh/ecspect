@@ -1,0 +1,1 @@
+{"root"="user.email","value_type"="string","predicates"={"lexical"="ocsf_email",},"alternatives"=[{"root"="user.target","descend"=[{"field"="email",}],"value_type"="string","predicates"={"lexical"="ocsf_email",},},{"root"="user.effective","descend"=[{"field"="email",}],"value_type"="string","predicates"={"lexical"="ocsf_email",},}],}

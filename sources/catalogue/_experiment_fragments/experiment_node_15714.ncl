@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.session","variant"={"untagged"=true,"cases"=["primary_session"],},},{"field"="uuid_ref",}],},"target"={"root"="entity.id","value_type"="string","predicates"={"lexical"="uuid",},},}

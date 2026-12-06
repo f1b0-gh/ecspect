@@ -1,0 +1,1 @@
+{"fields"={"ecspect.target.network.direction_unmapped_code"={"cardinality"="scalar","allowed_values"=[0,4,99],},"ecspect.target.network.direction_label"={"cardinality"="scalar",},},"dependent_values"=[{"field"="ecspect.target.network.direction_unmapped_code","equals"=99,"any_of"=[["ecspect.target.network.direction_label"]],}],}

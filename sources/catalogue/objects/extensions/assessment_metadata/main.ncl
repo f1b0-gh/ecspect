@@ -1,0 +1,1 @@
+{"name"="assessment_metadata","instantiated_as"="assessment","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.assessment.meets_criteria","type"="boolean",},{"path"="entity.target.ecspect.assessment.description","type"="match_only_text",},{"path"="entity.target.ecspect.assessment.category","type"="keyword",}],}

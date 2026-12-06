@@ -1,0 +1,1 @@
+[{"metadata"={"message"="Use the <code>user_management</code> class instead.","since"="1.9.0","superseded_by"=["user_management"],},"path"="classes.account_change",},{"metadata"={"message"="Use the <code>updated_user</code> attribute instead.","since"="1.9.0","superseded_by"=["updated_user"],},"path"="classes.account_change.attributes.user_result",}]

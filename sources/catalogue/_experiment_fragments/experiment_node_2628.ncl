@@ -1,0 +1,1 @@
+{"source"={"root"="cloud.target","variant"="resource_details","descend"=[{"field"="ecspect.user_sources.resource_owner_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="resource_owner",},"within"={"kind"="target_reference","field"="parent_ref",},}

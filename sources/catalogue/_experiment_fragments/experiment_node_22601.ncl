@@ -1,0 +1,1 @@
+{"root"="event.ecspect.process_source_observation","variant"={"cases"=["primary_process","process","ancestry","lineage"],},"descend"=[{"field"="native","variant"={"cases"=["primary","parent","entry_leader","session_leader","group_leader"],},},{"field"="path_ref",}],}

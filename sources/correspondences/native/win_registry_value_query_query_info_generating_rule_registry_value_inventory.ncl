@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "win_registry_value_query_query_result_registry_value_inventory.ncl") "records/windows_registry_value_query_source_roots" "generating_rule" "ocsf.win_registry_value_query.query_info.generating_rule.registry_value_inventory"

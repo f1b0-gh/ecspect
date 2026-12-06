@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.endpoint_observation","descend"=[{"field"="autonomous_system_ref",}],},"target"={"root"="source","descend"=[{"field"="as",}],"alternatives"=[{"root"="destination","descend"=[{"field"="as",}],}],},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="as",},}

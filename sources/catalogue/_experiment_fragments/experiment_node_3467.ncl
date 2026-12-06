@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.observer","descend"=[{"field"="product_path_ref",}],},"target"=(import "experiment_node_2939.ncl"),"within"={"kind"="source_ancestor_reference","depth"=0,"field"="product_installation_ref","target_field"="path",},}

@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"cases"=["infected_file","source_file","related_file"],"untagged"=true} in
+{"file_ref"={"root"="file","variant"=ecspect_shared_0,},"certificate_ref"={"root"="file","variant"=ecspect_shared_0,"descend"=[{"field"="x509","variant"="digital_certificate",}],"unique"=true,"within"="file_ref",},"san_refs"={"root"="file","variant"=ecspect_shared_0,"descend"=[{"field"="x509","variant"="certificate_san",}],"within"="file_ref",},}

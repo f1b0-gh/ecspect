@@ -1,0 +1,1 @@
+{"name"="compliance_check_link","instantiated_as"="compliance_check_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.compliance_check_link.compliance_ref","type"="keyword",},{"path"="ecspect.target.compliance_check_link.check_refs","type"="keyword",}],}

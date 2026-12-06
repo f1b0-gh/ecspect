@@ -1,0 +1,1 @@
+{"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.details",},{"field"="certificate_ref",}],},"target"=(import "experiment_node_8121.ncl"),}

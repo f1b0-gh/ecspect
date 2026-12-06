@@ -1,0 +1,1 @@
+[["hash.md5"],["hash.sha1"],["hash.sha256"],["hash.sha512"],["hash.ssdeep"],["hash.tlsh"],["hash.quickxorhash"],["hash.sha224"],["hash.sha384"],["hash.sha512_224"],["hash.sha512_256"],["hash.sha3_224"],["hash.sha3_256"],["hash.sha3_384"],["hash.sha3_512"],["hash.xxh3_64"],["hash.xxh3_128"],["ecspect.fingerprint.unmapped_value"]]

@@ -1,0 +1,1 @@
+{"name"="reported_observation_security_states_ocsf_fields","instantiated_as"="reported_observation_security_states","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.reported_observation_security_states.state","type"="keyword"},{"path"="ecspect.target.reported_observation_security_states.state_id","type"="long"}]}

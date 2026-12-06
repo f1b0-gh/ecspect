@@ -1,0 +1,1 @@
+{"fields"=(import "experiment_node_2037.ncl"),"record_json_text"={"api_request_data"={"source"={"root"="ecspect.target.api","descend"=[{"field"="request_data_json",}],},},"api_response_data"={"source"={"root"="ecspect.target.api","descend"=[{"field"="response_data_json",}],},},},"record_references"=(import "experiment_node_10925.ncl"),}

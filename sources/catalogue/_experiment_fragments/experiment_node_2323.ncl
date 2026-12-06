@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.application_observation","descend"=[{"field"="product_definition_ref",}],},"target"={"root"="event.ecspect.collection_product","variant"="service_application_product_definition",},"within"={"kind"="target_reference","field"="parent_ref",},}

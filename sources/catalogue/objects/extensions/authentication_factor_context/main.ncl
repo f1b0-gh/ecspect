@@ -1,0 +1,1 @@
+{"name"="authentication_factor_context","instantiated_as"="authentication","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.authentication.factor_refs","type"="keyword",},{"path"="event.ecspect.authentication.factor_purpose","type"="keyword","allowed_values"=["authentication_attempt","mfa_configuration"],}],}

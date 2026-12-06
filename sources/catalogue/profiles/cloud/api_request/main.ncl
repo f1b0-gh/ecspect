@@ -1,0 +1,1 @@
+{"name"="api_request","requirements"={"format_version"=1,"domain"="cloud","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"event.action"={"type"="keyword",},"ecspect.target.api.request_id"={"type"="keyword",},},},}

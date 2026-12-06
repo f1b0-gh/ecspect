@@ -1,0 +1,1 @@
+{"name"="tls_version_context","instantiated_as"="version_context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="tls.ecspect.version_context.label","type"="keyword",},{"path"="tls.ecspect.version_context.numeric_ref","type"="keyword",},{"path"="tls.ecspect.version_context.protocol_ref","type"="keyword",}],}

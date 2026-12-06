@@ -1,0 +1,1 @@
+{"name"="file_metadata","instantiated_as"="file","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.file.is_deleted","type"="boolean",},{"path"="ecspect.target.file.security_descriptor","type"="wildcard","substring_searchable"=true,}],}

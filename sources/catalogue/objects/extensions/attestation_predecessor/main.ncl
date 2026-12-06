@@ -1,0 +1,1 @@
+{"name"="attestation_predecessor","instantiated_as"="previous","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.attestations.previous.event_uid","type"="keyword",},{"path"="event.ecspect.attestations.previous.source_type_uid","type"="long",}],"within"=["event_attestation"],}

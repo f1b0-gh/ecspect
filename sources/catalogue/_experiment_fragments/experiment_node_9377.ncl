@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.analytic_sensor","descend"=[{"field"="uid_numeric_ref",}],"variant"="observer_serial",},"target"={"root"="observer.serial_number","value_type"="string","predicates"={"lexical"="long_decimal",},},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="serial_number",},}

@@ -1,0 +1,62 @@
+---
+type: reference
+title: "Observable : uri-port"
+---
+
+# Observable : uri-port
+
+[Observables](../observables.md) · [Catalogue](../index.md)
+
+
+
+**Simple** · Rôle : Non spécifié.
+
+Recette admise par le SDK. Cette admission ne certifie ni une conversion OCSF complète, ni la qualité des événements d'une source, ni une recherche historique. Les composants requis le sont pour former l'observable, pas pour tous les événements.
+
+Type de valeur : port.
+
+## Champs et propriétaires
+
+| Champ | Propriétaire de l’occurrence | Lecture |
+| --- | --- | --- |
+| threat.enrichments.indicator.url.port | threat.enrichments.indicator.url | Valeur du champ |
+| [threat.indicator.url.port](../targets.md?field=threat.indicator.url.port) | threat.indicator.url | Valeur du champ |
+| [url.port](../targets.md?field=url.port) | url | Valeur du champ |
+
+## Associations et occurrences
+
+Les alternatives restent séparées. Aucun produit cartésien entre éléments de tableaux indépendants.
+
+### Alternative 1 — Même occurrence
+
+| Composant | Champ | Présence |
+| --- | --- | --- |
+| uri-port | [url.port](../targets.md?field=url.port) | Requis |
+
+
+### Alternative 2 — Même occurrence
+
+| Composant | Champ | Présence |
+| --- | --- | --- |
+| uri-port | [threat.indicator.url.port](../targets.md?field=threat.indicator.url.port) | Requis |
+
+
+### Alternative 3 — Même occurrence
+
+| Composant | Champ | Présence |
+| --- | --- | --- |
+| uri-port | threat.enrichments.indicator.url.port | Requis |
+
+
+## Correspondances OCSF
+
+Ces relations déclarées conservent leurs conditions ; elles ne certifient pas une conversion complète.
+
+| Type OCSF | Portée déclarée | Conditions et limites | Exclusions | Propriétés OCSF |
+| --- | --- | --- | --- | --- |
+| [23 — Uniform Resource Locator](../ocsf-observables/23.md) | non&#95;objet&#95;complet | Composantes d’URL ; le hostname peut aussi être une IP littérale. Les définitions et les champs natifs gardent leur sens ; aucun objet URL complet n’est reconstruit. Pour domain-subdomain et domain-registered, seuls les champs URL &#40;y compris les URL d’indicateurs CTI&#41; sont rapprochés ici ; leurs champs dns.question restent hors de ce rapprochement. Le domaine enregistré exige des conventions de découpage compatibles. | Les autres rôles, propriétaires et représentations ne sont pas déduits. La correspondance concerne des valeurs conformes au sens et au domaine de la propriété OCSF, pas tout JSON accepté par le SDK. | objects.url.attributes.port |
+
+## Provenance
+
+Source Nickel : observables/main.ncl. Empreinte évaluée : `78163783909c84f3ad0c5e3bad8ce032e1c3ae292e79aba0e1dbc042b83be934`. Registre SDK : `bba8c0ed7cc26fec376c069612f920167082e20e156c1332f14c5b16ccbe7c28`. Catalogue : `3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0`.
+

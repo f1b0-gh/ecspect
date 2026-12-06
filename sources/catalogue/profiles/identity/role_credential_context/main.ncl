@@ -1,0 +1,1 @@
+{"name"="role_credential_context","classes"=["credential_change"],"requirements"={"format_version"=1,"domain"="identity",},"schema"={"format_version"=1,"fields"={"event.ecspect.credential_change.subject"={"cardinality"="scalar","required"=true,"allowed_values"=["role"],},"event.ecspect.role_relationships.iam_role_ref"={"cardinality"="scalar","required"=true,},},},}

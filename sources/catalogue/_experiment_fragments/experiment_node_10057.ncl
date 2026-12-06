@@ -1,0 +1,1 @@
+["desired_uid_ref","desired_alternate_uid_ref","desired_numeric_uid_ref","desired_name_ref","desired_domain","desired_email","desired_full_name","desired_display_name","desired_type_kind","desired_type_label","desired_risk_level","desired_risk_label","desired_risk_score","desired_risk_score_decimal","desired_group_refs"]

@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"=(import "experiment_node_1186.ncl"),"not_together"=[["credential_uid_ref","credential_ref"]],"variant"={"field"="binding","required"=false,"untagged"={"forbidden"=["session_ref"],},"cases"={"target_session"={"fields"={"session_ref"={"cardinality"="scalar","required"=true,},},},"primary_session"={"forbidden"=["session_ref"],},},},}

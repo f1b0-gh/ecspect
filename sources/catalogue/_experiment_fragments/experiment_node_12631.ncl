@@ -1,0 +1,1 @@
+{"fields"=(import "experiment_node_12630.ncl"),"any_of"=[["id"],["name"]],"forbidden"=(import "experiment_node_428.ncl"),"dependent_any_of"={"raw.uid_numeric"=[["id"]],},"one_of"=[["ecspect.resource.type_kind_ref"],["ecspect.resource.unmapped_type_code"]],}

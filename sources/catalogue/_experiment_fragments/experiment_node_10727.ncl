@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.agent_observation","variant"="service","descend"=[{"field"="alternate_uid_ref",}],},"target"={"root"="service","value_type"="string","descend"=[{"field"="id",}],},"within"={"kind"="source_reference","field"="native_ref",},}

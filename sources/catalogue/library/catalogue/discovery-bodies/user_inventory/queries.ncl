@@ -1,0 +1,1 @@
+{"fields"={"ecspect.target.query_info_observation"=(import "../../../../_experiment_fragments/experiment_node_17591.ncl"),},"record_references"=(import "../../../../_experiment_fragments/experiment_node_17635.ncl"),"record_json_text"={"query_info_data"={"source"={"root"="ecspect.target.query_info_observation","descend"=[{"field"="data_json",}],},},},}

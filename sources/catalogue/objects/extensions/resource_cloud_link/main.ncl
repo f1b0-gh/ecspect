@@ -1,0 +1,1 @@
+{"name"="resource_cloud_link","instantiated_as"="resource_cloud_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.resource_cloud_link.resource_ref","type"="keyword",},{"path"="ecspect.target.resource_cloud_link.cloud_ref","type"="keyword",}],}

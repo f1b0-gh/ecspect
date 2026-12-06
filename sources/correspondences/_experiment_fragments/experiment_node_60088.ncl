@@ -1,0 +1,1 @@
+[{"conditions"=[{"comparison"="ascii_case_insensitive","equals"="referer","field"="event.ecspect.http_request_headers.name",}],"fields"={"http-request-header-name"="event.ecspect.http_request_headers.name","http-request-header-value"="event.ecspect.http_request_headers.value",},}]

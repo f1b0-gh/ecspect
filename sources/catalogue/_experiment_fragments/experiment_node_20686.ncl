@@ -1,0 +1,1 @@
+{"id"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"sub_type"={"cardinality"="scalar",},"raw.uid_numeric"={"cardinality"="scalar","raw_type"="long",},"raw.data"={"cardinality"="scalar","raw_type"="json",},"ecspect.policy.data_json"={"cardinality"="scalar",},}

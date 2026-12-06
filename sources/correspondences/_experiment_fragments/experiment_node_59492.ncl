@@ -1,0 +1,1 @@
+[{"filename"="file.name","hash"="file.hash.md5",},{"filename"="dll.name","hash"="dll.hash.md5",},{"filename"="email.attachments.file.name","hash"="email.attachments.file.hash.md5",},{"filename"="threat.indicator.file.name","hash"="threat.indicator.file.hash.md5",},{"filename"="threat.enrichments.indicator.file.name","hash"="threat.enrichments.indicator.file.hash.md5",}]

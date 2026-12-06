@@ -1,0 +1,1 @@
+{"source"={"root"="observer.ecspect.classification","descend"=[{"field"="discoveries",},{"field"="occurrence_ref",}],},"target"={"root"="observer.ecspect.classification","descend"=[{"field"="discoveries",},{"field"="occurrences",}],},"within"={"kind"="source_ancestor","depth"=1,},}

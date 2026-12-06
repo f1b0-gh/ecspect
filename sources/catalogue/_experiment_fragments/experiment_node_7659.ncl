@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="file_name_email_attachments_file_as_resource_uid",},"target"={"root"="email","descend"=[{"field"="attachments",},{"field"="file.name",}],"value_type"="string",},}

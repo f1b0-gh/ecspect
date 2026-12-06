@@ -1,0 +1,1 @@
+{"name"="entity_subject_presence","instantiated_as"="context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.context.entity_subject_presence","type"="keyword","allowed_values"=["empty"],}],}

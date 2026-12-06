@@ -1,0 +1,1 @@
+{"name"="entity_resource_tag","instantiated_as"="tags","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.resource.tags.key","type"="keyword",},{"path"="entity.target.ecspect.resource.tags.value","type"="keyword",},{"path"="entity.target.ecspect.resource.tags.values","type"="keyword",}],"within"=["entity_resource_metadata"],}

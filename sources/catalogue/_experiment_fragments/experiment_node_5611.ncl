@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"=(import "experiment_node_5596.ncl"),"dependent_any_of"={"ecspect.malware"=[["ecspect.context.role"]],},"variant"={"field"="ecspect.context.role","required"=false,"cases"={"malware"=(import "experiment_node_5608.ncl"),},},}

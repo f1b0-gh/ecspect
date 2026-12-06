@@ -1,0 +1,1 @@
+{"source"={"root"="email","descend"=[{"field"="ecspect.classification",},{"field"="discoveries",},{"field"="occurrence_ref",}],},"target"={"root"="email","descend"=[{"field"="ecspect.classification",},{"field"="discoveries",},{"field"="occurrences",}],},"within"={"kind"="source_ancestor","depth"=2,},}

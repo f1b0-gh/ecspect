@@ -1,0 +1,1 @@
+["objects.email.attributes.message_uid","objects.email.attributes.from","objects.email.attributes.sender","objects.email.attributes.reply_to","objects.email.attributes.to","objects.email.attributes.cc","objects.email.attributes.bcc","objects.email.attributes.subject"]

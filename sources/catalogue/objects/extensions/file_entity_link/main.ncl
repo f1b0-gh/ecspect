@@ -1,0 +1,1 @@
+{"name"="file_entity_link","instantiated_as"="file_entity_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.file_entity_link.file_ref","type"="keyword",},{"path"="ecspect.target.file_entity_link.entity_ref","type"="keyword",}],}

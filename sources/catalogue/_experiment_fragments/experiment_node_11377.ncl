@@ -1,0 +1,1 @@
+{"source"={"root"="file","variant"="infected_file","descend"=[{"field"="ecspect.user_sources",},{"field"="accessor_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="file_accessor",},"within"={"kind"="target_reference","field"="parent_ref",},}

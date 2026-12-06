@@ -1,0 +1,1 @@
+{"fields"={"ecspect.target.clipboard_item"={"fields"={"mime_type"={"cardinality"="scalar","required"=true,},"native_type"={"cardinality"="scalar",},"string_data"={"cardinality"="scalar",},"binary_data"={"cardinality"="scalar","lexical"="ocsf_bytestring",},},"cardinality"="array",},},}

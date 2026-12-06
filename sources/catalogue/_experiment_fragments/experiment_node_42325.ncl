@@ -1,0 +1,1 @@
+{"source"={"root"="file","variant"={"cases"=["related_file","infected_file","source_file"],"untagged"=true,},"descend"=[{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.details",},{"field"="developer_user_ref",}],},"target"={"root"="related","descend"=[{"field"="user",}],"value_type"="string",},}

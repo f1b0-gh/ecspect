@@ -1,0 +1,1 @@
+{"name"="actor_authorization","instantiated_as"="authorizations","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.actor_observation.authorizations.decision","type"="keyword",},{"path"="event.ecspect.actor_observation.authorizations.policy_ref","type"="keyword",}],"within"=["actor_observation"],}

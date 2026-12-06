@@ -1,0 +1,1 @@
+{"name"="module_invocation","instantiated_as"="module_invocation","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.module_invocation.error_ref","type"="keyword",},{"path"="ecspect.target.module_invocation.return_value","type"="keyword",},{"path"="ecspect.target.module_invocation.parameter_refs","type"="keyword",}],}

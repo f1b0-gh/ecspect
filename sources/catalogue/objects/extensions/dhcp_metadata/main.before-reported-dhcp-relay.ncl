@@ -1,0 +1,1 @@
+{"name"="dhcp_metadata","instantiated_as"="dhcp","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.dhcp.is_renewal","type"="boolean",},{"path"="event.ecspect.dhcp.lease_duration_seconds","type"="long",},{"path"="event.ecspect.dhcp.transaction_uid","type"="keyword",}],}

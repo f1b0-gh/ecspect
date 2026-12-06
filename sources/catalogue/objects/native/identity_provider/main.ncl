@@ -1,0 +1,1 @@
+{"name"="ecs_identity_provider","instantiated_as"="service","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["service.target.id","service.target.name","service.target.state","service.target.entity.reference"],},"fields"=[],}

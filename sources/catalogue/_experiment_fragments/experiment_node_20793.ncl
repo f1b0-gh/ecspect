@@ -1,0 +1,1 @@
+{"root"="user.id","value_type"="string","predicates"={"lexical"="long_decimal",},"alternatives"=[{"root"="user.target","value_type"="string","predicates"={"lexical"="long_decimal",},"descend"=[{"field"="id",}],},{"root"="user.effective","value_type"="string","predicates"={"lexical"="long_decimal",},"descend"=[{"field"="id",}],}],}

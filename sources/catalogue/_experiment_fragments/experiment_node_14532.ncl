@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.group_update","variant"="requested_change","descend"=[{"field"="current_name_ref",}],},"target"={"root"="group","variant"={"untagged"=true,"cases"=["subject_group"],},"descend"=[{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="subject_ref","target_field"="name",},}

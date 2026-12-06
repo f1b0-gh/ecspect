@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.tracing_service","variant"="target","descend"=[{"field"="version_ref",}],},"target"={"root"="service.target","descend"=[{"field"="version",}],"value_type"="string",},"within"={"kind"="source_reference","field"="native_ref",},}

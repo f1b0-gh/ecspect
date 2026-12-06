@@ -1,0 +1,24 @@
+---
+type: reference
+title: "OCSF objects / agent"
+---
+
+# OCSF objects / agent
+
+[Catalogue](../index.md)
+
+Agent
+
+**Équivalence sémantique non certifiée.**
+
+| Attribut OCSF | Type | Champ ECSpect | État | Description |
+| --- | --- | --- | --- | --- |
+| name | string&#95;t | [agent.name — ligne 5153](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5153.md), [agent.type — ligne 5154](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5154.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.name — ligne 40576](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40576.md) | Chemins vérifiés ; sens à qualifier | The name of the agent or sensor. For example: &lt;code&gt;AWS SSM Agent&lt;/code&gt;. |
+| policies | object&#95;t | [ecspect.target.agent&#95;observation.policy&#95;refs — ligne 299](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/299.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.policies — ligne 40583](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40583.md) | Chemins vérifiés ; sens à qualifier | Describes the various policies that may be applied or enforced by an agent or sensor. E.g., Conditional Access, prevention, auto-update, tamper protection, destination configuration, etc. |
+| type | string&#95;t | [ecspect.target.agent&#95;observation.category&#95;label — ligne 298](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/298.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.type — ligne 40577](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40577.md) | Chemins vérifiés ; sens à qualifier | The normalized caption of the type&#95;id value for the agent or sensor. In the case of 'Other' or 'Unknown', it is defined by the event source. |
+| type&#95;id | integer&#95;t | [ecspect.target.agent.category — ligne 5170](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5170.md), [ecspect.target.agent.category — ligne 5173](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5173.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.type&#95;id — ligne 40582](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40582.md) | Chemins vérifiés ; sens à qualifier | The normalized representation of an agent or sensor. E.g., EDR, vulnerability management, APM, backup &amp; recovery, etc. |
+| uid | string&#95;t | [agent.id — ligne 5152](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5152.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.uid — ligne 40578](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40578.md) | Chemins vérifiés ; sens à qualifier | The UID of the agent or sensor, sometimes known as a Sensor ID or &lt;code&gt;aid&lt;/code&gt;. |
+| uid&#95;alt | string&#95;t | [ecspect.target.agent.contextual&#95;uid — ligne 5172](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5172.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.uid&#95;alt — ligne 40579](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40579.md) | Chemins vérifiés ; sens à qualifier | An alternative or contextual identifier for the agent or sensor, such as a configuration, organization, or license UID. |
+| vendor&#95;name | string&#95;t | [ecspect.target.agent.vendor&#95;name — ligne 5171](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5171.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.vendor&#95;name — ligne 40580](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40580.md) | Chemins vérifiés ; sens à qualifier | The company or author who created the agent or sensor. For example: &lt;code&gt;Crowdstrike&lt;/code&gt;. |
+| version | string&#95;t | [agent.version — ligne 5155](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/5155.md), [event.ecspect.actor&#95;observation.reported&#95;idp.auth&#95;factors.device.agent&#95;list.version — ligne 40581](../correspondences/c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8/rows/40581.md) | Chemins vérifiés ; sens à qualifier | The semantic version of the agent or sensor, e.g., &lt;code&gt;7.101.50.0&lt;/code&gt;. |
+

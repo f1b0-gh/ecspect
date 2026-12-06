@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.user","variant"="native_user",},{"field"="numeric_uid_ref",}],},"target"={"root"="user.id","value_type"="string","predicates"={"lexical"="long_decimal",},},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=2,"target_field"="id",},}

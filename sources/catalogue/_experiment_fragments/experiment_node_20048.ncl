@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.digest",},{"field"="value_ref",}],},"target"={"root"="related","descend"=[{"field"="hash",}],"value_type"="string",},}

@@ -1,0 +1,1 @@
+[["ecspect.download.kind","ecspect.download.unmapped_code"],["ecspect.affected_code.start_line","ecspect.affected_code.start_line_decimal"],["ecspect.affected_code.start_column","ecspect.affected_code.start_column_decimal"],["ecspect.affected_code.end_line","ecspect.affected_code.end_line_decimal"],["ecspect.affected_code.end_column","ecspect.affected_code.end_column_decimal"]]

@@ -1,0 +1,46 @@
+---
+type: reference
+title: "Observable : iam-role-id"
+---
+
+# Observable : iam-role-id
+
+[Observables](../observables.md) · [Catalogue](../index.md)
+
+
+
+**Simple** · Rôle : Non spécifié.
+
+Recette admise par le SDK. Cette admission ne certifie ni une conversion OCSF complète, ni la qualité des événements d'une source, ni une recherche historique. Les composants requis le sont pour former l'observable, pas pour tous les événements.
+
+Type de valeur : string.
+
+## Champs et propriétaires
+
+| Champ | Propriétaire de l’occurrence | Lecture |
+| --- | --- | --- |
+| [event.ecspect.observable&#95;observation.value&#95;ref](../targets.md?field=event.ecspect.observable_observation.value_ref) | event.ecspect.observable&#95;observation | iam-role-id : Référence observable&#95;iam&#95;role&#95;uid&#95;value vers entity.target.id, contexte events/identity/authentication |
+
+## Associations et occurrences
+
+Les alternatives restent séparées. Aucun produit cartésien entre éléments de tableaux indépendants.
+
+### Alternative 1 — Même occurrence
+
+| Composant | Champ | Présence |
+| --- | --- | --- |
+| iam-role-id | [event.ecspect.observable&#95;observation.value&#95;ref](../targets.md?field=event.ecspect.observable_observation.value_ref) | Requis |
+
+
+## Correspondances OCSF
+
+Ces relations déclarées conservent leurs conditions ; elles ne certifient pas une conversion complète.
+
+| Type OCSF | Portée déclarée | Conditions et limites | Exclusions | Propriétés OCSF |
+| --- | --- | --- | --- | --- |
+| [50 — IAM Role Object: uid](../ocsf-observables/50.md) | conditionnelle&#95;sur&#95;valeur | Identifiant d’une occurrence qualifiée de rôle IAM ; ni nom de rôle ni groupe ni utilisateur. Sélection par value&#95;ref via le contrat nommé de schema/events/identity/authentication.yml, avec discriminateur source, garde native&#95;ref et variantes cibles lorsqu’elles sont déclarées par ce contrat. Un identifiant nu ne suffit pas. Le contrat sélectionné ne certifie pas toutes les classes ni la vérité du rôle déclaré par le producteur. | Les autres rôles, propriétaires et représentations ne sont pas déduits. La correspondance concerne des valeurs conformes au sens et au domaine de la propriété OCSF, pas tout JSON accepté par le SDK. | objects.iam&#95;role.attributes.uid |
+
+## Provenance
+
+Source Nickel : observables/main.ncl. Empreinte évaluée : `78163783909c84f3ad0c5e3bad8ce032e1c3ae292e79aba0e1dbc042b83be934`. Registre SDK : `bba8c0ed7cc26fec376c069612f920167082e20e156c1332f14c5b16ccbe7c28`. Catalogue : `3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0`.
+

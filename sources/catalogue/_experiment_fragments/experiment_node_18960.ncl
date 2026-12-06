@@ -1,0 +1,1 @@
+{"forbidden"=["entity.relationships.supervises.user"],"fields"={"ecspect.identity.layout"={"cardinality"="scalar",},"id"={},"name"={},"ecspect.account.identity_layout"={"cardinality"="scalar",},},"any_of"=[["id"],["name"],["ecspect.account.identity_layout"]],}

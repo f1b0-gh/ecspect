@@ -1,0 +1,1 @@
+{"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="ecspect.classification_sources",},{"field"="single_ref",}],},"target"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="ecspect.classification",}],},"within"={"kind"="source_ancestor","depth"=2,},}

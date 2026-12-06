@@ -1,0 +1,1 @@
+{"name"="user_snapshot_selection","instantiated_as"="user_snapshot","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.user_snapshot.mode","type"="keyword","allowed_values"=["observed_target_snapshots"],}],}

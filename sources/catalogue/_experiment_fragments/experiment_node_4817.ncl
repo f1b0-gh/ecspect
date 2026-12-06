@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.host_observation","descend"=[{"field"="uid_ref",}],},"target"={"root"="host","descend"=[{"field"="id",}],"value_type"="string","alternatives"=[{"root"="host","descend"=[{"field"="target",},{"field"="id",}],"value_type"="string",}],},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="id",},}

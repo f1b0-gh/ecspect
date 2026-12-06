@@ -1,0 +1,1 @@
+{"forbidden"=["ecspect.ai_model","ecspect.network_interface.source","ecspect.network_interface.open_ports","ecspect.network_interface.subnet_prefix_decimal","ecspect.resource","ecspect.application","ecspect.script","ecspect.resource.resource_relationship","ecspect.network_interface.hostname","ecspect.network_interface.ip"],}

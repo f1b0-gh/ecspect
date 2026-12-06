@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"={"cases"=["resource","databucket","database"],},"descend"=[{"field"="ecspect.classification_sources",},{"field"="list_refs",}],},"target"={"root"="entity.target","variant"={"cases"=["resource","databucket","database"],},"descend"=[{"field"="ecspect.classification",}],},"within"={"kind"="source_root",},}

@@ -1,0 +1,1 @@
+{"name"="file_share_expiration","classes"=["content"],"requirements"={"format_version"=1,"domain"="data"},"schema"={"format_version"=1,"fields"={"event.ecspect.file_share.expiration_time"={"cardinality"="scalar"}}}}

@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.peripheral_observation","descend"=[{"field"="serial_number_ref",}],},"target"={"root"="device","descend"=[{"field"="serial_number",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="device_ref","depth"=0,"target_field"="serial_number",},}

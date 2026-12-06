@@ -1,0 +1,1 @@
+{"name"="tls_source_context","instantiated_as"="context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="tls.ecspect.context.kind","type"="keyword","allowed_values"=["event_connection","proxy_connection","finding_evidence"],}],}

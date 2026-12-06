@@ -1,0 +1,1 @@
+{"name"="compliance_standard_link","instantiated_as"="compliance_standard_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.compliance_standard_link.compliance_ref","deprecated"=true,"type"="keyword",},{"path"="ecspect.target.compliance_standard_link.article_refs","deprecated"=true,"type"="keyword",}],}

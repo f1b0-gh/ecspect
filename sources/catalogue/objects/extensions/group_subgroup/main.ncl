@@ -1,0 +1,1 @@
+{"name"="group_subgroup","instantiated_as"="group_subgroup","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.group_subgroup.subject_ref","type"="keyword",},{"path"="event.ecspect.group_subgroup.subgroup_ref","type"="keyword",},{"path"="event.ecspect.group_subgroup.logical_subject_ref","type"="keyword",}],}

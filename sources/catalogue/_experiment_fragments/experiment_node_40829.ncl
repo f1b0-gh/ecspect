@@ -1,0 +1,1 @@
+{"fields"={"url"={"cardinality"="scalar_or_array","fields"={"original"={"cardinality"="scalar",},"ecspect.context.role"={"cardinality"="scalar",},},"variant"={"field"="ecspect.context.role","required"=false,"cases"={"observed_original_url"={"fields"={"original"={"cardinality"="scalar","required"=true,"min_length"=0,},},},},"untagged"={},},},},}

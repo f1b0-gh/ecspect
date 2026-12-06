@@ -1,0 +1,1 @@
+{"name"="related_event_legacy_context","instantiated_as"="legacy","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.related_event_context.legacy.record_refs","type"="keyword",}],"within"=["related_event_context"],}

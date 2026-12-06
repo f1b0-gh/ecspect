@@ -1,0 +1,1 @@
+{"source"={"root"="host","descend"=[{"field"="ecspect.identity",},{"field"="instance_uid_ref",}],},"target"={"root"="cloud","descend"=[{"field"="instance.id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="cloud_ref","depth"=1,"target_field"="instance.id",},}

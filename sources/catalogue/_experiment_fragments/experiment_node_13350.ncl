@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","descend"=[{"field"="ecspect.job.action_refs",}],"variant"="scheduled_job_intended_update",},"target"={"root"="ecspect.target.job_action","variant"="intended_update",},"within"={"kind"="target_reference","field"="intended_job_ref",},}

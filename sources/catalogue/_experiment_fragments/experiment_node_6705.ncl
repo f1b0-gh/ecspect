@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="process_id_process_entry_leader",},"target"={"root"="process","descend"=[{"field"="entry_leader",},{"field"="pid",}],"value_type"="number",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="pid",},}

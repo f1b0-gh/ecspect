@@ -1,0 +1,1 @@
+{"field"="context","required"=true,"cases"={"device_owner"={},"endpoint_owner"={},"file_accessor"={},"file_creator"={},"file_modifier"={},"file_owner"={},"osint_creator"={},"resource_owner"={},"resource_user"={},"bucket_owner"={},"proxy_owner"={},"related_manager"={"fields"={"user.binding"={"cardinality"="scalar","allowed_values"=["observed_identifiers"],"required"=true,},},},},}

@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.identity_configuration","variant"="scim","descend"=[{"field"="native",},{"field"="url_ref",}],},"target"={"root"="entity.target","variant"="scim_resource","descend"=[{"field"="reference",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="target_ref","depth"=1,"target_field"="reference",},}

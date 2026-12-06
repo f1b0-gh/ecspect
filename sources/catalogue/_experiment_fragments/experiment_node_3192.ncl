@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_logger","variant"="observer_uid","descend"=[{"field"="name_ref",}],},"target"={"root"="observer.name","value_type"="string",},"within"={"kind"="source_ancestor_reference_fields","depth"=0,"field"="native_ref","target_fields"=["name"],},}

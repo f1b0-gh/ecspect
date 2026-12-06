@@ -1,0 +1,1 @@
+({"name"="ai_message_context","classes"=["application","clipboard","device_power","event_log","file","kernel","memory","module","peripheral","process","registry","scheduled_job","script","service","windows_resource"],"requirements"={"format_version"=1,"domain"="endpoint"}}) & {schema=(import "../../../records/ai_operation_context_overlay/main.ncl").schema}

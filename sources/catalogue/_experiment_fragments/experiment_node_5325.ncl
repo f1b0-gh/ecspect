@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.http_response_observation","descend"=[{"field"="code_ref",}],},"target"={"root"="http","descend"=[{"field"="response",},{"field"="status_code",}],"value_type"="number",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="response.status_code",},}

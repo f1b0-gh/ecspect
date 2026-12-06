@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.endpoint_observation","variant"="destination","descend"=[{"field"="translation_ref",}],},"target"={"root"="destination","descend"=[{"field"="nat","variant"="same_exchange_translation",}],},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="nat",},}

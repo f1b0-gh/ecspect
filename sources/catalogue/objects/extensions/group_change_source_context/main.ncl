@@ -1,0 +1,1 @@
+{"name"="group_change_source_context","instantiated_as"="group_change","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.group_change.subject","type"="keyword","allowed_values"=["administrative_group","logical_group"],},{"path"="event.ecspect.group_change.logical_group_ref","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"root"="file","variant"={"cases"=["related_file","infected_file","source_file"],"untagged"=true,},"descend"=[{"field"="x509","variant"="digital_certificate",}],"alternatives"=(import "experiment_node_8120.ncl"),}

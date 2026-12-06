@@ -1,0 +1,1 @@
+{"name"="registry_security","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"registry.hive"={"type"="keyword",},"registry.key"={"type"="keyword",},"ecspect.target.registry.security_descriptor"={"type"="wildcard",},},},}

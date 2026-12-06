@@ -1,0 +1,1 @@
+{"name"="cis_control_metadata","instantiated_as"="cis_control","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.cis_control.description","type"="wildcard","substring_searchable"=true,},{"path"="entity.target.ecspect.cis_control.version","type"="keyword",}],}

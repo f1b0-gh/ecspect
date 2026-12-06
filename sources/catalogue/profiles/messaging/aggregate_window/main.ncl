@@ -1,0 +1,1 @@
+{"classes"=["email"],"name"="aggregate_window","requirements"={"domain"="messaging","format_version"=1},"schema"={"fields"={"event.start"={"cardinality"="scalar"},"event.end"={"cardinality"="scalar"},"event.duration"={"cardinality"="scalar"}},"format_version"=1}}

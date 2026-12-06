@@ -1,0 +1,1 @@
+{"name"="dns_timing","instantiated_as"="dns_timing","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.dns_timing.query_time","type"="date"},{"path"="event.ecspect.dns_timing.response_time","type"="date"}]}

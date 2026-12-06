@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="classification_ref",}],"variant"={"cases"=["pipeline_observer_product","logger_observer_product","transformation_observer_product","cve_observer_product"],},},"target"={"root"="observer.ecspect.classification",},}

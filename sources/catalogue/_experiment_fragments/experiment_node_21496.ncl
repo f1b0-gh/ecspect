@@ -1,0 +1,1 @@
+{"identifier"={"cardinality"="scalar","min_length"=0,},"numeric_identifier"={"cardinality"="scalar",},"label"={"cardinality"="scalar","min_length"=0,},"trait_type"={"cardinality"="scalar","min_length"=0,},"values"={"cardinality"="array","min_length"=0,},"trait_category"={"cardinality"="scalar","min_length"=0,},}

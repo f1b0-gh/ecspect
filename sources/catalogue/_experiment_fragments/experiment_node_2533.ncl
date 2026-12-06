@@ -1,0 +1,1 @@
+{"ecspect.account.tags"=[["ecspect.account.identity_layout"]],"ecspect.project_account.tags"=[["ecspect.project_account.identity_layout"]],"ecspect.resource.source_kind"=[["entity"]],"ecspect.encryption"=[["entity"]],"ecspect.bucket.is_public"=[["entity"]],"ecspect.bucket.is_encrypted"=[["entity"]],"ecspect.database.embedding_model"=[["entity"]],}
