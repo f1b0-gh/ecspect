@@ -340,6 +340,100 @@ fn composition_rejects_entry_field_and_ancestor_collisions() -> Result<(), Error
     Ok(())
 }
 
+fn scoped_profile(domain: &str) -> String {
+    format!(r#"{{name="aggregate_window",requirements={{format_version=1,domain="{domain}"}}}}"#)
+}
+
+fn package_with_scoped_profile(
+    f: &Fixture,
+    owner: &str,
+    domain: &str,
+) -> Result<(String, String), Error> {
+    f.package(owner, "", "")?;
+    let field = format!("dns.ecspect.{owner}.flag");
+    let object = format!(
+        r#"{{name="{owner}",instantiated_as="{owner}",roles=["target"],fields=[{{path="{field}",type="boolean"}}]}}"#
+    );
+    f.source(owner, "object.ncl", object.as_bytes())?;
+    f.source(owner, "profile.ncl", scoped_profile(domain).as_bytes())?;
+    f.manifest(owner, |text| {
+        text.replace("objects/extensions/demo", &format!("objects/extensions/{owner}"))
+            .replace(r#"objects=["demo"]"#, &format!(r#"objects=["{owner}"]"#))
+            .replace("dns.ecspect.demo.flag", &field)
+            .replace("profiles=[]", r#"profiles=["aggregate_window"]"#)
+            .replace(r#""profile.ncl"={"#, &format!(r#""profile.ncl"={{entry={{id="profiles/{owner}/aggregate_window",kind="profile"}},"#))
+    })
+}
+
+#[test]
+fn composition_scopes_retained_profile_names_by_domain() -> Result<(), Error> {
+    for domain in ["endpoint", "network"] {
+        let f = Fixture::new()?;
+        f.base_source(
+            "profiles/network/aggregate_window",
+            "profile",
+            "network.ncl",
+            &scoped_profile("network"),
+        )?;
+        f.base_source(
+            "profiles/other/aggregate_window",
+            "profile",
+            "other.ncl",
+            &scoped_profile(domain),
+        )?;
+        let package = f.package("demo", "", "")?;
+        let output = f.0.join("candidate");
+        let result = prepare(&f.base(), &f.plan(&[package])?, &output);
+        if domain == "endpoint" {
+            result?;
+            assert!(output.exists());
+        } else {
+            let error = result
+                .err()
+                .ok_or_else(|| Error::Invalid("duplicate base profile accepted".into()))?;
+            assert!(
+                error
+                    .to_string()
+                    .contains("profile ownership collision: aggregate_window"),
+                "{error}"
+            );
+            assert!(!output.exists());
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn composition_reserves_package_profile_names_across_domains() -> Result<(), Error> {
+    for both_packaged in [false, true] {
+        let f = Fixture::new()?;
+        let mut packages = Vec::new();
+        if both_packaged {
+            packages.push(package_with_scoped_profile(&f, "alpha", "network")?);
+        } else {
+            f.base_source(
+                "profiles/network/aggregate_window",
+                "profile",
+                "network.ncl",
+                &scoped_profile("network"),
+            )?;
+        }
+        packages.push(package_with_scoped_profile(&f, "bravo", "endpoint")?);
+        let output = f.0.join("candidate");
+        let error = prepare(&f.base(), &f.plan(&packages)?, &output)
+            .err()
+            .ok_or_else(|| Error::Invalid("package owned a conflicting profile".into()))?;
+        assert!(
+            error
+                .to_string()
+                .contains("profile ownership collision: aggregate_window"),
+            "{error}"
+        );
+        assert!(!output.exists());
+    }
+    Ok(())
+}
+
 #[test]
 fn composition_rejects_object_and_profile_name_collisions_with_distinct_ids() -> Result<(), Error> {
     for profile in [false, true] {
