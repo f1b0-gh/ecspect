@@ -53,15 +53,22 @@ async function submit(page, selector, term, publicSchema, touch) {
     });
   }, { term, publicSchema });
   await field.pressSequentially(term);
-  return page.evaluate(() => window.catalogueQueryReady);
+  const painted = await page.evaluate(() => window.catalogueQueryReady);
+  assert.ok(painted.result !== null && String(painted.result).trim(), 'Search produced no visible result status for ' + term);
+  return painted;
 }
 
 async function findSeverity(page, task, official, touch, coldStarted) {
   const started = performance.now();
   let beforeOpen;
   const field = page.locator(official ? '#tableSearch' : '#filter');
+  const otherAttribute = page.locator('tr').filter({
+    has: page.locator('td:first-child', { hasText: /^time$/ }),
+  }).first();
+  await otherAttribute.waitFor({ state: 'visible' });
   if (touch) await field.tap(); else await field.focus();
   await field.pressSequentially('severity_id');
+  await otherAttribute.waitFor({ state: 'hidden' });
   const ownerRow = page.locator('tr').filter({ has: page.locator('td:first-child', { hasText: /^severity_id$/ }) }).first();
   await ownerRow.waitFor({ state: 'visible' });
   if (!official) {
@@ -69,7 +76,7 @@ async function findSeverity(page, task, official, touch, coldStarted) {
     if (task.origin === 'baseline') {
       assert.equal(await link.count(), 0);
       assert.equal(await ownerRow.getByText('High', { exact: true }).count(), 0);
-      return { outcome: 'owner definition has no enum or definition link', time_to_answer_ms: null, cold_to_answer_ms: null };
+      return { filtered_nonmatch: 'time', outcome: 'owner definition has no enum or definition link', time_to_answer_ms: null, cold_to_answer_ms: null };
     }
     beforeOpen = await page.evaluate(() => window.readCatalogueVitals());
     if (touch) await link.tap(); else await link.click();
@@ -84,7 +91,7 @@ async function findSeverity(page, task, official, touch, coldStarted) {
   const answerVisible = performance.now();
   if (touch) await row.tap({ position: { x: 8, y: 8 } });
   else await row.dblclick({ position: { x: 8, y: 8 } });
-  return { outcome: '4 High, Action is required immediately.', time_to_answer_ms: answerVisible - started, cold_to_answer_ms: answerVisible - coldStarted, before_open: beforeOpen,
+  return { filtered_nonmatch: 'time', outcome: '4 High, Action is required immediately.', time_to_answer_ms: answerVisible - started, cold_to_answer_ms: answerVisible - coldStarted, before_open: beforeOpen,
     answer_url: page.url(), fragment: official ? 'severity_id-4' : 'value-4', observed_text: text };
 }
 
@@ -138,6 +145,9 @@ async function visit(task, profileName) {
     const initial = [...requests.values()].map(item => ({ ...item }));
     for (const resource of initial.filter(r => ['Document','Stylesheet','Script'].includes(r.type))) {
       assert.ok(resource.status >= 200 && resource.status < 400, 'Failed page dependency ' + resource.url);
+      if (!official && resource.type === 'Script') {
+        assert.match(resource.mime, /javascript|ecmascript/i, 'Incorrect JavaScript MIME on ' + resource.url);
+      }
     }
     if (!official) assert.ok(initial.every(item => !/\/search-index\/|\/mapping-review\.json(?:$|\?)/.test(item.url)));
     if (official) {
