@@ -571,3 +571,60 @@ fn required_record_timestamps_keep_exact_long_presence_without_widening_legacy_m
     alternatives.validate(RawDocument::parse(br#"{"time":0}"#)?.root())?;
     Ok(())
 }
+
+#[test]
+fn registered_file_projection_counts_repeated_children_at_the_release_boundary() {
+    use crate::conversion::OcsfRelease::{V1_9_0, V1_10_0};
+    let scalar = json!({"type":"string_t","requirement":"optional"});
+    let child = json!({"type":"object_t","object_type":"leaf","requirement":"optional"});
+    let root_fields: serde_json::Map<_, _> = (0..16)
+        .map(|i| (format!("child_{i}"), child.clone()))
+        .collect();
+    let leaf_fields: serde_json::Map<_, _> = (0..63)
+        .map(|i| (format!("item_{i}"), scalar.clone()))
+        .collect();
+    let mut reference = json!({"version":"1.10.0","objects":{
+        "file":{"attributes":root_fields},"other":{"attributes":root_fields},"leaf":{"attributes":leaf_fields}
+    }});
+    let compile = |source: &Value, owner, release| {
+        Plan::compile_projection_omitting(source, owner, &[], &BTreeMap::new(), release)
+    };
+    // Sixteen links, each with 63 leaf members, occupy exactly 1,024 fields.
+    for release in [None, Some(V1_9_0), Some(V1_10_0)] {
+        assert!(compile(&reference, "file", release).is_ok());
+    }
+    reference["objects"]["file"]["attributes"]["extra"] = scalar.clone();
+    reference["objects"]["other"]["attributes"]["extra"] = scalar.clone();
+    assert!(compile(&reference, "file", None).is_err());
+    assert!(compile(&reference, "file", Some(V1_9_0)).is_err());
+    assert!(compile(&reference, "other", Some(V1_10_0)).is_err());
+    assert!(Plan::compile_projection(&reference, "file", &[]).is_err());
+
+    // One more leaf member is allocated under every link, for 1,040 in total.
+    reference["objects"]["file"]["attributes"] = json!(root_fields);
+    reference["objects"]["leaf"]["attributes"]["item_63"] = scalar.clone();
+    assert!(compile(&reference, "file", Some(V1_10_0)).is_ok());
+    reference["objects"]["file"]["attributes"]["extra"] = scalar.clone();
+    assert!(compile(&reference, "file", Some(V1_10_0)).is_err());
+
+    // A single 65-field child still exceeds the per-object width even when
+    // the total number of fields is well within the registered file budget.
+    reference["objects"]["file"]["attributes"] = json!({"one":child});
+    reference["objects"]["leaf"]["attributes"]["item_64"] = scalar;
+    assert!(compile(&reference, "file", Some(V1_10_0)).is_err());
+    let mut previous = "file".to_owned();
+    for depth in 1..OBJECT_DEPTH_LIMIT {
+        let next = format!("node_{depth}");
+        reference["objects"][&previous]["attributes"] = json!({"next":{
+            "type":"object_t","requirement":"optional","object_type":next
+        }});
+        reference["objects"][&next] = json!({"attributes":{}});
+        previous = next;
+    }
+    assert!(compile(&reference, "file", Some(V1_10_0)).is_ok());
+    reference["objects"][&previous]["attributes"] = json!({"next":{
+        "type":"object_t","requirement":"optional","object_type":"beyond"
+    }});
+    reference["objects"]["beyond"] = json!({"attributes":{}});
+    assert!(compile(&reference, "file", Some(V1_10_0)).is_err());
+}

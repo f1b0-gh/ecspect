@@ -1835,6 +1835,7 @@ mod nested_inline_tests {
             &native,
             None,
             Some(("detection_finding", "assignee")),
+            None,
         )?;
         let source = RawDocument::parse(
             br#"{"uid":"assigned","credential_uid":"shared","programmatic_credentials":[{"uid":"shared","type":"A"}]}"#,
@@ -1933,6 +1934,7 @@ mod nested_inline_tests {
             &native,
             None,
             Some(("detection_finding", "assignee")),
+            None,
         )?;
         let context = json!({
             "@timestamp":"2026-11-20T12:00:00Z",

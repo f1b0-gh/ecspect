@@ -725,7 +725,7 @@ impl<'a> Preparation<'a> {
                     &spec.source.class,
                     &plans,
                     &value_writers,
-                    true,
+                    Some(self.release),
                     Some(self.catalogue),
                 )
             })
