@@ -341,7 +341,7 @@ impl<'a> SourceOwnedGroupPlan<'a> {
             class,
             std::slice::from_ref(native),
             &group.owned_paths(),
-            false,
+            None,
             catalogue,
         )?;
         Ok(Self {
@@ -469,7 +469,7 @@ impl Prepared {
         class: &str,
         plans: &[ValidationPlan],
         writers: &[String],
-        verified_upstream: bool,
+        verified_release: Option<super::OcsfRelease>,
         catalogue: Option<&crate::catalogue::Catalogue>,
     ) -> Result<Self, Error> {
         let class_uid = source["classes"][class]["uid"]
@@ -485,6 +485,7 @@ impl Prepared {
                         native,
                         catalogue,
                         Some((class, &group.source_field)),
+                        verified_release,
                     )?,
                     roots: group
                         .roots
@@ -496,6 +497,7 @@ impl Prepared {
                                 native,
                                 catalogue,
                                 Some((class, &root.source_field)),
+                                verified_release,
                             )
                         })
                         .collect::<Result<Vec<_>, Error>>()?,
@@ -511,7 +513,7 @@ impl Prepared {
                 })
             })
             .collect::<Result<Vec<_>, Error>>()?;
-        let evaluated_reference_sha256 = if verified_upstream {
+        let evaluated_reference_sha256 = if verified_release.is_some() {
             None
         } else {
             Some(super::hash(&serde_json::to_vec(source)?))

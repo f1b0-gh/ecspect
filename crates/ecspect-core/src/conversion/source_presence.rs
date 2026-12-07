@@ -9,6 +9,9 @@ use std::collections::{BTreeMap, BTreeSet};
 
 const OBJECT_DEPTH_LIMIT: usize = 32;
 const PROJECTION_FIELD_LIMIT: usize = 1024;
+// The published 1.10 file graph expands six existing location occurrences
+// by 13 fields each, from 962 to 1,040. Repeated children allocate separate plans.
+const OCSF_1_10_FILE_FIELD_LIMIT: usize = 1040;
 
 enum Domain {
     Json,
@@ -64,13 +67,14 @@ impl Plan {
         owner: &str,
         companions: &[(&str, &str, &str)],
     ) -> Result<Self, Error> {
-        Self::compile_projection_omitting(reference, owner, companions, &BTreeMap::new())
+        Self::compile_projection_omitting(reference, owner, companions, &BTreeMap::new(), None)
     }
     pub(super) fn compile_projection_omitting(
         reference: &Value,
         owner: &str,
         companions: &[(&str, &str, &str)],
         omissions: &BTreeMap<String, BTreeSet<String>>,
+        verified_release: Option<super::OcsfRelease>,
     ) -> Result<Self, Error> {
         if companions.len() > 64 {
             return Err(invalid("source projection companion budget exceeded"));
@@ -91,7 +95,10 @@ impl Plan {
                 return Err(invalid("invalid or duplicate source projection companion"));
             }
         }
-        let mut remaining = PROJECTION_FIELD_LIMIT;
+        let mut remaining = match (verified_release, owner) {
+            (Some(super::OcsfRelease::V1_10_0), "file") => OCSF_1_10_FILE_FIELD_LIMIT,
+            _ => PROJECTION_FIELD_LIMIT,
+        };
         Self::build(
             &reference["objects"],
             Mode::Projection(reference, companions, omissions),

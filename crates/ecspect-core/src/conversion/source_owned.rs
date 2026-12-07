@@ -370,7 +370,7 @@ impl Prepared {
         native: &ValidationPlan,
         catalogue: Option<&crate::catalogue::Catalogue>,
     ) -> Result<Self, Error> {
-        Self::compile_in_route(declaration, reference, native, catalogue, None)
+        Self::compile_in_route(declaration, reference, native, catalogue, None, None)
     }
 
     pub(super) fn compile_in_route(
@@ -379,6 +379,7 @@ impl Prepared {
         native: &ValidationPlan,
         catalogue: Option<&crate::catalogue::Catalogue>,
         route: Option<(&str, &str)>,
+        verified_release: Option<super::OcsfRelease>,
     ) -> Result<Self, Error> {
         let mut remaining = SOURCE_OWNED_DECLARATION_LIMIT;
         declaration_budget(declaration, 0, &mut remaining)?;
@@ -453,6 +454,7 @@ impl Prepared {
             &spec.source_object,
             &companions,
             &omissions,
+            verified_release,
         )?;
         let mut linked_members = spec
             .linked_records
