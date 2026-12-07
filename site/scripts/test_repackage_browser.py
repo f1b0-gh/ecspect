@@ -204,6 +204,25 @@ class BrowserPackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'stylesheet'):
             build_package(self.source, pin, self.overlay, self.destination)
 
+    def test_old_field_links_return_to_the_same_release_owner(self):
+        version = '1.9.0'
+        prefix = 'versions/' + version + '/'
+        root = '/ecspect/' + prefix
+        self.nav['retiredAttributeIndexes'] = [version]
+        (self.overlay / 'browser-nav.json').write_text(json.dumps(self.nav))
+        old = f'<p><a href="{root}dictionary/">OCSF {version} dictionary</a></p>'.encode()
+        generic = prefix + 'dictionary/fields/name/index.html'
+        field = prefix + 'dictionary/owners/objects/device/fields/type_id/index.html'
+        detail = LEGACY.replace(b'<article>', b'<article><h1>Field</h1>' + old)
+        pin = archive(self.source, [(generic, detail), (field, detail), (prefix + 'objects/index.html', LEGACY),
+                                   (prefix + 'objects/device/index.html', LEGACY)])
+        build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            obj = result.extractfile(field).read()
+            self.assertIn(f'href="{root}objects/device/#field-type_id">Back to object</a>'.encode(), obj)
+            self.assertIn(f'href="{root}objects/">Objects in OCSF {version}</a>'.encode(), result.extractfile(generic).read())
+            self.assertNotIn(old, obj)
+
     def test_scopes_prefixed_version_routes_to_their_own_release(self):
         old = 'versions/ocsf-1.9.0/deprecations/attributes/old/index.html'
         comparison = 'versions/ocsf-1.9.0-to-1.10.0/classes/index.html'

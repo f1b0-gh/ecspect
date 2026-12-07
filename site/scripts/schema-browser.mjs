@@ -179,8 +179,10 @@ export function buildBrowser({base, referenceRoot, active, observables, availabl
   let footer = browserFooter(base);
   if (csvRelease) footer += ' · ' + link(csvRelease,'CSV downloads');
   const pages = new Map();
-  function add(path,title,version,body,choice='') {
-    pages.set(path + 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escape(title)}. Browse OCSF classes, objects and attributes by release."><link rel="canonical" href="${escape(base + (path || pathFor(latest)))}"><link rel="icon" href="data:,"><title>${escape(title)} · ECSpect</title><link rel="stylesheet" href="${escape(base + browserCss)}"></head><body class="schema-browser"><a class="skip" href="#content">Skip to content</a>${headers[version]}<main id="content">${choice}<article>${body}</article></main><footer>${footer}</footer></body></html>`);
+  function add(path,title,version,body,choice='', redirect='') {
+    const canonical = escape(redirect || base + (path || pathFor(latest)));
+    const refresh = redirect ? `<meta http-equiv="refresh" content="0;url=${canonical}">` : '';
+    pages.set(path + 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escape(title)}. Browse OCSF classes, objects and attributes by release."><link rel="canonical" href="${canonical}">${refresh}<link rel="icon" href="data:,"><title>${escape(title)} · ECSpect</title><link rel="stylesheet" href="${escape(base + browserCss)}"></head><body class="schema-browser"><a class="skip" href="#content">Skip to content</a>${headers[version]}<main id="content">${choice}<article>${body}</article></main><footer>${footer}</footer></body></html>`);
   }
   for (const [version,schema] of schemas) {
     const root = browserRoot(base,version);
@@ -195,9 +197,12 @@ export function buildBrowser({base, referenceRoot, active, observables, availabl
     const fields = dictionary(schema,version,base);
     const related = reports.filter(r => [r.manifest.from_version,r.manifest.to_version].includes(version));
     const choice = switcher(version,versions,v => base + pathFor(v));
-    const overview = `<h1>OCSF ${escape(version)}</h1><p>Browse event classes by category, open a reusable object, or look up an attribute in this release.</p>
-<nav class="schema-sections" aria-label="Browse this release">${Object.entries(sections).map(([key,title]) => link(root + key + '/',title + ' (' + Object.keys(schema[key]).length + ')')).join('')}${link(root + 'dictionary/','Attributes (' + number(fields.generic.size) + ')')}${link(deprecationRoot(base,version),'Deprecations')}</nav>
+    const overview = `<h1>OCSF ${escape(version)}</h1><p>Browse event classes and reusable objects to see their attributes in this release.</p>
+<nav class="schema-sections" aria-label="Browse this release">${Object.entries(sections).map(([key,title]) => link(root + key + '/',title + ' (' + Object.keys(schema[key]).length + ')')).join('')}${link(deprecationRoot(base,version),'Deprecations')}</nav>
 ${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes by category</h2>${ownerList(base,version,'classes',schema.classes,scope)}`;
+    const objects = root + 'objects/';
+    add(pathFor(version,'dictionary'), 'Browse objects in OCSF ' + version, version,
+      '<h1>Browse objects</h1><p>' + link(objects, 'Open objects in OCSF ' + version) + '</p>', '', objects);
     add(pathFor(version,'observables'),'Observables · OCSF ' + version,version,
       observableContent(base,version,schema,fields,active,observables),
       switcher(version,versions,v => base + pathFor(v,'observables')));
@@ -224,7 +229,7 @@ ${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes b
     add('versions/','Compare OCSF releases',latest,body);
   }
   add('how-it-works/','How ECSpect works',latest,exportGuide(base,nativeFiles));
-  return {pages,navigation:{base,latest,headers,footerLinks:footer}};
+  return {pages,navigation:{base,latest,headers,footerLinks:footer,retiredAttributeIndexes:versions}};
 }
 
 export function writeBrowser(output, options, overlay = false) {

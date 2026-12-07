@@ -26,7 +26,7 @@ The source index explains optional `export-yaml` and `export-json-schema` CLI
 commands. Neither export certifies semantic conversion; relational constraints
 still require native validation. Version-1 retained previews remain readable.
 
-The homepage opens the latest registered OCSF release. Browse classes, objects, profiles and their attributes, switch releases in context, or follow a change to its before and after values. “How it works” explains the Nickel source, YAML and JSON Schema exports.
+The homepage opens the latest registered OCSF release. Open a class or object to browse its attributes, requirements and enum values. Field details link back to their owner. Old attribute index bookmarks open the Objects list for the same release. You can also browse profiles, switch releases in context and follow a change to its before and after values. “How it works” explains the Nickel source, YAML and JSON Schema exports.
 
 For a GitHub Pages release, select the input for a website change or a new native OCSF export and follow the reproducible packaging steps. [Publish the schema browser](SCHEMA-BROWSER.md)
 

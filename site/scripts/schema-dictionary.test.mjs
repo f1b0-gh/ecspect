@@ -19,6 +19,7 @@ for (const [version, count] of [['1.9.0', 1017], ['1.10.0', 1108]]) {
     const owner = d.byOwner.get('/ecspect/classes/authentication/');
     const field = d.pages.find(page => page.url === owner.get('severity_id'));
     assert.equal(field.pointer, '/classes/authentication/attributes/severity_id');
+    assert.ok(dictionaryFieldHtml(field, d).includes('/versions/' + version + '/classes/authentication/#field-severity_id">Back to class</a>'));
     assert.equal(field.value.requirement, 'required');
     assert.match(dictionaryFieldHtml(field, d), /id="value-4"><th scope="row">4<\/th><td>High<\/td><td>Action is required immediately\./);
     const ownerUrl = '/ecspect/classes/authentication/';
