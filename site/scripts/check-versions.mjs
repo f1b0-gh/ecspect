@@ -14,22 +14,24 @@ try {
     page.on('request', request => requests.push(request.url()));
     await page.goto(base.href, { waitUntil: 'networkidle' });
     assert.ok(requests.every(url => !url.includes('/versions/')));
-    await page.getByRole('navigation', { name: 'Navigation principale' }).getByRole('link', {name:'Versions',exact:true}).click();
-    assert.equal(await page.locator('h1').innerText(), 'OCSF versions');
-    assert.ok((await page.locator('article').innerText()).includes(String(reports.at(-1).manifest.total)));
-    if (process.env.ECSPECT_EXPECTED_OCSF_VERSION) {
+    const versionFirst = await page.locator('.release-switch').count() > 0;
+    await page.locator('header').getByRole('link',{name:versionFirst ? 'Compare releases' : 'Versions',exact:true}).click();
+    assert.equal(await page.locator('h1').innerText(), versionFirst ? 'Compare OCSF releases' : 'OCSF versions');
+    const text = (await page.locator('article').innerText()).replaceAll(',', '');
+    assert.ok(text.includes(String(reports.at(-1).manifest.total)));
+    if (!versionFirst && process.env.ECSPECT_EXPECTED_OCSF_VERSION) {
       assert.equal(await page.locator('article > p').first().innerText(),
         `The active catalogue documents OCSF ${process.env.ECSPECT_EXPECTED_OCSF_VERSION}.`);
     }
     for (const {pair, manifest, bySection, files} of reports) {
       await page.goto(new URL('versions/',base).href);
       const label = `OCSF ${manifest.from_version} → ${manifest.to_version}`;
-      await page.getByRole('link',{name:reports.length === 1 ? label : 'Compare ' + label,exact:true}).click();
+      await page.getByRole('link',{name:versionFirst || reports.length > 1 ? 'Compare ' + label : label,exact:true}).click();
       assert.equal(new URL(page.url()).pathname, `${base.pathname}versions/${pair}/`);
       const section = bySection.find(section => section.key === 'observables' && section.groups.length) ?? bySection.find(section => section.groups.length);
       if (section) {
         const group = section.groups[0], change = group.changes[0];
-        await page.getByRole('link', {name:sectionNames[section.key],exact:true}).click();
+        await page.locator('article').getByRole('link', {name:sectionNames[section.key],exact:true}).click();
         await page.getByRole('link', {name:group.label,exact:true}).click();
         await page.getByRole('link', {name:change.path,exact:true}).click();
         assert.equal(await page.locator('h1').innerText(),change.path);

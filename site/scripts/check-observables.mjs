@@ -14,10 +14,13 @@ try {
     page.on('pageerror',error=>failures.push(String(error)));
     page.on('response',response=>{if(response.status()>=400)failures.push(`${response.status()} ${response.url()}`);});
     assert.equal((await page.goto(base.href))?.status(),200);
-    const navigation=page.getByRole('navigation',{name:'Navigation principale'});
+    const navigation=page.getByRole('navigation',{name:/^(Main navigation|Navigation principale)$/});
     const observables=navigation.getByRole('link',{name:'Observables',exact:true});
     assert.equal(await observables.count(),1,'primary navigation must expose observables');
     await observables.click();
+    if (new URL(page.url()).pathname.includes('/versions/')) {
+      await page.getByRole('link',{name:'ECSpect SDK extraction recipes',exact:true}).click();
+    }
     assert.equal(new URL(page.url()).pathname,`${base.pathname}observables/`);
     assert.equal(await page.locator('h1').innerText(),'Observables');
     const inventory=page.locator('[data-inventory]');

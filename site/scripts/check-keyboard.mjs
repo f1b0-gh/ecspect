@@ -88,19 +88,21 @@ try {
       assert.equal(await focused(page, input), true, 'reverse tab must return to search');
 
       await page.goto(auth);
-      await tabTo(page, page.getByRole('link', {name: 'Définitions', exact: true}));
-      await page.keyboard.press('Enter');
-      await page.waitForURL(new URL('catalogue/', base).href);
-      assert.ok(await page.locator('article h1').innerText());
-      await page.goto(auth);
-      await tabTo(page, page.getByRole('link', {name: 'Champs', exact: true}));
-      await page.keyboard.press('Enter');
-      await page.waitForURL(new URL('targets/', base).href);
-      assert.ok(await page.locator('article h1').innerText());
+      const versionFirst = await page.locator('.schema-mast').count() > 0;
+      const nav = page.locator('header nav');
+      for (const label of versionFirst ? ['Classes','Attributes'] : ['Définitions','Champs']) {
+        await page.goto(auth);
+        const destination = nav.getByRole('link', {name: label, exact: true});
+        const expected = new URL(await destination.getAttribute('href'), base).href;
+        await tabTo(page, destination);
+        await page.keyboard.press('Enter');
+        await page.waitForURL(expected);
+        assert.ok(await page.locator('article h1').innerText());
+      }
 
       observations.push({javaScriptEnabled, mobile, colorScheme: mobile ? 'dark' : 'light',
         skip: true, visibleFocus: true, forwardAndReverseTab: true,
-        keyboardFilter: javaScriptEnabled, definitionsAndFieldsNavigation: true,
+        keyboardFilter: javaScriptEnabled, catalogueNavigation: true,
         deploymentBase: base.pathname, retainedRows: total});
       await context.close();
     }

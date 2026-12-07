@@ -35,11 +35,11 @@ export function decodeReference(bytes) {
   return JSON.parse(json);
 }
 
-const escape = value => String(value).replace(/[&<>"']/g, ch =>
+export const escape = value => String(value).replace(/[&<>"']/g, ch =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
 // Descriptions contain upstream markup. Preserve its text, never execute it.
-function description(value) {
+export function description(value) {
   return String(value || '').replace(/<\/(?:p|div|li)>|<br\s*\/?>/gi,' ')
     .replace(/<[^>]+>/g, '').replace(/&(?:lt|gt|amp|quot|#39);/g, ch =>
       ({ '&lt;':'<', '&gt;':'>', '&amp;':'&', '&quot;':'"', '&#39;':"'" })[ch]).trim();
@@ -124,16 +124,20 @@ const loaded = new Map();
 export function loadOfficialDictionary(knowledgeRoot, version, base) {
   const key = JSON.stringify([knowledgeRoot, version, base]);
   if (loaded.has(key)) return loaded.get(key);
-  const bytes = readFileSync(join(knowledgeRoot, fieldSource(version)));
-  if (officialReferences().get(version) !== createHash('sha256').update(bytes).digest('hex')) {
-    throw new Error('OCSF reference differs from the native release pin: ' + version);
-  }
-  const result = dictionary(decodeReference(bytes), version, base);
+  const result = dictionary(readPinnedSchema(join(knowledgeRoot, fieldSource(version)), version), version, base);
   loaded.set(key, result);
   return result;
 }
 
-function enumDisclosure(name, definition, values) {
+export function readPinnedSchema(path, version) {
+  const bytes = readFileSync(path);
+  if (officialReferences().get(version) !== createHash('sha256').update(bytes).digest('hex')) {
+    throw new Error('OCSF reference differs from the native release pin: ' + version);
+  }
+  return decodeReference(bytes);
+}
+
+export function enumDisclosure(name, definition, values, english = false) {
   const members = Object.entries(values || {});
   if (!members.length) return '';
   const items = members.map(([code, value]) => {
@@ -143,7 +147,9 @@ function enumDisclosure(name, definition, values) {
     const definitionLink = definition + '#' + encodeURIComponent('value-' + fragment);
     return `<div id="${escape(id)}"><dt><a href="${escape(ownerLink)}">${escape(code)}</a> <a href="${escape(definitionLink)}">${escape(value.caption || code)}</a></dt><dd>${escape(description(value.description))}${annotation(value)}</dd></div>`;
   }).join('');
-  return `<details data-field-enum><summary aria-label="Valeurs de ${escape(name)}">Valeurs (${members.length})</summary><dl>${items}</dl></details>`;
+  const label = english ? 'Values' : 'Valeurs';
+  const accessible = english ? 'Values for ' : 'Valeurs de ';
+  return `<details data-field-enum><summary aria-label="${accessible}${escape(name)}">${label} (${members.length})</summary><dl>${items}</dl></details>`;
 }
 
 export function simplifyOwner(html, ownerUrl, fields, fieldsByUrl) {
