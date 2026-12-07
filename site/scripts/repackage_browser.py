@@ -1,9 +1,11 @@
 """Apply a version-first browser overlay to a verified ECSpect Pages release."""
 import argparse
 from collections import Counter
+from functools import lru_cache
 import gzip
 import hashlib
 from html import escape, unescape
+from html.parser import HTMLParser
 import io
 import json
 import os
@@ -24,6 +26,10 @@ FOOTER = re.compile(rb'<footer\b[^>]*>.*?</footer\s*>', re.I | re.S)
 ANCHOR = re.compile(rb'<a\b([^>]*)>(.*?)</a\s*>', re.I | re.S)
 HREF = re.compile(rb'''\bhref\s*=\s*(["'])(.*?)\1''', re.I | re.S)
 RECONSTRUCTION = re.compile(rb'<p\b(?=[^>]*\bclass=["\']status["\'])[^>]*>\s*Reconstruction\b[^<]*</p\s*>', re.I)
+HEAD = re.compile(rb'<head\b[^>]*>.*?</head\s*>', re.S | re.I)
+BODY_TAG = re.compile(rb'<body\b[^>]*>', re.I)
+LINK_TAG = re.compile(rb'<link\b(?:[^>"\']|"[^"]*"|\'[^\']*\')*>', re.I)
+BROWSER_CSS = re.compile(r'schema-browser-[0-9a-f]{12}[.]css')
 SOURCE_LABELS = {'source okf', 'source nickel', 'json source', 'source json', 'okf source', 'nickel source'}
 
 
@@ -128,21 +134,78 @@ def is_csv_redirect(name, page, nav):
     return True
 
 
+class TagAttributes(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        self.attributes = dict(attrs)
+
+
+@lru_cache(maxsize=256)
+def tag_attributes(tag):
+    parser = TagAttributes()
+    parser.attributes = {}
+    parser.feed(tag.decode())
+    parser.close()
+    return parser.attributes
+
+
 def old_context(page, name, base):
     header = HEADER.search(page)
     if header:
         if name == 'index.html':
-            brand = [HREF.search(a[1]) for a in ANCHOR.finditer(header[0])
-                     if re.search(rb'''\bclass=["']brand["']''', a[1])]
-            if len(brand) != 1 or not brand[0] or unescape(brand[0][2].decode()) != base:
+            links = (tag_attributes(b'<a' + match[1] + b'>') for match in ANCHOR.finditer(header[0]))
+            brands = [attrs.get('href') for attrs in links if 'brand' in (attrs.get('class') or '').split()]
+            if brands != [base]:
                 raise ValueError('Browser base differs from the qualified site home')
-        context = [(href, label) for href, label in anchors(header[0]) if label.casefold() in SOURCE_LABELS]
-        if not context:
-            raise ValueError(f'No contextual source in the legacy header at {name}')
-        return context
+        footer = FOOTER.search(page)
+        context = {}
+        for fragment in (header, footer):
+            if fragment:
+                for href, label in anchors(fragment[0]):
+                    if label.casefold() in SOURCE_LABELS:
+                        context.setdefault(urljoin(base + name, href), (href, label))
+        if context:
+            return list(context.values())
+        header_attrs = tag_attributes(header[0].split(b'>', 1)[0] + b'>')
+        body = BODY_TAG.search(page)
+        body_attrs = tag_attributes(body[0]) if body else {}
+        if footer and 'schema-mast' in (header_attrs.get('class') or '').split():
+            if 'schema-browser' in (body_attrs.get('class') or '').split() or name == 'downloads/index.html':
+                return []
+        raise ValueError(f'No contextual source in the qualified page at {name}')
     if name == 'downloads/index.html' and b'Correspondence CSV downloads' in page:
         return []
     raise ValueError(f'Unrecognised legacy layout at {name}')
+
+
+def apply_browser_stylesheet(page, name, page_url, css_url, require_current=False):
+    sheet = f'<link rel="stylesheet" href="{escape(css_url, quote=True)}">'.encode()
+    head = HEAD.search(page)
+    if head:
+        start, end = head.span()
+    elif name == 'downloads/index.html' and not require_current and (header := HEADER.search(page)):
+        # The historical downloads page uses an implicit HTML head.
+        start, end = 0, header.start()
+    else:
+        raise ValueError(f'Missing HTML head at {name}')
+    current = urljoin(page_url, css_url)
+    directory = current.rsplit('/', 1)[0] + '/'
+    used = []
+    def stylesheet(match):
+        attrs = tag_attributes(match[0])
+        if 'stylesheet' not in (attrs.get('rel') or '').lower().split():
+            return match[0]
+        href = urljoin(page_url, attrs.get('href') or '')
+        if href != current and not (href.startswith(directory) and BROWSER_CSS.fullmatch(href[len(directory):])):
+            return match[0]
+        used.append(href)
+        return sheet if len(used) == 1 else b''
+    normalized = LINK_TAG.sub(stylesheet, page[start:end])
+    if require_current and current not in used:
+        raise ValueError(f'Browser overlay lacks its active stylesheet at {name}')
+    if not used:
+        close = normalized.lower().rindex(b'</head') if head else len(normalized)
+        normalized = normalized[:close] + sheet + normalized[close:]
+    return page[:start] + normalized + page[end:]
 
 
 def with_context(footer, context, page_url):
@@ -190,31 +253,27 @@ def render(name, old, replacement, nav, css, module, destinations):
                     raise ValueError(f'Field filter script belongs on an owner page: {name}')
         foot = FOOTER.search(page)
         main = MAIN.search(page)
-        if header not in page or not foot or not main or css_url.encode() not in page or RECONSTRUCTION.search(page):
+        if header not in page or not foot or not main or RECONSTRUCTION.search(page):
             raise ValueError(f'Incomplete browser overlay page {name}')
         record_destinations(main[0], name, page_url, nav['base'], destinations)
         seen = {urljoin(page_url, href) for href, _ in anchors(foot[0])}
         if any(urljoin(page_url, href) not in seen for href, _ in anchors(nav['footerLinks'].encode())):
             raise ValueError(f'Missing browser footer links at {name}')
-        return page[:foot.start()] + with_context(foot[0], context, page_url) + page[foot.end():], len(context)
+        page = page[:foot.start()] + with_context(foot[0], context, page_url) + page[foot.end():]
+        return apply_browser_stylesheet(page, name, page_url, css_url, require_current=True), len(context)
     footer = with_context(b'<footer>' + nav['footerLinks'].strip().encode() + b'</footer>', context, page_url)
-    sheet = f'<link rel="stylesheet" href="{escape(css_url, quote=True)}">'.encode()
     if name == 'downloads/index.html' and not HEADER.search(old):
         page, count = re.subn(rb'(<main\b[^>]*>)\s*<a\b[^>]*href="\.\./"[^>]*>ECSpect catalogue</a>', rb'\1', old, count=1)
         if count != 1 or page.count(b'</main>') != 1:
             raise ValueError('Unrecognised standalone downloads page')
         page = re.sub(rb'<main\b', lambda _: header + b'<main', page, count=1).replace(b'</main>', b'</main>' + footer, 1)
-        if b'</head>' not in page:
-            return page.replace(header, sheet + header, 1), len(context)
     else:
         page = HEADER.sub(lambda _: header, old, count=1)
         page, count = FOOTER.subn(lambda _: footer, page, count=1)
         if count != 1:
             raise ValueError(f'Missing legacy footer at {name}')
         page = RECONSTRUCTION.sub(b'', page, count=1)
-    if page.count(b'</head>') != 1:
-        raise ValueError(f'Missing HTML head at {name}')
-    return page.replace(b'</head>', sheet + b'</head>', 1), len(context)
+    return apply_browser_stylesheet(page, name, page_url, css_url), len(context)
 
 
 class DigestReader:
@@ -282,10 +341,16 @@ def build_package(source, expected_sha, overlay, output):
                     counter['legacy_context_links'] += links
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
                 else:
-                    if name in additions or name == 'browser-nav.json':
+                    if name == 'browser-nav.json':
                         raise ValueError(f'Overlay collides with retained asset {name}')
                     counter['unchanged_assets'] += 1
                     inventory[name] = emit(target, name, entry.size, stream)
+                    existing = additions.pop(name, None)
+                    if existing is not None:
+                        with existing.open('rb') as asset:
+                            overlay_hashes[name] = hashlib.file_digest(asset, 'sha256').hexdigest()
+                        if inventory[name][1] != overlay_hashes[name]:
+                            raise ValueError(f'Overlay collides with retained asset {name}')
             if counter['updated_html'] + counter['replaced_html'] == 0:
                 raise ValueError('No HTML in qualified Pages archive')
             for name, path in sorted(additions.items()):
@@ -300,8 +365,8 @@ def build_package(source, expected_sha, overlay, output):
                     with path.open('rb') as stream:
                         inventory[name] = emit(target, name, path.stat().st_size, stream)
                     overlay_hashes[name] = inventory[name][1]
-                    if name == module and overlay_hashes[name][:12] != FILTER.fullmatch(module)[1]:
-                        raise ValueError('Field filter module digest differs from its name')
+            if module and overlay_hashes[module][:12] != FILTER.fullmatch(module)[1]:
+                raise ValueError('Field filter module digest differs from its name')
             tar_bytes = ((target.offset + 1024 + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE) * tarfile.RECORDSIZE
         for destination, route in destinations.items():
             if destination not in inventory:

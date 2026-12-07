@@ -14,6 +14,8 @@ export default defineConfig({
     name: 'ecspect-schema-browser',
     hooks: {
       'astro:build:done': ({dir}) => {
+        // The Pages publisher adds the browser after archiving the native source links.
+        if (process.env.ECSPECT_DEFER_SCHEMA_BROWSER === '1') return;
         const inputs = browserInputs(receipt);
         if (!inputs.available.length) return;
         writeBrowser(fileURLToPath(dir), {
