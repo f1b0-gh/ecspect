@@ -1,0 +1,26 @@
+---
+import { knowledgeRoot, receipt } from '../../../../../scripts/inputs.mjs';
+import { loadOfficialDictionary, officialReferences, dictionaryIndexHtml, dictionaryFieldHtml, fieldSource } from '../../../../../scripts/schema-dictionary.mjs';
+import Catalogue from '../../../../layouts/Catalogue.astro';
+import filterUrl from '../../../../scripts/page-filter.mjs?url&no-inline';
+export function getStaticPaths() {
+  const base = import.meta.env.BASE_URL;
+  const paths = [];
+  for (const path of Object.keys(receipt.files)) {
+    const version = /^sources\/reference\/ocsf\/(\d+\.\d+\.\d+)\.ncl$/.exec(path)?.[1];
+    if (!version || !officialReferences().has(version)) continue;
+    const d = loadOfficialDictionary(knowledgeRoot, version, base);
+    paths.push({ params: {release: version, slug: undefined}, props: {title: 'OCSF dictionary', version, html: dictionaryIndexHtml(d), index: true} });
+    for (const field of d.pages) {
+      const slug = field.url.slice(d.root.length, -1);
+      paths.push({ params: {release: version, slug}, props: {title: field.name, version, html: dictionaryFieldHtml(field, d), index: false} });
+    }
+  }
+  return paths;
+}
+const { title, version, html, index } = Astro.props;
+---
+<Catalogue title={title} sourceUrl={import.meta.env.BASE_URL + 'okf/' + fieldSource(version)} sourceLabel="Source Nickel" showStatus={false} language="en">
+  {index && <><label for="filter">Find an OCSF attribute</label><input id="filter" type="search" autocomplete="off" /><p id="filter-status" aria-live="polite"></p><script is:inline type="module" src={filterUrl}></script></>}
+  <article set:html={html} />
+</Catalogue>

@@ -1,5 +1,7 @@
 ---
+import { isMappingEvidence } from '../../scripts/mapping-evidence.mjs';
 import { presentation } from '../../scripts/presentation.mjs';
+import pageFilterUrl from '../scripts/page-filter.mjs?url&no-inline';
 import Inventory from '../components/Inventory.astro';
 import Catalogue from '../layouts/Catalogue.astro';
 import DeprecationNotice from '../components/DeprecationNotice.astro';
@@ -13,7 +15,7 @@ export async function getStaticPaths() {
 }
 const { document, hasObservables, html, inventory } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const correspondenceDetail = document.url.startsWith(`${base}correspondences/`) && /\/[a-f0-9]{64}\/rows\/[0-9]+\/$/.test(document.url);
+const correspondenceDetail = isMappingEvidence(document.url, base);
 const observableDetail = (document.url.startsWith(`${base}observables/`) && document.url !== `${base}observables/`) || document.url.startsWith(`${base}ocsf-observables/`);
 ---
 <Catalogue title={document.title} sourceUrl={document.sourceUrl} hasObservables={hasObservables}>
@@ -21,27 +23,9 @@ const observableDetail = (document.url.startsWith(`${base}observables/`) && docu
       {!observableDetail && !correspondenceDetail && <>
         <label class="filter">Filtrer les lignes et les liens de cette page<input type="search" id="filter" placeholder="Champ, classe, observable, composant…" /></label>
         <p id="filter-status" aria-live="polite"></p>
+        <script is:inline type="module" src={pageFilterUrl}></script>
       </>}
       <DeprecationNotice url={document.url} />
       <article set:html={html} />
       </>}
-    <script>
-      const input = document.querySelector<HTMLInputElement>('#filter');
-      const status = document.querySelector('#filter-status');
-      const rows = Array.from(document.querySelectorAll<HTMLElement>('article tbody tr, article ul > li'));
-      if (!input?.closest('[data-inventory]')) input?.addEventListener('input', () => {
-        const term = input.value.trim().toLocaleLowerCase();
-        let count = 0;
-        for (const row of rows) {
-          row.hidden = !(row.textContent || '').toLocaleLowerCase().includes(term);
-          if (!row.hidden) count++;
-        }
-        if (status) status.textContent = term ? `${count} résultat(s) sur ${rows.length}` : '';
-      });
-      const field = new URLSearchParams(window.location.search).get('field');
-      if (input && !input.closest('[data-inventory]') && field && window.location.pathname.endsWith('/targets/')) {
-        input.value = field;
-        input.dispatchEvent(new Event('input'));
-      }
-    </script>
 </Catalogue>

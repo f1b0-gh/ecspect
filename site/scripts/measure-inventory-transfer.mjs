@@ -1,3 +1,4 @@
+import { inventorySize } from './inventory-search-index.mjs';
 import assert from 'node:assert/strict';
 import { gunzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
@@ -56,7 +57,7 @@ try {
     const body = await verification.body();
     const json = body[0] === 0x1f && body[1] === 0x8b ? gunzipSync(body) : body;
     const total = Number(await page.locator('[data-inventory]').getAttribute('data-total'));
-    assert.equal(JSON.parse(json.toString('utf8')).rows.length, total);
+    assert.equal(inventorySize(JSON.parse(json.toString('utf8'))), total);
     const jsonBytes = json.length;
     measurements.push({ route, initial, index: { ...index[0], json_bytes: jsonBytes },
       first_results_ms: firstResultsMs, rendered_search_results: 50,

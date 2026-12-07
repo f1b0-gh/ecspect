@@ -84,3 +84,26 @@ test('block boundaries never synthesize matches and embedded nulls remain search
     assert.deepEqual(actual, { total: expected.length, items: expected.slice(0, 50) });
   }
 });
+
+test('numbered mapping inventories preserve all terms, page anchors and older wire formats', async () => {
+  const { inventorySize, searchInventoryIndexAsync } = await import('./inventory-search-index.mjs');
+  const original = entries(1100).map((row, i) => ({
+    ...row, label: String(i),
+    text: `${i} class:évent.field_${i % 37} ecspect.target.項_${i % 11} ${i % 2 ? 'Sens à qualifier' : 'relève Ω'}`,
+  }));
+  const wire = JSON.parse(JSON.stringify(packInventoryIndex(original, root)));
+  assert.equal(wire.version, 2);
+  assert.equal(inventorySize(wire), original.length);
+  assert.deepEqual([...inventoryEntries(wire)], original);
+  for (const query of ['7 class:', 'FIELD_3 ECSPECT', 'qualifier', '項_1', 'absent']) {
+    const expected = original.filter(r => r.text.toLocaleLowerCase().includes(query.toLocaleLowerCase()));
+    assert.deepEqual(await searchInventoryIndexAsync(wire, query, 50, () => true),
+      { total: expected.length, items: expected.slice(50, 100) });
+  }
+  assert.equal(packInventoryIndex([{ ...original[0], text: '0 unusual' }, ...original.slice(1)], root).version, 1);
+  const broken = structuredClone(wire);
+  for (const invalid of [-100000, null, false]) {
+    broken.columns[0][9] = invalid;
+    assert.throws(() => [...inventoryEntries(broken)], /reference/);
+  }
+});

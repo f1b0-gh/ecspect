@@ -1,0 +1,25 @@
+{
+  "hold_utc": "2026-12-06T18:38:33.359061+00:00",
+  "release_utc": "2026-12-06T19:48:32.034518+00:00",
+  "hold_readback": "check",
+  "CPU_monitor_sha256": "1d60409944bcefa100ed646ad4ad5c495b9b83cca2919002c15f71feeceec8bb",
+  "hold_release_sha256": "86851e74719ed7a195b6c0363ab5cc131b8dc249a0933392488178420541ff22",
+  "sample_attempts": 148,
+  "enrolled_co_resident_workloads": [
+    {
+      "valid": 81,
+      "observed_seconds": 4178.5,
+      "cpu_s": 3.5873,
+      "average_cores": 0.000859,
+      "max_sample_gap": 898.3
+    },
+    {
+      "valid": 81,
+      "observed_seconds": 4178.5,
+      "cpu_s": 10.4069,
+      "average_cores": 0.002491,
+      "max_sample_gap": 898.3
+    }
+  ],
+  "limitation": "The operator connection and workstation pressure interrupted some samples. Cumulative cgroup counters bracket those gaps. Scope covers the two enrolled worker cgroups."
+}

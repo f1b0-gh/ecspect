@@ -1,0 +1,1496 @@
+{
+  "website_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+  "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "website_source_archive_sha256": "f0fa9e6fe7ae017676bd4649b63b0c291126a110ec7e3a5661e9dd0076a6c08a",
+  "mapping_review": {
+    "sha256": "a4eea35653742ae339d3215dc58ed1204a98335c0549223de99dbf8f4d74579f",
+    "bytes": 860376,
+    "decisions": 520,
+    "attributes": {
+      "accepted_source_only": 382,
+      "mapped": 72
+    },
+    "historical": {
+      "mapped": 38,
+      "accepted_historical_only": 28
+    }
+  },
+  "official_reference": "../matched-12276e4c/raw.ndjson.gz",
+  "official_uncompressed_sha256": "8b49475436e35d181c5bf1e2d5453ea11c35c4e624b2a539022b11d93616c04f",
+  "browser": "156.0.8078.47",
+  "result_rows": 720,
+  "raw_ndjson_sha256": "d0145e8147d748ffebb4b01de9212e538e93f00c8072f01ff0a91bed28232bad",
+  "gzip_sha256": "a1e8394733c36ce7f2e62d08ec386d8d0dd721737d5aaf4a3b1a0ab05852128a",
+  "plan_sha256": "65793afc4d70783b27c487a2757dfb169b41b86d31457d5a434b87d39c466f1d",
+  "probe_sha256": "fa2dbb736db887c5e23904549673945d6a5bcc5140af8b92f57947a60822621b",
+  "web_vitals_observer_sha256": "6114e6ce3e3a4736145710452d8fab37d2c91a2cf5b8a3faaa7a53b00f87d0d6",
+  "builds": [
+    {
+      "version": "1.9.0",
+      "base": "/",
+      "native": {
+        "batches": 647,
+        "registrations": 2588,
+        "export_receipt_sha256": "91f18bb467db9ca6286117a024cbc3e6f8dfe886c67c77799629e98a10b20980",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "cli_sha256": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+        "ordered_collector_sha256": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3",
+        "site_sha256": "0ede4a61a49830045969c73c055ac17606bf9ab2ba1deaeb3cde2eb5089d6d4d",
+        "audit_sha256": "333dbc50338f34ef6b23996ff5f41ad48e91d2a3e2b788ceb3afa53bc6a8103a",
+        "pages": 96762,
+        "assets": 110734
+      },
+      "coverage": {
+        "excluded_attributes": 196,
+        "excluded_mapping_rows": 0,
+        "in_scope_attributes": 7708,
+        "in_scope_mapping_rows": 74816,
+        "linked_attributes": 7708,
+        "mapping_rows": 74816,
+        "ocsf_source": {
+          "path": "reference/ocsf/1.9.0.ncl",
+          "scope_path": "crates/ecspect-core/reference/ocsf-scope.ncl",
+          "scope_sha256": "4844ff0786090a07ea23f82bd10b58b5e6b24ed6f439bcecae2426130d411961",
+          "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+        },
+        "ocsf_version": "1.9.0",
+        "review_rows": 42,
+        "semantic_equivalence": "not_certified",
+        "source_attributes": 7904,
+        "unlinked_attributes": 0,
+        "verified_rows": 74774
+      },
+      "static": {
+        "html_pages": 120338,
+        "files": 231425,
+        "bytes": 2618185214,
+        "html_links": 1666451,
+        "owner_mapping_pages": 521,
+        "owner_mapping_links": 54574,
+        "verified_distinct_fragment_references": 142033,
+        "external_links": 34,
+        "failures_count": 0,
+        "cross_base_document_sha256": "db4e54502dff0ed2cd1e611448067c263bbbb0cafef698e03af261c814dcaa13"
+      },
+      "archive": {
+        "bytes": 206768456,
+        "sha256": "d3a205cdeb22b704d04ba405185e4098364be8d5eac5c537e83f4c5039d48e01",
+        "files": 231425,
+        "tree_sha256": "a8ab3ba5a3360b9998ee9183b895d83975d6ea22c061895ad83b451a1eb71df7",
+        "pvc_copy_verified": false,
+        "retained_complete_copy": "Private persistent qualification workspace"
+      },
+      "browser": {
+        "vpc-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 96,
+            "first_search_ms": 374,
+            "repeat_search_ms": 7
+          },
+          "ten_largest_documents_checked": true
+        },
+        "workstation-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 280,
+            "first_search_ms": 505.80000000074506,
+            "repeat_search_ms": 14.400000000372529
+          },
+          "ten_largest_documents_checked": true
+        },
+        "trusted_chromium": {
+          "samples": 180,
+          "raw_sha256": "03328271696f58837616c01f86a55e1d6119a4e89d81c8d72719445e99f34164",
+          "groups": 24,
+          "crossings": [],
+          "summary": "trusted-browser-summary.json",
+          "profiles": [
+            "desktop",
+            "mobile"
+          ]
+        }
+      },
+      "observable_recipes": {
+        "version": "1.9.0",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "registry": "bba8c0ed7cc26fec376c069612f920167082e20e156c1332f14c5b16ccbe7c28",
+        "recipes": 268,
+        "headings": 2180,
+        "rows": 4392,
+        "cells": 13835,
+        "paragraphs": 2979,
+        "field_links": 3095,
+        "component_links": 149,
+        "transcript_sha256": "91171d106903318001e7a1d7e073d221423119a955e600fb0626e0c5bef3bab7",
+        "verification": "Every native recipe heading and table cell in sequence, including alternative and association boundaries; every paragraph matched against rendered HTML. Whitespace and typographic quote glyphs normalized."
+      },
+      "upstream_dictionary": {
+        "active": "1.9.0",
+        "base": "/",
+        "summary": [
+          {
+            "version": "1.9.0",
+            "official_compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+            "generic_fields": 1017,
+            "definitions": 8921,
+            "enum_rows": 8837,
+            "deprecated_field_annotations": 157,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 7708,
+            "native_scope_excluded_owner_pages": [
+              "classes/drone_flights_activity",
+              "classes/airborne_broadcast_activity",
+              "objects/unmanned_system_operating_area",
+              "objects/aircraft",
+              "objects/unmanned_aerial_system"
+            ]
+          },
+          {
+            "version": "1.10.0",
+            "official_compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+            "generic_fields": 1108,
+            "definitions": 9461,
+            "enum_rows": 9249,
+            "deprecated_field_annotations": 158,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 0,
+            "native_scope_excluded_owner_pages": []
+          }
+        ]
+      },
+      "raw_report_cold_routes": [
+        {
+          "route": "",
+          "html_bytes": 22393,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/",
+          "html_bytes": 7193,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/",
+          "html_bytes": 7193,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/",
+          "html_bytes": 20234,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/definitions/829a29b3bf98224382f38c6bc331eef9ad184464a1cbdb3e966ed8ea6bd8f46e/",
+          "html_bytes": 8205,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/changes/84b7128110e98802b724cce0bb32c145b83a7d0b9463993905dd69255e668432/",
+          "html_bytes": 5453,
+          "report_requests": 0
+        }
+      ],
+      "mapping_evidence": {
+        "version": "1.9.0",
+        "base": "/",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "landing_coverage": [
+          "OCSF 1.9.0",
+          "7708 / 7708 attributs dans le périmètre",
+          "0 à établir",
+          "196 hors périmètre",
+          "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "Équivalence sémantique non certifiée."
+        ],
+        "source_rows": 74816,
+        "static_searchable_pages": 1497,
+        "verified_rows": 74774,
+        "review_rows": 42,
+        "excluded_mapping_rows": 0,
+        "review_or_excluded_details_checked": 42,
+        "detail_ids": [
+          "0",
+          "11855",
+          "11856",
+          "11857",
+          "11858",
+          "11859",
+          "11860",
+          "11861",
+          "11862",
+          "11863",
+          "11864",
+          "11865",
+          "11866",
+          "11867",
+          "11868",
+          "11869",
+          "11870",
+          "11871",
+          "11872",
+          "11873",
+          "11874",
+          "11875",
+          "11876",
+          "11877",
+          "11878",
+          "11879",
+          "11880",
+          "11881",
+          "11882",
+          "11883",
+          "11884",
+          "11885",
+          "11886",
+          "11887",
+          "11888",
+          "11889",
+          "11890",
+          "11891",
+          "11892",
+          "11893",
+          "11894",
+          "11895",
+          "11896",
+          "74815"
+        ],
+        "rendered_transcript_sha256": "76c1735e2a7f3a194bdc0d15970c127929a4a8fa41d7b38e7d604120f28015ea"
+      },
+      "all_local_html_sha256": "78a72bbda84b89039c4561d2e8d0ec2a41e46e7593bf093a440391925d868f27",
+      "source_archive_readback_sha256": "b3e78590a2fd6e741ea188364ef9d8bdb97bbbf5297516ac2d0ad3822c4b4aff",
+      "static_archive_readback_sha256": "a585119e8d40c94caf899b45530801325881a1e0349f2069dbcd029afd5b41b3",
+      "public_module_mime": "text/javascript",
+      "total_decisions": 520,
+      "quality": {
+        "node_tests": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "astro_checked_files": 70,
+        "astro_diagnostics": {
+          "errors": 0,
+          "warnings": 0,
+          "hints": 0
+        },
+        "first_site_test_intake": {
+          "passed": 51,
+          "failed": 2,
+          "reason": "The compiled OCSF schema dictionary tests requested the two reference Nickel fixtures omitted from the site-source bundle.",
+          "archive_sha256": "f52c823abe86ae2b95a92c5d398135cdab9f279b6be13b3c87e7a1039b1d85c5"
+        },
+        "native_okf_validation": {
+          "documents": 96762,
+          "source": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deprecation_scope_fixture": {
+          "sha256": "7e35367688757507ef7ad7c79c1cd4944ab59ce458b3d26723d295bd31a28f4b",
+          "verified": {
+            "policy_git_path": "crates/ecspect-core/reference/ocsf-scope.ncl",
+            "policy_sha256": "4844ff0786090a07ea23f82bd10b58b5e6b24ed6f439bcecae2426130d411961",
+            "compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+            "classes": [
+              "airborne_broadcast_activity",
+              "drone_flights_activity"
+            ],
+            "categories": [
+              "unmanned_systems"
+            ]
+          }
+        },
+        "compiled_schema_test_fixtures": {
+          "source_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+          "archive_sha256": "10de5d30d953234f9f063be454f97184e5cdc6629c436fd7758be8365ff9a17f",
+          "archive_bytes": 1885004,
+          "files": {
+            "reference/ocsf/1.9.0.ncl": {
+              "git_blob": "d2f07c8fba551f26c5a1f8fa1b546bf87278ae39",
+              "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+              "bytes": 4374386
+            },
+            "reference/ocsf/1.10.0.ncl": {
+              "git_blob": "585bf203138849dd93a91c44d21fe7e04753a59b",
+              "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+              "bytes": 4769317
+            }
+          }
+        },
+        "build_worker": {
+          "physical_host_suffix": "89b339eb",
+          "cpu_max": "500000 100000",
+          "memory_limit_bytes": 25769803776,
+          "cgroup_memory_peak_before_render_bytes": 22873059328,
+          "cgroup_memory_peak_through_astro_build_bytes": 22873059328
+        }
+      },
+      "audit_web_evidence": {
+        "displayed_target_meanings": 62793,
+        "embedded_json_rows": 74816,
+        "mapping_route_identity": "b316f51dc5ade5b10d9aa96e1d8ae27ac94b7d1003b4e5a68e880db95b1cca94",
+        "native_rows": 74816,
+        "typed_row_transcript_sha256": "988b22fc89bdc6634dfe746627e4752e3db71d20f900c433abf6444a3283be14",
+        "website_numbered_pages": 74816
+      },
+      "literal_evidence_blocks": 137609
+    },
+    {
+      "version": "1.9.0",
+      "base": "/ecspect/",
+      "native": {
+        "batches": 647,
+        "registrations": 2588,
+        "export_receipt_sha256": "91f18bb467db9ca6286117a024cbc3e6f8dfe886c67c77799629e98a10b20980",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "cli_sha256": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+        "ordered_collector_sha256": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3",
+        "site_sha256": "0ede4a61a49830045969c73c055ac17606bf9ab2ba1deaeb3cde2eb5089d6d4d",
+        "audit_sha256": "333dbc50338f34ef6b23996ff5f41ad48e91d2a3e2b788ceb3afa53bc6a8103a",
+        "pages": 96762,
+        "assets": 110734
+      },
+      "coverage": {
+        "excluded_attributes": 196,
+        "excluded_mapping_rows": 0,
+        "in_scope_attributes": 7708,
+        "in_scope_mapping_rows": 74816,
+        "linked_attributes": 7708,
+        "mapping_rows": 74816,
+        "ocsf_source": {
+          "path": "reference/ocsf/1.9.0.ncl",
+          "scope_path": "crates/ecspect-core/reference/ocsf-scope.ncl",
+          "scope_sha256": "4844ff0786090a07ea23f82bd10b58b5e6b24ed6f439bcecae2426130d411961",
+          "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+        },
+        "ocsf_version": "1.9.0",
+        "review_rows": 42,
+        "semantic_equivalence": "not_certified",
+        "source_attributes": 7904,
+        "unlinked_attributes": 0,
+        "verified_rows": 74774
+      },
+      "static": {
+        "html_pages": 120338,
+        "files": 231425,
+        "bytes": 2635664841,
+        "html_links": 1666451,
+        "owner_mapping_pages": 521,
+        "owner_mapping_links": 54574,
+        "verified_distinct_fragment_references": 142033,
+        "external_links": 34,
+        "failures_count": 0,
+        "cross_base_document_sha256": "db4e54502dff0ed2cd1e611448067c263bbbb0cafef698e03af261c814dcaa13"
+      },
+      "archive": {
+        "bytes": 206867673,
+        "sha256": "eec5d500d5a9627dcff9db9c43fee4122b8931492ba4b072b6873a45ddba962c",
+        "files": 231425,
+        "tree_sha256": "8b0989ca587df231739bd8140cb80280f39f3164a7de0eb3fbdf056daa523720",
+        "pvc_copy_verified": false,
+        "retained_complete_copy": "Private persistent qualification workspace"
+      },
+      "browser": {
+        "vpc-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 88,
+            "first_search_ms": 386.1000000014901,
+            "repeat_search_ms": 7.100000001490116
+          },
+          "ten_largest_documents_checked": true
+        },
+        "workstation-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 300,
+            "first_search_ms": 462.7999999988824,
+            "repeat_search_ms": 14.900000000372529
+          },
+          "ten_largest_documents_checked": true
+        },
+        "trusted_chromium": {
+          "samples": 180,
+          "raw_sha256": "9c2fedb64e75a5d7cbc604a79ba5f203880be966e3c7da8d152835de728f5451",
+          "groups": 24,
+          "crossings": [],
+          "summary": "trusted-browser-summary.json",
+          "profiles": [
+            "desktop",
+            "mobile"
+          ]
+        }
+      },
+      "observable_recipes": {
+        "version": "1.9.0",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "registry": "bba8c0ed7cc26fec376c069612f920167082e20e156c1332f14c5b16ccbe7c28",
+        "recipes": 268,
+        "headings": 2180,
+        "rows": 4392,
+        "cells": 13835,
+        "paragraphs": 2979,
+        "field_links": 3095,
+        "component_links": 149,
+        "transcript_sha256": "91171d106903318001e7a1d7e073d221423119a955e600fb0626e0c5bef3bab7",
+        "verification": "Every native recipe heading and table cell in sequence, including alternative and association boundaries; every paragraph matched against rendered HTML. Whitespace and typographic quote glyphs normalized."
+      },
+      "upstream_dictionary": {
+        "active": "1.9.0",
+        "base": "/ecspect/",
+        "summary": [
+          {
+            "version": "1.9.0",
+            "official_compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+            "generic_fields": 1017,
+            "definitions": 8921,
+            "enum_rows": 8837,
+            "deprecated_field_annotations": 157,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 7708,
+            "native_scope_excluded_owner_pages": [
+              "classes/drone_flights_activity",
+              "classes/airborne_broadcast_activity",
+              "objects/unmanned_system_operating_area",
+              "objects/aircraft",
+              "objects/unmanned_aerial_system"
+            ]
+          },
+          {
+            "version": "1.10.0",
+            "official_compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+            "generic_fields": 1108,
+            "definitions": 9461,
+            "enum_rows": 9249,
+            "deprecated_field_annotations": 158,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 0,
+            "native_scope_excluded_owner_pages": []
+          }
+        ]
+      },
+      "raw_report_cold_routes": [
+        {
+          "route": "",
+          "html_bytes": 24713,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/",
+          "html_bytes": 7361,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/",
+          "html_bytes": 7361,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/",
+          "html_bytes": 21090,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/definitions/829a29b3bf98224382f38c6bc331eef9ad184464a1cbdb3e966ed8ea6bd8f46e/",
+          "html_bytes": 8389,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/changes/84b7128110e98802b724cce0bb32c145b83a7d0b9463993905dd69255e668432/",
+          "html_bytes": 5533,
+          "report_requests": 0
+        }
+      ],
+      "mapping_evidence": {
+        "version": "1.9.0",
+        "base": "/ecspect/",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "landing_coverage": [
+          "OCSF 1.9.0",
+          "7708 / 7708 attributs dans le périmètre",
+          "0 à établir",
+          "196 hors périmètre",
+          "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "Équivalence sémantique non certifiée."
+        ],
+        "source_rows": 74816,
+        "static_searchable_pages": 1497,
+        "verified_rows": 74774,
+        "review_rows": 42,
+        "excluded_mapping_rows": 0,
+        "review_or_excluded_details_checked": 42,
+        "detail_ids": [
+          "0",
+          "11855",
+          "11856",
+          "11857",
+          "11858",
+          "11859",
+          "11860",
+          "11861",
+          "11862",
+          "11863",
+          "11864",
+          "11865",
+          "11866",
+          "11867",
+          "11868",
+          "11869",
+          "11870",
+          "11871",
+          "11872",
+          "11873",
+          "11874",
+          "11875",
+          "11876",
+          "11877",
+          "11878",
+          "11879",
+          "11880",
+          "11881",
+          "11882",
+          "11883",
+          "11884",
+          "11885",
+          "11886",
+          "11887",
+          "11888",
+          "11889",
+          "11890",
+          "11891",
+          "11892",
+          "11893",
+          "11894",
+          "11895",
+          "11896",
+          "74815"
+        ],
+        "rendered_transcript_sha256": "76c1735e2a7f3a194bdc0d15970c127929a4a8fa41d7b38e7d604120f28015ea"
+      },
+      "all_local_html_sha256": "703e0474119d3af102d29c316ed016d7dab941047635f5c6bc2c860dc8a3ad15",
+      "source_archive_readback_sha256": "b3e78590a2fd6e741ea188364ef9d8bdb97bbbf5297516ac2d0ad3822c4b4aff",
+      "static_archive_readback_sha256": "a2b48a9ba631dac91c233f4b12c8bec48a6281cc745d10b5b02ad6ff0e41c1b2",
+      "public_module_mime": "text/javascript",
+      "total_decisions": 520,
+      "quality": {
+        "node_tests": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "astro_checked_files": 70,
+        "astro_diagnostics": {
+          "errors": 0,
+          "warnings": 0,
+          "hints": 0
+        },
+        "first_site_test_intake": {
+          "passed": 51,
+          "failed": 2,
+          "reason": "The compiled OCSF schema dictionary tests requested the two reference Nickel fixtures omitted from the site-source bundle.",
+          "archive_sha256": "3ee11063cc2fd20023bc81bb25fa67dc3a5bed3837845759aeb233682e6f4e18"
+        },
+        "node_disk_pressure": {
+          "kubelet_message": "The node was low on resource: ephemeral-storage. Threshold quantity: 1825345972, available: 1734252Ki. ",
+          "other_workload": "An idle original-qualification pod on this shared host was evicted at handoff. Its qualification owner reported no active test on that pod.",
+          "site_build": "The 1.9 subpath site build, static closure, browser checks, and on-pod archive tree verification completed successfully."
+        },
+        "read_only_raw_input_hardlinks": {
+          "files_verified": 110734,
+          "links_created": 110734,
+          "allocated_bytes_released": 1053302784,
+          "transcript_sha256": "e875e16f703a7b7348b3566a84be61d0241665e8e4aa4de9d4fe807cf2ef6e9e",
+          "script_sha256": "01a5cdc121e927000195b7b2303cfb04dfe3745e8e1bd4c76482628b3469a037"
+        },
+        "native_okf_validation": {
+          "documents": 96762,
+          "source": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deprecation_scope_fixture": {
+          "sha256": "7e35367688757507ef7ad7c79c1cd4944ab59ce458b3d26723d295bd31a28f4b",
+          "verified": {
+            "policy_git_path": "crates/ecspect-core/reference/ocsf-scope.ncl",
+            "policy_sha256": "4844ff0786090a07ea23f82bd10b58b5e6b24ed6f439bcecae2426130d411961",
+            "compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+            "classes": [
+              "airborne_broadcast_activity",
+              "drone_flights_activity"
+            ],
+            "categories": [
+              "unmanned_systems"
+            ]
+          }
+        },
+        "compiled_schema_test_fixtures": {
+          "source_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+          "archive_sha256": "10de5d30d953234f9f063be454f97184e5cdc6629c436fd7758be8365ff9a17f",
+          "archive_bytes": 1885004,
+          "files": {
+            "reference/ocsf/1.9.0.ncl": {
+              "git_blob": "d2f07c8fba551f26c5a1f8fa1b546bf87278ae39",
+              "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+              "bytes": 4374386
+            },
+            "reference/ocsf/1.10.0.ncl": {
+              "git_blob": "585bf203138849dd93a91c44d21fe7e04753a59b",
+              "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+              "bytes": 4769317
+            }
+          }
+        },
+        "build_worker": {
+          "physical_host_suffix": "569771ce",
+          "cpu_max": "500000 100000",
+          "memory_limit_bytes": 25769803776,
+          "cgroup_memory_peak_before_render_bytes": 22535892992,
+          "cgroup_memory_peak_through_astro_build_bytes": 22609772544
+        }
+      },
+      "audit_web_evidence": {
+        "displayed_target_meanings": 62793,
+        "embedded_json_rows": 74816,
+        "mapping_route_identity": "b316f51dc5ade5b10d9aa96e1d8ae27ac94b7d1003b4e5a68e880db95b1cca94",
+        "native_rows": 74816,
+        "typed_row_transcript_sha256": "988b22fc89bdc6634dfe746627e4752e3db71d20f900c433abf6444a3283be14",
+        "website_numbered_pages": 74816
+      },
+      "literal_evidence_blocks": 137609
+    },
+    {
+      "version": "1.10.0",
+      "base": "/",
+      "native": {
+        "batches": 652,
+        "registrations": 2606,
+        "export_receipt_sha256": "9498a8997b6ef79e588757ab56a08a6d1c7fb8c6c41a8d158268ba2ca0a0f5e1",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "cli_sha256": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+        "ordered_collector_sha256": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3",
+        "site_sha256": "10a639d088ce6dd857523259823b70fb3428d0dcf0b9233bbdd903e540221427",
+        "audit_sha256": "e5c00eb8c244df569156887dc8535e561ef0d59e071fe9b9f482fa2aea8c1545",
+        "pages": 97200,
+        "assets": 111172
+      },
+      "coverage": {
+        "excluded_attributes": 199,
+        "excluded_mapping_rows": 0,
+        "in_scope_attributes": 8154,
+        "in_scope_mapping_rows": 75229,
+        "linked_attributes": 7772,
+        "mapping_rows": 75229,
+        "ocsf_source": {
+          "path": "reference/ocsf/1.10.0.ncl",
+          "scope_path": "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl",
+          "scope_sha256": "378572caafbd9b7899b7c6421609782ad6ddfaec5dab953e137b243c0936ffd8",
+          "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697"
+        },
+        "ocsf_version": "1.10.0",
+        "review_rows": 66,
+        "semantic_equivalence": "not_certified",
+        "source_attributes": 8353,
+        "unlinked_attributes": 382,
+        "verified_rows": 75163
+      },
+      "static": {
+        "html_pages": 120784,
+        "files": 232309,
+        "bytes": 2645130034,
+        "html_links": 1673411,
+        "owner_mapping_pages": 521,
+        "owner_mapping_links": 54776,
+        "verified_distinct_fragment_references": 142496,
+        "external_links": 35,
+        "failures_count": 0,
+        "cross_base_document_sha256": "e973eede31b0dd5a4d95707a0e58ab74b2dc0c1b370c03fb01b945c37d8849d4"
+      },
+      "archive": {
+        "bytes": 210266261,
+        "sha256": "1bad79dcf8af950fdbc27255824a75d52ea33d6cd21e81126d773e554ffcd624",
+        "files": 232309,
+        "tree_sha256": "05ca73f77830f5e08da46a1d8768920ddf066b41eeadb01522883283379b8195",
+        "pvc_copy_verified": false,
+        "retained_complete_copy": "Private persistent qualification workspace"
+      },
+      "browser": {
+        "vpc-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 92,
+            "first_search_ms": 374.59999999403954,
+            "repeat_search_ms": 7.300000004470348
+          },
+          "ten_largest_documents_checked": true
+        },
+        "workstation-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 564,
+            "first_search_ms": 777,
+            "repeat_search_ms": 19.700000001117587
+          },
+          "ten_largest_documents_checked": true
+        },
+        "trusted_chromium": {
+          "samples": 180,
+          "raw_sha256": "86cebb63597c47dc8b18ad07359bf87dff431ee4154f5f2382c2e81793a34458",
+          "groups": 24,
+          "crossings": [],
+          "summary": "trusted-browser-summary.json",
+          "profiles": [
+            "desktop",
+            "mobile"
+          ]
+        }
+      },
+      "observable_recipes": {
+        "version": "1.10.0",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "registry": "bba8c0ed7cc26fec376c069612f920167082e20e156c1332f14c5b16ccbe7c28",
+        "recipes": 268,
+        "headings": 2180,
+        "rows": 4392,
+        "cells": 13835,
+        "paragraphs": 2979,
+        "field_links": 3095,
+        "component_links": 149,
+        "transcript_sha256": "91171d106903318001e7a1d7e073d221423119a955e600fb0626e0c5bef3bab7",
+        "verification": "Every native recipe heading and table cell in sequence, including alternative and association boundaries; every paragraph matched against rendered HTML. Whitespace and typographic quote glyphs normalized."
+      },
+      "upstream_dictionary": {
+        "active": "1.10.0",
+        "base": "/",
+        "summary": [
+          {
+            "version": "1.9.0",
+            "official_compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+            "generic_fields": 1017,
+            "definitions": 8921,
+            "enum_rows": 8837,
+            "deprecated_field_annotations": 157,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 0,
+            "native_scope_excluded_owner_pages": []
+          },
+          {
+            "version": "1.10.0",
+            "official_compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+            "generic_fields": 1108,
+            "definitions": 9461,
+            "enum_rows": 9249,
+            "deprecated_field_annotations": 158,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 8154,
+            "native_scope_excluded_owner_pages": [
+              "classes/drone_flights_activity",
+              "classes/airborne_broadcast_activity",
+              "objects/unmanned_system_operating_area",
+              "objects/aircraft",
+              "objects/unmanned_aerial_system"
+            ]
+          }
+        ]
+      },
+      "raw_report_cold_routes": [
+        {
+          "route": "",
+          "html_bytes": 22888,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/",
+          "html_bytes": 7196,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/",
+          "html_bytes": 7196,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/",
+          "html_bytes": 20236,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/definitions/829a29b3bf98224382f38c6bc331eef9ad184464a1cbdb3e966ed8ea6bd8f46e/",
+          "html_bytes": 8207,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/changes/84b7128110e98802b724cce0bb32c145b83a7d0b9463993905dd69255e668432/",
+          "html_bytes": 5455,
+          "report_requests": 0
+        }
+      ],
+      "mapping_evidence": {
+        "version": "1.10.0",
+        "base": "/",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "landing_coverage": [
+          "OCSF 1.10.0",
+          "7772 / 8154 attributs dans le périmètre",
+          "382 à établir",
+          "199 hors périmètre",
+          "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "Équivalence sémantique non certifiée."
+        ],
+        "source_rows": 75229,
+        "static_searchable_pages": 1505,
+        "verified_rows": 75163,
+        "review_rows": 66,
+        "excluded_mapping_rows": 0,
+        "review_or_excluded_details_checked": 66,
+        "detail_ids": [
+          "0",
+          "8646",
+          "8647",
+          "8648",
+          "8649",
+          "8650",
+          "8651",
+          "8760",
+          "8761",
+          "8762",
+          "8763",
+          "8764",
+          "8765",
+          "9183",
+          "9184",
+          "9185",
+          "9186",
+          "9187",
+          "9188",
+          "9957",
+          "9958",
+          "9959",
+          "9960",
+          "9961",
+          "9962",
+          "11855",
+          "11856",
+          "11857",
+          "11858",
+          "11859",
+          "11860",
+          "11861",
+          "11862",
+          "11863",
+          "11864",
+          "11865",
+          "11866",
+          "11867",
+          "11868",
+          "11869",
+          "11870",
+          "11871",
+          "11872",
+          "11873",
+          "11874",
+          "11875",
+          "11876",
+          "11877",
+          "11878",
+          "11879",
+          "11880",
+          "11881",
+          "11882",
+          "11883",
+          "11884",
+          "11885",
+          "11886",
+          "11887",
+          "11888",
+          "11889",
+          "11890",
+          "11891",
+          "11892",
+          "11893",
+          "11894",
+          "11895",
+          "11896",
+          "75228"
+        ],
+        "rendered_transcript_sha256": "bd5889ca53ffd4b04a0592b2ec48c09d563ec87a57d5c89bca2f6899b30482fe"
+      },
+      "all_local_html_sha256": "a6a71ca83fa60831647650a29af5638a21f4eca6247ad27578ca83fb2b2796b3",
+      "source_archive_readback_sha256": "dd81ca5063804286a6c8f2f731245ad1aa1ff8f3f144f719295f0a92f0f17985",
+      "static_archive_readback_sha256": "cf9448f51326da215b601640ce9ffab08145a5d6f2d99ae63a94b7df439361c6",
+      "public_module_mime": "text/javascript",
+      "total_decisions": 520,
+      "quality": {
+        "node_tests": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "astro_checked_files": 70,
+        "astro_diagnostics": {
+          "errors": 0,
+          "warnings": 0,
+          "hints": 0
+        },
+        "first_site_test_intake": {
+          "passed": 51,
+          "failed": 2,
+          "reason": "The compiled OCSF schema dictionary tests requested the two reference Nickel fixtures omitted from the site-source bundle.",
+          "archive_sha256": "bbd6898ea38d7b970bfa5ebd9278dc2c5c1de0481f4f6ed70699300c4cd8e5e5"
+        },
+        "native_okf_validation": {
+          "documents": 97200,
+          "source": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deprecation_scope_fixture": {
+          "sha256": "7e35367688757507ef7ad7c79c1cd4944ab59ce458b3d26723d295bd31a28f4b",
+          "verified": {
+            "policy_git_path": "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl",
+            "policy_sha256": "378572caafbd9b7899b7c6421609782ad6ddfaec5dab953e137b243c0936ffd8",
+            "compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+            "classes": [
+              "airborne_broadcast_activity",
+              "drone_flights_activity"
+            ],
+            "categories": [
+              "unmanned_systems"
+            ]
+          }
+        },
+        "deprecation_verification_resume": {
+          "reason": "The verifier first looked for the delivery-scope fixture in the wrong staging location. After the pinned schema and delivery policy were verified, verification continued from the preceding successful checks.",
+          "checkpoint": {
+            "controller.log": "d2952212e091323f7a67b2130706c9e2f10d6304b39baf6ea030f828e8c14436",
+            "controller-status": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+            "results/astro-preview-mime.json": "8d90912c3c1d7ebf7c866fad789965acf1affdcb9865bef30c0f60929a9b1717",
+            "results/all-dictionary-definitions.json": "2a780051793c35f9d5897d92462397b2c09604b886bd0cc7cc1bce3b9b9351d3",
+            "results/all-rendered-observables.json": "3a2594ac12ca6f995de584014ea4b24e24ee36e514394dac904a18aa7fd60147",
+            "results/all-deprecation-pages.json": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "resume_script_sha256": "67cc0e511ce0946546bfe5ea27b7b1b96a4a6fa9c8e86a7bed0b29c78312b566"
+        },
+        "compiled_schema_test_fixtures": {
+          "source_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+          "archive_sha256": "10de5d30d953234f9f063be454f97184e5cdc6629c436fd7758be8365ff9a17f",
+          "archive_bytes": 1885004,
+          "files": {
+            "reference/ocsf/1.9.0.ncl": {
+              "git_blob": "d2f07c8fba551f26c5a1f8fa1b546bf87278ae39",
+              "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+              "bytes": 4374386
+            },
+            "reference/ocsf/1.10.0.ncl": {
+              "git_blob": "585bf203138849dd93a91c44d21fe7e04753a59b",
+              "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+              "bytes": 4769317
+            }
+          }
+        },
+        "build_worker": {
+          "physical_host_suffix": "37b07186",
+          "cpu_max": "500000 100000",
+          "memory_limit_bytes": 25769803776,
+          "cgroup_memory_peak_before_render_bytes": 1812361216,
+          "cgroup_memory_peak_through_astro_build_bytes": 23048196096
+        }
+      },
+      "audit_web_evidence": {
+        "displayed_target_meanings": 63194,
+        "embedded_json_rows": 75229,
+        "mapping_route_identity": "c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8",
+        "native_rows": 75229,
+        "typed_row_transcript_sha256": "26a88c1f1ba5baaae92b160451b7fc9a664bfc8fda1c135a0a8dce16eea547bb",
+        "website_numbered_pages": 75229
+      },
+      "literal_evidence_blocks": 138423
+    },
+    {
+      "version": "1.10.0",
+      "base": "/ecspect/",
+      "native": {
+        "batches": 652,
+        "registrations": 2606,
+        "export_receipt_sha256": "9498a8997b6ef79e588757ab56a08a6d1c7fb8c6c41a8d158268ba2ca0a0f5e1",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "cli_sha256": "9d6f7dadc0e9fd76e141b8a7bead2ef40ede9e8fb536e699468febab3a87de94",
+        "ordered_collector_sha256": "e715fa98e829247f08219e699567d3d5ff9828fc1b8f225feaa12674354822b3",
+        "site_sha256": "10a639d088ce6dd857523259823b70fb3428d0dcf0b9233bbdd903e540221427",
+        "audit_sha256": "e5c00eb8c244df569156887dc8535e561ef0d59e071fe9b9f482fa2aea8c1545",
+        "pages": 97200,
+        "assets": 111172
+      },
+      "coverage": {
+        "excluded_attributes": 199,
+        "excluded_mapping_rows": 0,
+        "in_scope_attributes": 8154,
+        "in_scope_mapping_rows": 75229,
+        "linked_attributes": 7772,
+        "mapping_rows": 75229,
+        "ocsf_source": {
+          "path": "reference/ocsf/1.10.0.ncl",
+          "scope_path": "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl",
+          "scope_sha256": "378572caafbd9b7899b7c6421609782ad6ddfaec5dab953e137b243c0936ffd8",
+          "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697"
+        },
+        "ocsf_version": "1.10.0",
+        "review_rows": 66,
+        "semantic_equivalence": "not_certified",
+        "source_attributes": 8353,
+        "unlinked_attributes": 382,
+        "verified_rows": 75163
+      },
+      "static": {
+        "html_pages": 120784,
+        "files": 232309,
+        "bytes": 2662685307,
+        "html_links": 1673411,
+        "owner_mapping_pages": 521,
+        "owner_mapping_links": 54776,
+        "verified_distinct_fragment_references": 142496,
+        "external_links": 35,
+        "failures_count": 0,
+        "cross_base_document_sha256": "e973eede31b0dd5a4d95707a0e58ab74b2dc0c1b370c03fb01b945c37d8849d4"
+      },
+      "archive": {
+        "bytes": 210495894,
+        "sha256": "95d1ce42af4558586fe5408c9672038f366f8f9ee15c3e2f78765d65b80ba378",
+        "files": 232309,
+        "tree_sha256": "9e55c573b568f5d1c25747e43732bd33b140c22df62abc661374d7fea16e36fa",
+        "pvc_copy_verified": false,
+        "retained_complete_copy": "Private persistent qualification workspace"
+      },
+      "browser": {
+        "vpc-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 92,
+            "first_search_ms": 360.30000000447035,
+            "repeat_search_ms": 7.899999998509884
+          },
+          "ten_largest_documents_checked": true
+        },
+        "workstation-budgets": {
+          "condition": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+          "runs": 5,
+          "routes": 13,
+          "max_route_p75": {
+            "lcp_ms": 260,
+            "first_search_ms": 507.19999999925494,
+            "repeat_search_ms": 13.099999999627471
+          },
+          "ten_largest_documents_checked": true
+        },
+        "trusted_chromium": {
+          "samples": 180,
+          "raw_sha256": "07230c2a02745162b3a06be6d644e827b0d286656b92bed21aeb37f09df29834",
+          "groups": 24,
+          "crossings": [],
+          "summary": "trusted-browser-summary.json",
+          "profiles": [
+            "desktop",
+            "mobile"
+          ]
+        }
+      },
+      "observable_recipes": {
+        "version": "1.10.0",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "registry": "bba8c0ed7cc26fec376c069612f920167082e20e156c1332f14c5b16ccbe7c28",
+        "recipes": 268,
+        "headings": 2180,
+        "rows": 4392,
+        "cells": 13835,
+        "paragraphs": 2979,
+        "field_links": 3095,
+        "component_links": 149,
+        "transcript_sha256": "91171d106903318001e7a1d7e073d221423119a955e600fb0626e0c5bef3bab7",
+        "verification": "Every native recipe heading and table cell in sequence, including alternative and association boundaries; every paragraph matched against rendered HTML. Whitespace and typographic quote glyphs normalized."
+      },
+      "upstream_dictionary": {
+        "active": "1.10.0",
+        "base": "/ecspect/",
+        "summary": [
+          {
+            "version": "1.9.0",
+            "official_compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+            "generic_fields": 1017,
+            "definitions": 8921,
+            "enum_rows": 8837,
+            "deprecated_field_annotations": 157,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 0,
+            "native_scope_excluded_owner_pages": []
+          },
+          {
+            "version": "1.10.0",
+            "official_compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+            "generic_fields": 1108,
+            "definitions": 9461,
+            "enum_rows": 9249,
+            "deprecated_field_annotations": 158,
+            "deprecated_enum_annotations": 5,
+            "active_owner_links": 8154,
+            "native_scope_excluded_owner_pages": [
+              "classes/drone_flights_activity",
+              "classes/airborne_broadcast_activity",
+              "objects/unmanned_system_operating_area",
+              "objects/aircraft",
+              "objects/unmanned_aerial_system"
+            ]
+          }
+        ]
+      },
+      "raw_report_cold_routes": [
+        {
+          "route": "",
+          "html_bytes": 25272,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/",
+          "html_bytes": 7364,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/",
+          "html_bytes": 7364,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/",
+          "html_bytes": 21092,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/definitions/829a29b3bf98224382f38c6bc331eef9ad184464a1cbdb3e966ed8ea6bd8f46e/",
+          "html_bytes": 8391,
+          "report_requests": 0
+        },
+        {
+          "route": "versions/ocsf-1.9.0-to-1.10.0/classes/changes/84b7128110e98802b724cce0bb32c145b83a7d0b9463993905dd69255e668432/",
+          "html_bytes": 5535,
+          "report_requests": 0
+        }
+      ],
+      "mapping_evidence": {
+        "version": "1.10.0",
+        "base": "/ecspect/",
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "landing_coverage": [
+          "OCSF 1.10.0",
+          "7772 / 8154 attributs dans le périmètre",
+          "382 à établir",
+          "199 hors périmètre",
+          "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "Équivalence sémantique non certifiée."
+        ],
+        "source_rows": 75229,
+        "static_searchable_pages": 1505,
+        "verified_rows": 75163,
+        "review_rows": 66,
+        "excluded_mapping_rows": 0,
+        "review_or_excluded_details_checked": 66,
+        "detail_ids": [
+          "0",
+          "8646",
+          "8647",
+          "8648",
+          "8649",
+          "8650",
+          "8651",
+          "8760",
+          "8761",
+          "8762",
+          "8763",
+          "8764",
+          "8765",
+          "9183",
+          "9184",
+          "9185",
+          "9186",
+          "9187",
+          "9188",
+          "9957",
+          "9958",
+          "9959",
+          "9960",
+          "9961",
+          "9962",
+          "11855",
+          "11856",
+          "11857",
+          "11858",
+          "11859",
+          "11860",
+          "11861",
+          "11862",
+          "11863",
+          "11864",
+          "11865",
+          "11866",
+          "11867",
+          "11868",
+          "11869",
+          "11870",
+          "11871",
+          "11872",
+          "11873",
+          "11874",
+          "11875",
+          "11876",
+          "11877",
+          "11878",
+          "11879",
+          "11880",
+          "11881",
+          "11882",
+          "11883",
+          "11884",
+          "11885",
+          "11886",
+          "11887",
+          "11888",
+          "11889",
+          "11890",
+          "11891",
+          "11892",
+          "11893",
+          "11894",
+          "11895",
+          "11896",
+          "75228"
+        ],
+        "rendered_transcript_sha256": "bd5889ca53ffd4b04a0592b2ec48c09d563ec87a57d5c89bca2f6899b30482fe"
+      },
+      "all_local_html_sha256": "aea57f68b4218b3ae9645eea8116bc13023fbac1a8987ec0e05b1e65a9c30da6",
+      "source_archive_readback_sha256": "dd81ca5063804286a6c8f2f731245ad1aa1ff8f3f144f719295f0a92f0f17985",
+      "static_archive_readback_sha256": "d609f3b3c87bd3594738ef36ea04e454439b7334c7b32cb2dbc2bf2ab5bf5006",
+      "public_module_mime": "text/javascript",
+      "total_decisions": 520,
+      "quality": {
+        "node_tests": {
+          "tests": 53,
+          "pass": 53,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "astro_checked_files": 70,
+        "astro_diagnostics": {
+          "errors": 0,
+          "warnings": 0,
+          "hints": 0
+        },
+        "first_site_test_intake": {
+          "passed": 51,
+          "failed": 2,
+          "reason": "The compiled OCSF schema dictionary tests requested the two reference Nickel fixtures omitted from the site-source bundle.",
+          "archive_sha256": "993c38a0c2fc59a8bf8b3627dca4e773bac1884ad137d3d8eaf1dd8361e827bd"
+        },
+        "native_okf_validation": {
+          "documents": 97200,
+          "source": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+          "errors": 0,
+          "warnings": 0
+        },
+        "deprecation_scope_fixture": {
+          "sha256": "7e35367688757507ef7ad7c79c1cd4944ab59ce458b3d26723d295bd31a28f4b",
+          "verified": {
+            "policy_git_path": "crates/ecspect-core/reference/ocsf-scope-1.10.0.ncl",
+            "policy_sha256": "378572caafbd9b7899b7c6421609782ad6ddfaec5dab953e137b243c0936ffd8",
+            "compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+            "classes": [
+              "airborne_broadcast_activity",
+              "drone_flights_activity"
+            ],
+            "categories": [
+              "unmanned_systems"
+            ]
+          }
+        },
+        "compiled_schema_test_fixtures": {
+          "source_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+          "archive_sha256": "10de5d30d953234f9f063be454f97184e5cdc6629c436fd7758be8365ff9a17f",
+          "archive_bytes": 1885004,
+          "files": {
+            "reference/ocsf/1.9.0.ncl": {
+              "git_blob": "d2f07c8fba551f26c5a1f8fa1b546bf87278ae39",
+              "sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+              "bytes": 4374386
+            },
+            "reference/ocsf/1.10.0.ncl": {
+              "git_blob": "585bf203138849dd93a91c44d21fe7e04753a59b",
+              "sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+              "bytes": 4769317
+            }
+          }
+        },
+        "build_worker": {
+          "physical_host_suffix": "58bbe575",
+          "cpu_max": "500000 100000",
+          "memory_limit_bytes": 25769803776,
+          "cgroup_memory_peak_before_render_bytes": 21652226048,
+          "cgroup_memory_peak_through_astro_build_bytes": 23943868416
+        }
+      },
+      "audit_web_evidence": {
+        "displayed_target_meanings": 63194,
+        "embedded_json_rows": 75229,
+        "mapping_route_identity": "c5d4679e74511ef7df39120eedcaca628422e963cff9d3f93b1865e4184d93f8",
+        "native_rows": 75229,
+        "typed_row_transcript_sha256": "26a88c1f1ba5baaae92b160451b7fc9a664bfc8fda1c135a0a8dce16eea547bb",
+        "website_numbered_pages": 75229
+      },
+      "literal_evidence_blocks": 138423
+    }
+  ],
+  "supplementary_workstation_runtime": {
+    "node_version": "v24.22.1",
+    "node_sha256": "e32e2d16081cf644f88392934288086e7662529d0d43277c34f7aad2207cfafb",
+    "lock_sha256": "1e93d5ce4290a2978bcdb221298c5b54deadbacd64864dad2abc09e7adb54f78",
+    "packages": {
+      "@playwright/test": {
+        "version": "1.64.1",
+        "integrity": "sha512-IaYGml/nSOiZWROfPtuIL7neuu9qDOZ3TNvNljUIrhDMxiGTgPjzj/g9p9RxpS2tSepPDRY+UwAaEeiKtUvIAg==",
+        "tar_bytes": 8748
+      },
+      "playwright": {
+        "version": "1.64.1",
+        "integrity": "sha512-HCrVhHr5QQuwYoswEUGTb7gGp522yflbv/ST8nF4sFWGuLjQCt17Q/EubpGGSNKYn1tsTCPZxqHhHCfVURu7UA==",
+        "tar_bytes": 905535
+      },
+      "playwright-core": {
+        "version": "1.64.1",
+        "integrity": "sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==",
+        "tar_bytes": 3172161
+      }
+    },
+    "measured_browser": "Google Chrome 156.0.8078.47",
+    "method": "The runtime executable came from the enrolled renderer. The exact browser harness dependencies came from SHA-512 verified npm tarballs in the local cache and the admitted site Git lockfile."
+  },
+  "historical_browser_evidence": {
+    "git": "7c82694618905b0c32b9162fb3ea146d021be625",
+    "native_git": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+    "samples": {
+      "primary": {
+        "raw_file": "raw.ndjson.gz",
+        "rows": 1300,
+        "raw_sha256": "8b49475436e35d181c5bf1e2d5453ea11c35c4e624b2a539022b11d93616c04f",
+        "compressed_sha256": "e5fa08b7b25d7f503d2fd7be172b4416e322c9a473265102d3115b4bad800f23",
+        "origins": {
+          "official": 180,
+          "baseline": 520,
+          "candidate": 600
+        }
+      },
+      "same_host": {
+        "raw_file": "transport/same-host.ndjson.gz",
+        "rows": 100,
+        "raw_sha256": "3b297b8711c65c79352678edea8d693629576993452f736f5fa97da25367abf8",
+        "compressed_sha256": "04ad8c073a7fa1b93d24d5ac29ab245bd44dc1389ee3c5d94d1a3d0a058c1c61",
+        "origins": {
+          "highlighted-raw": 20,
+          "plain-raw": 20,
+          "highlighted-gzip": 20,
+          "plain-gzip": 20,
+          "official": 20
+        }
+      },
+      "three_largest": {
+        "raw_file": "transport/three-largest.ndjson.gz",
+        "rows": 60,
+        "raw_sha256": "b71e3e856bde49b0ca0e534df12f9ba844c0e629431bbe3c96f15e493c3a0559",
+        "compressed_sha256": "dbb653f49d2c7826629c9078a16ea864f62b28f3e092d485cb1c4d47fb19bb9f",
+        "origins": {
+          "highlighted-raw": 30,
+          "plain-raw": 30
+        }
+      }
+    },
+    "three_largest_html_documents": [
+      {
+        "id": 28214,
+        "old": {
+          "raw": 307463,
+          "gzip_level_6": 9125,
+          "sha256": "fb0a8aa510b09d715b6faf28db64ab5418c73c98e9ac937fa3e566dce83519db",
+          "elements": 8302
+        },
+        "plain": {
+          "raw": 146234,
+          "gzip_level_6": 6969,
+          "sha256": "10e1bfe7ec09a49124d37ec33fa03bc38f9f12bbebf20981e2ad511be462cd82",
+          "elements": 44
+        },
+        "evidence_utf8_sha256": [
+          "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+          "f067a8d04f5d361467e235fd95aa1f55875081c6f323e7f1082efb5288c5a596"
+        ]
+      },
+      {
+        "id": 28242,
+        "old": {
+          "raw": 297524,
+          "gzip_level_6": 9348,
+          "sha256": "97e14d5b00db0ec2ad3cfc6535d39a567f7f410eb7a0400844e8ef75cbc4d780",
+          "elements": 8034
+        },
+        "plain": {
+          "raw": 141521,
+          "gzip_level_6": 7221,
+          "sha256": "bd037b54f12a0e4e99ddb9909e2772bd2c3a1c2c81ced2271b8ac7fde9664ef9",
+          "elements": 44
+        },
+        "evidence_utf8_sha256": [
+          "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+          "b9ebf146c61c5231080d4230efb77c8f0f199d14ed25a4865d1551900e29ee94"
+        ]
+      },
+      {
+        "id": 28241,
+        "old": {
+          "raw": 296975,
+          "gzip_level_6": 9279,
+          "sha256": "db325d13be1e1653d8b98e94c64911fb9930360b880a3da930c1d1bc6f2c7b04",
+          "elements": 8030
+        },
+        "plain": {
+          "raw": 141050,
+          "gzip_level_6": 7152,
+          "sha256": "d7ad0b087be2cbbc19ee2fe092b320efd6f4a3fa37edc35f1e19928868dbee95",
+          "elements": 44
+        },
+        "evidence_utf8_sha256": [
+          "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+          "ec3301aeb326f5987c3b3e25947e56b2fcc42fa5c0c3f650d021184cfe93858c"
+        ]
+      }
+    ]
+  }
+}

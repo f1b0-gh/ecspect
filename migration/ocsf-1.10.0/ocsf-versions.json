@@ -14,7 +14,8 @@
         "linux",
         "macos",
         "win"
-      ]
+      ],
+      "nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
     },
     "1.10.0": {
       "commit": "2d209039d9c476ab76e83fb58b6f99374d40a994",
@@ -30,7 +31,8 @@
         "linux",
         "macos",
         "win"
-      ]
+      ],
+      "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697"
     }
   },
   "compatibility_log_sha256": "264e272fab9a9f8f95ffde05a3340570d6d65e5669ec7c30d812ee73c0c8805b",

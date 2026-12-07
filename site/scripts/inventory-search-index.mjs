@@ -1,3 +1,5 @@
+import { packNumberedInventory, numberedText } from './numbered-inventory.mjs';
+
 // Format 1: prefix-coded labels, shared searchable tails, implicit destinations.
 // Display labels and destinations are decoded from compact rows on demand.
 const PAGE_SIZE = 50;
@@ -19,6 +21,8 @@ function destination(root, index) {
 
 export function packInventoryIndex(entries, root) {
   checkRoot(root);
+  const numbered = packNumberedInventory(entries, root, destination);
+  if (numbered) return numbered;
   const tails = [];
   const tailIds = new Map();
   const rows = [];
@@ -41,7 +45,15 @@ export function packInventoryIndex(entries, root) {
   return { version: 1, root, tails, rows };
 }
 
+export function inventorySize(index) {
+  return index?.version === 2 ? index.columns?.[0]?.length : index?.rows?.length;
+}
+
 function validateIndex(index) {
+  if (index?.version === 2) {
+    checkRoot(index.root);
+    return numberedText(index);
+  }
   if (!index || index.version !== 1 || !Array.isArray(index.rows) ||
       !Array.isArray(index.tails) || !index.tails.every(tail => typeof tail === 'string')) {
     throw new Error('invalid inventory index');
@@ -61,7 +73,13 @@ function decodeLabel(row, previous, tailCount) {
 }
 
 export function* inventoryEntries(index) {
-  validateIndex(index);
+  const read = validateIndex(index);
+  if (read) {
+    for (let position = 0; position < inventorySize(index); position++) {
+      yield { label: String(position), text: read(position), href: destination(index.root, position) };
+    }
+    return;
+  }
   let label = '';
   for (const [position, row] of index.rows.entries()) {
     label = decodeLabel(row, label, index.tails.length);
@@ -72,10 +90,11 @@ export function* inventoryEntries(index) {
 const BLOCK_SIZE = 256;
 const searchBlocks = new WeakMap();
 
-function prepareBlock(index, start, previous) {
+function prepareBlock(index, start, previous, read) {
   const values = [];
   let label = previous;
-  for (let i = start; i < Math.min(start + BLOCK_SIZE, index.rows.length); i++) {
+  for (let i = start; i < Math.min(start + BLOCK_SIZE, inventorySize(index)); i++) {
+    if (read) { values.push(read(i)); continue; }
     const row = index.rows[i];
     label = decodeLabel(row, label, index.tails.length);
     values.push(label + index.tails[row[2]]);
@@ -118,21 +137,25 @@ function* matchingRows(block, term) {
 
 function* scanInventoryIndex(index, query, offset, blocks) {
   if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid search offset');
-  validateIndex(index);
+  const read = validateIndex(index);
   const term = query.trim().toLocaleLowerCase();
   const items = [];
   let total = 0;
   let label = '';
   let lastYield = 0;
-  for (let start = 0; start < index.rows.length; start += BLOCK_SIZE) {
+  for (let start = 0; start < inventorySize(index); start += BLOCK_SIZE) {
     const ordinal = start / BLOCK_SIZE;
-    const block = blocks[ordinal] ??= prepareBlock(index, start, label);
+    const block = blocks[ordinal] ??= prepareBlock(index, start, label, read);
     let nextLabel = start;
     for (const local of matchingRows(block, term)) {
       if (total >= offset && items.length < PAGE_SIZE) {
         const position = start + local;
-        while (nextLabel <= position) label = decodeLabel(index.rows[nextLabel++], label, index.tails.length);
-        items.push({ label, text: label + index.tails[index.rows[position][2]], href: destination(index.root, position) });
+        if (read) {
+          items.push({ label: String(position), text: read(position), href: destination(index.root, position) });
+        } else {
+          while (nextLabel <= position) label = decodeLabel(index.rows[nextLabel++], label, index.tails.length);
+          items.push({ label, text: label + index.tails[index.rows[position][2]], href: destination(index.root, position) });
+        }
       }
       total++;
     }

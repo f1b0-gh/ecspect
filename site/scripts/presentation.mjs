@@ -1,7 +1,9 @@
+import { activeDictionary, simplifyOwner } from './schema-dictionary.mjs';
 import { createHash } from 'node:crypto';
 import { loadSite } from '@astrokjs/okf/site';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { knowledgeRoot, receipt } from './inputs.mjs';
+import { isMappingEvidence, mappingEvidenceOptions } from './mapping-evidence.mjs';
 import { literalUrlExamples } from './literal-url-examples.mjs';
 import { prepareInventory } from './inventory-pages.mjs';
 import { packInventoryIndex } from './inventory-search-index.mjs';
@@ -29,7 +31,10 @@ export function presentation(base) {
 async function build(base) {
   const { documents } = await loadSite({ root: knowledgeRoot, base });
   const hasObservables = documents.some(document => document.url === `${base}observables/`);
-  const renderer = await createMarkdownProcessor({ smartypants: false, remarkPlugins: [literalUrlExamples], rehypePlugins: [markDeprecatedRows] });
+  const markdown = { smartypants: false, remarkPlugins: [literalUrlExamples], rehypePlugins: [markDeprecatedRows] };
+  const renderer = await createMarkdownProcessor(markdown);
+  const evidenceRenderer = await createMarkdownProcessor({ ...markdown, ...mappingEvidenceOptions });
+  const dictionary = activeDictionary(knowledgeRoot, receipt, base);
   const pages = [];
   const indexes = [];
   const fields = new Map();
@@ -40,7 +45,19 @@ async function build(base) {
       const version = receipt.summary?.ocsf_version;
       const affected = nativeOccurrences(base, document.url, version);
       const options = affected.length ? { frontmatter: { deprecationLinks: deprecationLinks(affected, base, version) } } : undefined;
-      pages.push({ document: metadata, hasObservables, html: (await renderer.render(document.body, options)).code });
+      const processor = isMappingEvidence(document.url, base) ? evidenceRenderer : renderer;
+      const rendered = (await processor.render(document.body, options)).code;
+      const fields = dictionary?.byOwner.get(document.url);
+      if (!fields) {
+        pages.push({ document: metadata, hasObservables, html: rendered });
+      } else {
+        const owner = simplifyOwner(rendered, document.url, fields);
+        pages.push({ document: metadata, hasObservables, html: owner.html });
+        for (const detail of owner.details) {
+          pages.push({ document: { ...metadata, title: detail.name + ' · mapping paths', url: detail.url },
+            hasObservables, html: detail.html });
+        }
+      }
       continue;
     }
     const payload = JSON.stringify({ ...packInventoryIndex(inventory.search, document.url), source_sha256: receipt.source_sha256 });

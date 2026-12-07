@@ -37,6 +37,28 @@ include `.json.gz` for browsers with gzip stream support and `.json` for older
 browsers. Publish both files under `search-index/`. Long searches yield between
 batches so that a new query or navigation can interrupt an earlier search.
 
+On the complete OCSF 1.9.0 qualification export from native commit
+`12276e4c`, the 74,816-row correspondence index went from 12,053,527 to
+1,642,116 bytes, or from 659,735 to 225,407 bytes with gzip at the root
+deployment. Decoding preserved every search label, searchable string and
+destination. No index request is needed to read the first page.
+
+Large mapping cells on class and object pages open static field-specific details.
+On that same export, the `occurrence_details` article went from 1,127,934 bytes
+and 4,662 elements to 4,123 bytes and 87 elements. All 4,593 mapping links
+remain accessible across nine field detail pages. The Authentication article
+grew from 53,692 to 62,722 bytes as its 80 fields gained direct definition links.
+For example, open Authentication and follow `severity_id` to see that code 4
+means High. This path and each enum row work with JavaScript disabled.
+
+Numbered correspondence pages display their original evidence in keyboard-accessible,
+plain code blocks. On the largest page in the 120,336-page 1.9 subpath build,
+removing syntax-coloring spans reduced the document from 8,302 to 44 elements
+and the HTML from 307,463 to 146,234 bytes. Gzip at level 6 reduced those two
+files to 9,125 and 6,969 bytes. The three largest pages retained the same
+displayed text, ordered links and exact contents of both evidence blocks.
+[Source and rendering measurements](../migration/ocsf-1.9.0/website-mapping-evidence.json)
+
 After a build, preview locally without a Node server:
 
 ```
