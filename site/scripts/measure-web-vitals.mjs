@@ -97,8 +97,13 @@ async function findSeverity(page, task, official, touch, coldStarted) {
   assert.match(text, /Action is required immediately\./);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const answerVisible = performance.now();
-  if (touch) await row.tap({ position: { x: 8, y: 8 } });
-  else await row.dblclick({ position: { x: 8, y: 8 } });
+  // Mobile touch adjustment can activate a nearby permalink when tapping a
+  // code. Acknowledge the plain description after the answer timer has stopped.
+  const inPlace = fragment === 'field-severity_id-value-4';
+  const acknowledgment = inPlace ? value.locator('dd') : row;
+  const options = inPlace ? {} : { position: { x: 8, y: 8 } };
+  if (touch) await acknowledgment.tap(options);
+  else await acknowledgment.dblclick(options);
   return { filtered_nonmatch: 'time', outcome: '4 High, Action is required immediately.', time_to_answer_ms: answerVisible - started, cold_to_answer_ms: answerVisible - coldStarted, before_open: beforeOpen,
     answer_url: page.url(), fragment, observed_text: text };
 }
