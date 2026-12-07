@@ -88,7 +88,7 @@ def compact_row_json(match):
             + b"".join(lines) + b"</code></pre>")
 
 
-def html_page(data, base, raw_url, manifest_url, styles, home, route=None):
+def html_page(data, base, raw_url, manifest_url, styles, home, route=None, csv_release=None):
     def stylesheet(match):
         css = match[1]
         name = "_astro/" + hashlib.sha256(css).hexdigest()[:16] + ".css"
@@ -106,7 +106,9 @@ def html_page(data, base, raw_url, manifest_url, styles, home, route=None):
         brand = re.search(rb'<a class="brand" href="([^"]+)"', data)
         if not brand or brand[1] != base.encode():
             raise ValueError(f"Qualified home does not use base {base}")
-        link = f'<a href="{base}downloads/">CSV downloads</a></nav>'.encode()
+        if not csv_release:
+            raise ValueError("The catalogue home needs a CSV release URL")
+        link = f'<a href="{escape(csv_release, quote=True)}">CSV downloads</a></nav>'.encode()
         if b"</nav>" not in data:
             raise ValueError("Catalogue home navigation missing")
         data = data.replace(b"</nav>", link, 1)
@@ -136,26 +138,13 @@ def html_page(data, base, raw_url, manifest_url, styles, home, route=None):
     return data
 
 
-def downloads_page(manifest, release, manifest_url):
-    rows = []
-    for row in sorted(manifest["exports"], key=lambda r: (r["version"], r["name"])):
-        name = row["name"]
-        if not re.fullmatch(r"[a-z0-9.-]+\.csv", name):
-            raise ValueError(f"Unexpected CSV filename {name}")
-        item = name.removeprefix(row["version"] + "-").removesuffix(".csv")
-        url = escape(release + name, quote=True)
-        rows.append(f'<tr><td>{escape(row["version"])}</td><th scope="row">{escape(item)}</th>'
-                    f'<td>{row["rows"]:,}</td><td><a href="{url}">CSV ({row["bytes"]/1e6:.1f} MB)</a></td>'
-                    f'<td><a href="{url}.gz">gzip ({row["gzip_bytes"]/1e6:.1f} MB)</a></td></tr>')
-    page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Correspondence CSV downloads · ECSpect</title><style>body{{font:1rem/1.5 system-ui;max-width:60rem;margin:2rem auto;padding:0 1rem}}
-table{{border-collapse:collapse}}td,th{{text-align:left;padding:.45rem;border-bottom:1px solid #bbb}}.scroll{{overflow:auto}}</style>
-<main><a href="../">ECSpect catalogue</a><h1>Correspondence CSV downloads</h1>
-<p>Choose field correspondences to trace an OCSF source path to its ECSpect target, conditions, provenance and diagnostics.
-Group and class files describe the declarations and class routes. Each gzip file expands to the corresponding CSV.</p>
-<div class="scroll"><table><thead><tr><th>OCSF</th><th>Export</th><th>Data rows</th><th>Plain CSV</th><th>Compressed</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div><p><a href="{escape(release)}csv-manifest.json">Headers, row counts and SHA-256 digests (JSON)</a></p><p><a href="{escape(manifest_url, quote=True)}">Machine-readable catalogue manifest (JSON)</a></p></main></html>'''
-    return page.encode()
+def downloads_redirect(release):
+    # Keep previously shared bookmarks working without an inventory on Pages.
+    url = escape(release, quote=True)
+    return (f'<!doctype html><html lang="en"><meta charset="utf-8">'
+            f'<title>ECSpect CSV release</title><link rel="canonical" href="{url}">'
+            f'<meta http-equiv="refresh" content="0;url={url}">'
+            f'<p><a href="{url}">Download the correspondence CSVs on GitHub</a></p></html>').encode()
 
 
 def add_file(archive, name, data):
@@ -208,7 +197,7 @@ def package(args):
     styles = {}
     total = 0
     pages = 0
-    release = f"https://github.com/{args.repository}/releases/download/{quote(args.csv_tag, safe='')}/"
+    release = f"https://github.com/{args.repository}/releases/tag/{quote(args.csv_tag, safe='')}"
     documents = document_tree(args.documents_git_dir, args.documents_commit)
     document_count = len(documents)
     manifest_seen = False
@@ -222,13 +211,13 @@ def package(args):
             data = source.extractfile(entry).read()
             if name.endswith(".html"):
                 pages += 1
-                data = html_page(data, args.base, raw, args.manifest_url, styles, name == "index.html", name)
+                data = html_page(data, args.base, raw, args.manifest_url, styles, name == "index.html", name, csv_release=release)
             if name in ("downloads/index.html", ".nojekyll") or name in styles:
                 raise ValueError(f"Publication path collision: {name}")
             total += add_file(target, name, data)
         for name, css in styles.items():
             total += add_file(target, name, css)
-        total += add_file(target, "downloads/index.html", downloads_page(json.loads(args.csv_manifest.read_bytes()), release, args.manifest_url))
+        total += add_file(target, "downloads/index.html", downloads_redirect(release))
         add_file(target, ".nojekyll", b"")
         block = tarfile.RECORDSIZE
         tar_bytes = ((target.offset + 1024 + block - 1) // block) * block
@@ -260,7 +249,7 @@ def main():
     site.add_argument("--documents-git-dir", required=True, type=Path)
     site.add_argument("--manifest-sha256", required=True)
     site.add_argument("--manifest-url", required=True)
-    site.add_argument("--csv-manifest", type=Path, required=True)
+    site.add_argument("--csv-manifest", type=Path, help=argparse.SUPPRESS)  # Accepted by earlier runbooks.
     site.add_argument("--csv-tag", required=True)
     args = parser.parse_args()
     if args.action == "sources":

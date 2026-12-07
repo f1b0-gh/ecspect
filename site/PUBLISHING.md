@@ -1,6 +1,6 @@
 # Publish a qualified catalogue on GitHub Pages
 
-Start with the complete, verified archive built for `/ecspect/`. The public package keeps every HTML route. It shares identical inline stylesheets, links directly to the immutable generated Markdown and Nickel documents, and serves the bulk OKF manifest and CSV files as GitHub release downloads. Correspondence rows display each top-level evidence property on its own line. The unchanged generated source preserves the original formatting. The workflow expands the verified release archive and uses GitHub’s Pages action to create the deployment artifact. The packaging step checks the 1 GB published site limit and records the uncompressed tar size including headers. GitHub recommends a tar under 1 GB and rejects one of 10 GB or more. [Pages artifact limits](https://github.com/actions/upload-pages-artifact#artifact-validation)
+Start with the complete, verified archive built for `/ecspect/`. The public package keeps every HTML route. It shares identical inline stylesheets, links directly to the immutable generated Markdown and Nickel documents, and links to the bulk OKF manifest on GitHub Releases. The catalogue home links directly to the separate CSV release. Correspondence rows display each top-level evidence property on its own line. The unchanged generated source preserves the original formatting. The workflow expands the verified release archive and uses GitHub’s Pages action to create the deployment artifact. The packaging step checks the 1 GB published site limit and records the uncompressed tar size including headers. GitHub recommends a tar under 1 GB and rejects one of 10 GB or more. [Pages artifact limits](https://github.com/actions/upload-pages-artifact#artifact-validation)
 
 ## Publish the correspondence downloads
 
@@ -47,11 +47,11 @@ repo=f1b0-gh/ecspect
 
 If an upload stops partway, rerun the block with the same audits, commit and tag. It fills in missing draft assets and checks the complete digest inventory before publication. Rerunning against an already published release verifies its existing downloads. Use a new tag for changed inputs.
 
-The verification downloads the public manifest and every plain and compressed asset without credentials and compares it with the locally generated manifest. The same release tag supplies the website’s downloads page. [Published 1.9.0 and 1.10.0 CSVs](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e)
+Verification downloads the public manifest and every plain and compressed asset without credentials and checks them against the local manifest. The CSV release is ready to share as soon as verification passes. [Published 1.9.0 and 1.10.0 CSVs](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e)
 
 ## Publish the website
 
-Set `STATIC_ARCHIVE` to the complete verified subpath build, `WEB_COMMIT` to the Git revision of its renderer and `WEB_TAG` to a new website release tag. Keep the native revision and CSV tag from the previous step. The native exporter and the website renderer can have different revisions.
+Set `STATIC_ARCHIVE` to the complete verified subpath build, `WEB_COMMIT` to the Git revision of its renderer and `WEB_TAG` to a new website release tag. Supply the native revision and the published CSV tag to link from the catalogue. The native exporter and the website renderer can have different revisions.
 
 ```bash
 set -euo pipefail
@@ -59,8 +59,6 @@ set -euo pipefail
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 repo=f1b0-gh/ecspect
-CSV_MANIFEST="$scratch/csv-manifest.json"
-gh release download "$CSV_TAG" --repo "$repo" --pattern csv-manifest.json --output "$CSV_MANIFEST"
 python3 -B site/scripts/package_pages.py sources --archive "$STATIC_ARCHIVE" \
   --git-dir "$scratch/documents.git" --manifest "$scratch/okf-qualified-manifest.json" \
   --epoch "$(git show -s --format=%ct "$NATIVE_COMMIT")"
@@ -71,7 +69,7 @@ python3 -B site/scripts/package_pages.py site --archive "$STATIC_ARCHIVE" \
   --base /ecspect/ --repository "$repo" --documents-commit "$docs_commit" \
   --documents-git-dir "$scratch/documents.git" --manifest-sha256 "$(sha256sum "$scratch/okf-qualified-manifest.json" | cut -d' ' -f1)" \
   --manifest-url "https://github.com/$repo/releases/download/$WEB_TAG/okf-manifest.json" \
-  --csv-manifest "$CSV_MANIFEST" --csv-tag "$CSV_TAG" --output "$scratch/pages-site.tar.gz"
+  --csv-tag "$CSV_TAG" --output "$scratch/pages-site.tar.gz"
 python3 -B site/scripts/pages_manifest.py --original "$scratch/okf-qualified-manifest.json" \
   --output "$scratch/okf-manifest.json" --base /ecspect/ --site-url https://f1b0-gh.github.io/ecspect/ \
   --raw-url "https://raw.githubusercontent.com/$repo/$docs_commit/" \
@@ -83,4 +81,4 @@ digest=$(sha256sum "$scratch/pages-site.tar.gz" | cut -d' ' -f1)
 gh workflow run pages.yml --repo "$repo" --ref main -f release="$WEB_TAG" -f sha256="$digest"
 ```
 
-Open the deployed home, search, one owner-specific enum, its raw source, and the CSV downloads without signing in. To roll back, dispatch the same workflow with the previous website release tag and verified digest. The former CSV release URLs and raw document commit remain addressable.
+Open the deployed home, search, one owner-specific enum and its raw source without signing in. Check that the home’s CSV link opens the GitHub release and that an old `/downloads/` bookmark forwards there. To roll back, dispatch the same workflow with the previous website release tag and verified digest. The former CSV release URLs and raw document commit remain addressable.
