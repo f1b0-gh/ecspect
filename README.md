@@ -29,6 +29,8 @@ The release contains separate field, group and class CSVs for OCSF 1.9.0 and 1.1
 - [1.9.0 field CSV](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/1.9.0-field-correspondences.csv) · [gzip](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/1.9.0-field-correspondences.csv.gz)
 - [All exports and checksums](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e)
 
+Maintainers can regenerate these files from two qualified audits and verify every public download. [CSV publishing procedure](site/PUBLISHING.md#publish-the-correspondence-downloads)
+
 ## Run locally
 
 Use the Rust version in [rust-toolchain.toml](rust-toolchain.toml). From the repository root, build the locked workspace and look up a field in the pinned ECS reference.
