@@ -825,7 +825,17 @@ impl Prepared {
             .geographics
             .iter()
             .map(|rule| geography::Prepared::compile(rule, g, &source, reference, class))
-            .collect::<Result<_, _>>()?;
+            .collect::<Result<Vec<_>, _>>()?;
+        let presence_members: Vec<_> = shared_members
+            .unwrap_or(&members)
+            .iter()
+            .copied()
+            .chain(
+                geographics
+                    .iter()
+                    .filter_map(|plan| plan.refused_source.as_deref()),
+            )
+            .collect();
         let fields = fields::Prepared::compile_members_and_scalars(
             &g.fields,
             &g.integers
@@ -863,10 +873,7 @@ impl Prepared {
                 .collect::<Vec<_>>(),
             &g.source_record,
             &source,
-            (
-                shared_members.unwrap_or(&members),
-                fields::PresenceCoverage::ProjectAll,
-            ),
+            (&presence_members, fields::PresenceCoverage::ProjectAll),
             reference,
             class,
         )?;
