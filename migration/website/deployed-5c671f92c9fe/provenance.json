@@ -1,0 +1,37 @@
+{
+  "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+  "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "version": "1.10.0",
+  "base": "/ecspect/",
+  "archive_bytes": 197593462,
+  "archive_sha256": "ca77b347222cf5d095e0370693d4997a5b42b4887917c83bde1bca3fb1ea0bad",
+  "regular_files": 232312,
+  "html_pages": 120784,
+  "uncompressed_bytes": 2261322661,
+  "tree_sha256": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c",
+  "structural_failures": 0,
+  "custody": "Independent complete archive retained on the persistent qualification volume and verified after transfer to the qualification workspace.",
+  "archive_custody": {
+    "independent_storage_locations": 2,
+    "complete_member_readback": true,
+    "regular_files": 232312,
+    "uncompressed_bytes": 2261322661,
+    "tree_sha256": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c"
+  },
+  "checked_archive_members": {
+    "files": 232312,
+    "uncompressed_bytes": 2261322661,
+    "sha256_of_sorted_path_and_digests": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c"
+  },
+  "benchmark_harness_git": "42855ef4753b545430877c678355507413f7015a",
+  "deployed_site": "https://f1b0-gh.github.io/ecspect/",
+  "deployment": {
+    "release_tag": "catalogue-1.10.0-5c671f92",
+    "release_url": "https://github.com/f1b0-gh/ecspect/releases/tag/catalogue-1.10.0-5c671f92",
+    "deployment_sha": "688bc26dcddfdc9d4c7ae88be66182087dc755a3",
+    "run_url": "https://github.com/f1b0-gh/ecspect/actions/runs/47740305118",
+    "deployment_id": 8337494146,
+    "run_id": 47740305118,
+    "artifact_sha256": "3900ac720dc4efd14ae55c939c3bfa4baa71e69af072fbf68b75cbc4acf818e4"
+  }
+}

@@ -10,7 +10,8 @@ const output = process.argv[3];
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH, headless: true });
 function safeTarget(target) {
   const url = new URL(target);
-  assert.ok(url.protocol === 'https:' && url.hostname === 'schema.ocsf.io' ||
+  const pages = url.origin === 'https://f1b0-gh.github.io' && url.pathname.startsWith('/ecspect/');
+  assert.ok(pages || url.protocol === 'https:' && url.hostname === 'schema.ocsf.io' ||
     url.protocol === 'http:' && url.hostname === '127.0.0.1', url.href);
   return url;
 }
@@ -61,6 +62,7 @@ async function submit(page, selector, term, publicSchema, touch) {
 async function findSeverity(page, task, official, touch, coldStarted) {
   const started = performance.now();
   let beforeOpen;
+  let fragment = official ? 'severity_id-4' : 'value-4';
   const field = page.locator(official ? '#tableSearch' : '#filter');
   const otherAttribute = page.locator('tr').filter({
     has: page.locator('td:first-child', { hasText: /^time$/ }),
@@ -78,10 +80,16 @@ async function findSeverity(page, task, official, touch, coldStarted) {
       assert.equal(await ownerRow.getByText('High', { exact: true }).count(), 0);
       return { filtered_nonmatch: 'time', outcome: 'owner definition has no enum or definition link', time_to_answer_ms: null, cold_to_answer_ms: null };
     }
-    beforeOpen = await page.evaluate(() => window.readCatalogueVitals());
-    if (touch) await link.tap(); else await link.click();
+    const disclosure = ownerRow.locator('details[data-field-enum] > summary');
+    if (await disclosure.count()) {
+      fragment = 'field-severity_id-value-4';
+      if (touch) await disclosure.tap(); else await disclosure.click();
+    } else {
+      beforeOpen = await page.evaluate(() => window.readCatalogueVitals());
+      if (touch) await link.tap(); else await link.click();
+    }
   }
-  const value = page.locator(official ? '#severity_id-4' : '#value-4');
+  const value = page.locator('#' + fragment);
   await value.scrollIntoViewIfNeeded();
   const row = official ? value.locator('..') : value;
   const text = (await row.innerText()).replace(/\s+/g, ' ');
@@ -89,10 +97,15 @@ async function findSeverity(page, task, official, touch, coldStarted) {
   assert.match(text, /Action is required immediately\./);
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const answerVisible = performance.now();
-  if (touch) await row.tap({ position: { x: 8, y: 8 } });
-  else await row.dblclick({ position: { x: 8, y: 8 } });
+  // Mobile touch adjustment can activate a nearby permalink when tapping a
+  // code. Acknowledge the plain description after the answer timer has stopped.
+  const inPlace = fragment === 'field-severity_id-value-4';
+  const acknowledgment = inPlace ? value.locator('dd') : row;
+  const options = inPlace ? {} : { position: { x: 8, y: 8 } };
+  if (touch) await acknowledgment.tap(options);
+  else await acknowledgment.dblclick(options);
   return { filtered_nonmatch: 'time', outcome: '4 High, Action is required immediately.', time_to_answer_ms: answerVisible - started, cold_to_answer_ms: answerVisible - coldStarted, before_open: beforeOpen,
-    answer_url: page.url(), fragment: official ? 'severity_id-4' : 'value-4', observed_text: text };
+    answer_url: page.url(), fragment, observed_text: text };
 }
 
 async function visit(task, profileName) {

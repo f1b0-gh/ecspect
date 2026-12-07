@@ -3,6 +3,7 @@ import { okfIntegration } from '@astrokjs/astro';
 import { knowledgeRoot } from './scripts/inputs.mjs';
 export default defineConfig({
   output: 'static',
+  build: { inlineStylesheets: 'never' },
   base: process.env.ECSPECT_SITE_BASE || '/',
   trailingSlash: 'always',
   publicDir: '.generated/public',

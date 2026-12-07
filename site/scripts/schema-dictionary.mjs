@@ -77,7 +77,7 @@ export function dictionary(schema, version, base) {
       byOwner.set(base + group + '/' + segment(owner) + '/', byField);
     }
   }
-  return { root, pages, byOwner, generic, version };
+  return { root, pages, byOwner, generic, version, fieldsByUrl: new Map(pages.map(field => [field.url, field])) };
 }
 
 function annotation(value) {
@@ -133,7 +133,20 @@ export function loadOfficialDictionary(knowledgeRoot, version, base) {
   return result;
 }
 
-export function simplifyOwner(html, ownerUrl, fields) {
+function enumDisclosure(name, definition, values) {
+  const members = Object.entries(values || {});
+  if (!members.length) return '';
+  const items = members.map(([code, value]) => {
+    const fragment = encodeURIComponent(code);
+    const id = 'field-' + name + '-value-' + fragment;
+    const ownerLink = '#' + encodeURIComponent(id);
+    const definitionLink = definition + '#' + encodeURIComponent('value-' + fragment);
+    return `<div id="${escape(id)}"><dt><a href="${escape(ownerLink)}">${escape(code)}</a> <a href="${escape(definitionLink)}">${escape(value.caption || code)}</a></dt><dd>${escape(description(value.description))}${annotation(value)}</dd></div>`;
+  }).join('');
+  return `<details data-field-enum><summary aria-label="Valeurs de ${escape(name)}">Valeurs (${members.length})</summary><dl>${items}</dl></details>`;
+}
+
+export function simplifyOwner(html, ownerUrl, fields, fieldsByUrl) {
   const details = [];
   // The native exporter writes a fixed five-column table for every class and
   // object. Preserve annotation links in the attribute cell and all source HTML.
@@ -148,7 +161,8 @@ export function simplifyOwner(html, ownerUrl, fields) {
         details.push({ url, name, html: `<h1>${escape(name)} · mapping paths</h1><p><a href="${escape(ownerUrl)}#field-${escape(name)}">OCSF attribute</a></p><p>${mappings}</p>` });
         display = `<a href="${escape(url)}">${count} chemins de correspondance</a>`;
       }
-      return `<tr id="field-${escape(name)}"><td><a href="${escape(definition)}">${escape(name)}</a>${annotation}</td><td>${type}</td><td>${display}</td>`;
+      const disclosure = enumDisclosure(name, definition, fieldsByUrl?.get(definition)?.value.enum);
+      return `<tr id="field-${escape(name)}"><td><a href="${escape(definition)}">${escape(name)}</a>${annotation}</td><td>${type}${disclosure}</td><td>${display}</td>`;
     });
   return { html: table, details };
 }

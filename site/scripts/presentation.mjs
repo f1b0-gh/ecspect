@@ -51,7 +51,7 @@ async function build(base) {
       if (!fields) {
         pages.push({ document: metadata, hasObservables, html: rendered });
       } else {
-        const owner = simplifyOwner(rendered, document.url, fields);
+        const owner = simplifyOwner(rendered, document.url, fields, dictionary.fieldsByUrl);
         pages.push({ document: metadata, hasObservables, html: owner.html });
         for (const detail of owner.details) {
           pages.push({ document: { ...metadata, title: detail.name + ' · mapping paths', url: detail.url },

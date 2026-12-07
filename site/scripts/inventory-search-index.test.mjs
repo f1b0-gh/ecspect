@@ -92,7 +92,7 @@ test('numbered mapping inventories preserve all terms, page anchors and older wi
     text: `${i} class:évent.field_${i % 37} ecspect.target.項_${i % 11} ${i % 2 ? 'Sens à qualifier' : 'relève Ω'}`,
   }));
   const wire = JSON.parse(JSON.stringify(packInventoryIndex(original, root)));
-  assert.equal(wire.version, 2);
+  assert.equal(wire.version, 3);
   assert.equal(inventorySize(wire), original.length);
   assert.deepEqual([...inventoryEntries(wire)], original);
   for (const query of ['7 class:', 'FIELD_3 ECSPECT', 'qualifier', '項_1', 'absent']) {
@@ -106,4 +106,28 @@ test('numbered mapping inventories preserve all terms, page anchors and older wi
     broken.columns[0][9] = invalid;
     assert.throws(() => [...inventoryEntries(broken)], /reference/);
   }
+});
+
+test('version two mapping indexes remain readable after path component encoding', () => {
+  const prior = { version: 2, root, terms: [[0, 'class:auth.x'], [0, 'ecs.x'], [0, 'À revoir']], columns: [[0], [0], [0]] };
+  assert.deepEqual([...inventoryEntries(prior)], [{ label: '0', text: '0 class:auth.x ecs.x À revoir', href: root + '#entry-0' }]);
+});
+
+test('rejects a path reference to itself without walking an invalid tree', () => {
+  const rows = entries(1100).map((row, i) => ({ ...row, label: String(i), text: i + ' class:α..port target.port verified' }));
+  const index = JSON.parse(JSON.stringify(packInventoryIndex(rows, root)));
+  assert.equal(index.version, 3);
+  index.terms[0].parents[0] = 1;
+  assert.throws(() => [...inventoryEntries(index)], /reference/);
+});
+
+test('field path dictionaries preserve original searchable tails and paginated link targets', () => {
+  const original = entries(1100);
+  original[9].label = 'event:context..field';
+  original[9].text = original[9].label + ' Original tail';
+  const wire = JSON.parse(JSON.stringify(packInventoryIndex(original, root)));
+  assert.equal(wire.version, 4);
+  assert.deepEqual([...inventoryEntries(wire)], original);
+  assert.deepEqual(searchInventoryIndex(wire, '..FIELD Original').items, [original[9]]);
+  assert.deepEqual(searchInventoryIndex(wire, 'keyword source', 1050).items, original.slice(1051));
 });

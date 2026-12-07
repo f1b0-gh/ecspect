@@ -1,0 +1,109 @@
+{
+  "numbered_mapping_pages": 75229,
+  "literal_evidence_blocks": 138423,
+  "base": "/ecspect/",
+  "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+  "files": 232312,
+  "bytes": 2261322661,
+  "html_pages": 120784,
+  "native_pages": 97200,
+  "native_raw_files": 111172,
+  "owner_mapping_pages": 521,
+  "owner_mapping_links": 54776,
+  "html_links": 1913531,
+  "html_assets": 24497,
+  "external_links": 35,
+  "verified_distinct_fragment_references": 159432,
+  "largest": [
+    {
+      "name": "objects/occurrence_details/mappings/record_index_in_array/index.html",
+      "bytes": 162213
+    },
+    {
+      "name": "objects/occurrence_details/mappings/column_number/index.html",
+      "bytes": 157724
+    },
+    {
+      "name": "objects/occurrence_details/mappings/page_number/index.html",
+      "bytes": 156496
+    },
+    {
+      "name": "objects/occurrence_details/mappings/row_number/index.html",
+      "bytes": 155882
+    },
+    {
+      "name": "objects/occurrence_details/mappings/start_line/index.html",
+      "bytes": 155882
+    },
+    {
+      "name": "objects/occurrence_details/mappings/end_line/index.html",
+      "bytes": 154654
+    },
+    {
+      "name": "objects/file/index.html",
+      "bytes": 154540
+    }
+  ],
+  "inventories": [
+    {
+      "root": "/ecspect/catalogue/",
+      "rows": 1382,
+      "json_bytes": 135051,
+      "gzip_bytes": 19359,
+      "normalized_search_sha256": "b1b03b24b53508f42b83afb811bb41cdb456d0a488d03db32fdde01b45bacfc8"
+    },
+    {
+      "root": "/ecspect/correspondences/",
+      "rows": 75229,
+      "json_bytes": 1195865,
+      "gzip_bytes": 91076,
+      "normalized_search_sha256": "81b1327cc1c8c39f1192c3495126086a5e19b78fbe9809d24c72c0ba5896a0c3"
+    },
+    {
+      "root": "/ecspect/deprecations/",
+      "rows": 0,
+      "json_bytes": 149,
+      "gzip_bytes": 142,
+      "normalized_search_sha256": "bcc0f81478770989ffdefd8accde1b6727b619f4fe446039364c0cf1bf77e324"
+    },
+    {
+      "root": "/ecspect/observables-ocsf/",
+      "rows": 52,
+      "json_bytes": 6198,
+      "gzip_bytes": 1697,
+      "normalized_search_sha256": "e8656fbad1674ca42f9f9f99b71f12872ce51ca015506c4fa894b7a0307e0769"
+    },
+    {
+      "root": "/ecspect/observables/",
+      "rows": 268,
+      "json_bytes": 49396,
+      "gzip_bytes": 8588,
+      "normalized_search_sha256": "81e117cfa4251f006ce148835bd3cb46afee109960a3a84eb229e04f2e852b11"
+    },
+    {
+      "root": "/ecspect/packages/",
+      "rows": 0,
+      "json_bytes": 145,
+      "gzip_bytes": 140,
+      "normalized_search_sha256": "c9189dd3d4cf466f6d61d7b9191706190969318e077e78ece6bd66d5199f7b44"
+    },
+    {
+      "root": "/ecspect/sources/",
+      "rows": 13972,
+      "json_bytes": 1180854,
+      "gzip_bytes": 488879,
+      "normalized_search_sha256": "42d901b56d98ba36425b8f5876e1db0c05413c490e3e6cf7e5c64ce1a4d6dee5"
+    },
+    {
+      "root": "/ecspect/targets/",
+      "rows": 25360,
+      "json_bytes": 528233,
+      "gzip_bytes": 63376,
+      "normalized_search_sha256": "f10408cdf644a19d786c2e430a8a00bcea714159b2b5c9daf93a6f79d696a1c7"
+    }
+  ],
+  "sha256_of_sorted_path_and_digests": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c",
+  "cross_base_document_sha256": "7764536203140886169ebdd03271c2544628a6a3eeeb0b51a174a7f5f5acfcbf",
+  "failures_count": 0,
+  "failures": []
+}

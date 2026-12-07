@@ -1,3 +1,4 @@
+import { packPaths, unpackPaths, reference } from './inventory-paths.mjs';
 import { packNumberedInventory, numberedText } from './numbered-inventory.mjs';
 
 // Format 1: prefix-coded labels, shared searchable tails, implicit destinations.
@@ -42,15 +43,46 @@ export function packInventoryIndex(entries, root) {
     rows.push([prefix, row.label.slice(prefix), tailIds.get(tail)]);
     previous = row.label;
   }
+  if (root.endsWith('/targets/') && rows.length >= 1024 && entries.some(row => row.label.includes('.'))) {
+    let last = 0;
+    const tailIds = rows.map(row => {
+      const delta = row[2] - last;
+      last = row[2];
+      return delta;
+    });
+    return { version: 4, root, tails, labels: packPaths(entries.map(row => row.label)), tailIds };
+  }
   return { version: 1, root, tails, rows };
 }
 
 export function inventorySize(index) {
-  return index?.version === 2 ? index.columns?.[0]?.length : index?.rows?.length;
+  if (index?.version === 4) return index.tailIds?.length;
+  if (index?.version === 2 || index?.version === 3) return index.columns?.[0]?.length;
+  return index?.rows?.length;
+}
+
+const fieldIndexes = new WeakMap();
+
+function expandFieldIndex(index) {
+  if (index?.version !== 4) return index;
+  let expanded = fieldIndexes.get(index);
+  if (expanded) return expanded;
+  const labels = unpackPaths(index.labels);
+  if (!Array.isArray(index.tailIds) || index.tailIds.length !== labels.length || !Array.isArray(index.tails)) {
+    throw new Error('invalid field inventory columns');
+  }
+  let tail = 0;
+  const rows = labels.map((label, i) => {
+    tail = reference(tail, index.tailIds[i], index.tails.length);
+    return [0, label, tail];
+  });
+  expanded = { version: 1, root: index.root, tails: index.tails, rows };
+  fieldIndexes.set(index, expanded);
+  return expanded;
 }
 
 function validateIndex(index) {
-  if (index?.version === 2) {
+  if (index?.version === 2 || index?.version === 3) {
     checkRoot(index.root);
     return numberedText(index);
   }
@@ -73,6 +105,7 @@ function decodeLabel(row, previous, tailCount) {
 }
 
 export function* inventoryEntries(index) {
+  index = expandFieldIndex(index);
   const read = validateIndex(index);
   if (read) {
     for (let position = 0; position < inventorySize(index); position++) {
@@ -137,6 +170,7 @@ function* matchingRows(block, term) {
 
 function* scanInventoryIndex(index, query, offset, blocks) {
   if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid search offset');
+  index = expandFieldIndex(index);
   const read = validateIndex(index);
   const term = query.trim().toLocaleLowerCase();
   const items = [];
