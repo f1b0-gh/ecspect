@@ -7,7 +7,8 @@ import { comparison } from './version-comparison.mjs';
 const base = new URL(process.env.ECSPECT_SITE_URL);
 const capture = process.env.ECSPECT_THEME_CAPTURE;
 const { from_version, to_version } = comparison().manifest;
-const routes = ['', 'catalogue/', 'targets/', 'classes/authentication/'];
+const nativeObject = 'objects/access_analysis_result/';
+const routes = ['', 'catalogue/', 'targets/', 'classes/authentication/', nativeObject];
 for (const version of [from_version, to_version]) {
   const root = 'versions/' + version + '/';
   routes.push(root + 'classes/authentication/', root + 'dictionary/', root + 'dictionary/fields/severity_id/',
@@ -61,7 +62,7 @@ try {
           const response = await page.goto(new URL(route, base).href);
           assert.equal(response?.status(), 200, route);
           if (route.includes('/fields/severity_id/')) assert.match(await page.locator('#value-4').innerText(), /High/);
-          if (capture && ['', 'versions/' + to_version + '/dictionary/', 'versions/' + from_version + '/dictionary/fields/severity_id/'].includes(route)) {
+          if (capture && ['', nativeObject, 'versions/' + to_version + '/dictionary/', 'versions/' + from_version + '/dictionary/fields/severity_id/'].includes(route)) {
             const name = (route || 'home').replaceAll('/', '_');
             await page.screenshot({path:join(capture, platform + '-' + colorScheme + '-' + name + '.png')});
           }
@@ -75,6 +76,15 @@ try {
               color:getComputedStyle(element).outlineColor,
               placeholder:element.placeholder ? getComputedStyle(element,'::placeholder').color : null,
             }));
+          }
+          if (route === 'targets/' && javaScriptEnabled) {
+            await input.fill('time');
+            const next = page.locator('[data-search-results] button[data-next]:enabled');
+            await next.waitFor({state:'visible'});
+            await next.focus();
+            const pagination = await sample(page);
+            data.button = pagination.button;
+            data.buttonFocus = pagination.focus;
           }
           if (route.endsWith('/classes/authentication/')) {
             const disclosure = page.locator('#field-severity_id summary');
@@ -91,6 +101,9 @@ try {
             assert.equal(data.body.background, 'rgb(252, 252, 248)');
             assert.equal(data.body.ink, 'rgb(23, 47, 50)');
             assert.ok(data.focus.active && data.focus.width >= 2 && contrast(data.focus.color, data.focus.background) >= 3, 'keyboard focus');
+            if (data.buttonFocus) {
+              assert.ok(data.buttonFocus.active && data.buttonFocus.width >= 2 && contrast(data.buttonFocus.color,data.buttonFocus.background) >= 3, 'pagination focus');
+            }
             if (data.controlFocus) {
               assert.ok(data.controlFocus.visible && data.controlFocus.width >= 2 && contrast(data.controlFocus.color, data.input.background) >= 3, 'control focus');
               if (data.controlFocus.placeholder) assert.ok(contrast(data.controlFocus.placeholder, data.input.background) >= 4.5, 'placeholder contrast');

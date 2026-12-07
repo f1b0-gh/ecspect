@@ -12,7 +12,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test:theme": "node scripts/check-theme.mjs",
-    "test:schema-browser": "node scripts/check-schema-browser.mjs",
+    "test:schema-browser": "node scripts/check-schema-browser.mjs && npm run test:theme",
     "test:browser": "node scripts/check-browser.mjs",
     "test:observables": "node scripts/check-observables.mjs",
     "test": "node --test scripts/*.test.mjs",
