@@ -1,6 +1,6 @@
 # ECSpect upgrade plan and operator runbook
 
-For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md). Run the [release-pair preflight](UPGRADING.md#preflight-the-staged-website-inputs) before dispatching the four website builds. After verification, [publish the CSVs and the website](UPGRADING.md#publish-the-csvs-and-the-website).
+For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md). Run the [release-pair preflight](UPGRADING.md#preflight-the-staged-website-inputs) before dispatching the four website builds. After verification, [publish the correspondence CSV release](UPGRADING.md#publish-the-correspondence-csv-release).
 
 ## Native qualification of the OCSF 1.10 migration
 

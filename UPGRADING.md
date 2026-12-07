@@ -286,9 +286,9 @@ For a worked comparison, the 1,300-visit rehearsal measured a mobile first mappi
   "$EVIDENCE/candidate.site-input" --ocsf-version "$TO_VERSION"
 ```
 
-### Publish the CSVs and the website
+### Publish the correspondence CSV release
 
-Keep both qualified native audits and their native Git commit. Stage the three CSVs for each version, compare class, group and field counts to their native summaries, and publish the original CSVs, deterministic gzip copies and checksum manifest together. Download every asset without credentials and verify its SHA-256. The website uses the same manifest to generate its downloads page. Record the website renderer revision separately and retain the previous deployment package for rollback. [CSV and GitHub Pages publication commands](https://github.com/f1b0-gh/ecspect/blob/main/site/PUBLISHING.md#publish-the-correspondence-downloads)
+Keep both qualified native audits and their native Git commit. Stage the three CSVs for each version, compare class, group and field counts to their native summaries, and publish the original CSVs, deterministic gzip copies and checksum manifest together on GitHub Releases. Download every asset without credentials and verify its SHA-256. Share the GitHub release URL once those checks pass. When the website is next published, link directly to that release, record the website renderer revision and retain the previous deployment package for rollback. [CSV and GitHub Pages publication commands](https://github.com/f1b0-gh/ecspect/blob/main/site/PUBLISHING.md#publish-the-correspondence-downloads)
 
 ### Verify an installed conversion catalogue
 
