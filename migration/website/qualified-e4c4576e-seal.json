@@ -1,0 +1,31 @@
+{
+  "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "website_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+  "visits": 720,
+  "deployments": [
+    [
+      "1.9.0",
+      "/"
+    ],
+    [
+      "1.9.0",
+      "/ecspect/"
+    ],
+    [
+      "1.10.0",
+      "/"
+    ],
+    [
+      "1.10.0",
+      "/ecspect/"
+    ]
+  ],
+  "portable_sha256": {
+    "README.md": "7fbb9d85b8f9fb9711ee6815b05f89830306ee8447963bb632abb258c92ead27",
+    "qualification.json": "b62e1910b0705e3c1c5764767ce11963e7ae470a5c656fd1245255b56afa2356",
+    "comparison.json": "16c91b514d80941d04f3f099c3a00a1bf76fa83b17202a2692b6ab4b8ebe5086",
+    "plan.json": "65793afc4d70783b27c487a2757dfb169b41b86d31457d5a434b87d39c466f1d",
+    "raw.ndjson.gz": "a1e8394733c36ce7f2e62d08ec386d8d0dd721737d5aaf4a3b1a0ab05852128a"
+  },
+  "handoff_sha256": "9f801d94ed94cb7b2472308a9e7a043d21b9f870a4ac8ab70c441856520b30d3"
+}
