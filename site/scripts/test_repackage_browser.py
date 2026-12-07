@@ -144,6 +144,17 @@ class BrowserPackageTests(unittest.TestCase):
                     build_package(self.source, pin, self.overlay, self.destination)
                 self.assertFalse(self.destination.exists())
 
+    def test_scopes_prefixed_version_routes_to_their_own_release(self):
+        old = 'versions/ocsf-1.9.0/deprecations/attributes/old/index.html'
+        comparison = 'versions/ocsf-1.9.0-to-1.10.0/classes/index.html'
+        other = 'versions/ocsf-0.1.0/deprecations/index.html'
+        pin = archive(self.source, [(old, LEGACY), (comparison, LEGACY), (other, LEGACY)])
+        build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            self.assertIn(self.nav['headers']['1.9.0'].encode(), result.extractfile(old).read())
+            for route in [comparison, other]:
+                self.assertIn(self.nav['headers']['1.10.0'].encode(), result.extractfile(route).read())
+
     def test_rejects_an_overlay_symlink(self):
         (self.overlay / 'alias.html').symlink_to(self.source)
         pin = archive(self.source, [('index.html', LEGACY)])

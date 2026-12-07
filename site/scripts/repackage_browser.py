@@ -154,8 +154,8 @@ def with_context(footer, context, page_url):
 
 def render(name, old, replacement, nav, css):
     parts = name.split('/')
-    version = parts[1] if len(parts) > 2 and parts[0] == 'versions' and parts[1] in nav['headers'] else nav['latest']
-    header = nav['headers'][version].strip().encode()
+    release = parts[1].removeprefix('ocsf-') if len(parts) > 2 and parts[0] == 'versions' else ''
+    header = nav['headers'].get(release, nav['headers'][nav['latest']]).strip().encode()
     css_url = nav['base'] + css
     page_url = 'https://pages.invalid' + nav['base'] + name
     context = old_context(old, name, nav['base']) if old is not None else []
