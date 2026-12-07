@@ -1,64 +1,47 @@
-# ECSpect — Nickel reconstruction
+# ECSpect
 
-This repository contains the staged ECSpect replacement. Nickel is the
-maintained catalogue source. The runtime and build use this repository and its
-declared dependencies.
+**Does this data source deliver the fields and relationships my detection needs?** ECSpect helps detection engineers answer that question. A schema can define a field that a producer never sends. ECSpect records what a source can supply, validates actual events against a named dataset contract, and shows which mappings and observable extractions have evidence.
 
-Verified so far: independent source loading and bindings, preservation of all
-1,092 definitions, strict typed decoding of 1,087 supported declarations,
-type checks across 3,418 ECS paths, source-bound structural OCSF audit, bounded
-Elastic plans. The [core crate](crates/ecspect-core/src/lib.rs) exposes the typed model.
-Native FieldSchema compilation and event-data validation are implemented in
-`ecspect-core::validation`: all 244 complete field schemas in the qualified
-corpus compile, including their six relation categories. This is not complete
-semantic OCSF conversion or publication qualification;
-destination adapters are assembled in the working tree, while their combined
-qualification and active consumer cutover remain pending.
-The SDK now exposes selected native validation plans
-(event/activity/profiles, state, record), alongside bounded publication primitives.
-Native dataset plans now resolve named selections and release pins, impose the
-exact declared dataset and expose declaration expiry explicitly. Publication and
-consumer integration remain incomplete; this is not API parity with the former SDK.
+[Browse the catalogue](https://f1b0-gh.github.io/ecspect/) · [Download the correspondence CSVs](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e) · [Read the project specification](knowledge/spec.okf.md)
 
-Executable partial projections now include ordinary OCSF status pairs: known
-outcomes map to validated ECS values, while Unknown/Other codes and observed labels
-remain explicit. The supplied target context is validated; the projection does not
-invent missing classification or claim complete source-event conversion.
-Finding and incident lifecycle statuses now have separate source vocabularies,
-including required incident status IDs. Their shared native target preserves
-workflow meaning independently of activity outcome; actual CSV correspondences
-and independent expected results are qualified together.
+## How ECSpect works
 
-## Explore the source
+1. **Describe the source.** Versioned Nickel definitions describe datasets, event selections, fields, constraints and relationships. The catalogue binds each selection to its release and records where extensions come from. [Catalogue manifest](catalogue/manifest.ncl)
+2. **Prepare a validation or conversion plan.** The Rust SDK resolves a named selection and checks its field types and ECS compatibility. For an OCSF conversion, it also resolves the source release, the owning class or object, and the declared conversion conditions. [SDK](crates/ecspect-sdk-core/src/lib.rs) · [Native correspondences](correspondences/native/manifest.ncl)
+3. **Validate events and extract observables.** The same prepared plan can validate many events. An observable recipe records the value, role and occurrence. For example, an IP and port drawn from different array entries must stay separate. Refusals and missing data remain visible to the caller. [Validation](crates/ecspect-core/src/validation.rs) · [Observable recipes](catalogue/observables/)
+4. **Inspect the evidence.** The static catalogue and CSV exports are derived from the native records. A field correspondence identifies the source path, target, owning declaration, structural status, conditions and diagnostics. Conversion fixtures show the values a particular rule produces and the inputs it refuses. [Worked conversion](knowledge/fresh-root-conversion.md)
 
-- The [project specification](knowledge/spec.okf.md) and [invariant index](knowledge/invariants.okf.md) describe the catalogue and its contracts.
-- The [Nickel catalogue](catalogue/manifest.ncl) and [native correspondence registry](correspondences/native/manifest.ncl) are the entry points for definitions and mappings.
-- The [Rust SDK](crates/ecspect-sdk-core/src/lib.rs) uses the [validation plans](crates/ecspect-core/src/validation.rs) and [crosswalk audit](crates/ecspect-core/src/crosswalk.rs).
-- The [fresh-root conversion guide](knowledge/fresh-root-conversion.md) links a declaration to its input, expected output and fixture.
-- The [dependency inventory](knowledge/dependencies.md) documents the Rust workspace dependencies.
+## How ECS, OCSF and ECSpect fit together
 
-## Upgrade OCSF
+| Project | Question it answers | Example |
+| --- | --- | --- |
+| Elastic Common Schema (ECS) | Which field name and datatype should this event use in ECS? | Record a source IP in `source.ip`. |
+| Open Cybersecurity Schema Framework (OCSF) | How does this event class describe its attributes, objects, activities and enum values? | In Authentication, `severity_id = 4` means High. |
+| ECSpect | What did this producer supply, how does it map under these releases, and what can a consumer rely on? | Inspect the owner and conditions of a mapping, then validate the selected event and extract an observable with its source path. |
 
-Follow the [upgrade procedure](UPGRADING.md) to compare releases, qualify custom schemas, switch consumers and rehearse rollback. The [1.10 migration plan](upgradeplan.md) records the current rehearsal and release gates.
+ECSpect pins its ECS and OCSF references. Its registry preserves the difference between a verified field path, a tested conversion, and a source field retained without a justified target. For a lookup about an OCSF class, its owner-specific enum or its requirement, use the official Schema Browser. For mapping evidence, start with the ECSpect catalogue or field CSV. [ECS reference](https://www.elastic.co/docs/reference/ecs) · [OCSF Schema Browser](https://schema.ocsf.io/) · [ECSpect scope](knowledge/ocsf-scope.okf.md)
 
-## Build and verify
+## Download data
 
-The repository pins Rust in [rust-toolchain.toml](rust-toolchain.toml). From the repository root, build all three crates and check their formatting with these commands.
+The release contains separate field, group and class CSVs for OCSF 1.9.0 and 1.10.0. Choose the field file to look up a source or target path. Its 22 columns include provenance, delivery scope, structural checks and semantic status. The release includes plain CSV, gzip copies and a manifest with row counts and SHA-256 digests.
+
+- [1.10.0 field CSV](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/1.10.0-field-correspondences.csv) · [gzip](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/1.10.0-field-correspondences.csv.gz)
+- [1.9.0 field CSV](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/1.9.0-field-correspondences.csv) · [gzip](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/1.9.0-field-correspondences.csv.gz)
+- [All exports and checksums](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e)
+
+Maintainers can regenerate these files from two qualified audits and verify every public download. [CSV publishing procedure](site/PUBLISHING.md#publish-the-correspondence-downloads)
+
+## Run locally
+
+Use the Rust version in [rust-toolchain.toml](rust-toolchain.toml). From the repository root, build the locked workspace and look up a field in the pinned ECS reference.
 
 ```sh
 cargo build --locked --workspace --all-features
-cargo fmt -p ecspect-core -p ecspect-sdk-core -p ecspect-cli -- --check
+./target/debug/ecspect ecs-field-doc . source.ip
 ```
 
-The [qualification workflow](.github/workflows/rust.yml) lists the source-independence checks, native fixtures and workspace tests.
+The [site guide](site/README.md) explains how to build a versioned catalogue from a native audit. The [OCSF upgrade procedure](UPGRADING.md) covers release diffs, deprecations, custom schemas and rollback. The [migration plan](upgradeplan.md) records the release gates. Qualification evidence identifies the source revisions and tested behavior for each release. [1.9 to 1.10 mapping decisions](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-review.json)
 
-The pinned OCSF reference
-retains the complete corpus. The delivery audit applies the
-[scope policy](knowledge/ocsf-scope.okf.md), which excludes aviation and Unmanned
-Systems. Each cumulative export establishes structural coverage for its exact
-source snapshot. Conversion replays establish behavior for their tested cases.
+## License
 
-The source index evaluates trusted local Nickel programs. It is not a sandbox.
-Generated JSON reports and web OKF are derived outputs, not authoring inputs.
-
-To build the catalogue website, generate a native site export from a matching source snapshot and audit. The [site README](site/README.md) gives the export requirements and build commands.
+The ECSpect Rust workspace declares Apache-2.0. The upstream reference notices identify Elasticsearch, OCSF and the Symantec ICD Schema. [Upstream notices](NOTICE). [Apache License 2.0](LICENSE) · [ECS source license](https://github.com/elastic/ecs/blob/v9.5.0/LICENSE.txt) · [OCSF source license](https://github.com/ocsf/ocsf-schema/blob/1.10/LICENSE)

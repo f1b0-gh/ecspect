@@ -6,7 +6,10 @@
       "from_version": "1.9.0",
       "to_version": "1.10.0",
       "directory": "ocsf-1.10.0",
-      "mapping_review_sha256": "a4eea35653742ae339d3215dc58ed1204a98335c0549223de99dbf8f4d74579f"
+      "mapping_review_sha256": "a4eea35653742ae339d3215dc58ed1204a98335c0549223de99dbf8f4d74579f",
+      "deprecation_scope_sha256": "7e35367688757507ef7ad7c79c1cd4944ab59ce458b3d26723d295bd31a28f4b",
+      "custom_package_replay_sha256": "80c6c365effeb3add443c570b4557bf738f7d37f5e93043c8cf25660b60d82f0",
+      "observable_replay_sha256": "be3ddaa9c95347b3b4e3f43ab4b6e6c122c64dc58ebdabd9ed0cb1973d7a87ae"
     }
   ]
 }

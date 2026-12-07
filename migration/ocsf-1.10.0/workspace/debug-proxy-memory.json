@@ -1,0 +1,474 @@
+{
+  "cgroup_receipts": {
+    "active.json": {
+      "host_available": 18335428608,
+      "live_limit": 16106127360,
+      "original_hold": [
+        "233762-5195176.json",
+        {
+          "action": "SIGSTOP before cgroup OOM",
+          "cgroup_limit": 13958643712,
+          "cgroup_used": 12765130752,
+          "executable": "proxy_traffic-f7a87f64cd6fe525",
+          "pid": 233762,
+          "proc_start": "5195176",
+          "rss": 10163683328,
+          "unix": 1796617111.3004463
+        }
+      ],
+      "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "time": 1796617118.4616122
+    },
+    "admission.json": {
+      "measured": {
+        "complete": false,
+        "events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "failed": 0,
+        "holds": [
+          [
+            "233762-5195176.json",
+            {
+              "action": "SIGSTOP before cgroup OOM",
+              "cgroup_limit": 13958643712,
+              "cgroup_used": 12765130752,
+              "executable": "proxy_traffic-f7a87f64cd6fe525",
+              "pid": 233762,
+              "proc_start": "5195176",
+              "rss": 10163683328,
+              "unix": 1796617111.3004463
+            }
+          ]
+        ],
+        "host": 18343206912,
+        "last": "test matrix::versioned_payload_counts_keep_original_source_and_distinct_transfer_counters ... ",
+        "limit": 13958643712,
+        "live": [
+          {
+            "exe": "proxy_traffic-f7a87f64cd6fe525",
+            "pid": 233762,
+            "state": "T",
+            "tick": "5195176"
+          }
+        ],
+        "passed": 11,
+        "used": 12773629952
+      },
+      "original": {
+        "container": "containerd://f0e9427370c5b073a218e112be8b748c2e1cf4e94f80c6d965d737f6faba7c69",
+        "resources": {
+          "limits": {
+            "cpu": "3",
+            "ephemeral-storage": "512Mi",
+            "memory": "13Gi"
+          },
+          "requests": {
+            "cpu": "1",
+            "ephemeral-storage": "64Mi",
+            "memory": "2Gi"
+          }
+        },
+        "restarts": 0,
+        "uid": "a41b7dd8-4745-49af-a3cd-5671fbf514f4"
+      },
+      "parked_compiler_files": 560,
+      "physical_reserve_bytes": 8589934592,
+      "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "time": 1796617115.1109214
+    },
+    "restored.json": {
+      "after": {
+        "complete": true,
+        "events": {
+          "high": 0,
+          "low": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_group_kill": 0,
+          "oom_kill": 0
+        },
+        "failed": 0,
+        "holds": [],
+        "host": 28478812160,
+        "last": "",
+        "limit": 13958643712,
+        "live": [],
+        "passed": 23,
+        "used": 2658734080
+      },
+      "original_archive_sha256": "a629894388158e36c092018bc9f4084e0f485495d2af9f534e149d59d0b2f17a",
+      "resources": {
+        "container": "containerd://f0e9427370c5b073a218e112be8b748c2e1cf4e94f80c6d965d737f6faba7c69",
+        "resources": {
+          "limits": {
+            "cpu": "3",
+            "ephemeral-storage": "512Mi",
+            "memory": "13Gi"
+          },
+          "requests": {
+            "cpu": "1",
+            "ephemeral-storage": "64Mi",
+            "memory": "2Gi"
+          }
+        },
+        "restarts": 0,
+        "uid": "a41b7dd8-4745-49af-a3cd-5671fbf514f4"
+      },
+      "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "status": 0,
+      "time": 1796617625.1540344
+    }
+  },
+  "first_sample_unix": 1796616614.645155,
+  "last_sample_unix": 1796617634.515338,
+  "ordinary_archive_sha256": "a629894388158e36c092018bc9f4084e0f485495d2af9f534e149d59d0b2f17a",
+  "ordinary_executable_sha256": "4388775e89ac186abbeffaeeec4ca3ed19d187ca9df01742010b9011743c5e85",
+  "ordinary_passed": [
+    "matrix::dhcp_activity",
+    "matrix::dns_activity",
+    "matrix::ftp_activity",
+    "matrix::http_activity",
+    "matrix::network_activity",
+    "matrix::network_file_activity",
+    "matrix::ntp_activity",
+    "matrix::rdp_activity",
+    "matrix::smb_activity",
+    "matrix::ssh_activity",
+    "matrix::tunnel_activity",
+    "matrix::versioned_payload_counts_keep_original_source_and_distinct_transfer_counters",
+    "matrix::web_resource_access_activity",
+    "matrix::web_resources_activity",
+    "primitive::all_six_orders_preserve_exact_values_windows_owners_and_replay",
+    "primitive::equal_counters_keep_three_distinct_observations",
+    "primitive::equal_independently_owned_proxy_measurements_do_not_merge",
+    "primitive::independent_triple_and_peerless_proxy_oracles_are_native_valid",
+    "primitive::invalid_proxy_counts_are_refused_atomically_after_other_observations",
+    "primitive::proxy_cannot_adopt_orphan_or_cross_scope_observations",
+    "primitive::proxy_does_not_infer_totals_windows_or_other_observations",
+    "primitive::proxy_only_preserves_reported_directions_without_creating_native_peers_or_counters",
+    "reuse::proxy_traffic_counters_reuse_exact_ecs_leaf_types"
+  ],
+  "ordinary_pid": 233762,
+  "ordinary_pod_uid": "a41b7dd8-4745-49af-a3cd-5671fbf514f4",
+  "ordinary_start": "5195176",
+  "ordinary_tests_log_sha256": "defbcfd87299476c047ed926d8ef9cb76f615a23595f258a965e87103fdbdc23",
+  "other_worker_replays_count_toward_workspace": false,
+  "retained_samples_sha256": "8fb585d261360bc94d88daa0ce04fb70662435338bc362d75cc2111029cec4a7",
+  "sample_count": 50,
+  "sampled_cases": {
+    "matrix::ssh_activity": {
+      "first": 1796616614.645155,
+      "last": 1796616657.622712,
+      "range_bytes": {
+        "active_file": {
+          "max": 93032448,
+          "min": 93032448
+        },
+        "anon": {
+          "max": 9725247488,
+          "min": 9637273600
+        },
+        "cgroup_current": {
+          "max": 12268728320,
+          "min": 12180643840
+        },
+        "file": {
+          "max": 2438897664,
+          "min": 2438897664
+        },
+        "inactive_file": {
+          "max": 3186688,
+          "min": 3186688
+        },
+        "kernel": {
+          "max": 104222720,
+          "min": 104185856
+        },
+        "physical_available": {
+          "max": 18943012864,
+          "min": 18836938752
+        },
+        "process_anon": {
+          "max": 9621204992,
+          "min": 9533198336
+        },
+        "process_peak_rss_reported_by_kernel": {
+          "max": 9675816960,
+          "min": 9571819520
+        },
+        "shmem": {
+          "max": 2342678528,
+          "min": 2342678528
+        },
+        "slab_reclaimable": {
+          "max": 28729352,
+          "min": 28719952
+        }
+      },
+      "samples": 3
+    },
+    "matrix::tunnel_activity": {
+      "first": 1796616665.0300107,
+      "last": 1796616905.1105857,
+      "range_bytes": {
+        "active_file": {
+          "max": 93032448,
+          "min": 93032448
+        },
+        "anon": {
+          "max": 9913102336,
+          "min": 9723711488
+        },
+        "cgroup_current": {
+          "max": 12456857600,
+          "min": 12267032576
+        },
+        "file": {
+          "max": 2438897664,
+          "min": 2438897664
+        },
+        "inactive_file": {
+          "max": 3186688,
+          "min": 3186688
+        },
+        "kernel": {
+          "max": 104595456,
+          "min": 104222720
+        },
+        "physical_available": {
+          "max": 18838138880,
+          "min": 18646188032
+        },
+        "process_anon": {
+          "max": 9809022976,
+          "min": 9619640320
+        },
+        "process_peak_rss_reported_by_kernel": {
+          "max": 9871228928,
+          "min": 9675816960
+        },
+        "shmem": {
+          "max": 2342678528,
+          "min": 2342678528
+        },
+        "slab_reclaimable": {
+          "max": 28728680,
+          "min": 28719880
+        }
+      },
+      "samples": 12
+    },
+    "matrix::versioned_payload_counts_keep_original_source_and_distinct_transfer_counters": {
+      "first": 1796616926.3913426,
+      "last": 1796617136.466701,
+      "range_bytes": {
+        "active_file": {
+          "max": 93032448,
+          "min": 93032448
+        },
+        "anon": {
+          "max": 10256207872,
+          "min": 9912033280
+        },
+        "cgroup_current": {
+          "max": 12800905216,
+          "min": 12456157184
+        },
+        "file": {
+          "max": 2438905856,
+          "min": 2438897664
+        },
+        "inactive_file": {
+          "max": 3186688,
+          "min": 3186688
+        },
+        "kernel": {
+          "max": 105304064,
+          "min": 104591360
+        },
+        "physical_available": {
+          "max": 18669305856,
+          "min": 18309328896
+        },
+        "process_anon": {
+          "max": 10152128512,
+          "min": 9807962112
+        },
+        "process_peak_rss_reported_by_kernel": {
+          "max": 10214539264,
+          "min": 9871228928
+        },
+        "shmem": {
+          "max": 2342686720,
+          "min": 2342678528
+        },
+        "slab_reclaimable": {
+          "max": 28741920,
+          "min": 28719880
+        }
+      },
+      "samples": 11
+    },
+    "matrix::web_resource_access_activity": {
+      "first": 1796617157.1959226,
+      "last": 1796617365.6803327,
+      "range_bytes": {
+        "active_file": {
+          "max": 93032448,
+          "min": 93032448
+        },
+        "anon": {
+          "max": 10496917504,
+          "min": 10254307328
+        },
+        "cgroup_current": {
+          "max": 13041799168,
+          "min": 12799254528
+        },
+        "file": {
+          "max": 2438905856,
+          "min": 2438905856
+        },
+        "inactive_file": {
+          "max": 3186688,
+          "min": 3186688
+        },
+        "kernel": {
+          "max": 105758720,
+          "min": 105291776
+        },
+        "physical_available": {
+          "max": 18310438912,
+          "min": 18063073280
+        },
+        "process_anon": {
+          "max": 10392842240,
+          "min": 10150227968
+        },
+        "process_peak_rss_reported_by_kernel": {
+          "max": 10454921216,
+          "min": 10214539264
+        },
+        "shmem": {
+          "max": 2342686720,
+          "min": 2342686720
+        },
+        "slab_reclaimable": {
+          "max": 28730552,
+          "min": 28720280
+        }
+      },
+      "samples": 11
+    },
+    "matrix::web_resources_activity": {
+      "first": 1796617386.3939512,
+      "last": 1796617593.4547124,
+      "range_bytes": {
+        "active_file": {
+          "max": 93032448,
+          "min": 93032448
+        },
+        "anon": {
+          "max": 10736033792,
+          "min": 10496430080
+        },
+        "cgroup_current": {
+          "max": 13281488896,
+          "min": 13041389568
+        },
+        "file": {
+          "max": 2438905856,
+          "min": 2438905856
+        },
+        "inactive_file": {
+          "max": 3186688,
+          "min": 3186688
+        },
+        "kernel": {
+          "max": 106229760,
+          "min": 105766912
+        },
+        "physical_available": {
+          "max": 18073395200,
+          "min": 17831383040
+        },
+        "process_anon": {
+          "max": 10631954432,
+          "min": 10392354816
+        },
+        "process_peak_rss_reported_by_kernel": {
+          "max": 10694004736,
+          "min": 10454921216
+        },
+        "shmem": {
+          "max": 2342686720,
+          "min": 2342686720
+        },
+        "slab_reclaimable": {
+          "max": 28740512,
+          "min": 28720280
+        }
+      },
+      "samples": 11
+    },
+    "primitive::proxy_only_preserves_reported_directions_without_creating_native_peers_or_counters": {
+      "first": 1796617613.9585176,
+      "last": 1796617613.9585176,
+      "range_bytes": {
+        "active_file": {
+          "max": 93032448,
+          "min": 93032448
+        },
+        "anon": {
+          "max": 10735050752,
+          "min": 10735050752
+        },
+        "cgroup_current": {
+          "max": 13280600064,
+          "min": 13280600064
+        },
+        "file": {
+          "max": 2438905856,
+          "min": 2438905856
+        },
+        "inactive_file": {
+          "max": 3186688,
+          "min": 3186688
+        },
+        "kernel": {
+          "max": 106237952,
+          "min": 106237952
+        },
+        "physical_available": {
+          "max": 17837703168,
+          "min": 17837703168
+        },
+        "process_anon": {
+          "max": 10630971392,
+          "min": 10630971392
+        },
+        "process_peak_rss_reported_by_kernel": {
+          "max": 10694004736,
+          "min": 10694004736
+        },
+        "shmem": {
+          "max": 2342686720,
+          "min": 2342686720
+        },
+        "slab_reclaimable": {
+          "max": 28721424,
+          "min": 28721424
+        }
+      },
+      "samples": 1
+    }
+  },
+  "sampling_started_after_passes": 9,
+  "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76"
+}

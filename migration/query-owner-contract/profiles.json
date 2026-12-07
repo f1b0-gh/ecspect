@@ -1,0 +1,48 @@
+{
+  "1.10.0/debug": {
+    "corrected_evidence_sha256": "022714b8b17dfaff35d96fcc99d6ad39698663d4d766f3fc06d4bf433afc464c",
+    "corrected_source": "dcb1de64f81c499cccad2cad9f503a8d7977a71f",
+    "corrected_status": 0,
+    "focused_corrected_passed": 2,
+    "ordinary_original_failed": 2,
+    "ordinary_original_passed": 44,
+    "original_archive_sha256": "4d7b0b4f166e02b12a707dcfadd5b477871cfd8c381cd4035f90fbfc8d60c7de",
+    "original_status": 101,
+    "published_pair_sha256": "dc2c543cc2d810e323398478ab935ac84086a3e86af4d9bda5b23460757961d2",
+    "source": "e4c4576e52ce6e043906ded328a30153d7dadf76"
+  },
+  "1.10.0/release": {
+    "corrected_evidence_sha256": "9e269035cbb7e6f00083ebc6ef2b297c47fb718ce53b023a5074707b01420b3f",
+    "corrected_source": "dcb1de64f81c499cccad2cad9f503a8d7977a71f",
+    "corrected_status": 0,
+    "focused_corrected_passed": 2,
+    "ordinary_original_failed": 2,
+    "ordinary_original_passed": 44,
+    "original_archive_sha256": "2e9e4cf1ccb5f790169a5511471e1b0cd625797c47f07ac16a2bf9e64a1d9ef4",
+    "original_status": 101,
+    "published_pair_sha256": "c77a36873753ad6bf0221b5c7611c4feef64f8b9d69cb7a03a1be4a337e0fcbd",
+    "source": "e4c4576e52ce6e043906ded328a30153d7dadf76"
+  },
+  "1.9.0/debug": {
+    "corrected_evidence_sha256": "d597f185da88607c46e7ea13e0e8d946358c302da3ceed3a7c56663befc6eccb",
+    "corrected_source": "fef26d91efe9b1b8ed41b3d6202385d250828d0e",
+    "corrected_status": 0,
+    "focused_corrected_passed": 2,
+    "ordinary_original_failed": 2,
+    "ordinary_original_passed": 44,
+    "original_archive_sha256": "38715266a9e9710f755dc22b380138a5ebff8175a68ed3183a2a20f70b6865d0",
+    "original_status": 101,
+    "source": "f396bab22c5414689788dae177a6a06076e7a522"
+  },
+  "1.9.0/release": {
+    "corrected_evidence_sha256": "a4d22e3fa74ca117eb3d72851b85a3f62b9b6d961dd71c8fac252ac3d894a0b6",
+    "corrected_source": "fef26d91efe9b1b8ed41b3d6202385d250828d0e",
+    "corrected_status": 0,
+    "focused_corrected_passed": 2,
+    "ordinary_original_failed": 2,
+    "ordinary_original_passed": 44,
+    "original_archive_sha256": "84f02d9b2a6a7f77cd0c3483dcc5478cad6c1cede49e60183b8d53682d47d64f",
+    "original_status": 101,
+    "source": "f396bab22c5414689788dae177a6a06076e7a522"
+  }
+}

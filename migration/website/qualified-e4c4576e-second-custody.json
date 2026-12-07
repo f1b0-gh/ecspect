@@ -1,0 +1,52 @@
+{
+  "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "website_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+  "storage": "Independent persistent qualification volume, in addition to the persistent qualification workspace.",
+  "method": "After writing and syncing each archive, the archive digest and size were checked at the mounted volume. A separate complete readback from that volume checked every regular file and recomputed the ordered static tree digest against the original renderer and workspace receipts.",
+  "archives": [
+    {
+      "version": "1.9.0",
+      "base": "/",
+      "filename": "mapping-review-e4c4576e52ce-ea3f4cc4acb9-1.9.0-root.tgz",
+      "bytes": 206768456,
+      "archive_sha256": "d3a205cdeb22b704d04ba405185e4098364be8d5eac5c537e83f4c5039d48e01",
+      "regular_files": 231425,
+      "uncompressed_bytes": 2618185214,
+      "tree_sha256": "a8ab3ba5a3360b9998ee9183b895d83975d6ea22c061895ad83b451a1eb71df7",
+      "verified_unix": 1796606945.8093634
+    },
+    {
+      "version": "1.9.0",
+      "base": "/ecspect/",
+      "filename": "mapping-review-e4c4576e52ce-ea3f4cc4acb9-1.9.0-subpath.tgz",
+      "bytes": 206867673,
+      "archive_sha256": "eec5d500d5a9627dcff9db9c43fee4122b8931492ba4b072b6873a45ddba962c",
+      "regular_files": 231425,
+      "uncompressed_bytes": 2635664841,
+      "tree_sha256": "8b0989ca587df231739bd8140cb80280f39f3164a7de0eb3fbdf056daa523720",
+      "verified_unix": 1796607066.2808456
+    },
+    {
+      "version": "1.10.0",
+      "base": "/",
+      "filename": "mapping-review-e4c4576e52ce-ea3f4cc4acb9-1.10.0-root.tgz",
+      "bytes": 210266261,
+      "archive_sha256": "1bad79dcf8af950fdbc27255824a75d52ea33d6cd21e81126d773e554ffcd624",
+      "regular_files": 232309,
+      "uncompressed_bytes": 2645130034,
+      "tree_sha256": "05ca73f77830f5e08da46a1d8768920ddf066b41eeadb01522883283379b8195",
+      "verified_unix": 1796607171.4484138
+    },
+    {
+      "version": "1.10.0",
+      "base": "/ecspect/",
+      "filename": "mapping-review-e4c4576e52ce-ea3f4cc4acb9-1.10.0-subpath.tgz",
+      "bytes": 210495894,
+      "archive_sha256": "95d1ce42af4558586fe5408c9672038f366f8f9ee15c3e2f78765d65b80ba378",
+      "regular_files": 232309,
+      "uncompressed_bytes": 2662685307,
+      "tree_sha256": "9e55c573b568f5d1c25747e43732bd33b140c22df62abc661374d7fea16e36fa",
+      "verified_unix": 1796607287.2221184
+    }
+  ]
+}

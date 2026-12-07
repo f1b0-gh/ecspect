@@ -1,0 +1,20 @@
+{
+  "website": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+  "browser": "156.0.8078.47",
+  "original_mobile_tap_activated_permalink": true,
+  "desktop_and_mobile_plain_text_kept_single_document": true,
+  "checks": [
+    {
+      "profile": "desktop",
+      "outcome": "4 High, Action is required immediately.",
+      "navigation_documents": 1
+    },
+    {
+      "profile": "mobile",
+      "outcome": "4 High, Action is required immediately.",
+      "navigation_documents": 1
+    }
+  ],
+  "raw_sha256": "f4288a954b23d0a70cdc1f896d9e1d4f2ad61a57c7c08328134abc79cd0eb2e2",
+  "scope": "Supplementary browser geometry diagnostic using the frozen baseline owner HTML with the complete newly rendered severity disclosure and its original filter. The post-answer tap happens after timing. These rows are excluded from all performance cohorts."
+}

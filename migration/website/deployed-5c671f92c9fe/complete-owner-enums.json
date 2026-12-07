@@ -1,0 +1,28 @@
+{
+  "version": "1.10.0",
+  "base": "/ecspect/",
+  "compiled_reference_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+  "owner_pages": 284,
+  "fields_with_enums": 1083,
+  "enum_values": 8468,
+  "non_numeric_codes": 49,
+  "transcript_sha256": "7bbe702251d2c80759273720096c4125ab80b6e333352ec68e8cbd6962014f8c",
+  "examples": [
+    {
+      "owner": "classes/authentication",
+      "field": "severity_id",
+      "code": "4",
+      "caption": "High",
+      "owner_fragment": "#field-severity_id-value-4",
+      "dictionary": "/ecspect/versions/1.10.0/dictionary/owners/classes/authentication/fields/severity_id/#value-4"
+    },
+    {
+      "owner": "objects/osint",
+      "field": "tlp",
+      "code": "AMBER STRICT",
+      "caption": "TLP:AMBER+STRICT",
+      "owner_fragment": "#field-tlp-value-AMBER%2520STRICT",
+      "dictionary": "/ecspect/versions/1.10.0/dictionary/owners/objects/osint/fields/tlp/#value-AMBER%2520STRICT"
+    }
+  ]
+}
