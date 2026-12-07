@@ -5,7 +5,7 @@
     "first_batch_end": 2688,
     "name": "good",
     "rows": 2,
-    "sha256": "fc76103f7f8ee4451cda0955441034d6f31c8ed7c605ab6a562f6cb00c3bca1d"
+    "sha256": "b83a3d4360088860db0601a9f9647f652a31133b04595343524111af07a7bcc6"
   },
   {
     "batches": 2,
@@ -13,7 +13,7 @@
     "first_batch_end": 2688,
     "name": "conflict",
     "rows": 2,
-    "sha256": "54c17e689a0dd9e69f70293924fd760c5cd5e674a37a8650da3e6ea7107ba671"
+    "sha256": "d5ced23c945c4505fc1cf1c05d1121aa468dd8c6cc4f8b24b004e8e3a0cfc3e9"
   },
   {
     "batches": 1,
@@ -21,7 +21,7 @@
     "first_batch_end": 2688,
     "name": "missing",
     "rows": 1,
-    "sha256": "1cb762f5a65dfa34e3046769110576e15a3c5e81d3dbf669bfb824538d75dc2f"
+    "sha256": "eefbfdc6f5d9b095d6971e680bc009bc12d0aeae520c3b34e1dc8d065cc72bc8"
   },
   {
     "batches": 2,
@@ -29,7 +29,7 @@
     "first_batch_end": 2688,
     "name": "schema",
     "rows": 2,
-    "sha256": "ef6f8e6ffeb33a52654b6e40e32f18d243183174b007515c0e99fb290a1bba49"
+    "sha256": "c1d4f375429210a9ae1bdcdee373c4ca4e0a73bd0dc36e2192f0ab7e7eab4192"
   },
   {
     "batches": 2,
@@ -37,6 +37,6 @@
     "first_batch_end": 2688,
     "name": "duplicates",
     "rows": 2,
-    "sha256": "76380e2d7f2c363ff6a9c647086af2f1491a342a1ebdce3234f557b188cf97f2"
+    "sha256": "2ef155c3922c8f0ceea4e908150dbb800c5510e321e0836f0ba7ff4850cf0d4d"
   }
 ]
