@@ -1,18 +1,42 @@
+/* The native catalogue and the generated browser share this palette.
+   html:root also wins when Astro emits its default theme tokens later in the head. */
+html:root {
+  color-scheme: light;
+  --ground: #fcfcf8;
+  --ink: #172f32;
+  --ink-muted: #435951;
+  --surface: #fff;
+  --surface-raised: #edf2e8;
+  --hairline: #c8d6ce;
+  --accent-text: #075d62;
+  --control-border: #6c7f72;
+  --focus-ring: #a93c07;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+:where(input, select, textarea, button) {
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--control-border);
+}
+:where(input, textarea)::placeholder { color: var(--ink-muted); opacity: 1; }
+:where(button):disabled { color: var(--ink-muted); }
+
 .schema-browser {
   margin: 0;
-  color: #172f32;
-  background: #fcfcf8;
+  color: var(--ink);
+  background: var(--ground);
   font: 1rem/1.55 system-ui, sans-serif;
 }
 .schema-browser * { box-sizing: border-box; }
-.schema-browser a, .schema-mast a { color: #075d62; text-underline-offset: .2em; }
+.schema-browser a, .schema-mast a { color: var(--accent-text); text-underline-offset: .2em; }
 .schema-mast {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .75rem 3rem;
   padding: .85rem max(5vw, calc((100vw - 72rem)/2));
-  border-bottom: 1px solid #c8d6ce;
+  border-bottom: 1px solid var(--hairline);
   background: #f3f6ee;
 }
 .schema-mast .brand { font-size: 1.4rem; font-weight: 750; color: #153f36; text-decoration: none; }
@@ -20,7 +44,7 @@
 .schema-mast nav a { font-size: .94rem; font-weight: 550; }
 .schema-browser main, .schema-browser footer { max-width: 76rem; margin: auto; padding: 1.75rem max(1rem, 3vw); }
 .schema-browser main { min-height: 65vh; }
-.schema-browser footer { border-top: 1px solid #c8d6ce; }
+.schema-browser footer { border-top: 1px solid var(--hairline); }
 .schema-browser h1, .schema-browser h2, .schema-browser h3 { line-height: 1.2; text-wrap: balance; }
 .schema-browser h1 { margin: .5em 0 .25em; font-size: clamp(2.4rem, 6vw, 4.25rem); letter-spacing: -.04em; }
 .schema-browser h2 { margin: 1.5em 0 .55em; font-size: clamp(1.35rem, 3vw, 1.85rem); }
@@ -33,13 +57,13 @@
 .schema-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .35rem 1rem; padding: 0; list-style: none; }
 .schema-browser .owner-group { padding: .05rem 0; border-top: 1px solid #d5ded5; }
 .schema-browser table { width: 100%; max-width: 65rem; border-collapse: collapse; }
-.schema-browser th, .schema-browser td { min-width: 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: .5rem; border-bottom: 1px solid #c8d6ce; }
+.schema-browser th, .schema-browser td { min-width: 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; padding: .5rem; border-bottom: 1px solid var(--hairline); }
 .schema-browser th { font-weight: 600; }
-.schema-browser aside, .schema-browser pre { padding: .7rem 1rem; background: #edf2e8; }
+.schema-browser aside, .schema-browser pre { padding: .7rem 1rem; background: var(--surface-raised); }
 .schema-browser pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .schema-browser .skip { position: absolute; transform: translateY(-150%); background: white; }
 .schema-browser .skip:focus { transform: none; }
-.schema-browser :focus-visible, .schema-mast :focus-visible { outline: 3px solid #a93c07; outline-offset: 3px; }
+.schema-browser :focus-visible, .schema-mast :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
 @media (max-width: 40rem) {
   .schema-mast { gap: .4rem 1rem; padding: .6rem 1rem; }
   .schema-mast nav { gap: .25rem .9rem; }
@@ -47,7 +71,7 @@
 
 .field-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
 .field-filter input { min-width: 0; padding: .4rem; font: inherit; }
-.schema-browser details summary { cursor: pointer; color: #075d62; }
+.schema-browser details summary { cursor: pointer; color: var(--accent-text); }
 .schema-browser details dl { margin: .25rem 0; }
 .schema-browser details dd { margin: 0 0 .6rem; }
 @media (scripting: none) { .field-filter { display: none; } }

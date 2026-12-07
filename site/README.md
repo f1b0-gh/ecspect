@@ -30,6 +30,14 @@ The homepage opens the latest registered OCSF release. Browse classes, objects, 
 
 For a GitHub Pages release, select the input for a website change or a new native OCSF export and follow the reproducible packaging steps. [Publish the schema browser](SCHEMA-BROWSER.md)
 
+To check a served catalogue with Playwright, run the schema-browser regression suite from `site/`:
+
+```sh
+ECSPECT_SITE_URL=https://f1b0-gh.github.io/ecspect/ npm run test:schema-browser
+```
+
+The suite checks the browser journeys and the light theme, including the native Access Analysis Result page, fields and enum details. Run `npm run test:theme` with the same environment to check only computed styles, controls and keyboard focus. Set `ECSPECT_THEME_CAPTURE` to a private output directory to retain screenshots and per-route measurements.
+
 The site also publishes simple and composite observables, with
 constituents, occurrences, roles, conditions, provenance and OCSF correspondence.
 Admission of a recipe is distinct from semantic conversion or historical-search
