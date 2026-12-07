@@ -1,7 +1,7 @@
 """Publish a qualified subpath build within the GitHub Pages site size limit."""
 import argparse
 import hashlib
-from html import escape
+from html import escape, unescape
 import io
 import json
 import posixpath
@@ -70,6 +70,24 @@ def publish_sources(args):
     subprocess.run(["git", "-C", args.git_dir, "rev-parse", "refs/heads/documents"], check=True)
 
 
+def compact_row_json(match):
+    original = match[1]
+    # The producer prints one property per line using two spaces per level.
+    # Preserve the literal spelling of every JSON token, including numbers and escapes.
+    try:
+        json.loads(unescape(original.decode()))
+    except ValueError:
+        return match[0]
+    lines = []
+    for line in original.split(b"\n"):
+        stripped = line.lstrip(b" ")
+        if line.startswith(b'  "') or stripped == line == b"}":
+            lines.append(b"\n")
+        lines.append(stripped)
+    return (b'<pre tabindex="0" style="white-space:pre-wrap;overflow-wrap:anywhere"><code>'
+            + b"".join(lines) + b"</code></pre>")
+
+
 def html_page(data, base, raw_url, manifest_url, styles, home, route=None):
     def stylesheet(match):
         css = match[1]
@@ -112,6 +130,9 @@ def html_page(data, base, raw_url, manifest_url, styles, home, route=None):
             return match[1] + relative.encode() + b'"'
         href = re.compile(rb'(href=")(/[^"]*)"')
         data = anchor.sub(lambda tag: href.sub(local_link, tag[0]), data)
+        if "/rows/" in route:
+            code = re.compile(rb'<pre tabindex="0" style="overflow-x:auto"><code>(\{\n  ".*?)</code></pre>', re.DOTALL)
+            data = code.sub(compact_row_json, data)
     return data
 
 

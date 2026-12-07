@@ -26,6 +26,23 @@ class PagesTests(unittest.TestCase):
                          home=False, route="correspondences/pin/rows/124/index.html")
         self.assertIn(b'href="../125/#field"', page)
 
+    def test_repeated_row_evidence_keeps_every_json_value_and_raw_source(self):
+        import json
+        from html import unescape
+        import re
+        data = (b'<article><pre><code>Natural language: keep  spaces.</code></pre>'
+                b'<pre tabindex="0" style="overflow-x:auto"><code>{\n  "group": "native:ecs",'
+                b'\n  "context": {\n    "value": "a  &amp;  &lt;/code&gt;",\n    "extra": null\n  }\n}</code></pre>'
+                b'<a href="/ecspect/okf/row.md">Source OKF</a></article>')
+        page = html_page(data, "/ecspect/", "https://raw/id/", "https://release/manifest", {}, False,
+                         route="correspondences/pin/rows/125/index.html")
+        content = re.search(rb'<code>(\{.*?\})</code>', page, re.S)[1]
+        self.assertIn(b'\n"context": {"value":', content)
+        self.assertEqual(json.loads(unescape(content.decode())),
+                         {"group": "native:ecs", "context": {"value": "a  &  </code>", "extra": None}})
+        self.assertIn(b'Natural language: keep  spaces.', page)
+        self.assertIn(b'https://raw/id/row.md', page)
+
     def test_externalizes_shared_css_and_keeps_field_links_and_verbatim_evidence(self):
         styles = {}
         html = (b'<style>a{color:red}</style><nav></nav><article><a href="/ecspect/okf/test.md">source</a>'
