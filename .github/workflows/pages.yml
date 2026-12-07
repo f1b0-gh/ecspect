@@ -37,6 +37,9 @@ jobs:
             --pattern pages-site.tar.gz --output pages-site.tar.gz
           echo "$EXPECTED_SHA256  pages-site.tar.gz" | sha256sum --check
           gzip -dc pages-site.tar.gz > artifact.tar
+          tar_bytes=$(stat --format=%s artifact.tar)
+          echo "Uncompressed Pages artifact is $tar_bytes bytes"
+          (( tar_bytes < 10000000000 ))
       - name: Upload Pages artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

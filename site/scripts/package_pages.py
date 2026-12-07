@@ -4,12 +4,13 @@ import hashlib
 from html import escape
 import io
 import json
+import posixpath
 from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
 import tarfile
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 LIMIT = 1_000_000_000
 STYLE = re.compile(rb"<style>(.*?)</style>", re.DOTALL)
@@ -69,7 +70,7 @@ def publish_sources(args):
     subprocess.run(["git", "-C", args.git_dir, "rev-parse", "refs/heads/documents"], check=True)
 
 
-def html_page(data, base, raw_url, manifest_url, styles, home):
+def html_page(data, base, raw_url, manifest_url, styles, home, route=None):
     def stylesheet(match):
         css = match[1]
         name = "_astro/" + hashlib.sha256(css).hexdigest()[:16] + ".css"
@@ -81,16 +82,40 @@ def html_page(data, base, raw_url, manifest_url, styles, home):
         name = match[2].decode()
         url = manifest_url if name == "manifest.json" else raw_url + name
         return match[1] + url.encode() + b'"'
-    data = source.sub(rewrite, data)
+    anchor = re.compile(rb"<a\b[^<>]*>")
+    data = anchor.sub(lambda tag: source.sub(rewrite, tag[0]), data)
     if home:
+        brand = re.search(rb'<a class="brand" href="([^"]+)"', data)
+        if not brand or brand[1] != base.encode():
+            raise ValueError(f"Qualified home does not use base {base}")
         link = f'<a href="{base}downloads/">CSV downloads</a></nav>'.encode()
         if b"</nav>" not in data:
             raise ValueError("Catalogue home navigation missing")
         data = data.replace(b"</nav>", link, 1)
+    if route and route.startswith("correspondences/") and ("/rows/" in route or "/targets/" in route):
+        # Relative HTML links save the repeated release fingerprint on mapping detail pages.
+        directory = posixpath.dirname(route)
+        def local_link(match):
+            old = match[2].decode()
+            parts = urlsplit(old)
+            if not parts.path.startswith(base) or parts.netloc:
+                return match[0]
+            relative = posixpath.relpath(parts.path[len(base):] or ".", directory)
+            if parts.path.endswith("/"):
+                relative += "/"
+            if parts.query:
+                relative += "?" + parts.query
+            if parts.fragment:
+                relative += "#" + parts.fragment
+            if len(relative) >= len(old) or ":" in relative.split("/")[0]:
+                return match[0]
+            return match[1] + relative.encode() + b'"'
+        href = re.compile(rb'(href=")(/[^"]*)"')
+        data = anchor.sub(lambda tag: href.sub(local_link, tag[0]), data)
     return data
 
 
-def downloads_page(manifest, release):
+def downloads_page(manifest, release, manifest_url):
     rows = []
     for row in sorted(manifest["exports"], key=lambda r: (r["version"], r["name"])):
         name = row["name"]
@@ -108,7 +133,7 @@ table{{border-collapse:collapse}}td,th{{text-align:left;padding:.45rem;border-bo
 <p>Choose field correspondences to trace an OCSF source path to its ECSpect target, conditions, provenance and diagnostics.
 Group and class files describe the declarations and class routes. Each gzip file expands to the corresponding CSV.</p>
 <div class="scroll"><table><thead><tr><th>OCSF</th><th>Export</th><th>Data rows</th><th>Plain CSV</th><th>Compressed</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div><p><a href="{escape(release)}csv-manifest.json">Headers, row counts and SHA-256 digests (JSON)</a></p></main></html>'''
+<tbody>{''.join(rows)}</tbody></table></div><p><a href="{escape(release)}csv-manifest.json">Headers, row counts and SHA-256 digests (JSON)</a></p><p><a href="{escape(manifest_url, quote=True)}">Machine-readable catalogue manifest (JSON)</a></p></main></html>'''
     return page.encode()
 
 
@@ -116,6 +141,12 @@ def add_file(archive, name, data):
     entry = tarfile.TarInfo(name)
     entry.size = len(data)
     entry.mode = 0o644
+    # USTAR can split long paths into prefix/name without a second header.
+    try:
+        entry.tobuf(tarfile.USTAR_FORMAT)
+        archive.format = tarfile.USTAR_FORMAT
+    except ValueError:
+        archive.format = tarfile.PAX_FORMAT
     archive.addfile(entry, io.BytesIO(data))
     return entry.size
 
@@ -170,21 +201,23 @@ def package(args):
             data = source.extractfile(entry).read()
             if name.endswith(".html"):
                 pages += 1
-                data = html_page(data, args.base, raw, args.manifest_url, styles, name == "index.html")
+                data = html_page(data, args.base, raw, args.manifest_url, styles, name == "index.html", name)
             if name in ("downloads/index.html", ".nojekyll") or name in styles:
                 raise ValueError(f"Publication path collision: {name}")
             total += add_file(target, name, data)
         for name, css in styles.items():
             total += add_file(target, name, css)
-        total += add_file(target, "downloads/index.html", downloads_page(json.loads(args.csv_manifest.read_bytes()), release))
+        total += add_file(target, "downloads/index.html", downloads_page(json.loads(args.csv_manifest.read_bytes()), release, args.manifest_url))
         add_file(target, ".nojekyll", b"")
+        block = tarfile.RECORDSIZE
+        tar_bytes = ((target.offset + 1024 + block - 1) // block) * block
     if documents or not manifest_seen:
         args.output.unlink()
         raise ValueError("Qualified source inventory differs from the published document tree")
-    if total > LIMIT or pages == 0:
+    if total > LIMIT or tar_bytes >= 10 * LIMIT or pages == 0:
         args.output.unlink()
-        raise ValueError(f"Site has {pages} HTML files and {total:,} bytes (limit {LIMIT:,})")
-    print(json.dumps({"qualified_html_pages": pages, "published_bytes": total,
+        raise ValueError(f"Site has {pages} HTML files, {total:,} published bytes and a {tar_bytes:,}-byte tar")
+    print(json.dumps({"qualified_html_pages": pages, "published_bytes": total, "tar_bytes": tar_bytes,
                       "shared_stylesheets": len(styles), "documents_commit": args.documents_commit,
                       "verified_raw_documents": document_count, "bulk_manifest_sha256": args.manifest_sha256}))
 

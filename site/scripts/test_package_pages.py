@@ -19,14 +19,21 @@ class PagesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifest differs"):
             verify_document("okf/manifest.json", entry, io.BytesIO(b"def"), {}, "0" * 64)
 
+    def test_wrong_deployment_base_is_refused_and_relative_links_preserve_fragments(self):
+        with self.assertRaisesRegex(ValueError, "base"):
+            html_page(b'<a class="brand" href="/"></a><nav></nav>', "/ecspect/", "x/", "m", {}, home=True)
+        page = html_page(b'<a href="/ecspect/correspondences/pin/rows/125/#field">field</a>', "/ecspect/", "x/", "m", {},
+                         home=False, route="correspondences/pin/rows/124/index.html")
+        self.assertIn(b'href="../125/#field"', page)
+
     def test_externalizes_shared_css_and_keeps_field_links_and_verbatim_evidence(self):
         styles = {}
         html = (b'<style>a{color:red}</style><nav></nav><article><a href="/ecspect/okf/test.md">source</a>'
-                b'<pre>/ecspect/okf/test.md</pre><a href="/ecspect/versions/#value-4">High</a></article>')
+                b'<pre>href="/ecspect/okf/test.md"</pre><a href="/ecspect/versions/#value-4">High</a></article>')
         page = html_page(html, '/ecspect/', 'https://raw.example/commit/', 'https://release.example/manifest',
                          styles, home=False)
         self.assertIn(b'href="https://raw.example/commit/test.md"', page)
-        self.assertIn(b'<pre>/ecspect/okf/test.md</pre>', page)
+        self.assertIn(b'<pre>href="/ecspect/okf/test.md"</pre>', page)
         self.assertIn(b'/ecspect/versions/#value-4', page)
         self.assertEqual(list(styles.values()), [b'a{color:red}'])
         self.assertNotIn(b'<style>', page)
@@ -36,7 +43,25 @@ class PagesTests(unittest.TestCase):
             member_path('./a/../../outer')
         self.assertEqual(member_path('./classes/test/index.html'), 'classes/test/index.html')
         doc = downloads_page({'exports':[{'name':'1.10.0-field-correspondences.csv','rows':123,'bytes':1000,
-                                          'gzip_bytes':40,'version':'1.10.0'}]}, 'https://github.com/a/b/releases/download/x/')
+                                          'gzip_bytes':40,'version':'1.10.0'}]}, 'https://github.com/a/b/releases/download/x/', 'https://assets/manifest.json')
         self.assertIn(b'1.10.0-field-correspondences.csv.gz', doc)
         self.assertIn(b'1.10.0-field-correspondences.csv"', doc)
         self.assertIn(b'123', doc)
+
+    def test_public_manifest_preserves_source_fields_and_external_links_across_chunks(self):
+        import json
+        from pages_manifest import publish_manifest
+        doc = {"url": "/ecspect/classes/", "sourceUrl": "/ecspect/okf/a%20b.md", "path": "a b.md",
+               "text": "a" * 70000,
+               "links": [{"url": "/ecspect/okf/source.ncl#frag", "href": "source.ncl#frag"},
+                         {"url": "https://other.example/"}, {"href": "unresolved"}]}
+        source = io.StringIO(json.dumps({"format": "okf-site-manifest", "documents": [doc, doc], "version": 1}))
+        out = io.StringIO()
+        count = publish_manifest(source, out, "/ecspect/", "https://site/ecspect/", "https://raw/id/", "https://assets/manifest.json")
+        self.assertEqual(count, 2)
+        row = json.loads(out.getvalue())["documents"][1]
+        self.assertEqual(row["path"], "a b.md")
+        self.assertEqual(row["sourceUrl"], "https://raw/id/a%20b.md")
+        self.assertEqual(row["url"], "https://site/ecspect/classes/")
+        self.assertEqual(row["links"][0], {"url": "https://raw/id/source.ncl#frag", "href": "source.ncl#frag"})
+        self.assertEqual(row["links"][1:], doc["links"][1:])
