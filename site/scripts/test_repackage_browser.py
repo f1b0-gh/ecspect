@@ -1,0 +1,146 @@
+import hashlib
+import io
+import json
+from pathlib import Path
+import tarfile
+import tempfile
+import unittest
+
+from repackage_browser import build_package
+
+
+LEGACY = (b'<!doctype html><html><head><title>Field</title></head><body>'
+          b'<a href="#content">Skip</a><header data-astro-cid-aa><a class="brand" href="/ecspect/">ECSpect</a>'
+          b'<nav data-astro-cid-aa><a href="/ecspect/catalogue/">Definitions</a>'
+          b'<a href="../proof.json#item" data-astro-cid-aa>JSON source</a></nav></header>'
+          b'<main id="content"><p class="status" data-astro-cid-aa>Reconstruction &middot; old</p>'
+          b'<p class="status">Actual qualification</p><article><pre>proof  x</pre></article></main>'
+          b'<footer data-astro-cid-aa>Nickel is the catalogue source.</footer></body></html>')
+DOWNLOADS = (b'<!doctype html><html><head><title>Downloads</title></head><body><main>'
+             b'<a href="../">ECSpect catalogue</a><h1>Correspondence CSV downloads</h1>'
+             b'<a href="https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv">CSV</a></main></body></html>')
+CSS = 'assets/browser.css'
+RELEASE = 'https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e'
+
+
+def archive(path, rows):
+    with tarfile.open(path, 'w:gz') as tar:
+        for name, data in rows:
+            entry = tarfile.TarInfo(name)
+            if data is None:
+                entry.type = tarfile.SYMTYPE
+                entry.linkname = 'target'
+                tar.addfile(entry)
+            else:
+                entry.size = len(data)
+                tar.addfile(entry, io.BytesIO(data))
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+class BrowserPackageTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.source = self.root / 'pages.tgz'
+        self.destination = self.root / 'published.tgz'
+        self.overlay = self.root / 'overlay'
+        self.overlay.mkdir()
+        self.nav = {'base': '/ecspect/', 'latest': '1.10.0', 'headers': {
+            v: '<header class="browser"><nav><a href="/ecspect/versions/'+v+'/">OCSF '+v+'</a></nav></header>' for v in ['1.9.0','1.10.0']},
+                    'footerLinks': '<a href="'+RELEASE+'">Download CSVs</a>'}
+        (self.overlay/'browser-nav.json').write_text(json.dumps(self.nav))
+        (self.overlay/'assets').mkdir()
+        (self.overlay/CSS).write_bytes(b'nav{display:flex}')
+
+    def full(self, version, text, source=False):
+        context = '<a href="../proof.json#item">JSON source</a>' if source else ''
+        return ('<!doctype html><html><head><link rel="stylesheet" href="/ecspect/'+CSS+'"></head><body>' +
+                self.nav['headers'][version]+'<main>'+text+'</main><footer>'+self.nav['footerLinks']+context+'</footer></body></html>').encode()
+
+    def test_preserves_union_sources_csv_links_and_unchanged_assets(self):
+        overlay_page = self.overlay/'versions/1.9.0/index.html'
+        overlay_page.parent.mkdir(parents=True)
+        overlay_page.write_bytes(self.full('1.9.0','Revised index', True))
+        (self.overlay/'index.html').write_bytes(self.full('1.10.0','New home'))
+        asset = bytes(range(256))*3000
+        old_route = 'versions/1.9.0/classes/index.html'
+        src = archive(self.source, [(old_route,LEGACY),('versions/1.9.0/index.html',LEGACY),('classes/index.html',LEGACY),
+                                    ('downloads/index.html',DOWNLOADS),('asset.bin',asset),('.nojekyll',b'')])
+        report = build_package(self.source, src, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            self.assertEqual(len(result.getnames()),len(set(result.getnames())))
+            self.assertEqual(set(result.getnames()),{old_route,'versions/1.9.0/index.html','classes/index.html','downloads/index.html','index.html','asset.bin','.nojekyll',CSS})
+            self.assertEqual(result.extractfile('asset.bin').read(),asset)
+            old = result.extractfile(old_route).read()
+            self.assertIn(b'OCSF 1.9.0',old)
+            self.assertIn(b'<pre>proof  x</pre>',old)
+            self.assertIn(b'<p class="status">Actual qualification</p>',old)
+            self.assertNotIn(b'Reconstruction',old)
+            self.assertNotIn(b'Definitions',old)
+            self.assertEqual(old.count(b'../proof.json#item'),1)
+            self.assertIn(b'../proof.json#item',old.split(b'<footer')[1])
+            self.assertIn(b'/ecspect/assets/browser.css',old)
+            self.assertIn(b'OCSF 1.10.0',result.extractfile('classes/index.html').read())
+            self.assertEqual(result.extractfile('versions/1.9.0/index.html').read(),overlay_page.read_bytes())
+            self.assertIn(b'https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv',result.extractfile('downloads/index.html').read())
+        self.assertEqual(report['verified_files'],8)
+        self.assertEqual(report['source_archive_sha256'],src)
+
+    def test_rejects_bad_pin_traversal_duplicate_link_and_file_directory_collisions(self):
+        for rows, alter in [([('index.html',LEGACY)],True),([('../escape',b'x')],False),([('/escape',b'x')],False),
+                            ([('name',b'x'),('./name',b'y')],False),([('link',None)],False),
+                            ([('section',b'x'),('section/index.html',LEGACY)],False),([(CSS,b'upstream')],False)]:
+            with self.subTest(rows=[p for p,d in rows]):
+                sha = archive(self.source,rows)
+                with self.assertRaises((ValueError,FileExistsError)):
+                    build_package(self.source,'0'*64 if alter else sha,self.overlay,self.destination)
+                self.assertFalse(self.destination.exists())
+
+    def test_missing_source_in_replacement_is_retained_and_incomplete_navigation_fails(self):
+        pin = archive(self.source,[('index.html',LEGACY)])
+        (self.overlay/'index.html').write_bytes(self.full('1.10.0','Replacement'))
+        build_package(self.source,pin,self.overlay,self.destination)
+        with tarfile.open(self.destination) as result:
+            page = result.extractfile('index.html').read()
+            self.assertEqual(page.count(b'../proof.json#item'),1)
+        self.destination.unlink()
+        (self.overlay/'index.html').write_bytes(b'<html><main>Incomplete replacement</main></html>')
+        with self.assertRaises(ValueError):
+            build_package(self.source,pin,self.overlay,self.destination)
+
+    def test_expands_standalone_downloads_with_implicit_head_and_body(self):
+        page = DOWNLOADS.replace(b'<head>', b'').replace(b'</head><body>', b'').replace(b'</body>', b'')
+        pin = archive(self.source, [('downloads/index.html', page)])
+        build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            data = result.extractfile('downloads/index.html').read()
+        self.assertIn(b'<header class="browser">', data)
+        self.assertIn(b'/ecspect/assets/browser.css', data)
+        self.assertIn(b'https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv', data)
+        self.assertNotIn(b'>ECSpect catalogue</a>', data)
+
+    def test_requires_matching_public_base_and_one_csv_release_link(self):
+        pin = archive(self.source, [('index.html', LEGACY)])
+        base = dict(self.nav)
+        for override in [
+            {'base': '/another-project/'}, {'footerLinks': '<a href="/elsewhere/">How it works</a>'},
+            {'footerLinks': self.nav['footerLinks'] * 2},
+            {'footerLinks': '<a href="https://elsewhere.test/data.csv">CSV downloads</a>'},
+        ]:
+            with self.subTest(override=override):
+                (self.overlay / 'browser-nav.json').write_text(json.dumps(base | override))
+                with self.assertRaises(ValueError):
+                    build_package(self.source, pin, self.overlay, self.destination)
+                self.assertFalse(self.destination.exists())
+
+    def test_rejects_an_overlay_symlink(self):
+        (self.overlay / 'alias.html').symlink_to(self.source)
+        pin = archive(self.source, [('index.html', LEGACY)])
+        with self.assertRaisesRegex(ValueError, 'Symbolic link'):
+            build_package(self.source, pin, self.overlay, self.destination)
+        self.assertFalse(self.destination.exists())
+
+
+if __name__ == '__main__':
+    unittest.main()

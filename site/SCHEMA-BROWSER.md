@@ -1,0 +1,25 @@
+# Publish the version-first schema browser
+
+Start with the Pages archive from the previously deployed catalogue release and its independently verified SHA-256. The release asset is `pages-site.tar.gz`. Save its tag, deployment run, digest and native and renderer commits with the new release receipt. The schema browser uses the same site base as that release.
+
+Generate the browser overlay for the deployment base. The overlay contains complete HTML pages, one shared CSS file and `browser-nav.json`. The JSON contains `base`, `latest`, a complete `header` element for each release in `headers`, and the contents of the common footer in `footerLinks`. The public CSV link belongs in `footerLinks`. A normal GitHub project deployment uses `/ecspect/`.
+
+Run the packager from the repository root with a new output file. The shell variables below refer to the verified input archive, its published digest and the generated overlay directory. Keep the output and JSON receipt in your release staging directory.
+
+```sh
+node site/scripts/build-schema-browser.mjs \
+  --reference-root reference/ocsf --base /ecspect/ --active 1.10.0 --observables \
+  --csv-release https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e \
+  --output "$BROWSER_OVERLAY"
+python3 -B -m unittest discover -s site/scripts -p test_repackage_browser.py
+python3 -B site/scripts/repackage_browser.py \
+  --archive "$PRIOR_PAGES_ARCHIVE" --sha256 "$PRIOR_PAGES_SHA256" \
+  --overlay "$BROWSER_OVERLAY" --output "$STAGE/pages-site.tar.gz" \
+  > "$STAGE/browser-package.json"
+```
+
+The packager keeps the prior archive’s assets and renders the new navigation into each retained HTML page. A route under `versions/<version>/` uses that version’s header when available. Other routes use the latest version. Each retained page’s original source link moves to its footer, where a relative link still resolves from the same document. Matching overlay HTML replaces its old page and inherits any missing contextual source. The standalone CSV downloads page retains its release links.
+
+Before the output becomes available, the packager reopens the completed archive and checks the file count, paths, sizes and SHA-256 digests of the combined tree. Its receipt includes the input, overlay and output digests, HTML changes, copied asset count, content bytes and uncompressed tar bytes. The Pages content limit is 1 GB. GitHub’s official upload action creates the deployment tar and applies its separate artifact limit. [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Artifact requirements](https://github.com/actions/upload-pages-artifact#artifact-validation)
+
+Before deployment, verify the release switch, version-specific class and object routes, a legacy mapping’s source link, the CSV release link and a static asset against the package. Wait for any public measurements of the previous release to finish. Follow the repository’s Pages publication workflow using the new package’s SHA-256, then check those routes and source downloads at the public HTTPS URL.

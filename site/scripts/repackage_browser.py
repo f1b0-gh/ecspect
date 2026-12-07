@@ -1,0 +1,286 @@
+"""Apply a version-first browser overlay to a verified ECSpect Pages release."""
+import argparse
+from collections import Counter
+import gzip
+import hashlib
+from html import escape, unescape
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import tarfile
+import tempfile
+from urllib.parse import urljoin
+
+
+SITE_LIMIT = 1_000_000_000
+ARTIFACT_LIMIT = 10_000_000_000
+HEADER = re.compile(rb'<header\b[^>]*>.*?</header\s*>', re.I | re.S)
+FOOTER = re.compile(rb'<footer\b[^>]*>.*?</footer\s*>', re.I | re.S)
+ANCHOR = re.compile(rb'<a\b([^>]*)>(.*?)</a\s*>', re.I | re.S)
+HREF = re.compile(rb'''\bhref\s*=\s*(["'])(.*?)\1''', re.I | re.S)
+RECONSTRUCTION = re.compile(rb'<p\b(?=[^>]*\bclass=["\']status["\'])[^>]*>\s*Reconstruction\b[^<]*</p\s*>', re.I)
+SOURCE_LABELS = {'source okf', 'source nickel', 'json source', 'source json', 'okf source', 'nickel source'}
+
+
+def safe_name(name):
+    name = name.removeprefix('./')
+    path = PurePosixPath(name)
+    if (not path.name or path.is_absolute() or path.as_posix() != name or '..' in path.parts
+            or '\\' in name or any(ord(c) < 32 or ord(c) == 127 for c in name)):
+        raise ValueError(f'Unsafe archive name {name!r}')
+    return name
+
+
+class Tree:
+    def __init__(self):
+        self.files = set()
+        self.dirs = set()
+
+    def add(self, name, directory=False):
+        if name in self.files or (not directory and name in self.dirs):
+            raise ValueError(f'Archive path collision at {name}')
+        parents = name.split('/')[:-1]
+        for i in range(len(parents)):
+            parent = '/'.join(parents[:i + 1])
+            if parent in self.files:
+                raise ValueError(f'File used as a directory at {parent}')
+            self.dirs.add(parent)
+        (self.dirs if directory else self.files).add(name)
+
+
+def members(archive, tree=None):
+    if tree is None:
+        tree = Tree()
+    for entry in archive:
+        if entry.isdir() and entry.name in ('.', './'):
+            continue
+        name = safe_name(entry.name)
+        if not (entry.isfile() or entry.isdir()):
+            raise ValueError(f'Unsupported archive entry {name}')
+        tree.add(name, entry.isdir())
+        if entry.isfile():
+            yield name, entry
+        # All input and output reads walk forward. Old TarInfo objects are expendable.
+        archive.members.clear()
+
+
+def overlay_content(root):
+    root = Path(root)
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError('Expected an overlay directory')
+    paths = {}
+    for folder, dirs, names in os.walk(root):
+        for item in dirs + names:
+            path = Path(folder) / item
+            if path.is_symlink():
+                raise ValueError(f'Symbolic link in overlay: {path}')
+        for item in names:
+            path = Path(folder) / item
+            name = safe_name(path.relative_to(root).as_posix())
+            if not path.is_file() or not (name == 'browser-nav.json' or name.endswith(('.html', '.css'))):
+                raise ValueError(f'Unexpected overlay file {name}')
+            paths[name] = path
+    if 'browser-nav.json' not in paths:
+        raise ValueError('Missing browser-nav.json')
+    descriptor = paths.pop('browser-nav.json').read_bytes()
+    nav = json.loads(descriptor)
+    css = [name for name in paths if name.endswith('.css')]
+    if len(css) != 1 or not re.fullmatch(r'/(?:[A-Za-z0-9._-]+/)*', nav['base']):
+        raise ValueError('The overlay must supply one shared stylesheet and a valid site base')
+    if nav['latest'] not in nav['headers'] or not all(HEADER.fullmatch(v.strip().encode()) for v in nav['headers'].values()):
+        raise ValueError('Invalid version-specific browser header')
+    if not nav['footerLinks'].strip() or FOOTER.search(nav['footerLinks'].encode()):
+        raise ValueError('Expected the inner HTML of the browser footer')
+    footer = list(anchors(nav['footerLinks'].encode()))
+    csv = [href for href, label in footer if 'csv' in label.casefold()]
+    if (len(csv) != 1 or not re.fullmatch(r'https://github[.]com/[^/]+/[^/]+/releases/tag/[^?#]+', csv[0])
+            or len(footer) != len({href for href, _ in footer})):
+        raise ValueError('Expected unique footer destinations and one public GitHub CSV release')
+    return paths, nav, css[0], hashlib.sha256(descriptor).hexdigest()
+
+
+def anchors(fragment):
+    for match in ANCHOR.finditer(fragment):
+        href = HREF.search(match[1])
+        if href:
+            url = unescape(href[2].decode())
+            text = ' '.join(unescape(re.sub(rb'<[^>]+>', b'', match[2]).decode()).split())
+            yield url, text
+
+
+def old_context(page, name, base):
+    header = HEADER.search(page)
+    if header:
+        if name == 'index.html':
+            brand = [HREF.search(a[1]) for a in ANCHOR.finditer(header[0])
+                     if re.search(rb'''\bclass=["']brand["']''', a[1])]
+            if len(brand) != 1 or not brand[0] or unescape(brand[0][2].decode()) != base:
+                raise ValueError('Browser base differs from the qualified site home')
+        context = [(href, label) for href, label in anchors(header[0]) if label.casefold() in SOURCE_LABELS]
+        if not context:
+            raise ValueError(f'No contextual source in the legacy header at {name}')
+        return context
+    if name == 'downloads/index.html' and b'Correspondence CSV downloads' in page:
+        return []
+    raise ValueError(f'Unrecognised legacy layout at {name}')
+
+
+def with_context(footer, context, page_url):
+    existing = {urljoin(page_url, href) for href, _ in anchors(footer)}
+    missing = []
+    for href, label in context:
+        key = urljoin(page_url, href)
+        if key not in existing:
+            missing.append(f'<a href="{escape(href, quote=True)}">{escape(label)}</a>'.encode())
+            existing.add(key)
+    if not missing:
+        return footer
+    return re.sub(rb'</footer\s*>$', lambda _: b' ' + b' '.join(missing) + b'</footer>', footer, flags=re.I)
+
+
+def render(name, old, replacement, nav, css):
+    parts = name.split('/')
+    version = parts[1] if len(parts) > 2 and parts[0] == 'versions' and parts[1] in nav['headers'] else nav['latest']
+    header = nav['headers'][version].strip().encode()
+    css_url = nav['base'] + css
+    page_url = 'https://pages.invalid' + nav['base'] + name
+    context = old_context(old, name, nav['base']) if old is not None else []
+    if replacement is not None:
+        page = replacement
+        foot = FOOTER.search(page)
+        if header not in page or not foot or css_url.encode() not in page or RECONSTRUCTION.search(page):
+            raise ValueError(f'Incomplete browser overlay page {name}')
+        seen = {urljoin(page_url, href) for href, _ in anchors(foot[0])}
+        if any(urljoin(page_url, href) not in seen for href, _ in anchors(nav['footerLinks'].encode())):
+            raise ValueError(f'Missing browser footer links at {name}')
+        return page[:foot.start()] + with_context(foot[0], context, page_url) + page[foot.end():], len(context)
+    footer = with_context(b'<footer>' + nav['footerLinks'].strip().encode() + b'</footer>', context, page_url)
+    sheet = f'<link rel="stylesheet" href="{escape(css_url, quote=True)}">'.encode()
+    if name == 'downloads/index.html' and not HEADER.search(old):
+        page, count = re.subn(rb'(<main\b[^>]*>)\s*<a\b[^>]*href="\.\./"[^>]*>ECSpect catalogue</a>', rb'\1', old, count=1)
+        if count != 1 or page.count(b'</main>') != 1:
+            raise ValueError('Unrecognised standalone downloads page')
+        page = re.sub(rb'<main\b', lambda _: header + b'<main', page, count=1).replace(b'</main>', b'</main>' + footer, 1)
+        if b'</head>' not in page:
+            return page.replace(header, sheet + header, 1), len(context)
+    else:
+        page = HEADER.sub(lambda _: header, old, count=1)
+        page, count = FOOTER.subn(lambda _: footer, page, count=1)
+        if count != 1:
+            raise ValueError(f'Missing legacy footer at {name}')
+        page = RECONSTRUCTION.sub(b'', page, count=1)
+    if page.count(b'</head>') != 1:
+        raise ValueError(f'Missing HTML head at {name}')
+    return page.replace(b'</head>', sheet + b'</head>', 1), len(context)
+
+
+class DigestReader:
+    def __init__(self, stream):
+        self.stream = stream
+        self.digest = hashlib.sha256()
+
+    def read(self, size):
+        chunk = self.stream.read(size)
+        self.digest.update(chunk)
+        return chunk
+
+
+def emit(target, name, size, stream):
+    info = tarfile.TarInfo(name)
+    info.size = size
+    info.mode = 0o644
+    reader = DigestReader(stream)
+    try:
+        info.tobuf(tarfile.USTAR_FORMAT)
+        target.format = tarfile.USTAR_FORMAT
+    except ValueError:
+        target.format = tarfile.PAX_FORMAT
+    target.addfile(info, reader)
+    target.members.clear()
+    return size, reader.digest.hexdigest()
+
+
+def build_package(source, expected_sha, overlay, output):
+    source, output = Path(source), Path(output)
+    if not re.fullmatch(r'[0-9a-f]{64}', expected_sha):
+        raise ValueError('Expected the SHA-256 of the qualified Pages archive')
+    if output.exists() or output.is_symlink():
+        raise FileExistsError(output)
+    additions, nav, css, descriptor_hash = overlay_content(overlay)
+    overlay_hashes = {'browser-nav.json': descriptor_hash}
+    inventory = {}
+    counter = Counter()
+    out_tree = Tree()
+    with source.open('rb') as original, tempfile.TemporaryDirectory(prefix='.browser-package-', dir=output.parent) as scratch:
+        if hashlib.file_digest(original, 'sha256').hexdigest() != expected_sha:
+            raise ValueError('Qualified Pages archive digest mismatch')
+        original.seek(0)
+        temporary = Path(scratch) / 'pages.tar.gz'
+        with temporary.open('xb') as raw, gzip.GzipFile(filename='', fileobj=raw, mode='wb', compresslevel=2, mtime=0) as compressed, \
+                tarfile.open(fileobj=compressed, mode='w|') as target, tarfile.open(fileobj=original, mode='r|gz') as old:
+            for name, entry in members(old, out_tree):
+                stream = old.extractfile(entry)
+                if name.endswith('.html'):
+                    overlay_page = additions.pop(name, None)
+                    replacement = None
+                    if overlay_page:
+                        replacement = overlay_page.read_bytes()
+                        overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
+                    data, links = render(name, stream.read(), replacement, nav, css)
+                    counter['replaced_html' if overlay_page else 'updated_html'] += 1
+                    counter['legacy_context_links'] += links
+                    inventory[name] = emit(target, name, len(data), io.BytesIO(data))
+                else:
+                    if name in additions or name == 'browser-nav.json':
+                        raise ValueError(f'Overlay collides with retained asset {name}')
+                    counter['unchanged_assets'] += 1
+                    inventory[name] = emit(target, name, entry.size, stream)
+            if counter['updated_html'] + counter['replaced_html'] == 0:
+                raise ValueError('No HTML in qualified Pages archive')
+            for name, path in sorted(additions.items()):
+                out_tree.add(name)
+                if name.endswith('.html'):
+                    replacement = path.read_bytes()
+                    overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
+                    data, _ = render(name, None, replacement, nav, css)
+                    inventory[name] = emit(target, name, len(data), io.BytesIO(data))
+                    counter['added_html'] += 1
+                else:
+                    with path.open('rb') as stream:
+                        inventory[name] = emit(target, name, path.stat().st_size, stream)
+                    overlay_hashes[name] = inventory[name][1]
+            tar_bytes = ((target.offset + 1024 + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE) * tarfile.RECORDSIZE
+        total = sum(size for size, _ in inventory.values())
+        if total > SITE_LIMIT or tar_bytes >= ARTIFACT_LIMIT:
+            raise ValueError(f'Pages size limit exceeded: {total:,} content bytes, {tar_bytes:,} tar bytes')
+        verified = set()
+        with tarfile.open(temporary, 'r|gz') as checked:
+            for name, member in members(checked):
+                actual = hashlib.file_digest(checked.extractfile(member), 'sha256').hexdigest()
+                if (member.size, actual) != inventory.get(name):
+                    raise ValueError(f'Published bytes differ at {name}')
+                verified.add(name)
+        if verified != inventory.keys():
+            raise ValueError('Published archive file set differs from planned union')
+        with temporary.open('rb') as stream:
+            package_sha = hashlib.file_digest(stream, 'sha256').hexdigest()
+        os.link(temporary, output)
+    overlay_hash = hashlib.sha256(json.dumps(overlay_hashes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    return dict(counter, overlay_sha256=overlay_hash, source_archive_sha256=expected_sha, archive_sha256=package_sha, verified_files=len(verified),
+                published_bytes=total, tar_bytes=tar_bytes, compressed_bytes=output.stat().st_size)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive', type=Path, required=True)
+    parser.add_argument('--sha256', required=True)
+    parser.add_argument('--overlay', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(build_package(args.archive, args.sha256, args.overlay, args.output), sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
