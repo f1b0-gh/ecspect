@@ -170,6 +170,10 @@ done
 4. Build the site using its matching `site-input` export and the checked-in site recipe. Verify the destination matrix in step 5. Switch one isolated consumer to the candidate package and its newly admitted contract pin, publish a canary, reopen the destination and reconcile its receipt. Repeat for the remaining consumers before any production change.
 5. To roll back, restore the captured consumer configuration, the matching 1.9.0 CLI/package and site export as a unit. Rerun the original control event and confirm both historical and new records are handled by the correct reader. Recover the canary receipt before retrying an ambiguous append. Record the observed results and preserve both versions' descriptors.
 
+### Upstream and custom deprecations
+
+Run the [deprecation review in the operator procedure](UPGRADING.md#review-deprecations-before-changing-a-writer) on both the base schemas and the base-plus-extension schemas. The release-specific [inventory](migration/ocsf-1.10.0/deprecations.json) contains 191 retained occurrences and one occurrence added through the new DNS Zone Transfer class. Keep its original deprecation date and exact successor. Exercise old, new, equal and conflicting values at each affected producer, reader and observable query. Retain the prior descriptor until historical queries and rollback pass.
+
 ## 3. Upgrade custom schemas
 
 Inventory each private schema before changing it. Record its maintainer, name, namespace/UID, version, source digest, supported base versions, owning consumer, and representative valid and invalid events. Keep private schemas and their diffs inside the authorized environment.

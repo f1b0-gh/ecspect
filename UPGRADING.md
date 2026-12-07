@@ -37,6 +37,24 @@ compare=(python3 migration/ocsf/compare_releases.py --repo "$scratch/upstream"
 
 Open `upstream/receipt.json`. Check the resolved commits against the published release and require `status: passed`. Use the recorded full commit IDs when repeating the run. Review `comparison/manifest.json` and the referenced pages for additions, removals and changed meanings under existing names or UIDs. The output also includes the full Git patch, both compiled schemas, the generated `before.ncl` and `after.ncl` references, and the upstream compatibility log. A nonzero exit keeps a failed receipt and available diagnostics. Use a fresh output directory for a corrected run. [Worked 1.9.0 → 1.10.0 diff](migration/ocsf-1.10.0/comparison/manifest.json)
 
+### Review deprecations before changing a writer
+
+Open `upstream/deprecations.json`. It includes whole definitions, attributes and enum values from both compiled releases, with their original `since`, `message` and complete `superseded_by` lists. A successor pointer is scoped to the release and the containing definition. An unresolved pointer retains the upstream reference for manual review. An empty list means upstream declares no successor. A missing list leaves the successor unspecified. [Upstream deprecation conventions](https://github.com/ocsf/ocsf-schema/blob/2d209039d9c476ab76e83fb58b6f99374d40a994/CONTRIBUTING.md#deprecating-an-attribute-object-class-or-enum-value)
+
+| Report status | Upgrade action |
+| --- | --- |
+| `newly_deprecated` or `changed` | Identify affected writers, conversions, custom packages, observable recipes and saved queries. Use the original release's reader during replay. Review the successor's type, unit, cardinality, ownership and meaning before migrating any values. |
+| `added_occurrence` | Inspect the containing class, object, profile or enum. A new class may inherit an existing deprecated attribute. Preserve the upstream `since` value when documenting it. |
+| `retained` | Keep historical reads and the current migration decision. Continue testing both spellings or enum codes where the contract admits them. |
+| `annotation_lifted` | The path still exists. Review the publisher's reason for changing the annotation before changing writer policy. |
+| `item_removed` | Determine which retained reader or version-specific compatibility path can decode existing records. Inventory remaining writers and queries before switching them. |
+
+For a proposed conversion, replay old-only, successor-only, both equal, both conflicting, null, and relevant array occurrences. Keep the original value and its provenance. Reject or quarantine conflicting values under an explicit producer policy. A split or merge needs a separately reviewed conversion and a per-occurrence test. For a successor with a new enum code or field type, test the exact old and new representations. Require a reviewed conversion before rewriting stored records. Record which writer, reader and query changed and when the old writer can be retired.
+
+Prefer the reviewed successor for new writes. Keep the historical name or UID and its descriptor available to readers for the retention period. Track old-field use by producer and schema version. Retire a writer path only after the remaining producers have moved, historical queries have been replayed, and rollback has passed. Keep the versioned documentation and raw audit history after retirement.
+
+In the 1.10 rehearsal all 191 existing annotation occurrences were retained. The new DNS Zone Transfer class exposes one additional occurrence of `proxy`. Its deprecation dates to **1.1.0**, and its successor is `proxy_endpoint`. The real data also includes `coordinates` with two successors, `lat` and `long`. Both registered releases accepted legacy coordinates, successors alone and matching pairs with exact numeric precision. Each refused conflicting axes and an explicit null legacy pair. A synthetic extension also flagged its own newly deprecated field separately from the native changes. [Worked deprecation inventory](migration/ocsf-1.10.0/deprecations.json) · [Verification and custom fixture](migration/ocsf-1.10.0/deprecations-verification.json)
+
 ## 3. Check custom schemas
 
 For **private OCSF source extensions**, pass the before and after extension directories to the same command. Each argument is a parent whose children contain an `extension.json`. Use the same parent twice when checking whether an unchanged extension still works. Use distinct parents when testing an extension revision.
@@ -47,6 +65,10 @@ For **private OCSF source extensions**, pass the before and after extension dire
 ```
 
 Review `before-extension-changes/`, `after-extension-changes/` and `combined-comparison/`. Match the namespace and UID, field types, requiredness, arrays and owning objects to the customer's fixtures. If a custom name becomes native, decide whether its meaning and ownership still match, then explicitly rename, convert or keep a separately named field. Test old-only, new-only and conflicting values and preserve the original reader. In the worked upgrade a synthetic private `physical_site` object compiled on 1.9.0 and collided with the native object on 1.10.0. Two private extensions sharing UID 850 were refused on both releases. [Worked extension](migration/ocsf-1.10.0/ocsf-extension-example.json) · [Collision results](migration/ocsf-1.10.0/ocsf-extension-collisions.json)
+
+For extended OCSF schemas, review `private/combined-deprecations.json` against the base inventory. Preserve private namespaces and raw successor references. If an extension refers to a removed native field, keep the old descriptor and exercise its historical reader before registering the new extension.
+
+For a **deprecated custom Nickel field**, declare its replacement, `since`, reason and migration kind in the package manifest. Run `DeprecationAudit` over fixtures, review conflicts and array boundaries, then compile and exercise a `TransitionPlan` only for approved transformations. Keep cleanup as a separate step with the original event, evidence and previous descriptor retained. A package with several possible successors or no successor needs manual handling until the native contract can express the intended conversion. [Deprecation audit](crates/ecspect-core/src/packages/retirement.rs) · [Transition plan](crates/ecspect-core/src/packages/transition.rs)
 
 For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF compatibility, recompute its payload hashes, and prepare the package against the candidate base fingerprint. Save the new composition and dataset contract identities. Test a valid event, a refused event, duplicate ownership, stale pins and historical readback. The upstream extension comparison and native package admission exercise different contracts. [Native package contract](crates/ecspect-core/src/packages/contract.rs)
 
