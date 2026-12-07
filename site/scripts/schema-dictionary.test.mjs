@@ -29,6 +29,14 @@ for (const [version, count] of [['1.9.0', 1017], ['1.10.0', 1108]]) {
     assert.ok(rendered.includes('href="' + field.url + '#value-4"'));
     assert.match(rendered, /High/);
     assert.match(rendered, /Action is required immediately\./);
+    assert.ok(rendered.includes('href="#field-severity_id-value-4"'));
+    const tlp = d.byOwner.get('/ecspect/objects/osint/');
+    const tlpField = d.pages.find(page => page.url === tlp.get('tlp'));
+    const tlpRow = '<table><tr><td>tlp</td><td>string_t</td><td></td><td>source</td></tr></table>';
+    const withSpace = simplifyOwner(tlpRow, '/ecspect/objects/osint/', tlp, d.fieldsByUrl).html;
+    assert.ok(withSpace.includes('id="field-tlp-value-AMBER%20STRICT"'));
+    assert.ok(withSpace.includes('href="#field-tlp-value-AMBER%2520STRICT"'));
+    assert.ok(withSpace.includes('href="' + tlpField.url + '#value-AMBER%2520STRICT"'));
     const activity = d.pages.find(page => page.url === owner.get('activity_id'));
     assert.equal(activity.pointer, '/classes/authentication/attributes/activity_id');
     assert.deepEqual(activity.value.enum, schema.classes.authentication.attributes.activity_id.enum);

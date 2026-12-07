@@ -28,7 +28,9 @@ try {
       await page.goto('about:blank');
       await page.goto(deepLink.href);
       assert.ok(await value.isVisible());
-      await value.getByRole('link').click();
+      await value.getByRole('link', {name:'4', exact:true}).click();
+      assert.equal(page.url(), deepLink.href);
+      await value.getByRole('link', {name:'High', exact:true}).click();
       assert.equal(new URL(page.url()).hash, '#value-4');
       assert.match(await page.locator('#value-4').innerText(), /High/);
       await page.goto(new URL('classes/authentication/', base).href);
