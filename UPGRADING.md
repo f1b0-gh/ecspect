@@ -114,6 +114,26 @@ print("Published source SHA-256", hashlib.sha256(raw).hexdigest())
 PYTHON
 ```
 
+### Reconcile mapping decisions against the native audits
+
+Freeze the first complete audit of the new OCSF version before repairing its mappings. Keep the ordered audit archive and its independently recorded SHA-256. After the repairs, run the same release selector again and retain the second archive. Both archives include the sealed registration run, native inventory, field CSV and independent all-cell CSV verification. Use the same upstream OCSF reference and delivery scope for this comparison.
+
+For each initially unlinked canonical attribute, record the exact OCSF attribute descriptor digest and a decision in Nickel. A mapped attribute names its target and the evidence for the source occurrence. A source-only exception describes what the source reports, why emitting a target would lose or change its meaning, and the supported action for the consumer. For every historical review row, identify the original source, target and audit group. Retain the original assertion when directing readers to a verified replacement.
+
+Run the reconciler in the repaired checkout with the CLI and collector built from that checkout. It checks every decision against both audit archives. It also refuses new unresolved identities, stale definitions, changed scope and replacements with the wrong source, target or declaration. The output keeps structural evidence and exceptions separately countable.
+
+```bash
+python3 -B migration/ocsf/reconcile_reviews.py \
+  --root "$PWD" --binary "$CLI" --collector "$COLLECTOR" --version "$TO_VERSION" \
+  --baseline "$INITIAL_CANDIDATE_AUDIT" --baseline-sha256 "$INITIAL_AUDIT_SHA256" \
+  --audit "$REPAIRED_CANDIDATE_AUDIT" --audit-sha256 "$REPAIRED_AUDIT_SHA256" \
+  --decisions "$REVIEW_MODULE" --output "$EVIDENCE/mapping-review.json"
+```
+
+To publish the decisions on the static comparison page, copy the output to the pair directory as `mapping-review.json` and set `mapping_review_sha256` in that pair’s `site/ocsf-comparisons.json` entry. Hash the exact file bytes with `sha256sum`. The website validates the digest and OCSF version before exposing the download.
+
+Record semantic readbacks alongside the relevant decision. Exercise equal-looking values from different owners, repeated occurrences, numeric boundaries and refusals as applicable. A retained historical exception stays visible through the original audit row and its diagnostic.
+
 ## 5. Exercise the exact packages
 
 Build the old and candidate locked workspaces in separate checkouts using their pinned toolchains and `cargo build --release --workspace --locked --all-features`. Verify and retain the binary hashes. Supply the absolute checkout and executable paths below. Set the release, dataset and selection IDs to those registered for this deployment. The example uses a three-record canary that must accept one record and refuse two with known diagnostics. Run it from the checkout containing this guide with `jq` available.

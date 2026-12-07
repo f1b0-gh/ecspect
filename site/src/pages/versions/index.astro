@@ -3,7 +3,7 @@ import Version from '../../layouts/Version.astro';
 import { deprecations, deprecationRoot } from '../../../scripts/deprecations.mjs';
 import { comparison, comparisons, sectionNames } from '../../../scripts/version-comparison.mjs';
 import { receipt } from '../../../scripts/inputs.mjs';
-const { manifest, pair, bySection } = comparison(Astro.props.pair);
+const { manifest, pair, bySection, files } = comparison(Astro.props.pair);
 interface Props { pair?: string }
 const base = import.meta.env.BASE_URL;
 const prefix = `${base}versions/${pair}/`;
@@ -31,4 +31,6 @@ const totals = [
     <><dt>OCSF {version} · compiled schema SHA-256</dt><dd><code>{hash}</code></dd></>)}</dl>
   <p><a download href={`${prefix}data/manifest.json`}>Download the JSON manifest</a></p>
   <p><a download href={`${prefix}deprecations.json`}>Download the deprecation report for this comparison</a></p>
+  {files.has('mapping-review.json') &&
+    <p><a download href={`${prefix}data/mapping-review.json`}>Download the OCSF {manifest.to_version} mapping decisions</a> for reviewed attributes and historical rows, including their targets, exceptions and evidence.</p>}
 </Version>
