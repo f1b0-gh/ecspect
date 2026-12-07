@@ -36,6 +36,8 @@ The browser fetches an inventory’s search index on its first query. Static bui
 include `.json.gz` for browsers with gzip stream support and `.json` for older
 browsers. Publish both files under `search-index/`. Long searches yield between
 batches so that a new query or navigation can interrupt an earlier search.
+The mapping and target inventories share repeated path components in the
+transferred index. Decoding preserves complete strings, case and row anchors.
 
 On the complete OCSF 1.9.0 qualification export from native commit
 `12276e4c`, the 74,816-row correspondence index went from 12,053,527 to
@@ -48,8 +50,12 @@ On that same export, the `occurrence_details` article went from 1,127,934 bytes
 and 4,662 elements to 4,123 bytes and 87 elements. All 4,593 mapping links
 remain accessible across nine field detail pages. The Authentication article
 grew from 53,692 to 62,722 bytes as its 80 fields gained direct definition links.
-For example, open Authentication and follow `severity_id` to see that code 4
-means High. This path and each enum row work with JavaScript disabled.
+On an owner page, expand the values in the field’s type cell to read its
+codes and descriptions in place. The owner uses its pinned OCSF definition.
+For Authentication, `#field-severity_id-value-4` opens the value High directly.
+The name of the field still opens its complete dictionary definition. A value
+also links to the dictionary’s `#value-4` row. Both routes work with JavaScript
+disabled.
 
 Numbered correspondence pages display their original evidence in keyboard-accessible,
 plain code blocks. On the largest page in the 120,336-page 1.9 subpath build,

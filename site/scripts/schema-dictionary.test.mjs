@@ -21,6 +21,14 @@ for (const [version, count] of [['1.9.0', 1017], ['1.10.0', 1108]]) {
     assert.equal(field.pointer, '/classes/authentication/attributes/severity_id');
     assert.equal(field.value.requirement, 'required');
     assert.match(dictionaryFieldHtml(field, d), /id="value-4"><th scope="row">4<\/th><td>High<\/td><td>Action is required immediately\./);
+    const ownerUrl = '/ecspect/classes/authentication/';
+    const row = '<table><tr><td>severity_id</td><td>integer_t</td><td></td><td>evidence</td></tr></table>';
+    const rendered = simplifyOwner(row, ownerUrl, owner, d.fieldsByUrl).html;
+    assert.match(rendered, /<details[^>]*><summary[^>]*>/);
+    assert.ok(rendered.includes('id="field-severity_id-value-4"'));
+    assert.ok(rendered.includes('href="' + field.url + '#value-4"'));
+    assert.match(rendered, /High/);
+    assert.match(rendered, /Action is required immediately\./);
     const activity = d.pages.find(page => page.url === owner.get('activity_id'));
     assert.equal(activity.pointer, '/classes/authentication/attributes/activity_id');
     assert.deepEqual(activity.value.enum, schema.classes.authentication.attributes.activity_id.enum);
