@@ -1,0 +1,45 @@
+{
+  "source_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "source_archive_sha256": "ba7f95ab5c7aea464134827b77f32ea8cbafe1a946e5f8ecfd7d634dd47c7430",
+  "target": "ecspect-core::osint_profile_malware",
+  "maintained_test_correction": "8acfd9afb0ffeeaeb64e5bbb78d7349dbe766eee",
+  "bounded_replay": "The source-bound replay retains the original assertions and checks every frozen registration and indexed context in a separate process for each group of up to four registrations.",
+  "profiles": {
+    "debug": {
+      "ordinary_cargo_exit": 101,
+      "ordinary_executable_sha256": "a0e8e88d2178aef4a4b0c9ba5f6d3a5d52b174fa7e50fde422048d5d8b4cc96b",
+      "ordinary_terminal_archive_sha256": "f44bb106e9b4e1fdffa2eb784fcf26ca9962d3b89876b86a074b9e4ceae0ed8f",
+      "guard_signal": "SIGTERM",
+      "observed_cgroup_bytes": 12752826368,
+      "cgroup_limit_bytes": 13958643712,
+      "kernel_oom_kill_count": 0,
+      "bounded_status": 0,
+      "range_processes": 23,
+      "registrations": 89,
+      "indexed_contexts": 624,
+      "context_inventory_sha256": "9c324c4379b0fab78d755fa6a4b64cfac58dfdec7bc2ca879a8c6ac124a150b8",
+      "bounded_executable_sha256": "8d3e7d6dc06c3138c8432971ccb0df75689c20666ef40b5621808bc8a08944f2",
+      "ordinary_cargo_unit_readback_sha256": "01bbf5839c0ab2e6c124b7f06abcf0eabfef839cc91dcd49617d481591194f20",
+      "evidence": "osint-bounded-debug.tar.gz",
+      "evidence_sha256": "36e6217c83ffe7948d7b339793287d2ed54947add22f1f07b6e56d1c3c0352d4"
+    },
+    "release": {
+      "ordinary_cargo_exit": 101,
+      "ordinary_executable_sha256": "e0741d5259c0408dfb39fbba41f8c7faf893f2c00af41da6a1002498dc6d59a6",
+      "ordinary_terminal_archive_sha256": "91fac16a824737c3c08124b356aca5702ae3ae6109eda655ea0fb08825ecd0d3",
+      "guard_signal": "SIGTERM",
+      "observed_cgroup_bytes": 12778164224,
+      "cgroup_limit_bytes": 13958643712,
+      "kernel_oom_kill_count": 0,
+      "bounded_status": 0,
+      "range_processes": 23,
+      "registrations": 89,
+      "indexed_contexts": 624,
+      "context_inventory_sha256": "9c324c4379b0fab78d755fa6a4b64cfac58dfdec7bc2ca879a8c6ac124a150b8",
+      "bounded_executable_sha256": "d02383f44022229d08d65705551036f7bf3dcbda04c50b74c9f2b63a78c2d0fd",
+      "ordinary_cargo_unit_readback_sha256": "0038abf1f5274f8f2b19aa3f1b315f338474677fe37710f7ca3b6e30b0e4b257",
+      "evidence": "osint-bounded-release.tar.gz",
+      "evidence_sha256": "504d9878d6001b6174e8a1e6bebb915a2b4670629fd658bec2186f6d77ccd720"
+    }
+  }
+}
