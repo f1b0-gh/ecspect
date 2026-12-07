@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { browserInputs, buildBrowser } from './schema-browser.mjs';
+
+for (const base of ['/', '/ecspect/']) {
+  test(`version navigation and release-owned fields at ${base}`, () => {
+    const {pages, navigation} = buildBrowser({base, referenceRoot:'../reference/ocsf', active:'1.10.0', observables:true, nativeFiles:{'classes/authentication.md':'test'}});
+    const home = pages.get('index.html');
+    assert.match(home, /<h1>OCSF 1\.10\.0<\/h1>/);
+    assert.ok(home.includes(`${base}versions/1.9.0/`));
+    assert.match(home, /DNS Zone Transfer Activity/);
+    assert.doesNotMatch(home, /Nickel|<script\b/);
+    assert.match(pages.get('versions/index.html'), /DNS Zone Transfer Activity/);
+    assert.match(pages.get('versions/index.html'), /1,369/);
+    assert.match(pages.get('versions/index.html'), /[Dd]eprecat/);
+    assert.match(pages.get('versions/1.9.0/classes/authentication/index.html'), /versions\/1\.9\.0\/dictionary\/owners\/classes\/authentication\/fields\/severity_id\//);
+    assert.match(pages.get('versions/1.10.0/classes/authentication/index.html'), /View ECS field mappings/);
+    assert.doesNotMatch(pages.get('versions/1.10.0/objects/aircraft/index.html'), /View ECS field mappings/);
+    assert.ok(!pages.has('versions/1.9.0/classes/dns_zone_transfer_activity/index.html'));
+    assert.match(pages.get('versions/1.10.0/objects/physical_site/index.html'), /Physical Site/);
+    assert.match(pages.get('versions/1.9.0/observables/index.html'), /versions\/1\.9\.0\/dictionary\/owners\/objects\/observable\/fields\/type_id\/#value-1/);
+    assert.match(pages.get('how-it-works/index.html'), /export-json-schema/);
+    assert.match(pages.get('how-it-works/index.html'), /export-yaml/);
+    assert.ok(navigation.headers['1.9.0'].includes(`${base}versions/1.9.0/classes/`));
+  });
+}
+
+test('rejects a receipt with substituted reference bytes', () => {
+  assert.throws(() => browserInputs({files:{'sources/reference/ocsf/1.10.0.ncl':'wrong'},summary:{}}),/different OCSF/);
+});

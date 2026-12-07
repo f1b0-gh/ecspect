@@ -14,6 +14,10 @@ try {
     assert.equal(response?.status(), 200, route);
     await page.locator('h1').waitFor();
     assert.ok(await page.locator('h1').innerText());
+    if (!route && await page.locator('.release-switch').count()) {
+      assert.match(await page.locator('h1').innerText(), /^OCSF \d+\.\d+\.\d+/);
+      continue;
+    }
     const source = page.getByRole('link', {name:'Source OKF',exact:true});
     const raw = await source.getAttribute('href');
     assert.ok(raw?.startsWith(base.pathname), 'raw source must retain deployment base');
@@ -32,7 +36,7 @@ try {
   const noScript = await browser.newContext({javaScriptEnabled:false});
   const staticPage = await noScript.newPage();
   await staticPage.goto(base.href);
-  assert.ok((await staticPage.locator('article').innerText()).includes('non certifiée'));
+  assert.match(await staticPage.locator('article').innerText(), /Event classes by category|non certifiée/);
   await noScript.close();
   assert.deepEqual(failures, []);
   console.log(JSON.stringify({routes:5,filter:true,mobile:true,noJavaScript:true,errors:failures,base:base.pathname}));

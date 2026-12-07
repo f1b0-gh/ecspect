@@ -15,7 +15,7 @@ try {
     page.on('response', response => { if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`); });
     page.on('request', request => requests.push(request.url()));
     await page.goto(base.href);
-    await page.getByRole('navigation',{name:'Navigation principale'}).getByRole('link',{name:'Versions',exact:true}).click();
+    await page.locator('header').getByRole('link',{name:/^(Compare releases|Versions)$/}).click();
     await page.getByRole('link',{name:'OCSF 1.10.0 deprecations',exact:true}).click();
     for (const release of report.releases) {
       const root = deprecationRoot(base.pathname,release.version);

@@ -26,7 +26,9 @@ The source index explains optional `export-yaml` and `export-json-schema` CLI
 commands. Neither export certifies semantic conversion; relational constraints
 still require native validation. Version-1 retained previews remain readable.
 
-The UI includes definitions, fields and simple/composite observables, with
+The homepage opens the latest registered OCSF release. Browse classes, objects, profiles and their attributes, switch releases in context, or follow a change to its before and after values. “How it works” explains the Nickel source, YAML and JSON Schema exports.
+
+The site also publishes simple and composite observables, with
 constituents, occurrences, roles, conditions, provenance and OCSF correspondence.
 Admission of a recipe is distinct from semantic conversion or historical-search
 qualification. Content is readable without JavaScript. Assets and filtering are

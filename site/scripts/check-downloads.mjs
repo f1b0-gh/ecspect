@@ -16,7 +16,12 @@ try {
     page.on('pageerror',e=>failures.push(String(e)));
     page.on('response',r=>{if(r.status()>=400)failures.push(`${r.status()} ${r.url()}`);});
     assert.equal((await page.goto(base.href))?.status(),200);
-    await page.getByRole('link',{name:'Sources et exports',exact:true}).click();
+    if (await page.locator('.release-switch').count()) {
+      await page.locator('header').getByRole('link',{name:'How it works'}).click();
+      await page.getByRole('link',{name:'Browse the source files'}).click();
+    } else {
+      await page.getByRole('link',{name:'Sources et exports',exact:true}).click();
+    }
     assert.equal(new URL(page.url()).pathname,base.pathname+'sources/');
     assert.ok((await page.locator('article').innerText()).includes('imports'));
     const links=page.locator('article tbody a');assert.equal(await links.count(),receipt.source_files);
