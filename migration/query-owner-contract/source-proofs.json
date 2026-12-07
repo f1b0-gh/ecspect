@@ -1,0 +1,111 @@
+{
+  "antislop_tool_sha256": "72e721842d89a5ba46b9eb9efa36b39502a6c03a4b2a67e44d68773382547423",
+  "formatting": {
+    "original": {
+      "command": [
+        "cargo",
+        "fmt",
+        "-p",
+        "ecspect-core",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scratch": "/tmp/ecspect/query-owner-package-format-acuuu5am",
+      "scratch_removed": true,
+      "source": "fef26d91efe9b1b8ed41b3d6202385d250828d0e"
+    },
+    "stack": {
+      "command": [
+        "cargo",
+        "fmt",
+        "-p",
+        "ecspect-core",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scratch": "/tmp/ecspect/query-owner-package-format-9733irr3",
+      "scratch_removed": true,
+      "source": "ff4e817c9277f06caec21e9e70dcc54a236665bc"
+    },
+    "successor": {
+      "command": [
+        "cargo",
+        "fmt",
+        "-p",
+        "ecspect-core",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scratch": "/tmp/ecspect/query-owner-package-format-p6iu1nyg",
+      "scratch_removed": true,
+      "source": "dcb1de64f81c499cccad2cad9f503a8d7977a71f"
+    }
+  },
+  "original_release_archive_sha256": "a4d22e3fa74ca117eb3d72851b85a3f62b9b6d961dd71c8fac252ac3d894a0b6",
+  "original_release_cargo_status": 101,
+  "original_release_corrected_status": 0,
+  "records": 17,
+  "states": 18,
+  "test_commits": {
+    "original": {
+      "commit": "fef26d91efe9b1b8ed41b3d6202385d250828d0e",
+      "original_sources_sha256": {
+        "crates/ecspect-core/tests/query/declaration.rs": "ebe80e4c3ecd999690b2b37a02a155dbc6a601b8b5085bcda3575d77741bc5eb",
+        "crates/ecspect-core/tests/query/fixture.rs": "cdb4887416a5a0e9f7e7c199abaf6b5d5fcd39344ffbb69e8822132fa2ebabf2",
+        "crates/ecspect-core/tests/query/native.rs": "d9b3d412e5da8de49b72ac1a50329ed7e66c2d06465e7669deaa164b94e44e2a",
+        "crates/ecspect-core/tests/query/numeric.rs": "317fdcd06b906b4079357aa245dcf92c24a530d4a916bb5fcd14a2d470c5853e",
+        "crates/ecspect-core/tests/query/owners.rs": "f20303593e4ee2422cfd1b3ef1b233304f583d9a7992a90868844ffaa14a0d46",
+        "crates/ecspect-core/tests/query/timestamp.rs": "22b58c2ce40fc889e20351baad415ce0dccbb0eafcb57f6f66a6e61bd29dfade",
+        "crates/ecspect-core/tests/query/uid.rs": "675b94fe6b3322bcfb08f32e9a2c7ac18c33174f46d6394f40e91e2a9a77099e",
+        "crates/ecspect-core/tests/query_conversion.rs": "2bbe80ab1dd7071552768a0d7abd49d19b016b922011c78a65009a8e42978d44"
+      },
+      "patched_sources_sha256": {
+        "crates/ecspect-core/tests/query/owner_contract.rs": "503525f23a376cf28d53e2c0054e5221c5a112187c967ec45b42c1c542077e21",
+        "crates/ecspect-core/tests/query/owners.rs": "49a1d0b8ef07afe1258effbad1336545fdd9ed5688d11c2e00769dd3ae39bd17"
+      },
+      "source": "f396bab22c5414689788dae177a6a06076e7a522"
+    },
+    "stack": {
+      "commit": "ff4e817c9277f06caec21e9e70dcc54a236665bc",
+      "original_sources_sha256": {
+        "crates/ecspect-core/tests/query/declaration.rs": "ebe80e4c3ecd999690b2b37a02a155dbc6a601b8b5085bcda3575d77741bc5eb",
+        "crates/ecspect-core/tests/query/fixture.rs": "cdb4887416a5a0e9f7e7c199abaf6b5d5fcd39344ffbb69e8822132fa2ebabf2",
+        "crates/ecspect-core/tests/query/native.rs": "d9b3d412e5da8de49b72ac1a50329ed7e66c2d06465e7669deaa164b94e44e2a",
+        "crates/ecspect-core/tests/query/numeric.rs": "317fdcd06b906b4079357aa245dcf92c24a530d4a916bb5fcd14a2d470c5853e",
+        "crates/ecspect-core/tests/query/owners.rs": "f20303593e4ee2422cfd1b3ef1b233304f583d9a7992a90868844ffaa14a0d46",
+        "crates/ecspect-core/tests/query/timestamp.rs": "22b58c2ce40fc889e20351baad415ce0dccbb0eafcb57f6f66a6e61bd29dfade",
+        "crates/ecspect-core/tests/query/uid.rs": "675b94fe6b3322bcfb08f32e9a2c7ac18c33174f46d6394f40e91e2a9a77099e",
+        "crates/ecspect-core/tests/query_conversion.rs": "2bbe80ab1dd7071552768a0d7abd49d19b016b922011c78a65009a8e42978d44"
+      },
+      "patched_sources_sha256": {
+        "crates/ecspect-core/tests/query/owner_contract.rs": "503525f23a376cf28d53e2c0054e5221c5a112187c967ec45b42c1c542077e21",
+        "crates/ecspect-core/tests/query/owners.rs": "49a1d0b8ef07afe1258effbad1336545fdd9ed5688d11c2e00769dd3ae39bd17"
+      },
+      "source": "8acfd9afb0ffeeaeb64e5bbb78d7349dbe766eee"
+    },
+    "successor": {
+      "commit": "dcb1de64f81c499cccad2cad9f503a8d7977a71f",
+      "original_sources_sha256": {
+        "crates/ecspect-core/tests/query/declaration.rs": "ebe80e4c3ecd999690b2b37a02a155dbc6a601b8b5085bcda3575d77741bc5eb",
+        "crates/ecspect-core/tests/query/fixture.rs": "cdb4887416a5a0e9f7e7c199abaf6b5d5fcd39344ffbb69e8822132fa2ebabf2",
+        "crates/ecspect-core/tests/query/native.rs": "d9b3d412e5da8de49b72ac1a50329ed7e66c2d06465e7669deaa164b94e44e2a",
+        "crates/ecspect-core/tests/query/numeric.rs": "317fdcd06b906b4079357aa245dcf92c24a530d4a916bb5fcd14a2d470c5853e",
+        "crates/ecspect-core/tests/query/owners.rs": "f20303593e4ee2422cfd1b3ef1b233304f583d9a7992a90868844ffaa14a0d46",
+        "crates/ecspect-core/tests/query/timestamp.rs": "22b58c2ce40fc889e20351baad415ce0dccbb0eafcb57f6f66a6e61bd29dfade",
+        "crates/ecspect-core/tests/query/uid.rs": "675b94fe6b3322bcfb08f32e9a2c7ac18c33174f46d6394f40e91e2a9a77099e",
+        "crates/ecspect-core/tests/query_conversion.rs": "2bbe80ab1dd7071552768a0d7abd49d19b016b922011c78a65009a8e42978d44"
+      },
+      "patched_sources_sha256": {
+        "crates/ecspect-core/tests/query/owner_contract.rs": "503525f23a376cf28d53e2c0054e5221c5a112187c967ec45b42c1c542077e21",
+        "crates/ecspect-core/tests/query/owners.rs": "49a1d0b8ef07afe1258effbad1336545fdd9ed5688d11c2e00769dd3ae39bd17"
+      },
+      "source": "e4c4576e52ce6e043906ded328a30153d7dadf76"
+    }
+  }
+}
