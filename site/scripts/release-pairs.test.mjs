@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {mkdtempSync, writeFileSync, readFileSync, rmSync, mkdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -94,4 +95,13 @@ test('serves the reconciled mapping report only for its registered release and d
     write(file,{format_version:1,pairs:[{...first,mapping_review_sha256:'incorrect'}]});
     assert.throws(() => readPairRegistry(file,root),/mapping review digest/i);
   } finally { rmSync(root,{recursive:true,force:true}); }
+});
+
+test('the upgrade preflight pins every registered mapping exclusion report', () => {
+  const site = new URL('../',import.meta.url);
+  const registry = JSON.parse(readFileSync(new URL('ocsf-comparisons.json',site),'utf8'));
+  const inventory = JSON.parse(execFileSync(process.execPath,['scripts/upgrade-fixtures.mjs'],{cwd:site, encoding:'utf8'}));
+  for (const pair of registry.pairs.filter(pair => pair.mapping_exclusions_sha256)) {
+    assert.equal(inventory['migration/' + pair.directory + '/mapping-exclusions.json'], pair.mapping_exclusions_sha256);
+  }
 });

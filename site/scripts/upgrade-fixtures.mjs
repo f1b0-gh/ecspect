@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { loadDeprecationHistory } from './deprecations.mjs';
 import { registeredPairs } from './release-pairs.mjs';
+import { mappingScope } from './schema-mapping-scope.mjs';
 import { officialReferences } from './schema-dictionary.mjs';
 import { loadComparisons } from './version-comparison.mjs';
 
@@ -20,7 +21,11 @@ record(resolve('ocsf-comparisons.json'));
 const pairs = registeredPairs();
 const comparisons = loadComparisons(pairs);
 loadDeprecationHistory(pairs);
+mappingScope(pairs);
 for (const [index, pair] of pairs.entries()) {
+  if (pair.mapping_exclusions_sha256) {
+    record(join(pair.directory, 'mapping-exclusions.json'), pair.mapping_exclusions_sha256);
+  }
   for (const file of comparisons[index].files.keys()) {
     const directory = file === 'mapping-review.json' ? pair.directory : join(pair.directory, 'comparison');
     record(join(directory, file));
