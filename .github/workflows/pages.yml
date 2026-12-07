@@ -18,6 +18,8 @@ concurrency:
 
 jobs:
   prepare:
+    outputs:
+      artifact_id: ${{ steps.archive.outputs.artifact_id }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -49,13 +51,86 @@ jobs:
           PYTHON
           test -s qualified-site/index.html
       - name: Upload Pages artifact
+        id: archive
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/qualified-site
           include-hidden-files: true
 
-  deploy:
+  browser:
     needs: prepare
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Download the immutable Pages artifact
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: ${{ runner.temp }}/sealed-pages
+          merge-multiple: true
+      - name: Extract the site for Playwright
+        run: |
+          mkdir "$RUNNER_TEMP/qualified-site"
+          tar --extract --file "$RUNNER_TEMP/sealed-pages/artifact.tar" --directory "$RUNNER_TEMP/qualified-site"
+      - name: Check out the renderer for this release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: refs/tags/${{ inputs.release }}
+          persist-credentials: false
+      - name: Select the release's browser tests
+        id: browser
+        run: |
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          manifest = Path("site/package.json")
+          scripts = json.loads(manifest.read_text())["scripts"] if manifest.is_file() else {}
+          available = "test:schema-browser" in scripts
+          home = Path(os.environ["RUNNER_TEMP"], "qualified-site/index.html").read_bytes()
+          if not available and b'class="schema-browser"' in home:
+              raise SystemExit("The schema browser release is missing its Playwright suite")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("available=" + str(available).lower(), file=out)
+          PYTHON
+      - name: Install Node 24
+        if: steps.browser.outputs.available == 'true'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Run Playwright against the verified archive
+        if: steps.browser.outputs.available == 'true'
+        working-directory: site
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install playwright install --with-deps chromium
+          CHROME_PATH=$(node --input-type=module -e 'import { chromium } from "@playwright/test"; console.log(chromium.executablePath())')
+          export CHROME_PATH
+          project=${GITHUB_REPOSITORY##*/}
+          mkdir "$RUNNER_TEMP/browser-preview"
+          ln -s "$RUNNER_TEMP/qualified-site" "$RUNNER_TEMP/browser-preview/$project"
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory "$RUNNER_TEMP/browser-preview" >"$RUNNER_TEMP/browser-preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          export ECSPECT_SITE_URL="http://127.0.0.1:4173/$project/"
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$ECSPECT_SITE_URL" -o /dev/null
+          export ECSPECT_THEME_CAPTURE="$RUNNER_TEMP/browser-captures"
+          npm run test:schema-browser
+      - name: Keep browser evidence on failure
+        if: failure() && steps.browser.outputs.available == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pages-browser-failure
+          path: ${{ runner.temp }}/browser-captures
+          if-no-files-found: ignore
+          retention-days: 7
+
+  deploy:
+    needs: [prepare, browser]
     runs-on: ubuntu-latest
     permissions:
       pages: write
