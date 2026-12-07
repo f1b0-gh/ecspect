@@ -1,0 +1,1357 @@
+{
+  "release": "1.10.0",
+  "source_commit": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+  "archive_sha256": "6ffd63c2e0fdb6e50fb8041b3d9246988cd6a4746e6db82f7be16672a40a79ec",
+  "rows": {
+    "61671": {
+      "source": "class:cloud_resources_inventory_info.database",
+      "target": "ecspect.target.reported_detail_database",
+      "canonical": "classes.cloud_resources_inventory_info.attributes.database",
+      "target_type": "object",
+      "group": "native:ocsf.cloud_resources_inventory_info.reported_source_details.cloud_resource_inventory",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.cloud_resources_inventory_info.reported_source_details.cloud_resource_inventory",
+        "rule_sha256": "a593f5b0f11c92c6957126781acabfe265c16371172bfccf498359dc8a2bbf01",
+        "source": {
+          "class": "cloud_resources_inventory_info",
+          "class_uid": 5023,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/cloud_resources_inventory_info_reported_source_details_cloud_resource_inventory.ncl",
+      "target_context_verified": {
+        "operation": "source_owned_record_tree",
+        "role": "source_owned_object"
+      },
+      "target_context_sha256": "1593df5ed31d78f428071e1814d203eb6a9a57e1abf4cb66b98f00dd5a0dbf32"
+    },
+    "39870": {
+      "source": "class:cloud_resources_inventory_info.databucket",
+      "target": "entity.target",
+      "canonical": "classes.cloud_resources_inventory_info.attributes.databucket",
+      "target_type": "object",
+      "group": "native:ocsf.cloud_resources_inventory_info.reported_databucket",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.cloud_resources_inventory_info.reported_databucket",
+        "rule_sha256": "d05bf4e3f9817d66a88c499ddf137fc88db618617ac4a97d3588c9db9abc7cfb",
+        "source": {
+          "class": "cloud_resources_inventory_info",
+          "class_uid": 5023,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/cloud_resources_inventory_info_reported_databucket.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_fresh_root",
+        "predicate": {
+          "root_scope": {
+            "field": "entity.target.ecspect.context.role",
+            "value": "databucket"
+          },
+          "source_encoding": "object_occurrences",
+          "target_encoding": "native_object_array",
+          "transformation": "append_one_root_per_source_occurrence"
+        }
+      },
+      "target_context_sha256": "7034c8111369e27c5e796bc790641f5bee6aef626733374a977354d620ab3c29"
+    },
+    "35873": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration",
+      "target": "entity.target.ecspect.patch_timespan.duration_ms",
+      "canonical": "objects.timespan.attributes.duration",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "18dbcf657b84a4d956acbfe06b79a6df322778fada7495240e12f318c73a6aa1"
+    },
+    "35874": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_days",
+      "target": "entity.target.ecspect.patch_timespan.duration_days",
+      "canonical": "objects.timespan.attributes.duration_days",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "d2e1eb78c15ec13c467ce5c326cb05626a705c87a7a3652d4afeadda8e523af8"
+    },
+    "35875": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_days",
+      "target": "entity.target.ecspect.patch_timespan.duration_days_decimal",
+      "canonical": "objects.timespan.attributes.duration_days",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "5f0408b1668f2eeac51f4073f512a98b1246d9357a157a366ddf527d265b3c4f"
+    },
+    "35876": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_hours",
+      "target": "entity.target.ecspect.patch_timespan.duration_hours",
+      "canonical": "objects.timespan.attributes.duration_hours",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "e58159a14aeb5f8703e046ae3b35bc400804df9c9b88990425b01e55214c6cd7"
+    },
+    "35877": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_hours",
+      "target": "entity.target.ecspect.patch_timespan.duration_hours_decimal",
+      "canonical": "objects.timespan.attributes.duration_hours",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "36109a4a33fb4625fd010b4a177f84d1747523eb820d84e2288590b2ef5134d6"
+    },
+    "35878": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_mins",
+      "target": "entity.target.ecspect.patch_timespan.duration_mins",
+      "canonical": "objects.timespan.attributes.duration_mins",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "1489a37946f20d2f95b0a9f12800cd5c722ee0e9de4c7981b78525bf8f741df2"
+    },
+    "35879": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_mins",
+      "target": "entity.target.ecspect.patch_timespan.duration_mins_decimal",
+      "canonical": "objects.timespan.attributes.duration_mins",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "4696a7e9a221bd14834157f9e73eb19d33569d315f0223accf5ec73da57e8857"
+    },
+    "35880": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_months",
+      "target": "entity.target.ecspect.patch_timespan.duration_months",
+      "canonical": "objects.timespan.attributes.duration_months",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "bbbd1b92fce095416bd13c8069013f8d974dd0d859db72f40f06e5b1502bb702"
+    },
+    "35881": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_months",
+      "target": "entity.target.ecspect.patch_timespan.duration_months_decimal",
+      "canonical": "objects.timespan.attributes.duration_months",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "2e851e6a021561920e38dbaa7ce230818646a8753268d9f2c05efb3512e55421"
+    },
+    "35882": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_secs",
+      "target": "entity.target.ecspect.patch_timespan.duration_secs",
+      "canonical": "objects.timespan.attributes.duration_secs",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "715a738b5422e7002b8f735f0ce14ee978ad7388b5a2e24bc64236eed915279b"
+    },
+    "35883": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_secs",
+      "target": "entity.target.ecspect.patch_timespan.duration_secs_decimal",
+      "canonical": "objects.timespan.attributes.duration_secs",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "7d680f4614c3c65968ac23d851d7ccba061b088f55bec0a49598aa10b701ba7d"
+    },
+    "35884": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_weeks",
+      "target": "entity.target.ecspect.patch_timespan.duration_weeks",
+      "canonical": "objects.timespan.attributes.duration_weeks",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "ca5bfc5006af1ddc8b3f359db542b0dec3ca8d8051804123d4c519c73a0f3efc"
+    },
+    "35885": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_weeks",
+      "target": "entity.target.ecspect.patch_timespan.duration_weeks_decimal",
+      "canonical": "objects.timespan.attributes.duration_weeks",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "84fafd63c41b4d628859eb9b07ae9eff8ebb7379859524830ff29813aa04d216"
+    },
+    "35886": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_years",
+      "target": "entity.target.ecspect.patch_timespan.duration_years",
+      "canonical": "objects.timespan.attributes.duration_years",
+      "target_type": "long",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "exact_integer_to_signed_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "signed_i64",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "f361daa81dc103cf599808fda0825e1c6234bb0a47b9f730dd47c228b8ebef4b"
+    },
+    "35887": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_years",
+      "target": "entity.target.ecspect.patch_timespan.duration_years_decimal",
+      "canonical": "objects.timespan.attributes.duration_years",
+      "target_type": "keyword",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_integer_decimal",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "transformation": "encode_out_of_range_integer_as_decimal",
+          "source_encoding": "exact_integer",
+          "target_encoding": "decimal_text",
+          "fraction": "refused"
+        }
+      },
+      "target_context_sha256": "96193d5e45f94936c6ca3c52eac0f83f0fcc738b631eb5920aa00be4337da42e"
+    },
+    "35894": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.start_time",
+      "target": "entity.target.ecspect.patch_timespan.start_at",
+      "canonical": "objects.timespan.attributes.start_time",
+      "target_type": "date",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_timestamp",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "source_encoding": {
+            "datetime_field": "remediation.kb_article_list.avg_timespan.start_time_dt",
+            "epoch_field": "remediation.kb_article_list.avg_timespan.start_time",
+            "kind": "paired_timestamp_millis"
+          },
+          "target_encoding": "signed_i64",
+          "epoch_unit": "milliseconds",
+          "agreement": "same_exact_instant_when_both_present"
+        }
+      },
+      "target_context_sha256": "01be24ee914aa5f76c3b0742dca0f243687260e76f96c10cb5959a23f032e2b6"
+    },
+    "35896": {
+      "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.end_time",
+      "target": "entity.target.ecspect.patch_timespan.end_at",
+      "canonical": "objects.timespan.attributes.end_time",
+      "target_type": "date",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_timestamp",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "source_encoding": {
+            "datetime_field": "remediation.kb_article_list.avg_timespan.end_time_dt",
+            "epoch_field": "remediation.kb_article_list.avg_timespan.end_time",
+            "kind": "paired_timestamp_millis"
+          },
+          "target_encoding": "signed_i64",
+          "epoch_unit": "milliseconds",
+          "agreement": "same_exact_instant_when_both_present"
+        }
+      },
+      "target_context_sha256": "009465ac30f05a1599ec6c50bfc2695f5684f11405a30d83b628933e83ff66ce"
+    },
+    "36704": {
+      "source": "class:cloud_resources_inventory_info.resources",
+      "target": "entity.target",
+      "canonical": "classes.cloud_resources_inventory_info.attributes.resources",
+      "target_type": "object",
+      "group": "native:ocsf.cloud_resources_inventory_info.native_reported_resources",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.cloud_resources_inventory_info.native_reported_resources",
+        "rule_sha256": "714d82b35a4aad66d58228fe86db9debbbb1ae18f0d45227236e9e38d8a05544",
+        "source": {
+          "class": "cloud_resources_inventory_info",
+          "class_uid": 5023,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-cloud_resources_inventory_info-reported-resources.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_fresh_root",
+        "predicate": {
+          "root_scope": {
+            "field": "entity.target.ecspect.context.role",
+            "value": "resource"
+          },
+          "source_encoding": "object_occurrences",
+          "target_encoding": "native_object_array",
+          "transformation": "append_one_root_per_source_occurrence"
+        }
+      },
+      "target_context_sha256": "2e542dca4c2f6d86af60fc4c10c7a63e4e1ea5a1be270d0b901216d0c1afc9d8"
+    },
+    "64936": {
+      "source": "class:cloud_resources_inventory_info.table",
+      "target": "ecspect.target.reported_record_table",
+      "canonical": "classes.cloud_resources_inventory_info.attributes.table",
+      "target_type": "object",
+      "group": "native:ocsf.cloud_resources_inventory_info.reported_source_records.cloud_resource_inventory",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.cloud_resources_inventory_info.reported_source_records.cloud_resource_inventory",
+        "rule_sha256": "1c35f47614be631dc40a189f4417a09ba589494fcb43b64374a6ada5569ba32e",
+        "source": {
+          "class": "cloud_resources_inventory_info",
+          "class_uid": 5023,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/cloud_resources_inventory_info_reported_source_records_cloud_resource_inventory.ncl",
+      "target_context_verified": {
+        "operation": "source_owned_record_tree",
+        "role": "source_owned_object"
+      },
+      "target_context_sha256": "493c76cd9888db129bfd156c3cdfff85b8b18d1bfbc75e903435756075ca1af8"
+    },
+    "36709": {
+      "source": "class:compliance_finding.resource",
+      "target": "entity.target",
+      "canonical": "classes.compliance_finding.attributes.resource",
+      "target_type": "object",
+      "group": "native:ocsf.compliance_finding.native_reported_resources",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.native_reported_resources",
+        "rule_sha256": "ac2bbf6f36377620ae7219d4404bbe6578beb29ece7412124d67db5f14f9f254",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-reported-resources.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_fresh_root",
+        "predicate": {
+          "root_scope": {
+            "field": "entity.target.ecspect.context.role",
+            "value": "resource"
+          },
+          "source_encoding": "object_occurrences",
+          "target_encoding": "native_object_array",
+          "transformation": "append_one_root_per_source_occurrence"
+        }
+      },
+      "target_context_sha256": "422d652a98e0e934e83ebb2fbaed1ca6f34ea7a2c246a2268d1a3d3ce2a07f88"
+    },
+    "36715": {
+      "source": "class:compliance_finding.resources",
+      "target": "entity.target",
+      "canonical": "classes.compliance_finding.attributes.resources",
+      "target_type": "object",
+      "group": "native:ocsf.compliance_finding.native_reported_resources",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.native_reported_resources",
+        "rule_sha256": "ac2bbf6f36377620ae7219d4404bbe6578beb29ece7412124d67db5f14f9f254",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-reported-resources.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_fresh_root",
+        "predicate": {
+          "root_scope": {
+            "field": "entity.target.ecspect.context.role",
+            "value": "resource"
+          },
+          "source_encoding": "object_occurrences",
+          "target_encoding": "native_object_array",
+          "transformation": "append_one_root_per_source_occurrence"
+        }
+      },
+      "target_context_sha256": "af40f6c80f1f036b9a30ec45871f112b9f05c40d9fcf2cfc943ad64e0875b7cf"
+    },
+    "35854": {
+      "source": "class:compliance_finding.remediation.kb_article_list",
+      "target": "entity.target",
+      "canonical": "objects.remediation.attributes.kb_article_list",
+      "target_type": "object",
+      "group": "native:ocsf.compliance_finding.remediation_recommendation",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.compliance_finding.remediation_recommendation",
+        "rule_sha256": "c5d77e360f9879f48f5a5f866910a3fb3c5f91c621b3a2baac4ed0efbe505ccb",
+        "source": {
+          "class": "compliance_finding",
+          "class_uid": 2003,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/scoped-compliance_finding-remediation.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_linked_object",
+        "predicate": {
+          "linked_ancestry": [
+            {
+              "binding": {
+                "owner_endpoint": {
+                  "field": "remediation_ref",
+                  "pool": "ecspect.target.remediation"
+                },
+                "table": "ecspect.target.remediation_kb_link",
+                "target_endpoint": {
+                  "cardinality": "array",
+                  "field": "article_refs",
+                  "pool": "entity.target"
+                }
+              },
+              "scope": {
+                "field": "entity.target.ecspect.context.role",
+                "origin": "conversion_constant",
+                "value": "kb_article"
+              },
+              "source_form": "array",
+              "source_parent": "remediation",
+              "source_parent_object": "remediation",
+              "source_path": "remediation.kb_article_list",
+              "source_record": "kb_article",
+              "target_collection": "entity.target",
+              "target_owner": "ecspect.target.remediation"
+            }
+          ],
+          "source_encoding": "ordered_object_array",
+          "target_encoding": "native_object",
+          "transformation": "construct_linked_array_records"
+        }
+      },
+      "target_context_sha256": "64cd7cbca6927c81a2a4f8dde7065747abdf5fd0f4dd717507cd62f0f8d40b66"
+    },
+    "32574": {
+      "source": "class:account_change.malware",
+      "target": "threat.software",
+      "canonical": "classes.account_change.attributes.malware",
+      "target_type": "object",
+      "group": "native:ocsf.account_change.malware",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.account_change.malware",
+        "rule_sha256": "34343319783d19442844d230a0a05ce956e205c09e7f65e95bfab0a75679bd00",
+        "source": {
+          "class": "account_change",
+          "class_uid": 3001,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/account_change_malware_occurrences.ncl",
+      "target_context_verified": {
+        "operation": "malware_observations",
+        "role": "record_malware_owner",
+        "predicate": {
+          "emitted_markers": {
+            "ecspect.context.role": "malware",
+            "type": "Malware"
+          },
+          "required_source_members": [
+            "classification_ids"
+          ],
+          "source_any_of": [
+            [
+              "name"
+            ],
+            [
+              "uid"
+            ]
+          ],
+          "source_encoding": "object_array",
+          "target_encoding": "native_object_array",
+          "transformation": "append_one_software_occurrence_per_reported_malware"
+        }
+      },
+      "target_context_sha256": "58977011aed42cbb4c9f7887aad4bbe8c9ca08be4e617be436f065fb461742a8"
+    },
+    "39214": {
+      "source": "class:user_query.user",
+      "target": "user",
+      "canonical": "classes.user_query.attributes.user",
+      "target_type": "object",
+      "group": "native:ocsf.user_query.required_inventory_user",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.user_query.required_inventory_user",
+        "rule_sha256": "1d7749e64e4833b4221ff18b2cb01d71a9f2c6a56ec3f74ec8e0ec3d99c01865",
+        "source": {
+          "class": "user_query",
+          "class_uid": 5018,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/user_query_required_inventory_user.ncl",
+      "target_context_verified": {
+        "operation": "fresh_records",
+        "role": "record_fresh_root",
+        "predicate": {
+          "root_scope": {
+            "field": "user.ecspect.inventory.context",
+            "value": "inventory_subject"
+          },
+          "source_encoding": "object_occurrences",
+          "target_encoding": "native_object_array",
+          "transformation": "append_one_root_per_source_occurrence"
+        }
+      },
+      "target_context_sha256": "058198c6de8e411dd009f2248d33bf59bfbbc7c0c13b59ac737045f083c6de74"
+    },
+    "39217": {
+      "source": "class:user_query.user.uid",
+      "target": "user.id",
+      "canonical": "objects.user.attributes.uid",
+      "target_type": "keyword",
+      "group": "native:ocsf.user_query.required_inventory_user",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.user_query.required_inventory_user",
+        "rule_sha256": "1d7749e64e4833b4221ff18b2cb01d71a9f2c6a56ec3f74ec8e0ec3d99c01865",
+        "source": {
+          "class": "user_query",
+          "class_uid": 5018,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/user_query_required_inventory_user.ncl",
+      "target_context_verified": {},
+      "target_context_sha256": "4a6171867ee6d0719c7e5596d80b1ed5aeee3da7e5053966bb61968d70452608"
+    },
+    "39219": {
+      "source": "class:user_query.user.name",
+      "target": "user.name",
+      "canonical": "objects.user.attributes.name",
+      "target_type": "keyword",
+      "group": "native:ocsf.user_query.required_inventory_user",
+      "identity": {
+        "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+        "id": "ocsf.user_query.required_inventory_user",
+        "rule_sha256": "1d7749e64e4833b4221ff18b2cb01d71a9f2c6a56ec3f74ec8e0ec3d99c01865",
+        "source": {
+          "class": "user_query",
+          "class_uid": 5018,
+          "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+          "version": "1.10.0"
+        }
+      },
+      "declaration": "correspondences/native/1.10.0/user_query_required_inventory_user.ncl",
+      "target_context_verified": {},
+      "target_context_sha256": "aea910796ab46ad86c3e21ed4a7cbdb6df1dd5fd1b51292c6fb4bca72db65e1d"
+    }
+  }
+}

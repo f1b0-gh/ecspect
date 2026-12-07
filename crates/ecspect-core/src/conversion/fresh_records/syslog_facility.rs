@@ -81,18 +81,17 @@ pub(super) fn standard(metadata: RawNode<'_>, context: RawNode<'_>) -> Result<bo
     if label.is_some_and(|s| s != *name) {
         return Err(Refusal::SourceValue);
     }
-    if let Some(syslog) = context.get("log").and_then(|log| log.get("syslog")) {
-        if syslog.get("priority").is_some_and(|p| {
+    if let Some(syslog) = context.get("log").and_then(|log| log.get("syslog"))
+        && (syslog.get("priority").is_some_and(|p| {
             p.number()
                 .and_then(|n| n.as_i64())
                 .is_none_or(|n| !(0..192).contains(&n) || n / 8 != code)
         }) || syslog
             .get("facility")
             .and_then(|f| f.get("name"))
-            .is_some_and(|v| v.string() != Some(*name))
-        {
-            return Err(Refusal::TargetConflict);
-        }
+            .is_some_and(|v| v.string() != Some(*name)))
+    {
+        return Err(Refusal::TargetConflict);
     }
     Ok(true)
 }
