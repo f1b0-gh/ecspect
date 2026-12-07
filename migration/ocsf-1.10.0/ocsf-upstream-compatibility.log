@@ -1,0 +1,73 @@
+
+ OCSF Compatibility Validator
+  ocsf-lib v0.10.4
+==============================
+
+Validate backwards compatibility between two OCSF schemas.
+
+For more information about breaking changes in OCSF, see the Schema FAQ:
+  https://github.com/ocsf/ocsf-docs/blob/main/FAQs/Schema%20FAQ.md
+
+Looking for breaking changes between ocsf-schema-1.9.0 and ocsf-schema-1.10.0.
+
+╔═══════════════════════════════════════╗
+║ No removed or renamed schema elements ║
+╚═══════════════════════════════════════╝
+Removing event and object types can rather obviously break compatibility between
+schemas, as can removing attributes of events and objects or members of
+enumerations. Instead of removing these elements, consider deprecating them
+instead. Renaming elements is a special case of removal: the old name is removed
+and a new name is added. This has the same effect as removal, and so is still a
+breaking change.
+
+  [SUCCESS] No findings
+
+╔═══════════════════════╗
+║ No changed class UIDs ║
+╚═══════════════════════╝
+Class IDs are meant to be static identifiers for event classes. They should
+never change. The most common cause of a changed class ID is because the class
+was moved to a new category or from an extension to core.
+
+  [SUCCESS] No findings
+
+╔═══════════════════════════╗
+║ No increased requirements ║
+╚═══════════════════════════╝
+When the requirement of an attribute changes from optional or recommended to
+required, previously valid records may no longer be valid, breaking backwards
+compatibility. If you wish to increase the strength of the requirement, you may
+change the requirement from optional to recommended without breaking backwards
+compatibility.
+
+  [SUCCESS] No findings
+
+╔════════════════════════════╗
+║ No changed attribute types ║
+╚════════════════════════════╝
+Changing the type of an attribute can break backwards compatibility in some
+encodings, so any change to an attribute's data type is considered breaking.
+
+  [SUCCESS] No findings
+
+╔══════════════════════════════╗
+║ No added required attributes ║
+╚══════════════════════════════╝
+When a required attribute is added to an existing object or event, records
+produced using an older schema will not contain the new attribute and will be
+invalid. If you are adding an attribute to an existing event or object, it
+should be optional or recommended. Note: required attributes can be added in new
+profiles, because older records won't have been produced using the new profile.
+
+  [SUCCESS] No findings
+
+╔═════════╗
+║ Summary ║
+╚═════════╝
+  [ ✓ PASS ] No removed or renamed schema elements
+  [ ✓ PASS ] No changed class UIDs
+  [ ✓ PASS ] No increased requirements
+  [ ✓ PASS ] No changed attribute types
+  [ ✓ PASS ] No added required attributes
+
+
