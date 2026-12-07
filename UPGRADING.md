@@ -68,7 +68,7 @@ Review `before-extension-changes/`, `after-extension-changes/` and `combined-com
 
 For extended OCSF schemas, review `private/combined-deprecations.json` against the base inventory. Preserve private namespaces and raw successor references. If an extension refers to a removed native field, keep the old descriptor and exercise its historical reader before registering the new extension.
 
-For a **deprecated custom Nickel field**, declare its replacement, `since`, reason and migration kind in the package manifest. Run `DeprecationAudit` over fixtures, review conflicts and array boundaries, then compile and exercise a `TransitionPlan` only for approved transformations. Keep cleanup as a separate step with the original event, evidence and previous descriptor retained. A package with several possible successors or no successor needs manual handling until the native contract can express the intended conversion. [Deprecation audit](crates/ecspect-core/src/packages/retirement.rs) · [Transition plan](crates/ecspect-core/src/packages/transition.rs)
+For a **deprecated custom Nickel field**, declare its replacement, `since`, reason and migration kind in the package manifest. Run `DeprecationAudit` over fixtures, review conflicts and array boundaries, then compile and exercise a `TransitionPlan` only for approved transformations. Keep cleanup as a separate step with the original event, evidence and previous descriptor retained. A package with several possible successors or no successor needs manual handling until the native contract can express the intended conversion. The native package rehearsal exercised six retirement checks, thirteen transition checks and ten cleanup checks. [Package verification receipt](migration/ocsf-1.10.0/deprecations-verification.json) · [Deprecation audit](crates/ecspect-core/src/packages/retirement.rs) · [Transition plan](crates/ecspect-core/src/packages/transition.rs)
 
 For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF compatibility, recompute its payload hashes, and prepare the package against the candidate base fingerprint. Save the new composition and dataset contract identities. Test a valid event, a refused event, duplicate ownership, stale pins and historical readback. The upstream extension comparison and native package admission exercise different contracts. [Native package contract](crates/ecspect-core/src/packages/contract.rs)
 
@@ -174,6 +174,17 @@ Generate the candidate audit and site input using the same source version. Revie
   "$EVIDENCE/candidate.site-input" --ocsf-version "$TO_VERSION"
 ```
 
+Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 24, regenerate the website data from the same compiled snapshots used in step 2.
+
+```bash
+pair="migration/ocsf-$TO_VERSION"
+node site/scripts/generate-deprecation-targets.mjs \
+  "$EVIDENCE/upstream/before.compiled.json" "$EVIDENCE/upstream/after.compiled.json" \
+  "$pair/deprecations.json" "$pair/ocsf-versions.json" "$pair/deprecation-targets.json"
+```
+
+Open `versions/ocsf-VERSION/deprecations/` for both versions beneath the deployed base path. Follow one inherited annotation to its original release and every successor of a split field to its own scoped definition. Check the same URLs with JavaScript disabled. Preserve previously published release URLs when registering the next pair. [Website build and browser checks](site/README.md)
+
 ## 6. Switch one consumer, verify, then promote
 
 Install the candidate CLI, SDK and catalogue beside the working versions. Select the candidate release and dataset contract for one isolated producer. Publish the same canary, retain its operation ID and receipt, restart the reader and read it back from each enabled destination. Exercise an interrupted acknowledgement. Verify one logical publication, timestamp precision, tenant boundaries, observable tuple ownership and historical reads with their original descriptors. Then switch the remaining consumers in rehearsal and repeat. [Eight-node lab and destination acceptance criteria](upgradeplan.md)
@@ -195,5 +206,7 @@ jq -e '.status == "passed"' "$EVIDENCE/cli-rollback/receipt.json"
 ```
 
 If a required check fails after the switch, stop new candidate submissions, reconcile any in-flight operation by its original receipt, and restore the old CLI, catalogue, consumer pins and website as one release. Run the control canary again. Read a record written before the upgrade and read the candidate canary with its matching descriptor. Compare values, counts, diagnostics and observable tuples to the saved control results. Preserve committed candidate data and both sets of receipts through the retention window.
+
+The packaged 1.9 → 1.10 → 1.9 rehearsal ran on the private lab and on a second installation. Each arm accepted the same valid event and refused the same two invalid inputs. Restoring 1.9 reproduced the original receipt bytes in both environments. [Packaged rollback receipt and binary hashes](migration/ocsf-1.10.0/packaged-rollback.json)
 
 Archive the two release identities, machine-readable diffs, custom package decisions, conversion and destination results, browser measurements and the rollback result. Use that record as the control for the next upgrade.
