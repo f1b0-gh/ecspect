@@ -2662,36 +2662,6 @@ pub(in crate::conversion) fn descriptions(
             );
         }
     }
-    for (enabled, owner) in [
-        (declaration.container_projection.is_some(), path.clone()),
-        (
-            declaration
-                .direct_parent
-                .as_ref()
-                .is_some_and(|parent| parent.container_projection.is_some()),
-            format!("{path}.{}", direct_parent::SOURCE),
-        ),
-    ] {
-        if enabled {
-            for member in [
-                "uid",
-                "name",
-                "runtime",
-                "network_driver",
-                "size",
-                "labels",
-                "tag",
-            ] {
-                linked::describe(
-                    reference,
-                    "container",
-                    member,
-                    format!("{owner}.container.{member}"),
-                    &mut result,
-                )?;
-            }
-        }
-    }
     for (rule, owner) in [
         (declaration.container_projection.as_ref(), path.clone()),
         (
@@ -2702,7 +2672,17 @@ pub(in crate::conversion) fn descriptions(
             format!("{path}.{}", direct_parent::SOURCE),
         ),
     ] {
-        if let Some(rule) = rule.filter(|rule| rule.image_projection) {
+        let Some(rule) = rule else { continue };
+        for member in rule.fact_members() {
+            linked::describe(
+                reference,
+                "container",
+                member,
+                format!("{owner}.container.{member}"),
+                &mut result,
+            )?;
+        }
+        if rule.image_projection {
             let image = format!("{owner}.container.image");
             linked::describe(reference, "container", "image", image.clone(), &mut result)?;
             for member in ["uid", "uid_numeric", "name", "tag", "labels"]
