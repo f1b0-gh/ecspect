@@ -31,6 +31,7 @@ impl SourcePlan {
         let class = &reference["classes"][CLASS];
         let device = SourceObjectSelector::from_reference(reference, CLASS, &["device"])?;
         let os = SourceObjectSelector::from_reference(reference, CLASS, &["device", "os"])?;
+        let requirement = super::OcsfRelease::from_reference(reference)?.os_version_requirement();
         let operands = &reference["objects"]["os"]["attributes"];
         if device.object_type() != "device"
             || !device.is_singleton()
@@ -47,7 +48,7 @@ impl SourcePlan {
                 .any(|(field, kind)| {
                     let operand = &operands[field];
                     operand["type"] != kind
-                        || operand["requirement"] != "optional"
+                        || operand["requirement"] != requirement
                         || !matches!(operand.get("is_array"), None | Some(Value::Bool(false)))
                         || operand.get("enum").is_some()
                 })
@@ -110,5 +111,65 @@ impl SourcePlan {
             service_pack,
             service_pack_version,
         })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{conversion::OcsfRelease, raw_document::RawDocument};
+    use std::path::Path;
+
+    #[test]
+    fn patch_state_os_binds_recommendations_and_preserves_the_class_constraint() -> Result<(), Error>
+    {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        for (release, expected, other) in [
+            (OcsfRelease::V1_9_0, "optional", "recommended"),
+            (OcsfRelease::V1_10_0, "recommended", "optional"),
+        ] {
+            let mut reference = release.load(&root)?;
+            let plan = SourcePlan::compile(&reference)?;
+            for field in OS_OPERANDS {
+                assert_eq!(
+                    reference["objects"]["os"]["attributes"][field]["requirement"],
+                    expected
+                );
+                reference["objects"]["os"]["attributes"][field]["requirement"] = json!(other);
+                assert!(SourcePlan::compile(&reference).is_err());
+                reference["objects"]["os"]["attributes"][field]["requirement"] = json!(expected);
+            }
+            for field in OS_OPERANDS {
+                let mut os = json!({"name":"Example OS","type_id":100});
+                os[field] = match field {
+                    "sp_ver" => json!(0),
+                    _ => json!("observed"),
+                };
+                let bytes =
+                    serde_json::to_vec(&json!({"device":{"name":"device","type_id":0,"os":os}}))?;
+                let raw = RawDocument::parse(&bytes)?;
+                let facts = plan
+                    .read(raw.root())
+                    .map_err(|why| invalid(format!("OS rejected: {why:?}")))?;
+                assert_eq!(facts.version, (field == "version").then_some("observed"));
+                assert_eq!(
+                    facts.service_pack,
+                    (field == "sp_name").then_some("observed")
+                );
+                assert_eq!(
+                    facts.service_pack_version,
+                    (field == "sp_ver").then_some(ServicePackVersion::Long(0))
+                );
+            }
+            let missing = RawDocument::parse(br#"{"device":{"name":"device","type_id":0,"os":{"name":"Example OS","type_id":100}}}"#)?;
+            assert!(matches!(
+                plan.read(missing.root()),
+                Err(Refusal::SourceValue)
+            ));
+            reference["classes"][CLASS]["constraints"]["at_least_one"] =
+                json!(["device.os.version"]);
+            assert!(SourcePlan::compile(&reference).is_err());
+        }
+        Ok(())
     }
 }

@@ -44,11 +44,9 @@ pub(super) fn validate_source(reference: &Value) -> Result<(), Error> {
         .as_object()
         .ok_or_else(|| invalid("reported peer OS definition missing"))?;
     let release = crate::conversion::OcsfRelease::from_reference(reference)?;
-    let requirement = |field: &str| match (release, field) {
-        (_, "name" | "type_id") => "required",
-        (crate::conversion::OcsfRelease::V1_10_0, "sp_name" | "sp_ver" | "version") => {
-            "recommended"
-        }
+    let requirement = |field: &str| match field {
+        "name" | "type_id" => "required",
+        "sp_name" | "sp_ver" | "version" => release.os_version_requirement(),
         _ => "optional",
     };
     let conforms = |field: &str, kind: &str| {

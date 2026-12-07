@@ -56,6 +56,14 @@ impl OcsfRelease {
         }
     }
 
+    /// Upstream requirement for OS version, service-pack name and service-pack version.
+    pub(super) const fn os_version_requirement(self) -> &'static str {
+        match self {
+            Self::V1_9_0 => "optional",
+            Self::V1_10_0 => "recommended",
+        }
+    }
+
     /// Caller-supplied reference fragments from the original projection helpers
     /// may omit a version. Their historical vocabulary is OCSF 1.9.0.
     pub(crate) fn from_reference(reference: &Value) -> Result<Self, Error> {
