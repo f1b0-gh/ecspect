@@ -57,6 +57,8 @@ For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF c
 3. Review observables on both sides. Check simple values, composite field roles, repeated occurrences and source provenance. Include a negative query assembled from two different occurrences. Track changed recipes and any downstream reindexing or descriptor retention.
 4. Submit these as stacked PRs. Pin the exact head used for qualification and rerun affected gates after a fix. The 1.10 example uses catalogue release ID `release/ocsf_1_10_0`, catalogue version `V20261206` and dataset IDs under `datasets/ocsf_1_10_0/`. The prior release keeps its original IDs. [1.10 registrations](https://github.com/f1b0-gh/ecspect/pull/21)
 
+Use `migration/ocsf/check_routes.py` for both registries. It reports missing upstream activity IDs, unexpected IDs, duplicate routes and incorrect release pins per declaration. For 1.10 the new API Activity `List` requires ID 5 in all 33 API Activity declarations. Review the event target and independently required context for that activity.
+
 Install the generated reference in the candidate checkout. Compare any existing file before reusing it. When the publisher provides a versioned v2 export, verify it against the locally compiled schema and record its raw SHA-256 for the release's decoded-source pin.
 
 ```bash
@@ -113,6 +115,17 @@ done
 ```
 
 Repeat with each deployed selection and customer package. Match the event's `metadata.version` to the source version supplied to `ConversionPlan::load_for_release`. Test wrong pins and wrong versions, and check projected values and omissions with independent expectations.
+
+Check all activity IDs on both releases before running the native audit. Set each registry path to the exact directory the SDK selects for that release.
+
+```bash
+python3 migration/ocsf/check_routes.py --cli "$CONTROL_CLI" \
+  --reference "$CONTROL_ROOT/reference/ocsf/$FROM_VERSION.ncl" \
+  --registry "$CONTROL_ROOT/correspondences/native" > "$EVIDENCE/control.routes.json"
+python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
+  --reference "$CANDIDATE_ROOT/reference/ocsf/$TO_VERSION.ncl" \
+  --registry "$CANDIDATE_ROOT/correspondences/native/$TO_VERSION" > "$EVIDENCE/candidate.routes.json"
+```
 
 Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
 

@@ -2,7 +2,7 @@
   "cli_commit": "f396bab22c5414689788dae177a6a06076e7a522",
   "pool": "ecspect-migration",
   "ready_unique_instances": 8,
-  "scope": "Complete compiled schema, source path resolution, registered declaration and class/activity checks. Native target preparation and event semantics have separate receipts.",
+  "scope": "Initial compiled schema, source path resolution and unchanged declaration replay. Activity checks in these receipts verified declared IDs existed upstream. They did not check for new upstream activities missing from the declarations. Native preparation later identified API Activity List (5). Use the corrected bidirectional route check before promotion.",
   "unchanged_rule_payloads_except_source_version_and_pin": 2588,
   "versions": {
     "1.10.0": {

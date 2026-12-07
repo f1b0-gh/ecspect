@@ -31,6 +31,14 @@ const CONNECTION: &[(&str, &str)] = &[
     ("tcp_flags", "integer_t"),
     ("uid", "string_t"),
 ];
+// Published 1.10 adds these optional fields. Their presence remains a conversion
+// refusal until there is an independently authored native correspondence.
+const UNPROJECTED_CONNECTION: &[(&str, &str)] = &[
+    ("icmp_code", "integer_t"),
+    ("icmp_type", "integer_t"),
+    ("icmp_uid", "integer_t"),
+];
+const UNPROJECTED_SESSION: &[(&str, &str)] = &[("is_elevated", "boolean_t")];
 const SESSION: &[(&str, &str)] = &[
     ("count", "integer_t"),
     ("created_time", "timestamp_t"),
@@ -62,22 +70,29 @@ pub struct ConnectionInputPlan {
     pairs: Vec<Pair>,
     times: Vec<(RecordTimestamp, timestamps::Prepared)>,
 }
-fn check_domains(reference: &Value, object: &str, expected: &[(&str, &str)]) -> Result<(), Error> {
+fn check_domains(
+    reference: &Value,
+    object: &str,
+    expected: &[(&str, &str)],
+    unprojected: &[(&str, &str)],
+) -> Result<(), Error> {
     let attrs = reference["objects"][object]["attributes"]
         .as_object()
         .ok_or_else(|| invalid("connection source attributes missing"))?;
-    if attrs.len() != expected.len() {
+    if attrs.len() != expected.len() + unprojected.len() {
         return Err(invalid(format!(
             "unsupported connection source members in {object}"
         )));
     }
-    for (name, kind) in expected {
+    for &(name, kind) in expected.iter().chain(unprojected) {
         let field = attrs
-            .get(*name)
+            .get(name)
             .ok_or_else(|| invalid(format!("missing connection source member {object}.{name}")))?;
-        if field["type"] != *kind
+        if field["type"] != kind
+            || (unprojected.iter().any(|(field, _)| *field == name)
+                && field["requirement"] != "optional")
             || !matches!(field.get("is_array"), None | Some(Value::Bool(false)))
-            || (!matches!(*name, "boundary_id" | "direction_id" | "protocol_ver_id")
+            || (!matches!(name, "boundary_id" | "direction_id" | "protocol_ver_id")
                 && field.get("enum").is_some())
         {
             return Err(invalid(format!(
@@ -108,8 +123,12 @@ impl ConnectionInputPlan {
         if selector.object_type() != "network_connection_info" {
             return Err(invalid("connection source object required"));
         }
-        check_domains(reference, "network_connection_info", CONNECTION)?;
-        check_domains(reference, "session", SESSION)?;
+        let (connection, session) = match super::OcsfRelease::from_reference(reference)? {
+            super::OcsfRelease::V1_9_0 => (&[][..], &[][..]),
+            super::OcsfRelease::V1_10_0 => (UNPROJECTED_CONNECTION, UNPROJECTED_SESSION),
+        };
+        check_domains(reference, "network_connection_info", CONNECTION, connection)?;
+        check_domains(reference, "session", SESSION, session)?;
         let evidence_children = if class == "evidence_info" && path == EVIDENCE_PATH {
             let evidence = &reference["objects"]["query_evidence"];
             let attrs = &evidence["attributes"];
@@ -279,6 +298,94 @@ mod tests {
     use super::*;
     use serde_json::json;
     use std::{env, fs, path::PathBuf};
+
+    #[test]
+    fn published_connection_inputs_refuse_each_unprojected_member_at_its_pointer()
+    -> Result<(), Error> {
+        use crate::conversion::OcsfRelease;
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        for release in [OcsfRelease::V1_9_0, OcsfRelease::V1_10_0] {
+            let reference = release.load(&root)?;
+            let plan =
+                ConnectionInputPlan::compile(&reference, "network_activity", &["connection_info"])?;
+            let mut input = serde_json::json!({
+                "class_uid":4001,"category_uid":4,"activity_id":1,"type_uid":400101,
+                "time":1716811200000_i64,"severity_id":1,
+                "metadata":{"version":release.version(),"product":{"name":"ECSpect qualification"}},
+                "src_endpoint":{"ip":"192.0.2.1"},"dst_endpoint":{"ip":"192.0.2.2"},
+                "connection_info":{"direction_id":1,"protocol_name":"tcp","protocol_num":6,"tcp_flags":18}
+            });
+            let valid = serde_json::to_vec(&input)?;
+            let document = RawDocument::parse(&valid)?;
+            let result = plan.select(&document)?;
+            assert_eq!(result.occurrences.len(), 1);
+            assert_eq!(result.occurrences[0].pointer, "/connection_info");
+            input["connection_info"]["protocol_name"] = serde_json::json!("icmp");
+            input["connection_info"]["protocol_num"] = serde_json::json!(1);
+            input["connection_info"]
+                .as_object_mut()
+                .ok_or_else(|| invalid("missing connection"))?
+                .remove("tcp_flags");
+            for (name, value) in [("icmp_type", 8), ("icmp_code", 0), ("icmp_uid", 71)] {
+                for reported in [serde_json::json!(value), Value::Null] {
+                    let mut sample = input.clone();
+                    sample["connection_info"][name] = reported;
+                    let raw = serde_json::to_vec(&sample)?;
+                    let doc = RawDocument::parse(&raw)?;
+                    let error = plan
+                        .select(&doc)
+                        .err()
+                        .ok_or_else(|| invalid("unprojected ICMP member admitted"))?;
+                    assert!(
+                        error.to_string().contains(&format!(
+                            "unconverted source member /connection_info/{name}"
+                        )),
+                        "{error}"
+                    );
+                }
+            }
+            for elevated in [
+                serde_json::json!(true),
+                serde_json::json!(false),
+                Value::Null,
+            ] {
+                let mut sample = input.clone();
+                sample["connection_info"]["session"] =
+                    serde_json::json!({"uid":"session-A","is_elevated":elevated});
+                let raw = serde_json::to_vec(&sample)?;
+                let error = plan
+                    .select(&RawDocument::parse(&raw)?)
+                    .err()
+                    .ok_or_else(|| invalid("unprojected session flag admitted"))?;
+                assert!(
+                    error
+                        .to_string()
+                        .contains("unconverted source member /connection_info/session/is_elevated"),
+                    "{error}"
+                );
+            }
+            if release == OcsfRelease::V1_10_0 {
+                for (field, property, changed_value) in [
+                    ("icmp_type", "type", serde_json::json!("string_t")),
+                    ("icmp_code", "requirement", serde_json::json!("required")),
+                    ("icmp_uid", "is_array", serde_json::json!(true)),
+                ] {
+                    let mut changed = reference.clone();
+                    changed["objects"]["network_connection_info"]["attributes"][field][property] =
+                        changed_value;
+                    assert!(
+                        ConnectionInputPlan::compile(
+                            &changed,
+                            "network_activity",
+                            &["connection_info"]
+                        )
+                        .is_err()
+                    );
+                }
+            }
+        }
+        Ok(())
+    }
 
     #[test]
     fn connection_input_checks_enum_pairs_dates_presence_and_preserves_exact_tokens()

@@ -20,10 +20,6 @@ use std::{
 
 type Check<T> = Result<T, String>;
 
-pub(crate) fn excluded_shared_ocsf_attributes() -> Result<BTreeSet<String>, Error> {
-    excluded_shared_ocsf_attributes_for_release(OcsfRelease::V1_9_0)
-}
-
 /// Compile one native correspondence in a disposable trusted CLI process.
 /// The audit verifies this bounded metadata receipt against its source snapshot.
 /// This does not serialize a reusable validation plan or certify a whole class.

@@ -21,6 +21,7 @@ pub(super) struct Prepared {
 impl Prepared {
     pub(super) fn compile(
         rule: Rule,
+        release: crate::conversion::OcsfRelease,
         owner: (&str, &str),
         attrs: &Map<String, Value>,
         native: &ValidationPlan,
@@ -36,7 +37,15 @@ impl Prepared {
                 return Err(invalid("duplicate owned geographic source writer"));
             }
         }
-        let scoped = crate::crosswalk::excluded_shared_ocsf_attributes()?;
+        if let Some(field) =
+            crate::conversion::geographic::unprojected_physical_site(release, attrs)?
+            && !sources.insert(field.into())
+        {
+            return Err(invalid(
+                "unprojected physical site overlaps a source writer",
+            ));
+        }
+        let scoped = crate::crosswalk::excluded_shared_ocsf_attributes_for_release(release)?;
         for name in attrs.keys() {
             if scoped.contains(&format!("objects.location.attributes.{name}"))
                 && !sources.insert(name.clone())
@@ -72,6 +81,7 @@ impl Prepared {
         (from, to): (&str, &str),
         work: &mut Construction<'_>,
     ) -> Result<(), Refusal> {
+        crate::conversion::geographic::require_projectable_location(source)?;
         let coordinates =
             read_coordinates(&self.bounds, source).map_err(|_| Refusal::SourceValue)?;
         let wanted = object_geographic::desired(coordinates);
@@ -189,6 +199,57 @@ mod tests {
         .map_err(|_| invalid("cannot encode exact point"))?;
         assert!(output.contains(exact));
         assert!(output.contains("\"name\":\"observed\""));
+        Ok(())
+    }
+
+    #[test]
+    fn owned_location_refuses_physical_site_before_writing_coordinate_fields() -> Result<(), Error>
+    {
+        let prepared = Prepared {
+            rule: Rule {
+                point: "point".into(),
+                latitude: "latitude".into(),
+                longitude: "longitude".into(),
+            },
+            bounds: Geo::new()?,
+        };
+        let empty = RawDocument::parse(b"{}")?;
+        let mut work = Construction {
+            original: empty.root(),
+            exact_fields: Vec::new(),
+            advisories: Vec::new(),
+            pools: BTreeMap::new(),
+            scalars: BTreeMap::new(),
+            urls: urls::Pool::new(empty.root()),
+            fields: Vec::new(),
+            references: Vec::new(),
+            budget: BUDGET,
+            records: 0,
+        };
+        let unsupported=RawDocument::parse(br#"{"country":"FR","coordinates":[2,48.000000000000001],"physical_site":{"uid":"building-3"}}"#)?;
+        assert!(matches!(
+            prepared.project(
+                unsupported.root(),
+                None,
+                ("/user/location", "/target"),
+                &mut work
+            ),
+            Err(Refusal::Representation)
+        ));
+        assert!(work.exact_fields.is_empty());
+        assert!(work.fields.is_empty());
+        let supported =
+            RawDocument::parse(br#"{"country":"FR","coordinates":[2,48.000000000000001]}"#)?;
+        prepared
+            .project(
+                supported.root(),
+                None,
+                ("/user/location", "/target"),
+                &mut work,
+            )
+            .map_err(|why| invalid(&format!("{why:?}")))?;
+        assert_eq!(work.exact_fields.len(), 1);
+        assert!(work.exact_fields[0].1.contains("48.000000000000001"));
         Ok(())
     }
 }
