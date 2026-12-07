@@ -58,6 +58,20 @@ After the Pages workflow succeeds, check the routes and source downloads at the 
 
 The OCSF 1.10.0 release reproduced all 121,755 files and all 120,784 original source links on a second pass. Its input and output archives had the same SHA-256, `a202a6323da3d9fad727b34cc5fc1559afeb1fb124bd083a0cffb615e1be7c2f`. Maintainers can repeat this check by running the same command with the first output archive and digest as inputs and a new output path. [Qualified release and archive receipts](https://github.com/f1b0-gh/ecspect/releases/tag/catalogue-1.10.0-browser-acbac3c0)
 
+## Reproduce the observable pages
+
+The overlay builder reads `knowledge/observables.md` beside the native `export.json` by default. If you retained the receipt separately, recover that same document from the qualified native export and add `--observable-index "$SDK_INDEX"` to the overlay command above. The builder verifies the file against the SHA-256 in `export.json.files["observables.md"]` and checks every listed recipe destination against the receipt.
+
+After an upgrade, serve the packaged site and run the browser check with the composite count from that export. Set `PREVIEW_URL` to the full deployment base, including its trailing slash.
+
+```sh
+COMPOSITE_COUNT=$(awk -F ' *\| *' '$3 == "Composite" { n++ } END { print n+0 }' "$SDK_INDEX")
+(cd site && ECSPECT_SITE_URL="$PREVIEW_URL" ECSPECT_EXPECT_SDK_COMPOSITES="$COMPOSITE_COUNT" \
+  node scripts/check-schema-browser.mjs)
+```
+
+With JavaScript enabled and disabled, the check opens Hostname from the versioned Observables index, switches releases by type ID, and follows `ip-port` and `account` to their required components. The 1.10.0 SDK export contains 64 composites. Historical indexes identify the active SDK release separately from their own OCSF definitions.
+
 ## Refresh mapping scope when upgrading OCSF
 
 The five aviation definitions stay visible as OCSF references. Their scope notes come from the qualified field correspondence CSVs. Class lists mark an entirely excluded category as unsupported. Its class detail pages open with the scope note and retain the upstream attributes. Shared objects such as Location retain their normal mapping links.
