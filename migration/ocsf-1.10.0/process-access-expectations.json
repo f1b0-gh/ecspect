@@ -1,0 +1,5 @@
+[
+  {"valid": true, "diagnostics": []},
+  {"valid": false, "diagnostics": [{"code": "dataset", "path": "/event/dataset"}]},
+  {"valid": false, "diagnostics": [{"code": "required_alternative", "path": ""}]}
+]

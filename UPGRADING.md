@@ -57,6 +57,16 @@ For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF c
 3. Review observables on both sides. Check simple values, composite field roles, repeated occurrences and source provenance. Include a negative query assembled from two different occurrences. Track changed recipes and any downstream reindexing or descriptor retention.
 4. Submit these as stacked PRs. Pin the exact head used for qualification and rerun affected gates after a fix. The 1.10 example uses catalogue release ID `release/ocsf_1_10_0`, catalogue version `V20261206` and dataset IDs under `datasets/ocsf_1_10_0/`. The prior release keeps its original IDs. [1.10 registrations](https://github.com/f1b0-gh/ecspect/pull/21)
 
+The worked upgrade touches these maintained files. The next release needs a new versioned entry in each applicable location.
+
+| Change | Maintained location |
+| --- | --- |
+| Reference, raw publisher pin and SDK release selection | [OCSF source references](reference/ocsf/) · [SDK version selector](crates/ecspect-core/src/conversion/release.rs) · [SDK release-pin validation](crates/ecspect-core/src/dataset/release.rs) |
+| Delivery scope, shared exclusions and standalone objects | [Versioned scope selectors](crates/ecspect-core/src/crosswalk/scope.rs) · [Scope policies](crates/ecspect-core/reference/) · [Standalone registrations](correspondences/) |
+| Native rule registrations and explicit routes | [Native registries](correspondences/native/) · [Worked release adapter](correspondences/native/1.10.0/upgrade-source.ncl) |
+| Release and dataset IDs and correspondence ownership | [Release records](catalogue/release/) · [Dataset configurations](catalogue/datasets/) · [Catalogue manifest](catalogue/manifest.ncl) · [Correspondence owners](correspondences/catalogue_manifest.ncl) |
+| Distributed audit and readable site evidence | [Worked fleet procedure](migration/ocsf-1.10.0/ordered-crosswalk.md) · [Site build and checks](site/README.md) |
+
 Use `migration/ocsf/check_routes.py` for both registries. It reports missing upstream activity IDs, unexpected IDs, duplicate routes and incorrect release pins per declaration. For 1.10 the new API Activity `List` requires ID 5 in all 33 API Activity declarations. Review the event target and independently required context for that activity.
 
 Install the generated reference in the candidate checkout. Compare any existing file before reusing it. When the publisher provides a versioned v2 export, verify it against the locally compiled schema and record its raw SHA-256 for the release's decoded-source pin.
@@ -143,6 +153,18 @@ Install the candidate CLI, SDK and catalogue beside the working versions. Select
 Promote the exact tested artefacts after CI, dependency review, migration exceptions, site timing, consumer readback and rollback have been accepted. Change the release and contract pins together and record the time, previous and new digests, reader versions and destination snapshots.
 
 ## 7. Roll back and close the record
+
+Rehearse the CLI and catalogue switch with the installed packages. The helper selects the control, selects the candidate, then restores the control even if the candidate refuses unexpectedly. It checks the exact diagnostics for every input and compares the two control receipts byte for byte. Its selection file lives inside the new evidence directory. Supply the actual release and dataset IDs for the installation being rehearsed.
+
+```bash
+fixtures="$PWD/migration/ocsf-1.10.0"
+python3 migration/ocsf/rehearse_rollback.py \
+  --control "$CONTROL_CLI" "$CONTROL_ROOT" release datasets/pipeline/sysmon_process_access process_access \
+  --candidate "$CANDIDATE_CLI" "$CANDIDATE_ROOT" release/ocsf_1_10_0 datasets/ocsf_1_10_0/pipeline/sysmon_process_access process_access \
+  --events "$fixtures/process-access-canary.ndjson" --expect "$fixtures/process-access-expectations.json" \
+  --output "$EVIDENCE/cli-rollback"
+jq -e '.status == "passed"' "$EVIDENCE/cli-rollback/receipt.json"
+```
 
 If a required check fails after the switch, stop new candidate submissions, reconcile any in-flight operation by its original receipt, and restore the old CLI, catalogue, consumer pins and website as one release. Run the control canary again. Read a record written before the upgrade and read the candidate canary with its matching descriptor. Compare values, counts, diagnostics and observable tuples to the saved control results. Preserve committed candidate data and both sets of receipts through the retention window.
 
