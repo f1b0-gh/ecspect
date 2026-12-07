@@ -11,6 +11,13 @@
   "tree_sha256": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c",
   "structural_failures": 0,
   "custody": "Independent complete archive retained on the persistent qualification volume and verified after transfer to the qualification workspace.",
+  "archive_custody": {
+    "independent_storage_locations": 2,
+    "complete_member_readback": true,
+    "regular_files": 232312,
+    "uncompressed_bytes": 2261322661,
+    "tree_sha256": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c"
+  },
   "checked_archive_members": {
     "files": 232312,
     "uncompressed_bytes": 2261322661,

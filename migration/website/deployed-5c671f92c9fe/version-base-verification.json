@@ -1,5 +1,74 @@
 {
   "complete_builds": {
+    "1.10.0-root": {
+      "version": "1.10.0",
+      "base": "/",
+      "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+      "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "native_receipt_sha256": "9498a8997b6ef79e588757ab56a08a6d1c7fb8c6c41a8d158268ba2ca0a0f5e1",
+      "native_archive_sha256": "10a639d088ce6dd857523259823b70fb3428d0dcf0b9233bbdd903e540221427",
+      "regular_files": 232312,
+      "html_pages": 120784,
+      "uncompressed_bytes": 2241914170,
+      "tree_sha256": "1f3d9a7a185f554377cb49532ce630123f11f236586676a9ebcd3c4dac843c35",
+      "archive_sha256": "d985148f47fdab8404d722ab20d4e1698fffffa7580262b78b88d08ae55481a9",
+      "archive_bytes": 197395036,
+      "owner_enum_values": 8468,
+      "static_failures": 0,
+      "archive_custody": {
+        "independent_storage_locations": 2,
+        "complete_member_readback": true,
+        "regular_files": 232312,
+        "uncompressed_bytes": 2241914170,
+        "tree_sha256": "1f3d9a7a185f554377cb49532ce630123f11f236586676a9ebcd3c4dac843c35"
+      }
+    },
+    "1.9.0-root": {
+      "version": "1.9.0",
+      "base": "/",
+      "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+      "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "native_receipt_sha256": "91f18bb467db9ca6286117a024cbc3e6f8dfe886c67c77799629e98a10b20980",
+      "native_archive_sha256": "0ede4a61a49830045969c73c055ac17606bf9ab2ba1deaeb3cde2eb5089d6d4d",
+      "regular_files": 231428,
+      "html_pages": 120338,
+      "uncompressed_bytes": 2216390606,
+      "tree_sha256": "22b841b815a45adcd5b272e05a5ebe14e792ccc096b359f1029e35c965daa43e",
+      "archive_sha256": "dc94769e2ff3fdc36637e5cee089af265eda6c6ab0526484404001608b50307c",
+      "archive_bytes": 193919013,
+      "owner_enum_values": 8151,
+      "static_failures": 0,
+      "archive_custody": {
+        "independent_storage_locations": 2,
+        "complete_member_readback": true,
+        "regular_files": 231428,
+        "uncompressed_bytes": 2216390606,
+        "tree_sha256": "22b841b815a45adcd5b272e05a5ebe14e792ccc096b359f1029e35c965daa43e"
+      }
+    },
+    "1.9.0-subpath": {
+      "version": "1.9.0",
+      "base": "/ecspect/",
+      "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+      "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "native_receipt_sha256": "91f18bb467db9ca6286117a024cbc3e6f8dfe886c67c77799629e98a10b20980",
+      "native_archive_sha256": "0ede4a61a49830045969c73c055ac17606bf9ab2ba1deaeb3cde2eb5089d6d4d",
+      "regular_files": 231428,
+      "html_pages": 120338,
+      "uncompressed_bytes": 2235713777,
+      "tree_sha256": "bed534335c2656f124fd4f951f468ff9afd5fd676c873447f2cc24b7f4ced394",
+      "archive_sha256": "ce94cd0387abda4db5ac13060011f6d32a9b9c6746dfba282a350982b697a19a",
+      "archive_bytes": 194110798,
+      "owner_enum_values": 8151,
+      "static_failures": 0,
+      "archive_custody": {
+        "independent_storage_locations": 2,
+        "complete_member_readback": true,
+        "regular_files": 231428,
+        "uncompressed_bytes": 2235713777,
+        "tree_sha256": "bed534335c2656f124fd4f951f468ff9afd5fd676c873447f2cc24b7f4ced394"
+      }
+    },
     "1.10.0-subpath": {
       "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
       "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
@@ -13,6 +82,13 @@
       "tree_sha256": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c",
       "structural_failures": 0,
       "custody": "Independent complete archive retained on the persistent qualification volume and verified after transfer to the qualification workspace.",
+      "archive_custody": {
+        "independent_storage_locations": 2,
+        "complete_member_readback": true,
+        "regular_files": 232312,
+        "uncompressed_bytes": 2261322661,
+        "tree_sha256": "8287aefe926adca7cc59da7ac91d60e7737fb3b8d39ddbd353570161295ea12c"
+      },
       "checked_archive_members": {
         "files": 232312,
         "uncompressed_bytes": 2261322661,
@@ -31,5 +107,136 @@
       }
     }
   },
-  "whole_site_cross_base_comparisons": {}
+  "whole_site_cross_base_comparisons": {
+    "1.9.0": {
+      "version": "1.9.0",
+      "bases": [
+        "/",
+        "/ecspect/"
+      ],
+      "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+      "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "matching_content": {
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "numbered_mapping_pages": 74816,
+        "literal_evidence_blocks": 137609,
+        "native_pages": 96762,
+        "native_raw_files": 110734,
+        "html_pages": 120338,
+        "owner_mapping_pages": 521,
+        "owner_mapping_links": 54574,
+        "html_links": 1905045,
+        "html_assets": 24464,
+        "external_links": 34,
+        "verified_distinct_fragment_references": 158335,
+        "cross_base_document_sha256": "d176f40f18f8e6695c3343bc75e2671089c043b0b0f831b01eded2b5864a5ddb"
+      },
+      "inventories": {
+        "catalogue/": {
+          "rows": 1382,
+          "normalized_search_sha256": "b1b03b24b53508f42b83afb811bb41cdb456d0a488d03db32fdde01b45bacfc8"
+        },
+        "correspondences/": {
+          "rows": 74816,
+          "normalized_search_sha256": "40cc1544813f54312cd29460c3c59c16e57783e8c47effda774c9d292d1fa9ce"
+        },
+        "deprecations/": {
+          "rows": 0,
+          "normalized_search_sha256": "bcc0f81478770989ffdefd8accde1b6727b619f4fe446039364c0cf1bf77e324"
+        },
+        "observables-ocsf/": {
+          "rows": 52,
+          "normalized_search_sha256": "e8656fbad1674ca42f9f9f99b71f12872ce51ca015506c4fa894b7a0307e0769"
+        },
+        "observables/": {
+          "rows": 268,
+          "normalized_search_sha256": "81e117cfa4251f006ce148835bd3cb46afee109960a3a84eb229e04f2e852b11"
+        },
+        "packages/": {
+          "rows": 0,
+          "normalized_search_sha256": "c9189dd3d4cf466f6d61d7b9191706190969318e077e78ece6bd66d5199f7b44"
+        },
+        "sources/": {
+          "rows": 13972,
+          "normalized_search_sha256": "42d901b56d98ba36425b8f5876e1db0c05413c490e3e6cf7e5c64ce1a4d6dee5"
+        },
+        "targets/": {
+          "rows": 25357,
+          "normalized_search_sha256": "418fe3444ba532fc72a0c5c7c7af707a16a1c3d7cd2ab58c8997e1335bbd7cc2"
+        }
+      },
+      "owner_definitions": {
+        "compiled_reference_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+        "owner_pages": 276,
+        "fields_with_enums": 1048,
+        "enum_values": 8151,
+        "non_numeric_codes": 49
+      }
+    },
+    "1.10.0": {
+      "version": "1.10.0",
+      "bases": [
+        "/",
+        "/ecspect/"
+      ],
+      "website_git": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+      "native_git": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+      "matching_content": {
+        "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+        "numbered_mapping_pages": 75229,
+        "literal_evidence_blocks": 138423,
+        "native_pages": 97200,
+        "native_raw_files": 111172,
+        "html_pages": 120784,
+        "owner_mapping_pages": 521,
+        "owner_mapping_links": 54776,
+        "html_links": 1913531,
+        "html_assets": 24497,
+        "external_links": 35,
+        "verified_distinct_fragment_references": 159432,
+        "cross_base_document_sha256": "7764536203140886169ebdd03271c2544628a6a3eeeb0b51a174a7f5f5acfcbf"
+      },
+      "inventories": {
+        "catalogue/": {
+          "rows": 1382,
+          "normalized_search_sha256": "b1b03b24b53508f42b83afb811bb41cdb456d0a488d03db32fdde01b45bacfc8"
+        },
+        "correspondences/": {
+          "rows": 75229,
+          "normalized_search_sha256": "81b1327cc1c8c39f1192c3495126086a5e19b78fbe9809d24c72c0ba5896a0c3"
+        },
+        "deprecations/": {
+          "rows": 0,
+          "normalized_search_sha256": "bcc0f81478770989ffdefd8accde1b6727b619f4fe446039364c0cf1bf77e324"
+        },
+        "observables-ocsf/": {
+          "rows": 52,
+          "normalized_search_sha256": "e8656fbad1674ca42f9f9f99b71f12872ce51ca015506c4fa894b7a0307e0769"
+        },
+        "observables/": {
+          "rows": 268,
+          "normalized_search_sha256": "81e117cfa4251f006ce148835bd3cb46afee109960a3a84eb229e04f2e852b11"
+        },
+        "packages/": {
+          "rows": 0,
+          "normalized_search_sha256": "c9189dd3d4cf466f6d61d7b9191706190969318e077e78ece6bd66d5199f7b44"
+        },
+        "sources/": {
+          "rows": 13972,
+          "normalized_search_sha256": "42d901b56d98ba36425b8f5876e1db0c05413c490e3e6cf7e5c64ce1a4d6dee5"
+        },
+        "targets/": {
+          "rows": 25360,
+          "normalized_search_sha256": "f10408cdf644a19d786c2e430a8a00bcea714159b2b5c9daf93a6f79d696a1c7"
+        }
+      },
+      "owner_definitions": {
+        "compiled_reference_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697",
+        "owner_pages": 284,
+        "fields_with_enums": 1083,
+        "enum_values": 8468,
+        "non_numeric_codes": 49
+      }
+    }
+  }
 }

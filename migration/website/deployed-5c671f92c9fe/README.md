@@ -51,3 +51,16 @@ The static verifier checked all 75,229 numbered correspondence pages, 111,172 na
 The qualification store retains request URLs, transfer sizes, result counts, navigation records and trusted input events for each visit. The public summary includes SHA-256 digests of the sample plan and raw records. Private and public results come from separate sequential windows on the same physical browser host. The public comparison uses fresh visits to both independently hosted sites. These numbers describe controlled lab samples. [Public results and checksums](public-summary.json) · [Private full-build aggregate](private-summary.json)
 
 The recorded build and archive use website Git 5c671f92c9fe6db11ebf97609bf849614a27a8f4 and native Git e4c4576e52ce6e043906ded328a30153d7dadf76. Browser instrumentation uses 42855ef4753b545430877c678355507413f7015a. Normal static build output plus the downloadable native evidence and the GitHub Pages package have separate checksums. [Archive, tree and deployment receipt](provenance.json) · [Version and deployment-base coverage](version-base-verification.json) · [Qualified baseline and archive custody](https://github.com/f1b0-gh/ecspect/pull/46#issuecomment-7469042453)
+
+## Complete builds
+
+Each row reports a full Astro build, a complete static archive readback and keyboard-accessible owner checks with JavaScript enabled and disabled.
+
+| OCSF | Deployment base | HTML routes | Files in archive | Owner enum values |
+|---|---|---:|---:|---:|
+| 1.9.0 | `/` | 120,338 | 231,428 | 8,151 |
+| 1.9.0 | `/ecspect/` | 120,338 | 231,428 | 8,151 |
+| 1.10.0 | `/` | 120,784 | 232,312 | 8,468 |
+| 1.10.0 | `/ecspect/` | 120,784 | 232,312 | 8,468 |
+
+For OCSF 1.9.0 and 1.10.0, the root and project-subpath builds produced identical normalized content for every HTML document, inventory and native source. The complete comparison includes all rendered enum values and links. [Version and deployment-base checks](version-base-verification.json)
