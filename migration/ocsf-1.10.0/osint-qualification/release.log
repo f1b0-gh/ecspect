@@ -1,0 +1,97 @@
+    Finished `release` profile [optimized] target(s) in 0.16s
+     Running tests/osint_profile_malware.rs (/work/target/release/deps/osint_profile_malware-21a409343b850c09)
+
+running 1 test
+test registered_osint_profile_routes_preserve_matched_indicator_malware ... ocsf.account_change.osint_malware: 14 matched malware contexts passed
+ocsf.admin_group_query.osint_malware.admin_group_inventory: 3 matched malware contexts passed
+ocsf.api_activity.osint_malware: 6 matched malware contexts passed
+ocsf.application_error.osint_malware: 4 matched malware contexts passed
+ocsf.application_lifecycle.osint_malware: 10 matched malware contexts passed
+ocsf.application_security_posture_finding.osint_malware: 5 matched malware contexts passed
+ocsf.authentication.osint_malware: 9 matched malware contexts passed
+ocsf.authorize_session.osint_malware: 5 matched malware contexts passed
+ocsf.base_event.osint_malware: 2 matched malware contexts passed
+ocsf.clipboard_activity.osint_malware: 5 matched malware contexts passed
+ocsf.cloud_resources_inventory_info.osint_malware.cloud_resource_inventory: 4 matched malware contexts passed
+ocsf.compliance_finding.osint_malware: 5 matched malware contexts passed
+ocsf.config_state.osint_malware.configuration_assessment: 4 matched malware contexts passed
+ocsf.config_state.osint_malware.configuration_inventory: 4 matched malware contexts passed
+ocsf.data_security_finding.osint_malware: 6 matched malware contexts passed
+ocsf.datastore_activity.osint_malware: 12 matched malware contexts passed
+ocsf.detection_finding.osint_malware: 5 matched malware contexts passed
+ocsf.device_config_state_change.osint_malware.device_security_state_change: 4 matched malware contexts passed
+ocsf.device_power_state_activity.osint_malware: 8 matched malware contexts passed
+ocsf.dhcp_activity.osint_malware: 11 matched malware contexts passed
+ocsf.dns_activity.osint_malware: 5 matched malware contexts passed
+ocsf.email_activity.osint_malware: 7 matched malware contexts passed
+ocsf.email_file_activity.osint_malware: 5 matched malware contexts passed
+ocsf.email_url_activity.osint_malware: 5 matched malware contexts passed
+ocsf.entity_management.osint_malware: 15 matched malware contexts passed
+ocsf.event_log_actvity.osint_malware: 12 matched malware contexts passed
+ocsf.evidence_info.osint_malware.live_evidence: 3 matched malware contexts passed
+ocsf.evidence_info.osint_malware.live_evidence_source: 3 matched malware contexts passed
+ocsf.file_activity.osint_malware: 16 matched malware contexts passed
+ocsf.file_hosting.osint_malware: 19 matched malware contexts passed
+ocsf.file_query.osint_malware.file_inventory: 3 matched malware contexts passed
+ocsf.file_remediation_activity.osint_malware: 8 matched malware contexts passed
+ocsf.folder_query.osint_malware.folder_inventory: 3 matched malware contexts passed
+ocsf.ftp_activity.osint_malware: 8 matched malware contexts passed
+ocsf.group_management.osint_malware: 15 matched malware contexts passed
+ocsf.http_activity.osint_malware: 42 matched malware contexts passed
+ocsf.iam_analysis_finding.osint_malware: 5 matched malware contexts passed
+ocsf.incident_finding.osint_malware: 5 matched malware contexts passed
+ocsf.inventory_info.osint_malware: 4 matched malware contexts passed
+ocsf.job_query.osint_malware.job_inventory: 3 matched malware contexts passed
+ocsf.kernel_activity.osint_malware: 6 matched malware contexts passed
+ocsf.kernel_extension_activity.osint_malware: 4 matched malware contexts passed
+ocsf.kernel_object_query.osint_malware.kernel_inventory: 3 matched malware contexts passed
+ocsf.memory_activity.osint_malware: 11 matched malware contexts passed
+ocsf.module_activity.osint_malware: 5 matched malware contexts passed
+ocsf.module_query.osint_malware.module_inventory: 3 matched malware contexts passed
+ocsf.network_activity.osint_malware: 9 matched malware contexts passed
+ocsf.network_connection_query.osint_malware.connection_state: 3 matched malware contexts passed
+ocsf.network_file_activity.osint_malware: 18 matched malware contexts passed
+ocsf.network_remediation_activity.osint_malware: 8 matched malware contexts passed
+ocsf.networks_query.osint_malware.network_interface_inventory: 3 matched malware contexts passed
+ocsf.ntp_activity.osint_malware: 9 matched malware contexts passed
+ocsf.patch_state.osint_malware.patch_installation_event: 4 matched malware contexts passed
+ocsf.patch_state.osint_malware.patch_installation_state: 4 matched malware contexts passed
+ocsf.peripheral_activity.osint_malware: 7 matched malware contexts passed
+ocsf.peripheral_device_query.osint_malware.peripheral_inventory: 3 matched malware contexts passed
+ocsf.process_activity.osint_malware: 7 matched malware contexts passed
+ocsf.process_query.osint_malware.process_inventory: 3 matched malware contexts passed
+ocsf.process_remediation_activity.osint_malware: 8 matched malware contexts passed
+ocsf.rdp_activity.osint_malware: 10 matched malware contexts passed
+ocsf.remediation_activity.osint_malware: 8 matched malware contexts passed
+ocsf.role_management.osint_malware: 13 matched malware contexts passed
+ocsf.scan_activity.osint_malware: 12 matched malware contexts passed
+ocsf.scheduled_job_activity.osint_malware: 8 matched malware contexts passed
+ocsf.script_activity.osint_malware: 3 matched malware contexts passed
+ocsf.security_finding.osint_malware: 5 matched malware contexts passed
+ocsf.service_query.osint_malware.service_inventory: 3 matched malware contexts passed
+ocsf.session_query.osint_malware.session_inventory: 3 matched malware contexts passed
+ocsf.smb_activity.osint_malware: 8 matched malware contexts passed
+ocsf.software_info.osint_malware.software_inventory: 4 matched malware contexts passed
+ocsf.software_info.osint_malware.software_sbom_inventory: 4 matched malware contexts passed
+ocsf.ssh_activity.osint_malware: 9 matched malware contexts passed
+ocsf.startup_item_query.osint_malware.startup_inventory: 3 matched malware contexts passed
+ocsf.startup_item_query.osint_malware.startup_inventory_source: 3 matched malware contexts passed
+ocsf.tunnel_activity.osint_malware: 5 matched malware contexts passed
+ocsf.user_access.osint_malware: 6 matched malware contexts passed
+ocsf.user_inventory.osint_malware.user_inventory: 4 matched malware contexts passed
+ocsf.user_management.osint_malware: 21 matched malware contexts passed
+ocsf.user_query.osint_malware.user_query_inventory: 3 matched malware contexts passed
+ocsf.vulnerability_finding.osint_malware: 5 matched malware contexts passed
+ocsf.web_resource_access_activity.osint_malware: 6 matched malware contexts passed
+ocsf.web_resources_activity.osint_malware: 10 matched malware contexts passed
+ocsf.win/registry_key_activity.osint_malware: 11 matched malware contexts passed
+ocsf.win/registry_value_activity.osint_malware: 6 matched malware contexts passed
+ocsf.win/windows_resource_activity.osint_malware: 3 matched malware contexts passed
+ocsf.win/windows_service_activity.osint_malware: 9 matched malware contexts passed
+ocsf.win_prefetch_query.osint_malware.prefetch_evidence: 3 matched malware contexts passed
+ocsf.win_registry_key_query.osint_malware.registry_key_inventory: 3 matched malware contexts passed
+ocsf.win_registry_value_query.osint_malware.registry_value_inventory: 3 matched malware contexts passed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3283.09s
+
