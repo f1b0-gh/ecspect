@@ -1,0 +1,54 @@
+---
+import '@astrokjs/theme/tokens.css';
+import { receipt } from '../../scripts/inputs.mjs';
+interface Props { title: string; sourceUrl: string; sourceLabel?: string; hasObservables?: boolean; showStatus?: boolean; language?: 'fr' | 'en' }
+const { title, sourceUrl, sourceLabel = 'Source OKF', hasObservables = Object.hasOwn(receipt.files, 'observables.md'), showStatus = true, language = 'fr' } = Astro.props;
+const activeVersion = receipt.summary?.ocsf_version;
+const english = language === 'en';
+---
+<!doctype html>
+<html lang={language}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="data:," />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={english ? 'ECSpect Nickel catalogue and verifiable OCSF mappings.' : 'Catalogue Nickel ECSpect et état vérifiable des correspondances OCSF.'} />
+    <title>{title} · ECSpect</title>
+  </head>
+  <body>
+    <a class="skip" href="#content">{english ? 'Skip to content' : 'Aller au contenu'}</a>
+    <header>
+      <a class="brand" href={import.meta.env.BASE_URL}>ECSpect <span>Nickel catalogue{activeVersion && ` · OCSF ${activeVersion}`}</span></a>
+      <nav aria-label={english ? 'Main navigation' : 'Navigation principale'}><a href={`${import.meta.env.BASE_URL}catalogue/`}>{english ? 'Definitions' : 'Définitions'}</a><a href={`${import.meta.env.BASE_URL}targets/`}>{english ? 'Fields' : 'Champs'}</a>{hasObservables && <a href={`${import.meta.env.BASE_URL}observables/`}>Observables</a>}<a href={`${import.meta.env.BASE_URL}versions/`}>Versions</a><a href={sourceUrl}>{sourceLabel}</a></nav>
+    </header>
+    <main id="content">
+      {showStatus && <p class="status">Reconstruction · correspondances en qualification</p>}
+      <slot />
+    </main>
+    <footer>{english ? 'Nickel is the catalogue source. Each mapping page records its structural evidence and conversion qualifications.'
+      : 'Nickel est la source du catalogue. Les liens structurels ne certifient pas une conversion sémantique.'}</footer>
+
+  </body>
+</html>
+<style is:global>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.6 system-ui, sans-serif; }
+  a { color: var(--accent-text); text-underline-offset: 3px; }
+  header { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: center; padding: 1.2rem 4vw; border-bottom: 1px solid var(--hairline); background: var(--surface); }
+  .brand { font-size: 1.4rem; font-weight: 750; text-decoration: none; color: var(--ink); }
+  .brand span { display: block; font-size: .75rem; color: var(--ink-muted); font-weight: 400; }
+  nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  main { padding: 2rem 4vw 4rem; max-width: 1600px; margin: auto; }
+  .status { color: var(--ink-muted); font-size: .85rem; }
+  h1 { font-size: clamp(1.8rem, 3vw, 3rem); line-height: 1.2; overflow-wrap: anywhere; }
+  h2 { margin-top: 2.5rem; }
+  article { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--surface); }
+  th, td { padding: .8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--hairline); overflow-wrap: anywhere; min-width: 8rem; }
+  th { background: var(--surface-raised); }
+  input { display: block; width: min(100%, 36rem); padding: .7rem; margin-top: .4rem; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--control-border); border-radius: .4rem; }
+  :focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+  footer { padding: 2rem 4vw; color: var(--ink-muted); border-top: 1px solid var(--hairline); }
+  .skip { position: absolute; left: -10000px; } .skip:focus { left: 1rem; top: 1rem; background: var(--surface); padding: .5rem; }
+  [hidden] { display: none !important; }
+</style>
