@@ -13,6 +13,21 @@ pub fn hash(bytes: &[u8]) -> String {
         .map(|v| format!("{v:02x}"))
         .collect()
 }
+#[derive(Clone, Copy)]
+pub struct PackageRelease {
+    pub entry: &'static str,
+    pub base: &'static str,
+    pub candidate: &'static str,
+    pub ocsf: &'static str,
+}
+
+pub const ORIGINAL_RELEASE: PackageRelease = PackageRelease {
+    entry: "release",
+    base: "V20261111",
+    candidate: "V20261120.1",
+    ocsf: "1.9.0",
+};
+
 pub struct Fixture(pub PathBuf);
 impl Fixture {
     pub fn manifest(
@@ -101,20 +116,40 @@ impl Fixture {
         dependencies: &str,
         deprecations: &str,
     ) -> Result<(String, String), Error> {
+        self.package_for(ORIGINAL_RELEASE, id, dependencies, deprecations)
+    }
+
+    pub fn package_for(
+        &self,
+        release: PackageRelease,
+        id: &str,
+        dependencies: &str,
+        deprecations: &str,
+    ) -> Result<(String, String), Error> {
         let dir = self.0.join("acquisition").join(id);
         fs::create_dir(&dir)?;
         let object=br#"{name="demo",instantiated_as="demo",roles=["target"],fields=[{path="dns.ecspect.demo.flag",type="boolean",deprecated=true}]}"#;
         fs::write(dir.join("object.ncl"), object)?;
         fs::write(dir.join("sample.log"), [0xff, 0, 42])?;
         let text = format!(
-            r#"{{format_version=1,id="{id}",version="1.0.0",maintainer="fixture",compatibility={{catalogue_version="V20261111",ecs_version="9.5.0",ocsf_version="1.9.0"}},dependencies=[{dependencies}],files={{"object.ncl"={{sha256="{}",entry={{id="objects/extensions/demo",kind="extension_object"}}}},"sample.log"={{sha256="{}"}}}},ownership={{objects=["demo"],profiles=[],fields=["dns.ecspect.demo.flag"]}},deprecations=[{deprecations}]}}"#,
+            r#"{{format_version=1,id="{id}",version="1.0.0",maintainer="fixture",compatibility={{catalogue_version="{base}",ecs_version="9.5.0",ocsf_version="{ocsf}"}},dependencies=[{dependencies}],files={{"object.ncl"={{sha256="{}",entry={{id="objects/extensions/demo",kind="extension_object"}}}},"sample.log"={{sha256="{}"}}}},ownership={{objects=["demo"],profiles=[],fields=["dns.ecspect.demo.flag"]}},deprecations=[{deprecations}]}}"#,
             hash(object),
-            hash(&[0xff, 0, 42])
+            hash(&[0xff, 0, 42]),
+            base = release.base,
+            ocsf = release.ocsf,
         );
         fs::write(dir.join("manifest.ncl"), &text)?;
         Ok((format!("{id}/manifest.ncl"), hash(text.as_bytes())))
     }
     pub fn plan(&self, packages: &[(String, String)]) -> Result<PathBuf, Error> {
+        self.plan_for(ORIGINAL_RELEASE, packages)
+    }
+
+    pub fn plan_for(
+        &self,
+        release: PackageRelease,
+        packages: &[(String, String)],
+    ) -> Result<PathBuf, Error> {
         let selected = packages
             .iter()
             .map(|(name, digest)| format!(r#"{{manifest="{name}",sha256="{digest}"}}"#))
@@ -124,8 +159,11 @@ impl Fixture {
         fs::write(
             &path,
             format!(
-                r#"{{format_version=1,base_release="release",base_catalogue_version="V20261111",base_sha256="{}",catalogue_version="V20261120.1",packages=[{selected}]}}"#,
-                snapshot::capture(&self.base())?.sha256
+                r#"{{format_version=1,base_release="{entry}",base_catalogue_version="{base}",base_sha256="{}",catalogue_version="{candidate}",packages=[{selected}]}}"#,
+                snapshot::capture(&self.base())?.sha256,
+                entry = release.entry,
+                base = release.base,
+                candidate = release.candidate,
             ),
         )?;
         Ok(path)

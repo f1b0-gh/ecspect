@@ -1,5 +1,8 @@
 //! Explicit whole-corpus qualification; never included in ordinary fixture runs.
-use super::*;
+use super::{
+    support::{ORIGINAL_RELEASE, PackageRelease},
+    *,
+};
 use ecspect_core::{
     dataset::DatasetPlan,
     packages::{prepare, replay, verify},
@@ -10,6 +13,24 @@ use std::{path::PathBuf, time::Instant};
 #[test]
 #[ignore = "whole-corpus composition/replay resource campaign"]
 fn whole_catalogue_composition_replay_and_dataset() -> Result<(), Error> {
+    replay_release(ORIGINAL_RELEASE, "1.10.0")
+}
+
+#[test]
+#[ignore = "whole-corpus composition/replay resource campaign"]
+fn whole_catalogue_ocsf_1_10_composition_replay_and_dataset() -> Result<(), Error> {
+    replay_release(
+        PackageRelease {
+            entry: "release/ocsf_1_10_0",
+            base: "V20261206",
+            candidate: "V20261206.1",
+            ocsf: "1.10.0",
+        },
+        ORIGINAL_RELEASE.ocsf,
+    )
+}
+
+fn replay_release(release: PackageRelease, other_ocsf: &'static str) -> Result<(), Error> {
     let maintained = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../..")
         .canonicalize()?;
@@ -40,14 +61,34 @@ fn whole_catalogue_composition_replay_and_dataset() -> Result<(), Error> {
     fs::write(path, manifest)?;
     fs::write(
         fixture.base().join("catalogue/package-config.ncl"),
-        r#"{format_version=1,dataset="qualification.packaged",catalogue_version="V20261120.1",ecs_version="9.5.0",roles_populated=["target"],selections=[{kind="record",id="raw",name="package_qualification"}]}"#,
+        format!(
+            r#"{{format_version=1,dataset="qualification.packaged",catalogue_version="{}",ecs_version="9.5.0",roles_populated=["target"],selections=[{{kind="record",id="raw",name="package_qualification"}}]}}"#,
+            release.candidate
+        ),
     )?;
     fs::write(
         fixture.base().join("catalogue/package-record.ncl"),
         r#"{record="package_qualification",schema={format_version=1,fields={"dns.ecspect.demo.flag"={required=true,cardinality="scalar"}}}}"#,
     )?;
-    let package = fixture.package("demo", "", "")?;
-    let acquisition = fixture.plan(&[package])?;
+    let crossed = fixture.package_for(
+        PackageRelease {
+            ocsf: other_ocsf,
+            ..release
+        },
+        "wrong",
+        "",
+        "",
+    )?;
+    let wrong_plan = fixture.plan_for(release, &[crossed])?;
+    let wrong_output = fixture.0.join("wrong-candidate");
+    let refusal = prepare(&fixture.base(), &wrong_plan, &wrong_output)
+        .err()
+        .ok_or_else(|| Error::Invalid("crossed OCSF package accepted".into()))?;
+    assert!(refusal.to_string().contains("compatibility"), "{refusal}");
+    assert!(!wrong_output.exists());
+
+    let package = fixture.package_for(release, "demo", "", "")?;
+    let acquisition = fixture.plan_for(release, &[package])?;
     let candidate = fixture.0.join("candidate");
     let start = Instant::now();
     let prepared = prepare(&fixture.base(), &acquisition, &candidate)?;
@@ -68,9 +109,12 @@ fn whole_catalogue_composition_replay_and_dataset() -> Result<(), Error> {
     let start = Instant::now();
     let dataset = DatasetPlan::compile(
         &Catalogue::load(&relocated)?,
-        "release",
+        release.entry,
         "datasets/package_qualification",
     )?;
+    assert_eq!(dataset.release().ocsf_version(), release.ocsf);
+    assert_eq!(dataset.release().version(), release.candidate);
+    assert_eq!(prepared.release_id(), release.entry);
     let dataset_seconds = start.elapsed().as_secs_f64();
     fs::remove_dir_all(&relocated)?;
     assert!(dataset.validate_raw("raw", br#"{"event":{"dataset":"qualification.packaged"},"dns":{"ecspect":{"demo":{"flag":true}}}}"#)?.structure_valid());
@@ -79,6 +123,7 @@ fn whole_catalogue_composition_replay_and_dataset() -> Result<(), Error> {
     println!(
         "{}",
         serde_json::json!({
+            "ocsf_version":release.ocsf, "package_release":release.entry, "crossed_pin_refused":refusal.to_string(),
             "maintained_nickel_files":before.files.len(), "maintained_nickel_bytes":before.bytes,
             "composition_fingerprint":prepared.fingerprint()?,
             "preparation_seconds":preparation_seconds,"verification_seconds":verification_seconds,
