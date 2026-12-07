@@ -23,3 +23,18 @@ The packager keeps the prior archive’s assets and renders the new navigation i
 Before the output becomes available, the packager reopens the completed archive and checks the file count, paths, sizes and SHA-256 digests of the combined tree. It also checks that every local link in generated page content has a destination in that tree. Its receipt includes the input, overlay and output digests, HTML changes, copied asset count, content bytes and uncompressed tar bytes. The Pages content limit is 1 GB. GitHub’s official upload action creates the deployment tar and applies its separate artifact limit. [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Artifact requirements](https://github.com/actions/upload-pages-artifact#artifact-validation)
 
 Before deployment, verify the release switch, version-specific class and object routes, a legacy mapping’s source link, the CSV release link and a static asset against the package. Wait for any public measurements of the previous release to finish. Follow the repository’s Pages publication workflow using the new package’s SHA-256, then check those routes and source downloads at the public HTTPS URL.
+
+## Refresh mapping scope when upgrading OCSF
+
+The five aviation definitions stay visible as OCSF references. Their scope notes come from the qualified field correspondence CSVs. A missing mapping page alone tells the browser nothing about the owner's scope. Shared objects such as Location retain their normal mapping links.
+
+After publishing the new CSV release, download its `csv-manifest.json` and both versioned field CSVs (plain or gzip) into one directory. From the repository root, regenerate the evidence for the release pair.
+
+```sh
+python3 migration/ocsf/mapping_exclusions.py \
+  --manifest "$CSV_DIR/csv-manifest.json" --exports "$CSV_DIR" \
+  --versions "$BEFORE" "$AFTER" > "migration/ocsf-$AFTER/mapping-exclusions.json"
+sha256sum "migration/ocsf-$AFTER/mapping-exclusions.json"
+```
+
+Record that SHA-256 as `mapping_exclusions_sha256` for the pair in `site/ocsf-comparisons.json`. The generator checks both input hashes and row populations. The browser checks the report digest and compares the excluded attribute counts with the selected OCSF definitions.
