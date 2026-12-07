@@ -2,6 +2,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { comparisons, sectionNames } from './version-comparison.mjs';
+import { addObservablePages, readSdkRecipes } from './schema-browser-observables.mjs';
 import { mappingScope } from './schema-mapping-scope.mjs';
 import { deprecationRoot } from './deprecations.mjs';
 import { dictionary, description, enumDisclosure, escape, fieldSource, officialReferences, readPinnedSchema } from './schema-dictionary.mjs';
@@ -131,18 +132,6 @@ function ownerContent({base, version, section, name, record, fields, sources, re
   return html;
 }
 
-function observableContent(base, version, schema, fields, active, recipes) {
-  const values = schema.objects.observable?.attributes?.type_id?.enum || {};
-  const definition = fields.byOwner.get(base + 'objects/observable/')?.get('type_id');
-  let body = '<h1>Observables</h1><p>OCSF ' + escape(version) + ' identifies observable values such as hostnames and IP addresses by type. Select a type to see its definition in this release.</p>';
-  if (recipes) body += '<p>' + link(base + 'observables/','ECSpect SDK extraction recipes') + ' describe how to extract observables from ECS fields in the active catalogue (OCSF ' + escape(active) + ').</p>';
-  if (definition) {
-    body += '<table><thead><tr><th>Type ID</th><th>Observable</th></tr></thead><tbody>' +
-      Object.entries(values).map(([code,item]) => '<tr><td>' + escape(code) + '</td><th scope="row">' + link(definition + '#value-' + encodeURIComponent(encodeURIComponent(code)),item.caption || code) + '</th></tr>').join('') + '</tbody></table>';
-  }
-  return body;
-}
-
 function exportGuide(base, nativeFiles) {
   return `<h1>How ECSpect works</h1>
 <h2>From an event to a field</h2><p>OCSF organizes events into classes such as Authentication. Classes reuse objects and give attributes a meaning in context. ECS organizes fields into groups such as <code>source</code> and <code>user</code>. ECSpect connects the two so you can look up an OCSF attribute, follow its ECS mapping, and inspect the evidence for that mapping.</p>
@@ -156,7 +145,7 @@ function exportGuide(base, nativeFiles) {
 <p>${[['sources','Browse the source files'],['correspondences','Browse the mappings']].filter(([key]) => Object.hasOwn(nativeFiles,key + '.md')).map(([key,title]) => link(base + key + '/',title)).join(' · ')}</p>`;
 }
 
-export function browserInputs(receipt) {
+export function browserInputs(receipt, observableIndex) {
   const available = [];
   for (const [version,pin] of officialReferences()) {
     const name = fieldSource(version);
@@ -165,10 +154,11 @@ export function browserInputs(receipt) {
     available.push(version);
   }
   return {available, active:receipt.summary.ocsf_version, nativeFiles:receipt.files,
-    observables:Object.hasOwn(receipt.files,'observables.md')};
+    observables:Object.hasOwn(receipt.files,'observables.md'),
+    recipes:observableIndex && Object.hasOwn(receipt.files,'observables.md') ? readSdkRecipes(observableIndex,receipt.files) : undefined};
 }
 
-export function buildBrowser({base, referenceRoot, active, observables, available = [...officialReferences().keys()], csvRelease, nativeFiles = {}}) {
+export function buildBrowser({base, referenceRoot, active, observables, recipes, available = [...officialReferences().keys()], csvRelease, nativeFiles = {}}) {
   const reports = comparisons().filter(r => available.includes(r.manifest.from_version) && available.includes(r.manifest.to_version));
   const versions = [...available].reverse();
   if (!versions.length || !base.startsWith('/') || !base.endsWith('/')) throw new Error('Missing published releases or invalid site base');
@@ -203,9 +193,7 @@ ${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes b
     const objects = root + 'objects/';
     add(pathFor(version,'dictionary'), 'Browse objects in OCSF ' + version, version,
       '<h1>Browse objects</h1><p>' + link(objects, 'Open objects in OCSF ' + version) + '</p>', '', objects);
-    add(pathFor(version,'observables'),'Observables · OCSF ' + version,version,
-      observableContent(base,version,schema,fields,active,observables),
-      switcher(version,versions,v => base + pathFor(v,'observables')));
+    addObservablePages({base,version,schemas,active,observables,recipes,nativeFiles,add,switcher});
     add(pathFor(version),'OCSF ' + version,version,overview,choice);
     if (version === latest) add('','OCSF ' + version,version,overview,choice);
     for (const [section,title] of Object.entries(sections)) {
