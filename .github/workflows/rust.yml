@@ -1,97 +1,160 @@
+# Local reproduction and artifact layout: .github/RUST-CI.md
 name: Rust workspace
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: rust-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_BUILD_JOBS: "1"
+  CARGO_TERM_COLOR: never
+  ECSPECT_NATIVE_CATALOGUE: ${{ github.workspace }}
+
 jobs:
-  workspace:
-    name: Rust ${{ matrix.profile }}
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      full: ${{ steps.route.outputs.full }}
+      matrix: ${{ steps.route.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Exercise the planner and local Cargo fixture
+        run: python3 -B -m unittest discover -s .github/scripts -p test_workspace_tests.py -v
+      - id: route
+        env:
+          CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 -B .github/scripts/workspace_tests.py route
+
+  prepare:
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
         profile: [debug, release]
-    defaults:
-      run:
-        shell: bash
     env:
-      CARGO_BUILD_JOBS: "1"
-      CARGO_TERM_COLOR: never
-      ECSPECT_NATIVE_CATALOGUE: ${{ github.workspace }}
       CI_PROFILE: ${{ matrix.profile }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Prepare isolated test and log directories
-        run: |
-          mkdir -p "$RUNNER_TEMP/ecspect-tests" "$RUNNER_TEMP/ecspect-logs"
-          {
-            echo "CARGO_TARGET_DIR=$RUNNER_TEMP/ecspect-target"
-            echo "ECSPECT_TEST_RUN=$RUNNER_TEMP/ecspect-tests"
-            echo "ECSPECT_SCRATCH_ROOT=$RUNNER_TEMP/ecspect-tests"
-            echo "CI_LOG_DIR=$RUNNER_TEMP/ecspect-logs"
-            echo "TMPDIR=$RUNNER_TEMP/ecspect-tests"
-          } >> "$GITHUB_ENV"
-      - name: Install the repository toolchain
-        run: |
-          rust_toolchain=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
-          rustup toolchain install "$rust_toolchain" --profile minimal --component rustfmt --component clippy
-          rustup show active-toolchain
-          rustc --version --verbose | tee "$CI_LOG_DIR/toolchain.log"
-          cargo --version | tee -a "$CI_LOG_DIR/toolchain.log"
-      - name: Fetch locked dependencies
-        run: cargo fetch --locked 2>&1 | tee "$CI_LOG_DIR/fetch.log"
-      - name: Check source independence
-        run: |
-          cargo metadata --locked --offline --all-features --format-version 1 > "$CI_LOG_DIR/metadata.json"
-          python3 -B migration/check_independence.py --root . --metadata "$CI_LOG_DIR/metadata.json" | tee "$CI_LOG_DIR/independence.json"
-          python3 -B -m unittest discover -s migration -p test_independence.py -v 2>&1 | tee "$CI_LOG_DIR/independence-tests.log"
-      - name: Check formatting
-        run: cargo fmt -p ecspect-core -p ecspect-sdk-core -p ecspect-cli -- --check 2>&1 | tee "$CI_LOG_DIR/format.log"
-      - name: Build workspace with all features
+      - uses: ./.github/actions/rust-workspace
+        with:
+          verify-source: "true"
+      - name: Build examples, check Clippy, and freeze the profile's Cargo selections
         run: |
           profile=()
           if [[ "$CI_PROFILE" == release ]]; then profile=(--release); fi
-          cargo build --workspace --locked --offline --all-features "${profile[@]}" 2>&1 | tee "$CI_LOG_DIR/build.log"
-      - name: Evaluate native test inputs
-        run: |
-          python3 -B migration/native_test_inputs.py --root . \
-            --binary "$CARGO_TARGET_DIR/$CI_PROFILE/ecspect" \
-            --output "$ECSPECT_TEST_RUN/native-test-inputs" \
-            --github-env "$GITHUB_ENV" | tee "$CI_LOG_DIR/native-test-inputs.json"
-      - name: List and run workspace tests with all features
-        run: python3 -Bu .github/scripts/workspace_tests.py
-      - name: Reconcile executed tests with Cargo listing
-        env:
-          PYTHONPATH: migration
-        run: |
-          python3 -B -m unittest test_exports_workspace_gate test_rustdoc_workspace_population -v 2>&1 | tee "$CI_LOG_DIR/population-tests.log"
-          python3 -B - <<'PY'
-          import json, os
-          from pathlib import Path
-          from rustdoc_workspace_population import check_listed_population
-          logs = Path(os.environ["CI_LOG_DIR"])
-          report = check_listed_population((logs / "list.log").read_text(), (logs / "tests.log").read_text())
-          (logs / "population.json").write_text(json.dumps(report, indent=2) + "\n")
-          print(json.dumps(report))
-          PY
-      - name: Check Clippy on all targets
-        run: |
-          profile=()
-          if [[ "$CI_PROFILE" == release ]]; then profile=(--release); fi
-          cargo clippy --workspace --locked --offline --all-features "${profile[@]}" --all-targets -- -D warnings 2>&1 | tee "$CI_LOG_DIR/clippy.log"
-      - name: Retain logs even on failure
+          cargo build --workspace --locked --offline --all-features "${profile[@]}" --examples
+          cargo clippy --workspace --locked --offline --all-features "${profile[@]}" --all-targets -- -D warnings
+          python3 -B .github/scripts/workspace_tests.py plan --profile "$CI_PROFILE" --plan "$CI_LOG_DIR/plan.json"
+      - name: Retain the plan and preparation logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: rust-${{ matrix.profile }}-logs
+          name: rust-${{ matrix.profile }}-plan
           path: ${{ runner.temp }}/ecspect-logs/
-          if-no-files-found: warn
+          overwrite: true
           retention-days: 7
+
+  selection:
+    needs: [changes, prepare]
+    if: >-
+      ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.full == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
+    name: ${{ matrix.profile }} lane ${{ matrix.lane }}
+    env:
+      CI_PROFILE: ${{ matrix.profile }}
+      CI_LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: rust-${{ matrix.profile }}-plan
+          path: ${{ runner.temp }}/plan
+      - name: Require this profile's completed preparation
+        run: test -s "$RUNNER_TEMP/plan/plan.json"
+      - uses: ./.github/actions/rust-workspace
+      - name: Run and reconcile this lane
+        run: |
+          python3 -Bu .github/scripts/workspace_tests.py run --profile "$CI_PROFILE" \
+            --plan "$RUNNER_TEMP/plan/plan.json" --lane "$CI_LANE" --logs "$CI_LOG_DIR"
+      - name: Retain each Cargo listing and terminal output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: rust-${{ matrix.profile }}-lane-${{ matrix.lane }}
+          path: ${{ runner.temp }}/ecspect-logs/
+          overwrite: true
+          retention-days: 7
+
+  workspace:
+    name: Rust ${{ matrix.profile }}
+    if: always()
+    needs: [changes, prepare, selection]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [debug, release]
+    env:
+      CI_PROFILE: ${{ matrix.profile }}
+    steps:
+      - if: needs.changes.outputs.full == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.full == 'true'
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: rust-${{ matrix.profile }}-plan
+          path: ${{ runner.temp }}/plan
+      - if: needs.changes.outputs.full == 'true'
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          pattern: rust-${{ matrix.profile }}-lane-*
+          path: ${{ runner.temp }}/lanes
+      - if: needs.changes.outputs.full == 'true'
+        name: Reconcile every lane with the source-bound plan
+        run: |
+          python3 -B .github/scripts/workspace_tests.py verify --profile "$CI_PROFILE" \
+            --plan "$RUNNER_TEMP/plan/plan.json" --logs "$RUNNER_TEMP/lanes"
+      - name: Require all scheduled jobs
+        if: always()
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          FULL: ${{ needs.changes.outputs.full }}
+          PREPARE: ${{ needs.prepare.result }}
+          SELECTION: ${{ needs.selection.result }}
+        run: |
+          [[ "$CHANGES" == success ]]
+          case "$FULL" in
+            true) [[ "$PREPARE" == success && "$SELECTION" == success ]] ;;
+            false) [[ "$PREPARE" == skipped && "$SELECTION" == skipped ]] ;;
+            *) exit 1 ;;
+          esac
