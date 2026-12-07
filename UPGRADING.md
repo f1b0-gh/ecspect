@@ -247,6 +247,32 @@ python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
   --registry "$CANDIDATE_ROOT/$CANDIDATE_REGISTRY" > "$EVIDENCE/candidate.routes.json"
 ```
 
+### Preflight the staged website inputs
+
+Run this once from the candidate checkout after the native audits, package checks and observable replay. Use the same upstream checkout and comparison output as step 2. For a deployment with private extensions, set `PAIR_RUN` to the extended output from step 3. Use Node 24 and Python 3.12 or newer.
+
+```bash
+PAIR_RUN="${PAIR_RUN:-$EVIDENCE/upstream}"
+preflight="$EVIDENCE/website-preflight.json"
+python3 -B migration/ocsf/upgrade_preflight.py qualify \
+  --repo "$scratch/upstream" --from "$FROM_VERSION" "$FROM_REF" --to "$TO_VERSION" "$TO_REF" \
+  --upstream-evidence "$PAIR_RUN" --output "$preflight"
+sha256sum "$preflight"
+```
+
+The report verifies each tag’s declared version, compiled schema and Nickel reference. It regenerates the paged schema diff, the deprecation inventory and every scoped successor value. An extended comparison also verifies each side’s extension changes and the combined schema and lifecycle diff. Keep private extension digests and receipts with that customer’s release. Run the preflight once per distinct extension deployment.
+
+The report checks the actual custom-package composition and crossed-pin refusal receipts for both releases. It authenticates the control observable vectors and expected output against the native replay receipts and records both ECSpect source commits. Run the native checks in steps 3–5 whenever those packages or recipes change. A changed observable output stops the unchanged-behavior check. Review the affected owner, role and occurrence against independent expected results before admitting a new behavior.
+
+For the next pair, register its directory in `site/ocsf-comparisons.json`. Store the reviewed delivery-scope fixture as `deprecation-scope.json` in the pair directory and put its exact byte digest in the registry entry’s `deprecation_scope_sha256`. Each release entry contains the compiled schema digest, the SDK policy digest and the excluded deprecated owners with their owning classes and categories. Derive those exclusions from the corresponding native audit. Pin the reviewed custom-package and observable replay report bytes in the same entry under `custom_package_replay_sha256` and `observable_replay_sha256`. Stage the pair’s pinned reports and the control’s compressed observable inputs, expected output and qualification receipt as in the worked upgrade. [Worked scope fixture](migration/ocsf-1.10.0/deprecation-scope.json)
+
+Distribute the files listed under `website_fixtures` at their checkout-relative paths. Send the report and its digest from the qualification job to each renderer. Run the following in the staged checkout before starting its build. A missing, changed or cross-release fixture exits nonzero. The same verified inputs serve both deployment bases for a release.
+
+```bash
+python3 -B migration/ocsf/upgrade_preflight.py check-stage \
+  --root "$PWD" --report "$preflight" --sha256 "${PREFLIGHT_SHA256:?digest from the qualification job}"
+```
+
 Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
 
 Benchmark the candidate against the official versioned OCSF Schema Browser. Open the same source class or object in both browsers, confirm the displayed release, and perform the same keyboard or pointer action. Run the prior ECSpect build alongside the candidate to attribute improvements. Record the exact URLs, hosting locations, browser, viewport, network and CPU settings, cache state, raw samples and p75 for desktop and mobile. Report LCP, CLS and measured interaction latency separately from the time until a query returns usable results. Label controlled browser timings as lab data. For a matched task, start on Authentication in each browser and find the meaning of `severity_id = 4`. Both should return **High** and “Action is required immediately.” Record completion and time to the visible answer. For an ECSpect correspondence search, record time to its audited target and evidence as a separate task. An OCSF attribute definition alone supplies no target-mapping evidence. [Official Authentication class](https://schema.ocsf.io/1.10.0/classes/authentication#severity_id-4)
@@ -261,6 +287,10 @@ For a worked comparison, the 1,300-visit rehearsal measured a mobile first mappi
 "$CANDIDATE_CLI" site-export "$CANDIDATE_ROOT" "$EVIDENCE/candidate.audit" \
   "$EVIDENCE/candidate.site-input" --ocsf-version "$TO_VERSION"
 ```
+
+### Publish the correspondence CSV release
+
+Keep both qualified native audits and their native Git commit. Stage the three CSVs for each version, compare class, group and field counts to their native summaries, and publish the original CSVs, deterministic gzip copies and checksum manifest together on GitHub Releases. Download every asset without credentials and verify its SHA-256. Share the GitHub release URL once those checks pass. When the website is next published, link directly to that release, record the website renderer revision and retain the previous deployment package for rollback. [CSV and GitHub Pages publication commands](https://github.com/f1b0-gh/ecspect/blob/main/site/PUBLISHING.md#publish-the-correspondence-downloads)
 
 ### Verify an installed conversion catalogue
 
