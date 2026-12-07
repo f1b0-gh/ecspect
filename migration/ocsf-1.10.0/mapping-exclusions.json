@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "native_commit": "e4c4576e52ce6e043906ded328a30153d7dadf76",
+  "releases": {
+    "1.10.0": {
+      "field_csv_sha256": "3b7bc68d9cc41549b7f4888ac54e51379ebedbc3f97686a250f7ccba6902a0e0",
+      "owners": {
+        "classes/airborne_broadcast_activity": 68,
+        "classes/drone_flights_activity": 70,
+        "objects/aircraft": 11,
+        "objects/unmanned_aerial_system": 15,
+        "objects/unmanned_system_operating_area": 30
+      }
+    },
+    "1.9.0": {
+      "field_csv_sha256": "82ba60dc7017c541e8ed647e31090dec9f164a94def0c4b693d291b25e04e0de",
+      "owners": {
+        "classes/airborne_broadcast_activity": 67,
+        "classes/drone_flights_activity": 69,
+        "objects/aircraft": 11,
+        "objects/unmanned_aerial_system": 15,
+        "objects/unmanned_system_operating_area": 29
+      }
+    }
+  }
+}

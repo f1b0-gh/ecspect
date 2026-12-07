@@ -2,6 +2,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { comparisons, sectionNames } from './version-comparison.mjs';
+import { mappingScope } from './schema-mapping-scope.mjs';
 import { deprecationRoot } from './deprecations.mjs';
 import { dictionary, description, enumDisclosure, escape, fieldSource, officialReferences, readPinnedSchema } from './schema-dictionary.mjs';
 import { browserFooter, browserHeader, browserRoot, link } from './schema-browser-navigation.mjs';
@@ -67,11 +68,19 @@ function compareFromHome(base, report) {
     ' The comparison covers ' + number(manifest.total) + ' changes.' + example + '</p>';
 }
 
-function ownerContent({base, version, section, name, record, fields, sources, reports, active, nativeFiles}) {
+function ownerContent({base, version, section, name, record, fields, sources, reports, active, nativeFiles, scope}) {
   const parent = base + pathFor(version,section);
   const owner = base + section + '/' + segment(name) + '/';
   let html = `<p class="crumb">${link(parent,sections[section])} / ${escape(name)}</p><h1>${escape(caption(record))}</h1>
 <p>${escape(description(record.description))}</p>`;
+  const excluded = scope?.owners[section + '/' + name];
+  if (excluded !== undefined) {
+    const reason = section === 'classes'
+      ? 'This event class belongs to OCSF Unmanned Systems. ECSpect excludes this category from its ECS mappings.'
+      : 'This object is used only by OCSF Unmanned Systems classes. The ECSpect aviation exclusion covers its ECS mappings.';
+    const decision = 'https://github.com/f1b0-gh/ecspect/blob/' + scope.nativeCommit + '/knowledge/ocsf-scope.okf.md';
+    html += `<aside data-mapping-exclusion aria-label="ECS mapping scope"><strong>Outside ECSpect mapping scope</strong><p>${reason} You can browse all ${excluded} attributes from OCSF ${escape(version)} below.</p>${link(decision,'Mapping scope decision')}</aside>`;
+  }
   const note = record['@deprecated'];
   if (note) {
     const successors = (note.superseded_by || []).map(next => sources[section][next] ? link(parent + segment(next) + '/',next) : escape(next));
@@ -108,7 +117,7 @@ function ownerContent({base, version, section, name, record, fields, sources, re
       `Changes from ${report.manifest.from_version} to ${report.manifest.to_version} (${change.changes.length})`;
     html += '<p>' + link(url,label) + '</p>';
   }
-  if (active === version && section !== 'profiles' && Object.hasOwn(nativeFiles,section + '/' + name + '.md')) html += '<p>' + link(owner,'View ECS field mappings for ' + caption(record)) + '</p>';
+  if (excluded === undefined && active === version && section !== 'profiles' && Object.hasOwn(nativeFiles,section + '/' + name + '.md')) html += '<p>' + link(owner,'View ECS field mappings for ' + caption(record)) + '</p>';
   return html;
 }
 
@@ -154,6 +163,7 @@ export function buildBrowser({base, referenceRoot, active, observables, availabl
   const versions = [...available].reverse();
   if (!versions.length || !base.startsWith('/') || !base.endsWith('/')) throw new Error('Missing published releases or invalid site base');
   const latest = versions[0];
+  const scopes = mappingScope();
   const schemas = new Map(versions.map(v => [v,readPinnedSchema(join(referenceRoot, v + '.ncl'),v)]));
   const headers = Object.fromEntries(versions.map(v => [v,browserHeader(base,v)]));
   let footer = browserFooter(base);
@@ -164,6 +174,14 @@ export function buildBrowser({base, referenceRoot, active, observables, availabl
   }
   for (const [version,schema] of schemas) {
     const root = browserRoot(base,version);
+    const scope = scopes.get(version);
+    for (const [owner,count] of Object.entries(scope?.owners || {})) {
+      const slash = owner.indexOf('/');
+      const definition = schema[owner.slice(0,slash)]?.[owner.slice(slash + 1)];
+      if (!definition || count !== Object.keys(definition.attributes).length) {
+        throw new Error('Excluded attribute count disagrees for OCSF ' + version + ' ' + owner);
+      }
+    }
     const fields = dictionary(schema,version,base);
     const related = reports.filter(r => [r.manifest.from_version,r.manifest.to_version].includes(version));
     const choice = switcher(version,versions,v => base + pathFor(v));
@@ -180,7 +198,7 @@ ${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes b
       add(pathFor(version,section),title + ' in OCSF ' + version,version,`<h1>${title}</h1><p>OCSF ${version} · ${Object.keys(schema[section]).length} ${section}</p>` + ownerList(base,version,section,schema[section]),sectionChoice);
       for (const [name,record] of Object.entries(schema[section])) {
         const ownerChoice = switcher(version,versions,v => base + pathFor(v,section,schemas.get(v)[section][name] ? name : ''));
-        const body = ownerContent({base,version,section,name,record,fields,sources:schema,reports:related,active,nativeFiles});
+        const body = ownerContent({base,version,section,name,record,fields,sources:schema,reports:related,active,nativeFiles,scope});
         add(pathFor(version,section,name),caption(record) + ' · OCSF ' + version,version,body,ownerChoice);
       }
     }

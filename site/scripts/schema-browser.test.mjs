@@ -19,6 +19,18 @@ for (const base of ['/', '/ecspect/']) {
     assert.ok(!pages.has('versions/1.9.0/classes/dns_zone_transfer_activity/index.html'));
     assert.match(pages.get('versions/1.10.0/objects/physical_site/index.html'), /Physical Site/);
     assert.match(pages.get('versions/1.9.0/observables/index.html'), /versions\/1\.9\.0\/dictionary\/owners\/objects\/observable\/fields\/type_id\/#value-1/);
+    for (const version of ['1.9.0','1.10.0']) {
+      const expected = ['classes/airborne_broadcast_activity','classes/drone_flights_activity',
+        'objects/aircraft','objects/unmanned_aerial_system','objects/unmanned_system_operating_area'];
+      const marked = [...pages].filter(([path,html]) => path.startsWith('versions/' + version + '/') && html.includes('data-mapping-exclusion'));
+      assert.deepEqual(marked.map(([path]) => path.slice(('versions/' + version + '/').length,-'/index.html'.length)).sort(),expected);
+      for (const [path,html] of marked) {
+        assert.match(html,/Outside ECSpect mapping scope/);
+        assert.match(html,/Unmanned Systems/);
+        assert.match(html,path.includes('/classes/') ? /event class/ : /used only by/);
+        assert.doesNotMatch(html,/View ECS field mappings/);
+      }
+    }
     assert.match(pages.get('how-it-works/index.html'), /export-json-schema/);
     assert.match(pages.get('how-it-works/index.html'), /export-yaml/);
     assert.ok(navigation.headers['1.9.0'].includes(`${base}versions/1.9.0/classes/`));

@@ -2,6 +2,7 @@
   "format_version": 1,
   "pairs": [
     {
+      "mapping_exclusions_sha256": "31e77e9377da1590e0c884c285d567567519c1564f10fa6988777df4d93f8ae4",
       "from_version": "1.9.0",
       "to_version": "1.10.0",
       "directory": "ocsf-1.10.0",

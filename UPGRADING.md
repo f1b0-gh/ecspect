@@ -184,6 +184,8 @@ python3 -B migration/ocsf/compare_control_audits.py --version "$FROM_VERSION" \
   --output "$EVIDENCE/historical-compatibility.json"
 ```
 
+When publishing the website for a release pair, regenerate the mapping exclusion report from both qualified CSVs. The version browser uses it to explain the aviation exclusion on the affected class and object pages. [Refresh the website mapping scope](site/SCHEMA-BROWSER.md#refresh-mapping-scope-when-upgrading-ocsf)
+
 ## 5. Exercise the exact packages
 
 Run the repository's Rust workflow for the original source and the candidate in both debug and release profiles. Each profile records source independence, formatting, the all-feature build, evaluated native test fixtures, listed and executed tests, and all-target Clippy. Retain the full Cargo listing and test log. Reconcile test identities and statuses by package and suite, including compile-only and compile-fail doctests. If a repair is required, retain the original failure, identify the exact correction commit, then repeat the affected target and profile. [Workspace commands and environment](.github/workflows/rust.yml)
