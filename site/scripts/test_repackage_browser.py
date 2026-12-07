@@ -186,6 +186,19 @@ class BrowserPackageTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'module'):
             build_package(self.source, pin, self.overlay, self.destination)
 
+    def test_requires_existing_local_destinations_for_generated_content(self):
+        pin = archive(self.source, [('index.html', LEGACY)])
+        owner = 'versions/1.10.0/objects/aircraft/index.html'
+        path = self.overlay / owner
+        path.parent.mkdir(parents=True)
+        path.write_bytes(self.full('1.10.0', '<a href="/ecspect/objects/aircraft/#fields">ECS mappings</a>'))
+        with self.assertRaisesRegex(ValueError, 'objects/aircraft/index[.]html'):
+            build_package(self.source, pin, self.overlay, self.destination)
+        self.assertFalse(self.destination.exists())
+        pin = archive(self.source, [('index.html', LEGACY), ('objects/aircraft/index.html', LEGACY)])
+        report = build_package(self.source, pin, self.overlay, self.destination)
+        self.assertEqual(report['verified_overlay_body_destinations'], 1)
+
     def test_rejects_an_overlay_symlink(self):
         (self.overlay / 'alias.html').symlink_to(self.source)
         pin = archive(self.source, [('index.html', LEGACY)])

@@ -11,13 +11,14 @@ from pathlib import Path, PurePosixPath
 import re
 import tarfile
 import tempfile
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 SITE_LIMIT = 1_000_000_000
 ARTIFACT_LIMIT = 10_000_000_000
 FILTER = re.compile(r'_astro/schema-field-filter-([0-9a-f]{12})[.]mjs')
 SCRIPTS = re.compile(rb'''<script\b[^>]*?\ssrc\s*=\s*(["'])(.*?)\1[^>]*>''', re.I | re.S)
+MAIN = re.compile(rb'<main\b[^>]*>.*?</main\s*>', re.I | re.S)
 HEADER = re.compile(rb'<header\b[^>]*>.*?</header\s*>', re.I | re.S)
 FOOTER = re.compile(rb'<footer\b[^>]*>.*?</footer\s*>', re.I | re.S)
 ANCHOR = re.compile(rb'<a\b([^>]*)>(.*?)</a\s*>', re.I | re.S)
@@ -157,7 +158,20 @@ def with_context(footer, context, page_url):
     return re.sub(rb'</footer\s*>$', lambda _: b' ' + b' '.join(missing) + b'</footer>', footer, flags=re.I)
 
 
-def render(name, old, replacement, nav, css, module):
+def record_destinations(main, name, page_url, base, destinations):
+    for href, _ in anchors(main):
+        url = urlsplit(urljoin(page_url, href))
+        if url.netloc != 'pages.invalid':
+            continue
+        if not url.path.startswith(base):
+            raise ValueError(f'Generated link leaves site base at {name}: {href}')
+        path = unquote(url.path[len(base):])
+        if url.path.endswith('/'):
+            path += 'index.html'
+        destinations.setdefault(path, name)
+
+
+def render(name, old, replacement, nav, css, module, destinations):
     parts = name.split('/')
     release = parts[1].removeprefix('ocsf-') if len(parts) > 2 and parts[0] == 'versions' else ''
     header = nav['headers'].get(release, nav['headers'][nav['latest']]).strip().encode()
@@ -175,8 +189,10 @@ def render(name, old, replacement, nav, css, module):
                         or parts[2] not in ('classes', 'objects') or parts[-1] != 'index.html'):
                     raise ValueError(f'Field filter script belongs on an owner page: {name}')
         foot = FOOTER.search(page)
-        if header not in page or not foot or css_url.encode() not in page or RECONSTRUCTION.search(page):
+        main = MAIN.search(page)
+        if header not in page or not foot or not main or css_url.encode() not in page or RECONSTRUCTION.search(page):
             raise ValueError(f'Incomplete browser overlay page {name}')
+        record_destinations(main[0], name, page_url, nav['base'], destinations)
         seen = {urljoin(page_url, href) for href, _ in anchors(foot[0])}
         if any(urljoin(page_url, href) not in seen for href, _ in anchors(nav['footerLinks'].encode())):
             raise ValueError(f'Missing browser footer links at {name}')
@@ -236,6 +252,7 @@ def build_package(source, expected_sha, overlay, output):
     additions, nav, css, module, descriptor_hash = overlay_content(overlay)
     overlay_hashes = {'browser-nav.json': descriptor_hash}
     inventory = {}
+    destinations = {}
     counter = Counter()
     out_tree = Tree()
     with source.open('rb') as original, tempfile.TemporaryDirectory(prefix='.browser-package-', dir=output.parent) as scratch:
@@ -260,7 +277,7 @@ def build_package(source, expected_sha, overlay, output):
                     if overlay_page:
                         replacement = overlay_page.read_bytes()
                         overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
-                    data, links = render(name, prior, replacement, nav, css, module)
+                    data, links = render(name, prior, replacement, nav, css, module, destinations)
                     counter['replaced_html' if overlay_page else 'updated_html'] += 1
                     counter['legacy_context_links'] += links
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
@@ -276,7 +293,7 @@ def build_package(source, expected_sha, overlay, output):
                 if name.endswith('.html'):
                     replacement = path.read_bytes()
                     overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
-                    data, _ = render(name, None, replacement, nav, css, module)
+                    data, _ = render(name, None, replacement, nav, css, module, destinations)
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
                     counter['added_html'] += 1
                 else:
@@ -286,6 +303,9 @@ def build_package(source, expected_sha, overlay, output):
                     if name == module and overlay_hashes[name][:12] != FILTER.fullmatch(module)[1]:
                         raise ValueError('Field filter module digest differs from its name')
             tar_bytes = ((target.offset + 1024 + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE) * tarfile.RECORDSIZE
+        for destination, route in destinations.items():
+            if destination not in inventory:
+                raise ValueError(f'Missing local destination {destination} referenced by {route}')
         total = sum(size for size, _ in inventory.values())
         if total > SITE_LIMIT or tar_bytes >= ARTIFACT_LIMIT:
             raise ValueError(f'Pages size limit exceeded: {total:,} content bytes, {tar_bytes:,} tar bytes')
@@ -302,7 +322,7 @@ def build_package(source, expected_sha, overlay, output):
             package_sha = hashlib.file_digest(stream, 'sha256').hexdigest()
         os.link(temporary, output)
     overlay_hash = hashlib.sha256(json.dumps(overlay_hashes, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    return dict(counter, overlay_sha256=overlay_hash, source_archive_sha256=expected_sha, archive_sha256=package_sha, verified_files=len(verified),
+    return dict(counter, verified_overlay_body_destinations=len(destinations), overlay_sha256=overlay_hash, source_archive_sha256=expected_sha, archive_sha256=package_sha, verified_files=len(verified),
                 published_bytes=total, tar_bytes=tar_bytes, compressed_bytes=output.stat().st_size)
 
 
