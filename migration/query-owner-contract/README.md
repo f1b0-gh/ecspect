@@ -10,6 +10,11 @@ The original 1.9 release Cargo selection ran all 46 tests. Forty-four passed and
 
 ## Additional profile receipts
 
-Both original 1.9 workspace profiles passed 44 of 46 ordinary tests and returned Cargo 101 on the same two owner assertions. Their corrected, source-bound harnesses retained the 46-test list and passed both affected names. The 1.10 candidate release profile has the same verified before-and-after results.
+Both ordinary profiles on each frozen source returned 101 with 44 successes and the same two query-owner contract failures. Each source-bound corrected harness listed the original 46 names and passed both affected names with the dependencies selected for that profile.
 
-[OCSF 1.9.0 debug](original-debug.tgz) · [OCSF 1.9.0 release](original-release.tgz) · [OCSF 1.10.0 candidate release](successor-release.tgz)
+| Frozen source | Debug | Release |
+| --- | --- | --- |
+| OCSF 1.9.0 | [Original and corrected](original-debug.tgz) | [Original and corrected](original-release.tgz) |
+| OCSF 1.10.0 candidate | [Original and corrected](successor-debug.tgz) | [Original and corrected](successor-release.tgz) |
+
+[Profile results and checksums](profiles.json)
