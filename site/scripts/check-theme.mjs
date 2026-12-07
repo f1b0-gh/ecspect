@@ -61,6 +61,9 @@ try {
         for (const route of routes) {
           const response = await page.goto(new URL(route, base).href);
           assert.equal(response?.status(), 200, route);
+          if (route.endsWith('/dictionary/')) {
+            await page.waitForURL(new URL('../objects/', new URL(route, base)).href);
+          }
           if (route.includes('/fields/severity_id/')) assert.match(await page.locator('#value-4').innerText(), /High/);
           if (capture && ['', nativeObject, 'versions/' + to_version + '/dictionary/', 'versions/' + from_version + '/dictionary/fields/severity_id/'].includes(route)) {
             const name = (route || 'home').replaceAll('/', '_');
