@@ -155,6 +155,37 @@ class BrowserPackageTests(unittest.TestCase):
             for route in [comparison, other]:
                 self.assertIn(self.nav['headers']['1.10.0'].encode(), result.extractfile(route).read())
 
+    def test_scopes_optional_content_addressed_module_to_owner_detail_pages(self):
+        pin = archive(self.source, [('index.html', LEGACY)])
+        code = b'document.getElementById("filter").focus()'
+        hashed = hashlib.sha256(code).hexdigest()[:12]
+        module = f'_astro/schema-field-filter-{hashed}.mjs'
+        module_file = self.overlay / module
+        module_file.parent.mkdir()
+        module_file.write_bytes(code)
+        script = f'<script type="module" src="/ecspect/{module}"></script>'.encode()
+        owner = 'versions/1.9.0/classes/authentication/index.html'
+        path = self.overlay / owner
+        path.parent.mkdir(parents=True)
+        page = self.full('1.9.0', 'Fields').replace(b'</body>', script + b'</body>')
+        path.write_bytes(page)
+        build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            self.assertEqual(result.extractfile(module).read(), code)
+            self.assertIn(script, result.extractfile(owner).read())
+            self.assertNotIn(script, result.extractfile('index.html').read())
+        self.destination.unlink()
+        (self.overlay / 'index.html').write_bytes(self.full('1.10.0', 'Home').replace(b'</body>', script + b'</body>'))
+        with self.assertRaisesRegex(ValueError, 'owner'):
+            build_package(self.source, pin, self.overlay, self.destination)
+        (self.overlay / 'index.html').unlink()
+        module_file.write_bytes(code + b' different')
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            build_package(self.source, pin, self.overlay, self.destination)
+        module_file.unlink()
+        with self.assertRaisesRegex(ValueError, 'module'):
+            build_package(self.source, pin, self.overlay, self.destination)
+
     def test_rejects_an_overlay_symlink(self):
         (self.overlay / 'alias.html').symlink_to(self.source)
         pin = archive(self.source, [('index.html', LEGACY)])

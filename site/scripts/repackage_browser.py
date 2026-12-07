@@ -16,6 +16,8 @@ from urllib.parse import urljoin
 
 SITE_LIMIT = 1_000_000_000
 ARTIFACT_LIMIT = 10_000_000_000
+FILTER = re.compile(r'_astro/schema-field-filter-([0-9a-f]{12})[.]mjs')
+SCRIPTS = re.compile(rb'''<script\b[^>]*?\ssrc\s*=\s*(["'])(.*?)\1[^>]*>''', re.I | re.S)
 HEADER = re.compile(rb'<header\b[^>]*>.*?</header\s*>', re.I | re.S)
 FOOTER = re.compile(rb'<footer\b[^>]*>.*?</footer\s*>', re.I | re.S)
 ANCHOR = re.compile(rb'<a\b([^>]*)>(.*?)</a\s*>', re.I | re.S)
@@ -79,7 +81,7 @@ def overlay_content(root):
         for item in names:
             path = Path(folder) / item
             name = safe_name(path.relative_to(root).as_posix())
-            if not path.is_file() or not (name == 'browser-nav.json' or name.endswith(('.html', '.css'))):
+            if not path.is_file() or not (name == 'browser-nav.json' or name.endswith(('.html', '.css')) or FILTER.fullmatch(name)):
                 raise ValueError(f'Unexpected overlay file {name}')
             paths[name] = path
     if 'browser-nav.json' not in paths:
@@ -98,7 +100,10 @@ def overlay_content(root):
     if (len(csv) != 1 or not re.fullmatch(r'https://github[.]com/[^/]+/[^/]+/releases/tag/[^?#]+', csv[0])
             or len(footer) != len({href for href, _ in footer})):
         raise ValueError('Expected unique footer destinations and one public GitHub CSV release')
-    return paths, nav, css[0], hashlib.sha256(descriptor).hexdigest()
+    modules = [name for name in paths if FILTER.fullmatch(name)]
+    if len(modules) > 1:
+        raise ValueError('Expected at most one owner field filter module')
+    return paths, nav, css[0], next(iter(modules), None), hashlib.sha256(descriptor).hexdigest()
 
 
 def anchors(fragment):
@@ -152,7 +157,7 @@ def with_context(footer, context, page_url):
     return re.sub(rb'</footer\s*>$', lambda _: b' ' + b' '.join(missing) + b'</footer>', footer, flags=re.I)
 
 
-def render(name, old, replacement, nav, css):
+def render(name, old, replacement, nav, css, module):
     parts = name.split('/')
     release = parts[1].removeprefix('ocsf-') if len(parts) > 2 and parts[0] == 'versions' else ''
     header = nav['headers'].get(release, nav['headers'][nav['latest']]).strip().encode()
@@ -161,6 +166,14 @@ def render(name, old, replacement, nav, css):
     context = old_context(old, name, nav['base']) if old is not None else []
     if replacement is not None:
         page = replacement
+        for match in SCRIPTS.finditer(page):
+            source = unescape(match[2].decode())
+            if 'schema-field-filter-' in source:
+                if not module or urljoin(page_url, source) != 'https://pages.invalid' + nav['base'] + module:
+                    raise ValueError(f'Page references an unknown field filter module at {name}')
+                if (release not in nav['headers'] or len(parts) < 5
+                        or parts[2] not in ('classes', 'objects') or parts[-1] != 'index.html'):
+                    raise ValueError(f'Field filter script belongs on an owner page: {name}')
         foot = FOOTER.search(page)
         if header not in page or not foot or css_url.encode() not in page or RECONSTRUCTION.search(page):
             raise ValueError(f'Incomplete browser overlay page {name}')
@@ -220,7 +233,7 @@ def build_package(source, expected_sha, overlay, output):
         raise ValueError('Expected the SHA-256 of the qualified Pages archive')
     if output.exists() or output.is_symlink():
         raise FileExistsError(output)
-    additions, nav, css, descriptor_hash = overlay_content(overlay)
+    additions, nav, css, module, descriptor_hash = overlay_content(overlay)
     overlay_hashes = {'browser-nav.json': descriptor_hash}
     inventory = {}
     counter = Counter()
@@ -247,7 +260,7 @@ def build_package(source, expected_sha, overlay, output):
                     if overlay_page:
                         replacement = overlay_page.read_bytes()
                         overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
-                    data, links = render(name, prior, replacement, nav, css)
+                    data, links = render(name, prior, replacement, nav, css, module)
                     counter['replaced_html' if overlay_page else 'updated_html'] += 1
                     counter['legacy_context_links'] += links
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
@@ -263,13 +276,15 @@ def build_package(source, expected_sha, overlay, output):
                 if name.endswith('.html'):
                     replacement = path.read_bytes()
                     overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
-                    data, _ = render(name, None, replacement, nav, css)
+                    data, _ = render(name, None, replacement, nav, css, module)
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
                     counter['added_html'] += 1
                 else:
                     with path.open('rb') as stream:
                         inventory[name] = emit(target, name, path.stat().st_size, stream)
                     overlay_hashes[name] = inventory[name][1]
+                    if name == module and overlay_hashes[name][:12] != FILTER.fullmatch(module)[1]:
+                        raise ValueError('Field filter module digest differs from its name')
             tar_bytes = ((target.offset + 1024 + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE) * tarfile.RECORDSIZE
         total = sum(size for size, _ in inventory.values())
         if total > SITE_LIMIT or tar_bytes >= ARTIFACT_LIMIT:
