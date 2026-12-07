@@ -48,3 +48,15 @@ test('invalid and foreign routes cannot be introduced by packed metadata', () =>
   assert.throws(() => [...inventoryEntries({ version: 1, root, tails: [''], rows: [[0, 'bad', 2]] })], /tail/);
   assert.throws(() => searchInventoryIndex(packInventoryIndex(original, root), 'field', -1), /offset/);
 });
+
+test('large searches release the UI thread and abandon a superseded query', async () => {
+  const { searchInventoryIndexAsync } = await import('./inventory-search-index.mjs');
+  const index = packInventoryIndex(entries(16000), root);
+  let current = true;
+  const typing = new Promise(resolve => setTimeout(() => { current = false; resolve(); }, 0));
+  const result = await searchInventoryIndexAsync(index, 'absent', 0, () => current);
+  await typing;
+  assert.equal(result, null);
+  assert.deepEqual(await searchInventoryIndexAsync(index, 'field_12', 50, () => true),
+    searchInventoryIndex(index, 'field_12', 50));
+});

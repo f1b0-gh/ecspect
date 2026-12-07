@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { gunzipSync } from 'node:zlib';
 import { chromium } from '@playwright/test';
 const base = new URL(process.env.ECSPECT_SITE_URL);
 assert.equal(base.hostname, '127.0.0.1');
@@ -12,6 +13,7 @@ try {
     const context = await browser.newContext({ serviceWorkers: 'block' });
     const page = await context.newPage();
     const errors = [];
+    const session = await context.newCDPSession(page);
     page.on('response', response => {
       if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
     });
@@ -35,8 +37,11 @@ try {
       'initial resources must stay within the deployment base');
     assert.deepEqual(errors, [], 'initial load must not request missing resources');
     assert.ok(initial.dom_nodes < 1000);
+    initial.js_heap_used_bytes = (await session.send('Runtime.getHeapUsage')).usedSize;
+    const firstSearchStart = performance.now();
     await page.locator('#filter').fill(query);
     await page.locator('[data-inventory][data-state="ready"]').waitFor();
+    const firstResultsMs = performance.now() - firstSearchStart;
     await page.waitForLoadState('networkidle');
     const index = await page.evaluate(() => performance.getEntriesByType('resource')
       .filter(e => e.name.includes('/search-index/'))
@@ -44,7 +49,18 @@ try {
     assert.equal(index.length, 1);
     assert.equal(await page.locator('[data-search-results] a').count(), 50);
     assert.deepEqual(errors, []);
-    measurements.push({ route, initial, index: index[0], rendered_search_results: 50 });
+    // Read the same static asset separately after timing. Chromium may release
+    // the response buffer after fetch consumes its blob.
+    const verification = await context.request.get(index[0].url);
+    assert.equal(verification.status(), 200);
+    const body = await verification.body();
+    const json = body[0] === 0x1f && body[1] === 0x8b ? gunzipSync(body) : body;
+    const total = Number(await page.locator('[data-inventory]').getAttribute('data-total'));
+    assert.equal(JSON.parse(json.toString('utf8')).rows.length, total);
+    const jsonBytes = json.length;
+    measurements.push({ route, initial, index: { ...index[0], json_bytes: jsonBytes },
+      first_results_ms: firstResultsMs, rendered_search_results: 50,
+      search_js_heap_used_bytes: (await session.send('Runtime.getHeapUsage')).usedSize });
     await context.close();
   }
   console.log(JSON.stringify({ status: 'inventory_transfer_measured', browser: browser.version(),
