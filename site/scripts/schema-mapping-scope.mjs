@@ -12,17 +12,21 @@ export function mappingScope(pairs = registeredPairs()) {
       throw new Error('Mapping exclusions differ from their registered digest for ' + pair.pair);
     }
     const report = JSON.parse(bytes);
-    if (report.format_version !== 1 || !/^[a-f0-9]{40}$/.test(report.native_commit)) {
+    if (report.format_version !== 2 || !/^[a-f0-9]{40}$/.test(report.native_commit)) {
       throw new Error('Unsupported mapping exclusions report for ' + pair.pair);
     }
     for (const version of [pair.from_version,pair.to_version]) {
       const row = report.releases[version];
       if (!row || !/^[a-f0-9]{64}$/.test(row.field_csv_sha256)) throw new Error('Missing CSV evidence for ' + version);
+      if (!row.mapped_attributes || !Object.values(row.mapped_attributes).every(count => Number.isSafeInteger(count) && count > 0) ||
+          Object.keys(row.owners).some(key => Object.hasOwn(row.mapped_attributes,key))) {
+        throw new Error('Invalid mapped attribute evidence for ' + version);
+      }
       const prior = versions.get(version);
-      if (prior && JSON.stringify(prior.owners) !== JSON.stringify(row.owners)) {
+      if (prior && (JSON.stringify(prior.owners) !== JSON.stringify(row.owners) || JSON.stringify(prior.mapped) !== JSON.stringify(row.mapped_attributes))) {
         throw new Error('Inconsistent whole-owner mapping scope for ' + version);
       }
-      versions.set(version,{owners:row.owners, nativeCommit:report.native_commit});
+      versions.set(version,{owners:row.owners, mapped:row.mapped_attributes, exampleRow:row.authentication_ip_example, nativeCommit:report.native_commit});
     }
   }
   return versions;

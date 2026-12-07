@@ -73,9 +73,9 @@ COMPOSITE_COUNT=$(awk -F ' *[|] *' '$3 == "Composite" { n++ } END { print n+0 }'
 
 With JavaScript enabled and disabled, the check opens Hostname from the versioned Observables index, switches releases by type ID, and follows `ip-port` and `account` to their required components. The 1.10.0 SDK export contains 64 composites. Historical indexes identify the active SDK release separately from their own OCSF definitions.
 
-## Refresh mapping scope when upgrading OCSF
+## Refresh ECSpect mapping coverage when upgrading OCSF
 
-The five aviation definitions stay visible as OCSF references. Their scope notes come from the qualified field correspondence CSVs. Class lists mark an entirely excluded category as unsupported. Its class detail pages open with the scope note and retain the upstream attributes. Shared objects such as Location retain their normal mapping links.
+The default class and object indexes show current OCSF owners with at least one in-scope, recorded ECSpect field correspondence. Each owner count deduplicates canonical OCSF attributes across mapping targets. Show deprecated and Show unsupported independently reveal the remaining OCSF definitions. Owners with unlinked attributes or no attributes retain their own explanation. The five aviation definitions carry an explicit policy exclusion. Their scope notes come from the qualified field correspondence CSVs. Class lists mark an entirely excluded category as unsupported. Its class detail pages open with the scope note and retain the upstream attributes. Shared objects such as Location retain their normal mapping links.
 
 After publishing the new CSV release, download its `csv-manifest.json` and both versioned field CSVs (plain or gzip) into one directory. From the repository root, regenerate the evidence for the release pair.
 
@@ -86,4 +86,4 @@ python3 migration/ocsf/mapping_exclusions.py \
 sha256sum "migration/ocsf-$AFTER/mapping-exclusions.json"
 ```
 
-Record that SHA-256 as `mapping_exclusions_sha256` for the pair in `site/ocsf-comparisons.json`. The generator checks both input hashes and row populations. The browser checks the report digest and compares the excluded attribute counts with the selected OCSF definitions.
+Record that SHA-256 as `mapping_exclusions_sha256` for the pair in `site/ocsf-comparisons.json`. The generator checks both input hashes and row populations. The browser checks the report digest and compares owner counts with the selected OCSF definitions. The same CSV identifies the structurally verified Authentication source IP example, which links to the release’s native correspondence row when available. Run the normal schema-browser Playwright suite on the packaged site to verify all four filter combinations against the pinned source populations.

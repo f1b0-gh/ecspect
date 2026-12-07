@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { comparisons, sectionNames } from './version-comparison.mjs';
 import { addObservablePages, readSdkRecipes } from './schema-browser-observables.mjs';
+import { ownerRows, ownerList } from './schema-owner-list.mjs';
 import { mappingScope } from './schema-mapping-scope.mjs';
 import { deprecationRoot } from './deprecations.mjs';
 import { dictionary, description, enumDisclosure, escape, fieldSource, officialReferences, readPinnedSchema } from './schema-dictionary.mjs';
@@ -16,7 +17,6 @@ const sections = { classes:'Classes', objects:'Objects', profiles:'Profiles' };
 const kind = { classes:'Class', objects:'Object', profiles:'Profile' };
 const segment = name => name.split('/').map(encodeURIComponent).join('/');
 const number = n => n.toLocaleString('en-US');
-const sorted = entries => entries.sort(([,a],[,b]) => a.caption.localeCompare(b.caption,'en'));
 const pathFor = (version, section = '', name = '') => 'versions/' + version + '/' + (section && section + '/') + (name && segment(name) + '/');
 const caption = record => record.caption || record.name;
 const list = rows => '<ul class="schema-list">' + rows.map(row => '<li>' + row + '</li>').join('') + '</ul>';
@@ -24,20 +24,6 @@ const list = rows => '<ul class="schema-list">' + rows.map(row => '<li>' + row +
 function switcher(current, versions, hrefFor) {
   return '<nav class="release-switch" aria-label="Schema release"><span>Release</span>' +
     versions.map(version => version === current ? `<strong aria-current="true">${escape(version)}</strong>` : link(hrefFor(version),version)).join('') + '</nav>';
-}
-
-function ownerList(base, version, section, records, scope) {
-  const grouped = Map.groupBy(sorted(Object.entries(records)), ([,record]) => section === 'classes' ? record.category_name || 'Other classes' : caption(record)[0].toUpperCase());
-  const excludedClass = name => section === 'classes' && scope?.owners['classes/' + name] !== undefined;
-  const unsupported = ' <small>Unsupported by ECSpect</small>';
-  return [...grouped].sort(([a],[b]) => a.localeCompare(b,'en')).map(([group, entries]) => {
-    const excludedGroup = entries.every(([name]) => excludedClass(name));
-    const rows = entries.map(([name, record]) => {
-      const status = !excludedGroup && excludedClass(name) ? unsupported : '';
-      return link(base + pathFor(version,section,name), caption(record)) + status + (record['@deprecated'] ? ' <small>Deprecated</small>' : '');
-    });
-    return `<section class="owner-group"><h3>${escape(group)}${excludedGroup ? unsupported : ''}</h3>${list(rows)}</section>`;
-  }).join('');
 }
 
 function diffSummary(base, report) {
@@ -128,12 +114,25 @@ function ownerContent({base, version, section, name, record, fields, sources, re
       `Changes from ${report.manifest.from_version} to ${report.manifest.to_version} (${change.changes.length})`;
     html += '<p>' + link(url,label) + '</p>';
   }
-  if (excluded === undefined && active === version && section !== 'profiles' && Object.hasOwn(nativeFiles,section + '/' + name + '.md')) html += '<p>' + link(owner,'View ECS field mappings for ' + caption(record)) + '</p>';
+  const mappedCount = scope?.mapped[section + '/' + name];
+  if (section !== 'profiles' && excluded === undefined) {
+    html += mappedCount ? '<p>' + mappedCount + ' OCSF ' + (mappedCount === 1 ? 'attribute has' : 'attributes have') + ' recorded ECSpect field mappings.</p>' :
+      '<p><strong>No ECS field mapping</strong> in the published ECSpect crosswalk for OCSF ' + escape(version) + '.</p>';
+  }
+  if (mappedCount && active === version && section !== 'profiles' && Object.hasOwn(nativeFiles,section + '/' + name + '.md')) html += '<p>' + link(owner,'View ECS field mappings for ' + caption(record)) + '</p>';
   return html;
 }
 
-function exportGuide(base, nativeFiles) {
+function purpose(base, mapping) {
+  const proof = mapping ? ' ' + link(base + mapping, 'Inspect the Authentication mapping') + '.' : '';
+  return '<p>Does your data source deliver the fields and relationships a detection needs? ECSpect defines those requirements as data contracts. Its SDK checks actual events against the contracts.</p>' +
+    '<p>For a detection that reads <code>source.ip</code>, an OCSF Authentication event can supply the address at <code>src_endpoint.ip</code>. ECSpect records this correspondence for teams normalizing OCSF events into ECS-shaped fields. The mapping verifies both paths. Check the values and their meaning before using them in a detection.' + proof + '</p>';
+}
+
+function exportGuide(base, nativeFiles, mapping) {
   return `<h1>How ECSpect works</h1>
+${purpose(base,mapping)}
+<p>A verified structural correspondence establishes that the paths exist. Teams still need to check the meaning of the values and the rest of the event before using a detection. ECSpect also defines extensions, so an ECS-shaped output can include fields outside standard ECS.</p>
 <h2>From an event to a field</h2><p>OCSF organizes events into classes such as Authentication. Classes reuse objects and give attributes a meaning in context. ECS organizes fields into groups such as <code>source</code> and <code>user</code>. ECSpect connects the two so you can look up an OCSF attribute, follow its ECS mapping, and inspect the evidence for that mapping.</p>
 <p>The ${link('https://schema.ocsf.io/','upstream OCSF schema browser')} describes OCSF releases. Its dictionary defines shared attributes. Select a class or object here to see its own requirements and enum values. ECSpect also records field correspondences and observable extraction recipes.</p>
 <h2>Why the definitions use Nickel</h2><p>A class can reuse an object, and many datasets can share one profile. Nickel lets maintainers define those pieces once, compose them, and check contracts when evaluating the catalogue. The website and SDK use the same definitions. You can browse the entire schema without learning Nickel.</p>
@@ -164,6 +163,10 @@ export function buildBrowser({base, referenceRoot, active, observables, recipes,
   if (!versions.length || !base.startsWith('/') || !base.endsWith('/')) throw new Error('Missing published releases or invalid site base');
   const latest = versions[0];
   const scopes = mappingScope();
+  const example = scopes.get(active)?.exampleRow;
+  const matches = example == null ? [] : Object.keys(nativeFiles).filter(name => /^correspondences\/[a-f0-9]{64}\/rows\/\d+\.md$/.test(name) && name.endsWith('/' + example + '.md'));
+  if (matches.length > 1) throw new Error('Ambiguous native Authentication mapping');
+  const mapping = matches.length ? matches[0].slice(0,-3) + '/' : null;
   const schemas = new Map(versions.map(v => [v,readPinnedSchema(join(referenceRoot, v + '.ncl'),v)]));
   const headers = Object.fromEntries(versions.map(v => [v,browserHeader(base,v)]));
   let footer = browserFooter(base);
@@ -172,11 +175,19 @@ export function buildBrowser({base, referenceRoot, active, observables, recipes,
   function add(path,title,version,body,choice='', redirect='') {
     const canonical = escape(redirect || base + (path || pathFor(latest)));
     const refresh = redirect ? `<meta http-equiv="refresh" content="0;url=${canonical}">` : '';
-    pages.set(path + 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escape(title)}. Browse OCSF classes, objects and attributes by release."><link rel="canonical" href="${canonical}">${refresh}<link rel="icon" href="data:,"><title>${escape(title)} · ECSpect</title><link rel="stylesheet" href="${escape(base + browserCss)}"></head><body class="schema-browser"><a class="skip" href="#content">Skip to content</a>${headers[version]}<main id="content">${choice}<article>${body}</article></main><footer>${footer}</footer></body></html>`);
+    pages.set(path + 'index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="${escape(title)}. Browse ECSpect field mappings and the upstream OCSF reference by release."><link rel="canonical" href="${canonical}">${refresh}<link rel="icon" href="data:,"><title>${escape(title)} · ECSpect</title><link rel="stylesheet" href="${escape(base + browserCss)}"></head><body class="schema-browser"><a class="skip" href="#content">Skip to content</a>${headers[version]}<main id="content">${choice}<article>${body}</article></main><footer>${footer}</footer></body></html>`);
   }
   for (const [version,schema] of schemas) {
     const root = browserRoot(base,version);
     const scope = scopes.get(version);
+    if (!scope) throw new Error('Missing published ECSpect mapping coverage for OCSF ' + version);
+    const rows = Object.fromEntries(Object.keys(sections).map(section => [section,ownerRows(section,schema[section],scope)]));
+    for (const [owner,count] of Object.entries(scope.mapped)) {
+      const slash = owner.indexOf('/');
+      const definition = schema[owner.slice(0,slash)]?.[owner.slice(slash + 1)];
+      if (!definition || count > Object.keys(definition.attributes).length) throw new Error('Mapped attributes disagree for ' + owner);
+    }
+    const listing = section => ownerList(section,rows[section],name => base + pathFor(version,section,name));
     for (const [owner,count] of Object.entries(scope?.owners || {})) {
       const slash = owner.indexOf('/');
       const definition = schema[owner.slice(0,slash)]?.[owner.slice(slash + 1)];
@@ -187,18 +198,21 @@ export function buildBrowser({base, referenceRoot, active, observables, recipes,
     const fields = dictionary(schema,version,base);
     const related = reports.filter(r => [r.manifest.from_version,r.manifest.to_version].includes(version));
     const choice = switcher(version,versions,v => base + pathFor(v));
-    const overview = `<h1>OCSF ${escape(version)}</h1><p>Browse event classes and reusable objects to see their attributes in this release.</p>
-<nav class="schema-sections" aria-label="Browse this release">${Object.entries(sections).map(([key,title]) => link(root + key + '/',title + ' (' + Object.keys(schema[key]).length + ')')).join('')}${link(deprecationRoot(base,version),'Deprecations')}</nav>
-${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes by category</h2>${ownerList(base,version,'classes',schema.classes,scope)}`;
+    const overview = `<h1>ECSpect catalogue</h1><p>Compatible with OCSF ${escape(version)}</p>${purpose(base,mapping)}
+<nav class="schema-sections" aria-label="Browse this release">${Object.entries(sections).map(([key,title]) => link(root + key + '/', (key === 'profiles' ? 'OCSF profiles' : title) + ' (' + rows[key].filter(row => !row.deprecated && !row.unsupported).length + ')')).join('')}${link(deprecationRoot(base,version),'Deprecations')}</nav>
+${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>ECSpect classes by category</h2><p>Browse ECS field mappings for OCSF event classes.</p>${listing('classes')}`;
     const objects = root + 'objects/';
     add(pathFor(version,'dictionary'), 'Browse objects in OCSF ' + version, version,
       '<h1>Browse objects</h1><p>' + link(objects, 'Open objects in OCSF ' + version) + '</p>', '', objects);
     addObservablePages({base,version,schemas,active,observables,recipes,nativeFiles,add,switcher});
-    add(pathFor(version),'OCSF ' + version,version,overview,choice);
-    if (version === latest) add('','OCSF ' + version,version,overview,choice);
+    add(pathFor(version),'ECSpect catalogue · OCSF ' + version,version,overview,choice);
+    if (version === latest) add('','ECSpect catalogue · OCSF ' + version,version,overview,choice);
     for (const [section,title] of Object.entries(sections)) {
       const sectionChoice = switcher(version,versions,v => base + pathFor(v,section));
-      add(pathFor(version,section),title + ' in OCSF ' + version,version,`<h1>${title}</h1><p>OCSF ${version} · ${Object.keys(schema[section]).length} ${section}</p>` + ownerList(base,version,section,schema[section],scope),sectionChoice);
+      const heading = section === 'profiles' ? 'OCSF profiles' : 'ECSpect ' + section;
+      const intro = section === 'profiles' ? 'Profiles defined by OCSF ' + version + '.' :
+        'Compatible with OCSF ' + version + '. Explore ECS field mappings for ' + (section === 'classes' ? 'event classes' : 'reusable objects') + '. Counts show OCSF attributes with at least one recorded ECSpect mapping.';
+      add(pathFor(version,section),heading + ' · OCSF ' + version,version,`<h1>${heading}</h1><p>${intro}</p>` + listing(section),sectionChoice);
       for (const [name,record] of Object.entries(schema[section])) {
         const ownerChoice = switcher(version,versions,v => base + pathFor(v,section,schemas.get(v)[section][name] ? name : ''));
         const body = ownerContent({base,version,section,name,record,fields,sources:schema,reports:related,active,nativeFiles,scope});
@@ -216,7 +230,7 @@ ${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes b
     body += '<h2>Browse a release</h2>' + list(versions.map(v => link(base + pathFor(v),'OCSF ' + v) + ' · ' + link(deprecationRoot(base,v),'Deprecated definitions in ' + v)));
     add('versions/','Compare OCSF releases',latest,body);
   }
-  add('how-it-works/','How ECSpect works',latest,exportGuide(base,nativeFiles));
+  add('how-it-works/','How ECSpect works',latest,exportGuide(base,nativeFiles,mapping));
   return {pages,navigation:{base,latest,headers,footerLinks:footer,retiredAttributeIndexes:versions}};
 }
 

@@ -27,3 +27,25 @@ class MappingExclusionsTest(unittest.TestCase):
                 summarize(root, {**asset, "rows": 4})
             with self.assertRaisesRegex(ValueError, "release manifest"):
                 summarize(root, {**asset, "sha256": "0" * 64})
+
+    def test_only_in_scope_targets_count_once_per_canonical_attribute(self):
+        csv = (
+            "row_kind,exclusion_reason,delivery_in_scope,ecspect_target,ocsf_canonical,"
+            "ocsf_source_path,structural_status,path_verified,semantic_equivalence,mapping_row_id\n"
+            "mapping,,true,source.ip,objects.network_endpoint.attributes.ip,"
+            "class:authentication.src_endpoint.ip,paths_verified,true,not_certified,8\n"
+            "mapping,,true,destination.ip,objects.network_endpoint.attributes.ip,"
+            "class:authentication.dst_endpoint.ip,paths_verified,true,not_certified,9\n"
+            "mapping,,false,source.mac,objects.network_endpoint.attributes.mac,"
+            "class:authentication.src_endpoint.mac,paths_verified,true,not_certified,10\n"
+            "source_unlinked,,true,,objects.wifi.attributes.uid,,,,,\n"
+        ).encode()
+        with tempfile.TemporaryDirectory() as temporary:
+            name = "fields.csv"
+            root = Path(temporary)
+            (root / name).write_bytes(csv)
+            result = summarize(root, {"name": name, "rows": 4,
+                               "row_kinds": {"mapping": 3, "source_unlinked": 1},
+                               "sha256": hashlib.sha256(csv).hexdigest()})
+            self.assertEqual(result["mapped_attributes"], {"objects/network_endpoint": 1})
+            self.assertEqual(result["authentication_ip_example"], 8)

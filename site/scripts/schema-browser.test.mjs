@@ -5,13 +5,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { addObservablePages } from './schema-browser-observables.mjs';
+import { ownerRows, ownerList } from './schema-owner-list.mjs';
 import { browserInputs, buildBrowser } from './schema-browser.mjs';
 
 for (const base of ['/', '/ecspect/']) {
   test(`version navigation and release-owned fields at ${base}`, () => {
     const {pages, navigation} = buildBrowser({base, referenceRoot:'../reference/ocsf', active:'1.10.0', observables:true, nativeFiles:{'classes/authentication.md':'test','ocsf-observables/1.md':'native'}});
     const home = pages.get('index.html');
-    assert.match(home, /<h1>OCSF 1\.10\.0<\/h1>/);
+    assert.match(home, /<h1>ECSpect catalogue<\/h1>/);
     assert.ok(home.includes(`${base}versions/1.9.0/`));
     assert.match(home, /DNS Zone Transfer Activity/);
     assert.doesNotMatch(home, /Nickel|<script\b/);
@@ -41,12 +42,22 @@ for (const base of ['/', '/ecspect/']) {
       const bookmark = pages.get('versions/' + version + '/dictionary/index.html');
       assert.ok(bookmark.includes('<meta http-equiv="refresh" content="0;url=' + objects + '">'));
       assert.ok(bookmark.includes('<link rel="canonical" href="' + objects + '">'));
-      const category = /<h3>Unmanned Systems <small>Unsupported by ECSpect<\/small><\/h3>/;
+      const category = /<h3>Unmanned Systems(?: <small>Unsupported by ECSpect<\/small>)?<\/h3>/;
       const indexes = [pages.get('versions/' + version + '/classes/index.html'), pages.get('versions/' + version + '/index.html')];
       if (version === '1.10.0') indexes.push(home);
       for (const index of indexes) {
         assert.match(index, category);
-        assert.equal(index.match(/Unsupported by ECSpect/g)?.length, 1);
+        assert.match(index, /Show deprecated/);
+        assert.match(index, /Show unsupported/);
+        assert.match(index, /Unsupported by ECSpect/);
+        assert.match(index, /ECS field mappings/);
+      }
+      const objectsIndex = pages.get('versions/' + version + '/objects/index.html');
+      assert.match(objectsIndex, /<h1>ECSpect objects<\/h1>/);
+      assert.match(objectsIndex, /Aircraft<\/a> <small>Unsupported by ECSpect<\/small>/);
+      assert.match(objectsIndex, /Compatible with OCSF/);
+      if (version === '1.10.0') {
+        assert.match(objectsIndex, /DNS SOA[^<]*<\/a> <small>No ECS field mapping<\/small>/i);
       }
       const expected = ['classes/airborne_broadcast_activity','classes/drone_flights_activity',
         'objects/aircraft','objects/unmanned_aerial_system','objects/unmanned_system_operating_area'];
@@ -117,4 +128,11 @@ test('release switching uses the numeric type even if a different type has the o
     switcher:(version,versions,href) => href('1.10.0')});
   assert.equal(urls.get('versions/1.9.0/observables/3-old-label/'),'/project/versions/1.10.0/observables/3-new-label/');
   assert.equal(urls.get('versions/1.9.0/observables/12-removed-label/'),'/project/versions/1.10.0/observables/');
+});
+
+test('a deprecated unsupported owner requires both opt-ins and keeps both labels', () => {
+  const rows = ownerRows('objects',{a:{caption:'Alpha','@deprecated':{since:'1'}}},{owners:{'objects/a':2},mapped:{}});
+  const html = ownerList('objects',rows,name => '/' + name + '/');
+  assert.match(html, /<li data-visible-in="all"><a href="\/a\/">Alpha<\/a> <small>Unsupported by ECSpect<\/small> <small>Deprecated<\/small>/);
+  assert.match(html, /<section class="owner-group" data-visible-in="all">/);
 });

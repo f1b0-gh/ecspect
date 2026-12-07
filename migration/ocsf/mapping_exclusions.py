@@ -23,11 +23,22 @@ def summarize(directory, asset):
         raise ValueError(f"{name} differs from its release manifest")
 
     owners = defaultdict(set)
+    mapped = defaultdict(set)
+    examples = []
     kinds = Counter()
     with opener(path, "rb") as source, io.TextIOWrapper(source, encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         for row in reader:
             kinds[row["row_kind"]] += 1
+            if row["row_kind"] == "mapping" and row["delivery_in_scope"] == "true" and row["ecspect_target"]:
+                if (row["ocsf_source_path"] == "class:authentication.src_endpoint.ip"
+                        and row["ecspect_target"] == "source.ip" and row["structural_status"] == "paths_verified"
+                        and row["path_verified"] == "true" and row["semantic_equivalence"] == "not_certified"):
+                    examples.append(int(row["mapping_row_id"]))
+                owner, separator, attribute = row["ocsf_canonical"].partition(".attributes.")
+                group, _, name = owner.partition(".")
+                if separator and attribute and name and group in {"classes", "objects"}:
+                    mapped[f"{group}/{name}"].add(attribute)
             if row["exclusion_reason"] != "unmanned_systems_class_or_exclusive_object":
                 continue
             if row["row_kind"] != "source_excluded":
@@ -44,7 +55,8 @@ def summarize(directory, asset):
             fields.add(field)
     if sum(kinds.values()) != asset["rows"] or dict(kinds) != asset["row_kinds"]:
         raise ValueError(f"CSV populations differ for {path.name}")
-    return {"field_csv_sha256": digest, "owners": {key: len(rows) for key, rows in sorted(owners.items())}}
+    return {"authentication_ip_example": min(examples, default=None), "field_csv_sha256": digest, "owners": {key: len(rows) for key, rows in sorted(owners.items())},
+            "mapped_attributes": {key: len(fields) for key, fields in sorted(mapped.items())}}
 
 
 def main():
@@ -60,7 +72,7 @@ def main():
         asset, = (item for item in manifest["exports"] if item["version"] == version
                   and item["name"] == version + "-field-correspondences.csv")
         releases[version] = summarize(args.exports, asset)
-    print(json.dumps({"format_version": 1, "native_commit": manifest["native_commit"],
+    print(json.dumps({"format_version": 2, "native_commit": manifest["native_commit"],
                       "releases": releases}, indent=2, sort_keys=True))
 
 

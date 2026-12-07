@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from '@playwright/test';
+import { checkMappingScope } from './check-mapping-scope.mjs';
 import { comparison } from './version-comparison.mjs';
 
 const base = new URL(process.env.ECSPECT_SITE_URL);
@@ -7,6 +8,7 @@ const {manifest,pair} = comparison();
 const {from_version:previous,to_version:latest} = manifest;
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome'});
 const sdkCompositeJourneys = [];
+const mappingFilters = [];
 async function nativeCompositeRecipes(context) {
   const catalogue = new URL('observables/', base);
   const page = await context.newPage();
@@ -60,9 +62,21 @@ try {
       page.on('pageerror',error => failures.push(error.message));
       page.on('response',resp => { if (!resp.ok() && resp.status() >= 400) failures.push(String(resp.status()) + ' ' + resp.url()); });
       await page.goto(base.href);
-      assert.equal(await page.locator('h1').innerText(),'OCSF ' + latest);
+      assert.equal(await page.locator('h1').innerText(),'ECSpect catalogue');
+      assert.match(await page.locator('article').innerText(),/Does your data source deliver the fields and relationships a detection needs/);
       assert.ok(await page.locator('article').getByRole('link',{name:'Authentication',exact:true}).isVisible());
       assert.ok(requests.every(req => ['document','stylesheet'].includes(req.resourceType())), 'homepage must load only HTML and CSS');
+      const proof = page.locator('article').getByRole('link',{name:'Inspect the Authentication mapping',exact:true});
+      if (base.hostname !== 'localhost' && base.hostname !== '127.0.0.1' || process.env.ECSPECT_EXPECT_SDK_COMPOSITES) assert.equal(await proof.count(),1);
+      if (await proof.count()) {
+        const destination = await proof.getAttribute('href');
+        await proof.click();
+        await page.waitForURL(new URL(destination,base).href,{waitUntil:'domcontentloaded'});
+        const evidence = await page.locator('main').innerText();
+        assert.match(evidence,/class:authentication\.src_endpoint\.ip/);
+        assert.match(evidence,/source\.ip/);
+        await page.goto(base.href);
+      }
       await page.locator('article').getByRole('link',{name:'Authentication',exact:true}).click();
       const release = page.getByRole('navigation',{name:'Schema release'});
       await release.getByRole('link',{name:previous,exact:true}).click();
@@ -122,6 +136,7 @@ try {
       await page.locator('header').getByRole('link',{name:'How it works'}).click();
       assert.match(await page.locator('article').innerText(),/ecspect export-json-schema/);
       for (const [version, name] of [[previous,'Airborne Broadcast Activity'], [latest,'Drone Flights Activity']]) {
+        mappingFilters.push({version,javaScriptEnabled,counts:await checkMappingScope(page,base,version,javaScriptEnabled ? process.env.ECSPECT_SCOPE_CAPTURE : undefined)});
         const objects = new URL('versions/' + version + '/objects/', base);
         await page.goto(new URL('versions/' + version + '/dictionary/', base).href);
         await page.waitForURL(objects.href);
@@ -132,6 +147,7 @@ try {
         await page.getByRole('link', {name:'Back to object', exact:true}).click();
         await page.waitForURL(new URL('observable/#field-type_id', objects).href);
         await page.goto(new URL('versions/' + version + '/classes/', base).href);
+        await page.getByRole('checkbox',{name:'Show unsupported (OCSF only)'}).check();
         const group = page.locator('section.owner-group').filter({has:page.getByRole('heading', {name:'Unmanned Systems Unsupported by ECSpect', exact:true})});
         await group.getByRole('link', {name, exact:true}).click();
         assert.equal(await page.locator('h1 + aside[data-mapping-exclusion] strong').innerText(), 'Unsupported by ECSpect');
@@ -142,5 +158,5 @@ try {
       assert.deepEqual(failures,[]);
     } finally { await context.close(); }
   }
-  console.log(JSON.stringify({latest,previous,jsAndNoJs:true,ownerEnum:true,observableType:true,sdkCompositeJourneys,comparison:true,homeOnlyHtmlAndCss:true}));
+  console.log(JSON.stringify({latest,previous,jsAndNoJs:true,ownerEnum:true,observableType:true,mappingFilters,sdkCompositeJourneys,comparison:true,homeOnlyHtmlAndCss:true}));
 } finally { await browser.close(); }

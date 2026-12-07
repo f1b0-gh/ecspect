@@ -75,3 +75,13 @@ html:root {
 .schema-browser details dl { margin: .25rem 0; }
 .schema-browser details dd { margin: 0 0 .6rem; }
 @media (scripting: none) { .field-filter { display: none; } }
+
+.scope-list fieldset { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; max-width: fit-content; border: 1px solid var(--hairline); padding: .25rem .8rem .55rem; }
+.scope-list legend { font-weight: 600; }
+.scope-list label { display: inline-flex; gap: .45rem; align-items: center; cursor: pointer; min-height: 2rem; }
+.scope-list input { accent-color: var(--accent-text); }
+.scope-list small { color: var(--ink-muted); }
+.scope-list:not(:has(#show-deprecated:checked)):not(:has(#show-unsupported:checked)) [data-visible-in]:not([data-visible-in~="current"]),
+.scope-list:has(#show-deprecated:checked):not(:has(#show-unsupported:checked)) [data-visible-in]:not([data-visible-in~="deprecated"]),
+.scope-list:not(:has(#show-deprecated:checked)):has(#show-unsupported:checked) [data-visible-in]:not([data-visible-in~="unsupported"]),
+.scope-list:has(#show-deprecated:checked):has(#show-unsupported:checked) [data-visible-in]:not([data-visible-in~="all"]) { display: none; }
