@@ -43,12 +43,13 @@ try {
       assert.match(answer, /Action is required immediately\./);
       for (const version of ['1.9.0','1.10.0']) {
         await page.goto(new URL('versions/' + version + '/dictionary/', base).href);
-        if (javaScriptEnabled) await page.locator('#filter').fill('severity_id');
-        const exact = page.getByRole('link', {name:'severity_id', exact:true});
-        await exact.focus();
-        await page.keyboard.press('Enter');
-        assert.equal(await page.locator('article h1').innerText(), 'severity_id');
-        assert.match(await page.locator('#value-4').innerText(), /High/);
+        await page.waitForURL(new URL('versions/' + version + '/objects/', base).href);
+        await page.locator('article').getByRole('link',{name:'Observable',exact:true}).click();
+        await page.locator('#field-type_id').getByRole('link',{name:'type_id',exact:true}).click();
+        assert.equal(await page.locator('article h1').innerText(), 'type_id');
+        assert.match(await page.locator('#value-1').innerText(), /Hostname/);
+        await page.getByRole('link',{name:'Back to object',exact:true}).click();
+        assert.equal(new URL(page.url()).hash, '#field-type_id');
       }
       await page.goto(new URL('objects/occurrence_details/', base).href);
       const mapping = page.locator('article a[href*="/mappings/"]').first();

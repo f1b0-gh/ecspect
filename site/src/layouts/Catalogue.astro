@@ -2,12 +2,11 @@
 import '@astrokjs/theme/tokens.css';
 import { browserHeader, browserFooter } from '../../scripts/schema-browser-navigation.mjs';
 import { browserCss } from '../../scripts/schema-browser.mjs';
-import { dictionaryRoot, fieldSource, officialReferences } from '../../scripts/schema-dictionary.mjs';
+import { fieldSource, officialReferences } from '../../scripts/schema-dictionary.mjs';
 import { receipt } from '../../scripts/inputs.mjs';
 interface Props { title: string; sourceUrl: string; sourceLabel?: string; hasObservables?: boolean; showStatus?: boolean; language?: 'fr' | 'en' }
 const { title, sourceUrl, sourceLabel = 'Source OKF', hasObservables = Object.hasOwn(receipt.files, 'observables.md'), showStatus = true, language = 'fr' } = Astro.props;
 const activeVersion = receipt.summary?.ocsf_version;
-const hasDictionary = activeVersion && Object.hasOwn(receipt.files, fieldSource(activeVersion)) && officialReferences().has(activeVersion);
 const base = import.meta.env.BASE_URL;
 const available = [...officialReferences().keys()].filter(v => Object.hasOwn(receipt.files,fieldSource(v)));
 const selected = Astro.url.pathname.slice(base.length).split('/')[1]?.replace(/^ocsf-/, '');
@@ -29,7 +28,7 @@ const english = language === 'en';
     <a class="skip" href="#content">{english ? 'Skip to content' : 'Aller au contenu'}</a>
     {browserVersion ? <Fragment set:html={browserHeader(base,browserVersion)} /> : <header>
       <a class="brand" href={import.meta.env.BASE_URL}>ECSpect <span>Nickel catalogue{activeVersion && ` · OCSF ${activeVersion}`}</span></a>
-      <nav aria-label={english ? 'Main navigation' : 'Navigation principale'}><a href={`${import.meta.env.BASE_URL}catalogue/`}>{english ? 'Definitions' : 'Définitions'}</a>{hasDictionary && <a href={dictionaryRoot(import.meta.env.BASE_URL, activeVersion)}>{english ? 'OCSF dictionary' : 'Dictionnaire OCSF'}</a>}<a href={`${import.meta.env.BASE_URL}targets/`}>{english ? 'Fields' : 'Champs'}</a>{hasObservables && <a href={`${import.meta.env.BASE_URL}observables/`}>Observables</a>}<a href={`${import.meta.env.BASE_URL}versions/`}>Versions</a><a href={sourceUrl}>{sourceLabel}</a></nav>
+      <nav aria-label={english ? 'Main navigation' : 'Navigation principale'}><a href={`${import.meta.env.BASE_URL}catalogue/`}>{english ? 'Definitions' : 'Définitions'}</a><a href={`${import.meta.env.BASE_URL}targets/`}>{english ? 'Fields' : 'Champs'}</a>{hasObservables && <a href={`${import.meta.env.BASE_URL}observables/`}>Observables</a>}<a href={`${import.meta.env.BASE_URL}versions/`}>Versions</a><a href={sourceUrl}>{sourceLabel}</a></nav>
     </header>}
     <main id="content">
       {!browserVersion && showStatus && <p class="status">Reconstruction · correspondances en qualification</p>}

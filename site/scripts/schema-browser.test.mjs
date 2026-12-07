@@ -20,6 +20,12 @@ for (const base of ['/', '/ecspect/']) {
     assert.match(pages.get('versions/1.10.0/objects/physical_site/index.html'), /Physical Site/);
     assert.match(pages.get('versions/1.9.0/observables/index.html'), /versions\/1\.9\.0\/dictionary\/owners\/objects\/observable\/fields\/type_id\/#value-1/);
     for (const version of ['1.9.0','1.10.0']) {
+      const objects = base + 'versions/' + version + '/objects/';
+      assert.doesNotMatch(navigation.headers[version], /dictionary\/|>Attributes</);
+      assert.doesNotMatch(pages.get('versions/' + version + '/index.html'), />Attributes \(\d/);
+      const bookmark = pages.get('versions/' + version + '/dictionary/index.html');
+      assert.ok(bookmark.includes('<meta http-equiv="refresh" content="0;url=' + objects + '">'));
+      assert.ok(bookmark.includes('<link rel="canonical" href="' + objects + '">'));
       const category = /<h3>Unmanned Systems <small>Unsupported by ECSpect<\/small><\/h3>/;
       const indexes = [pages.get('versions/' + version + '/classes/index.html'), pages.get('versions/' + version + '/index.html')];
       if (version === '1.10.0') indexes.push(home);

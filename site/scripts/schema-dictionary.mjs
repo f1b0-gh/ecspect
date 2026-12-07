@@ -92,24 +92,15 @@ export function dictionaryFieldHtml(entry, d) {
   const value = entry.value;
   const rows = Object.entries(value.enum || {}).map(([code, item]) =>
     `<tr id="value-${escape(encodeURIComponent(code))}"><th scope="row">${escape(code)}</th><td>${escape(item.caption || '')}</td><td>${escape(description(item.description))}${annotation(item)}</td></tr>`).join('');
-  return `<h1>${escape(entry.name)}</h1><p><a href="${escape(d.root)}">OCSF ${escape(d.version)} dictionary</a></p><p>${escape(value.caption || entry.name)} · <code>${escape(value.type || '')}</code></p><p>${escape(description(value.description))}</p>` +
+  const release = d.root.slice(0, -'dictionary/'.length);
+  const parent = entry.owner ? release + segment(entry.owner) + '/#field-' + encodeURIComponent(entry.name) : release + 'objects/';
+  const label = entry.owner ? (entry.owner.startsWith('objects/') ? 'Back to object' : 'Back to class') : 'Objects in OCSF ' + d.version;
+  return `<h1>${escape(entry.name)}</h1><p><a href="${escape(parent)}">${escape(label)}</a></p><p>${escape(value.caption || entry.name)} · <code>${escape(value.type || '')}</code></p><p>${escape(description(value.description))}</p>` +
     (entry.owner ? `<p>Owner <code>${escape(entry.owner)}</code></p>` : '') +
     `<dl>${[['Requirement', value.requirement], ['Cardinality', value.is_array ? 'Array' : 'Scalar'], ['Object type', value.object_type], ['Group', value.group], ['Profile', value.profile]]
       .filter(([,item]) => item != null).map(([label,item]) => `<dt>${label}</dt><dd>${escape(item)}</dd>`).join('')}</dl>` +
     annotation(value) + (rows ? `<table><caption>Enum values</caption><thead><tr><th scope="col">Value</th><th scope="col">Name</th><th scope="col">Description</th></tr></thead><tbody>${rows}</tbody></table>` : '') +
     `<p>Compiled source <code>${escape(entry.pointer)}</code></p>`;
-}
-
-export function dictionaryIndexHtml(d) {
-  const groups = new Map();
-  for (const [name, { url }] of [...d.generic].sort(([a],[b]) => a.localeCompare(b, 'en'))) {
-    const initial = name[0].toUpperCase();
-    if (!groups.has(initial)) groups.set(initial, []);
-    groups.get(initial).push(`<li><a href="${escape(url)}">${escape(name)}</a></li>`);
-  }
-  return `<h1>OCSF ${escape(d.version)} dictionary</h1><nav aria-label="Attribute initials">${[...groups.keys()].map(c =>
-    `<a href="#group-${encodeURIComponent(c)}">${escape(c)}</a>`).join(' ')}</nav>` +
-    [...groups].map(([initial, fields]) => `<section><h2 id="group-${encodeURIComponent(initial)}">${escape(initial)}</h2><ul>${fields.join('')}</ul></section>`).join('');
 }
 
 export function activeDictionary(knowledgeRoot, receipt, base) {

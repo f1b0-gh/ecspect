@@ -234,6 +234,24 @@ def record_destinations(main, name, page_url, base, destinations):
         destinations.setdefault(path, name)
 
 
+def update_field_breadcrumb(page, name, base, destinations):
+    field = re.fullmatch(r'versions/([^/]+)/dictionary/(?:owners/(classes|objects)/(.+?)/)?fields/(.+)/index\.html', name)
+    if not field:
+        return page
+    version, group, owner, attribute = field.groups()
+    release = f'versions/{version}/'
+    parent = release + (f'{group}/{owner}/' if owner else 'objects/')
+    url = base + parent
+    label = 'Objects in OCSF ' + version
+    if owner:
+        url += '#field-' + attribute
+        label = 'Back to object' if group == 'objects' else 'Back to class'
+    old = f'<p><a href="{base}{release}dictionary/">OCSF {version} dictionary</a></p>'.encode()
+    link = f'<p><a href="{escape(url, quote=True)}">{escape(label)}</a></p>'.encode()
+    destinations.setdefault(parent + 'index.html', name)
+    return page.replace(old, link, 1)
+
+
 def render(name, old, replacement, nav, css, module, destinations):
     parts = name.split('/')
     release = parts[1].removeprefix('ocsf-') if len(parts) > 2 and parts[0] == 'versions' else ''
@@ -273,6 +291,8 @@ def render(name, old, replacement, nav, css, module, destinations):
         if count != 1:
             raise ValueError(f'Missing legacy footer at {name}')
         page = RECONSTRUCTION.sub(b'', page, count=1)
+        if release in nav.get('retiredAttributeIndexes', []):
+            page = update_field_breadcrumb(page, name, nav['base'], destinations)
     return apply_browser_stylesheet(page, name, page_url, css_url), len(context)
 
 

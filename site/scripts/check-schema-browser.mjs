@@ -44,6 +44,15 @@ try {
       await page.locator('header').getByRole('link',{name:'How it works'}).click();
       assert.match(await page.locator('article').innerText(),/ecspect export-json-schema/);
       for (const [version, name] of [[previous,'Airborne Broadcast Activity'], [latest,'Drone Flights Activity']]) {
+        const objects = new URL('versions/' + version + '/objects/', base);
+        await page.goto(new URL('versions/' + version + '/dictionary/', base).href);
+        await page.waitForURL(objects.href);
+        assert.equal(await page.locator('header').getByRole('link', {name:'Attributes', exact:true}).count(), 0);
+        await page.locator('article').getByRole('link', {name:'Observable', exact:true}).click();
+        await page.locator('#field-type_id').getByRole('link', {name:'type_id', exact:true}).click();
+        assert.match(await page.locator('#value-1').innerText(), /Hostname/);
+        await page.getByRole('link', {name:'Back to object', exact:true}).click();
+        await page.waitForURL(new URL('observable/#field-type_id', objects).href);
         await page.goto(new URL('versions/' + version + '/classes/', base).href);
         const group = page.locator('section.owner-group').filter({has:page.getByRole('heading', {name:'Unmanned Systems Unsupported by ECSpect', exact:true})});
         await group.getByRole('link', {name, exact:true}).click();
