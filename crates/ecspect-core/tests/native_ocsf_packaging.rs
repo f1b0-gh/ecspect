@@ -67,11 +67,22 @@ use ecspect_core::Error;
 use fixture::{Fixture, compiled};
 use std::fs;
 
+const OLD_DIGEST: &str = "b124383abb10ae01eaceae29e3ef19b94a032283506302c5360397192bc011ed";
+const NEW_DIGEST: &str = "66bfcbc7d92861b2c5614526317d73f389928747edbe420f4ff24bc43dc042ec";
+
 #[test]
 fn packaged_ocsf_reference_admits_the_canonical_release() -> Result<(), Error> {
     let fixture = Fixture::new()?;
-    let plan = compiled(&fixture)?;
-    assert_eq!(plan.release().ocsf_version(), "1.9.0");
+    let path = fixture.0.join("catalogue/release.ncl");
+    let original = fs::read_to_string(&path)?;
+    assert_eq!(compiled(&fixture)?.release().ocsf_version(), "1.9.0");
+    fs::write(
+        &path,
+        original
+            .replace("1.9.0", "1.10.0")
+            .replace(OLD_DIGEST, NEW_DIGEST),
+    )?;
+    assert_eq!(compiled(&fixture)?.release().ocsf_version(), "1.10.0");
     Ok(())
 }
 
@@ -80,9 +91,10 @@ fn packaged_ocsf_reference_still_refuses_foreign_release_pins() -> Result<(), Er
     let fixture = Fixture::new()?;
     let path = fixture.0.join("catalogue/release.ncl");
     let original = fs::read_to_string(&path)?;
-    let hash = "b124383abb10ae01eaceae29e3ef19b94a032283506302c5360397192bc011ed";
     for altered in [
-        original.replace(hash, &"0".repeat(64)),
+        original.replace(OLD_DIGEST, &"0".repeat(64)),
+        original.replace(OLD_DIGEST, NEW_DIGEST),
+        original.replace("1.9.0", "1.10.0"),
         original.replace("1.9.0", "2.0.0"),
     ] {
         assert_ne!(altered, original);

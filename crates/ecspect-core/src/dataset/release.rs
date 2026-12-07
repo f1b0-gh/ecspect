@@ -1,6 +1,6 @@
 //! Strict current release declarations; editorial labels are not certification.
 use super::{date, invalid};
-use crate::{Error, ecs::EcsReference};
+use crate::{Error, conversion::OcsfRelease, ecs::EcsReference};
 use serde::Deserialize;
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -91,13 +91,19 @@ impl Release {
             ));
         }
         let ecs = EcsReference::load()?;
-        let ocsf = crate::evaluate_expression(include_str!("../../reference/ocsf/provenance.ncl"))?;
+        let pin_error = || invalid("release ECS/OCSF pins differ from SDK references");
+        let release = OcsfRelease::parse(&self.ocsf.version).map_err(|_| pin_error())?;
+        let provenance = match release {
+            OcsfRelease::V1_9_0 => include_str!("../../reference/ocsf/provenance.ncl"),
+            OcsfRelease::V1_10_0 => include_str!("../../reference/ocsf/1.10.0.provenance.ncl"),
+        };
+        let ocsf = crate::evaluate_expression(provenance)?;
         if self.ecs.version != ecs.version()
             || self.ecs.sha256 != ecs.source_sha256()
             || ocsf["version"] != self.ocsf.version
             || ocsf["source_decoded_sha256"] != self.ocsf.sha256
         {
-            return Err(invalid("release ECS/OCSF pins differ from SDK references"));
+            return Err(pin_error());
         }
         let n = &self.notes;
         if n.summary.trim().is_empty()

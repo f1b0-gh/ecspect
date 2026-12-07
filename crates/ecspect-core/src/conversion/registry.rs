@@ -1,4 +1,4 @@
-use super::{ConversionPlan, Error, Preparation, hash, invalid};
+use super::{ConversionPlan, Error, OcsfRelease, Preparation, hash, invalid};
 use crate::{
     catalogue::Catalogue,
     packages::{capture, files},
@@ -24,15 +24,17 @@ pub(crate) struct Entry {
     pub file: String,
 }
 
-pub(super) fn load(catalogue: &Catalogue, id: &str) -> Result<ConversionPlan, Error> {
-    load_many(catalogue, &[id])?
-        .pop()
-        .ok_or_else(|| invalid("missing conversion plan"))
-}
-
 /// Internal audit batches; every binding is fully admitted before reading the next.
 /// No partially compiled vector escapes a refusal, including final source drift.
 pub(crate) fn load_many(catalogue: &Catalogue, ids: &[&str]) -> Result<Vec<ConversionPlan>, Error> {
+    load_many_for_release(catalogue, ids, OcsfRelease::V1_9_0)
+}
+
+pub(crate) fn load_many_for_release(
+    catalogue: &Catalogue,
+    ids: &[&str],
+    release: OcsfRelease,
+) -> Result<Vec<ConversionPlan>, Error> {
     if ids.is_empty() || ids.len() > 4 || ids.iter().collect::<BTreeSet<_>>().len() != ids.len() {
         return Err(invalid(
             "between 1 and 4 unique conversion registry IDs required",
@@ -53,25 +55,17 @@ pub(crate) fn load_many(catalogue: &Catalogue, ids: &[&str]) -> Result<Vec<Conve
         }
         Ok(bytes)
     };
-    let entries = decode_entries(&read(
-        "correspondences/native/manifest.ncl",
-        REGISTRY_BYTES,
-    )?)?;
+    let directory = release.registry_directory();
+    let entries = decode_entries(&read(&format!("{directory}/manifest.ncl"), REGISTRY_BYTES)?)?;
     let mut declarations = ids.iter().map(|id| -> Result<_, Error> {
         let entry = entries
             .iter()
             .find(|entry| entry.id == *id)
             .ok_or_else(|| invalid("unknown conversion registry ID"))?;
-        let bytes = read(
-            &format!("correspondences/native/{}", entry.file),
-            DECLARATION_BYTES,
-        )?;
-        let spec: super::contract::Spec = crate::packages::registry_sources::decode(
-            root,
-            &before,
-            &format!("correspondences/native/{}", entry.file),
-            &bytes,
-        )?;
+        let path = format!("{directory}/{}", entry.file);
+        let bytes = read(&path, DECLARATION_BYTES)?;
+        let spec: super::contract::Spec =
+            crate::packages::registry_sources::decode(root, &before, &path, &bytes)?;
         spec.check()?;
         Ok((*id, bytes, spec))
     });
@@ -81,7 +75,7 @@ pub(crate) fn load_many(catalogue: &Catalogue, ids: &[&str]) -> Result<Vec<Conve
         .transpose()?
         .ok_or_else(|| invalid("missing conversion ID"))?;
     let fresh = Catalogue::load(root)?;
-    let mut preparation = Preparation::new(&fresh, &before);
+    let mut preparation = Preparation::new(&fresh, &before, release);
     let mut plans = Vec::with_capacity(ids.len());
     for declaration in std::iter::once(Ok(first)).chain(declarations) {
         let (id, bytes, spec) = declaration?;
@@ -119,8 +113,16 @@ fn decode_entries(bytes: &[u8]) -> Result<Vec<Entry>, Error> {
 }
 
 pub(crate) fn list(catalogue: &Catalogue) -> Result<Vec<Entry>, Error> {
+    list_for_release(catalogue, OcsfRelease::V1_9_0)
+}
+
+pub(crate) fn list_for_release(
+    catalogue: &Catalogue,
+    release: OcsfRelease,
+) -> Result<Vec<Entry>, Error> {
     let path = catalogue
         .repository_root()?
-        .join("correspondences/native/manifest.ncl");
+        .join(release.registry_directory())
+        .join("manifest.ncl");
     decode_entries(&files::read(&path, REGISTRY_BYTES)?)
 }

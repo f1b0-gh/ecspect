@@ -96,6 +96,8 @@ pub use reference_text::{
     ReferenceUidEncoding, ReferenceUidNumeric,
 };
 mod preparation;
+mod release;
+pub use release::OcsfRelease;
 mod reference_value_groups;
 pub use reference_value_groups::{
     ReferenceValueEffect, ReferenceValueFieldResult, ReferenceValueGroup,
@@ -131,7 +133,7 @@ use crate::{
     catalogue::Catalogue,
     ecs::EcsReference,
     model::Definition,
-    packages::{ObservationState, capture, files, retirement::observe},
+    packages::{ObservationState, capture, retirement::observe},
     raw_document::{Kind, Limits, RawDocument},
     snapshot,
     validation::{ValidationPlan, ValidationReport},
@@ -153,8 +155,8 @@ use serde::Serialize;
 use sha2::{Digest, Sha256};
 use std::collections::{BTreeMap, BTreeSet};
 
-// Independently pinned maintained OCSF vocabulary; do not embed its 4 MiB body.
-const SOURCE_SHA: &str = "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee";
+#[cfg(test)]
+const SOURCE_SHA: &str = OcsfRelease::V1_9_0.nickel_sha256();
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(message.into())
 }
@@ -360,7 +362,21 @@ impl ConversionPlan {
     /// Refuses unknown/duplicate identities, unsafe paths, registry drift and all
     /// declaration failures documented by [`Self::compile`].
     pub fn load(catalogue: &Catalogue, id: &str) -> Result<Self, Error> {
-        registry::load(catalogue, id)
+        Self::load_for_release(catalogue, id, OcsfRelease::V1_9_0)
+    }
+
+    /// Load a registered declaration from the selected published source.
+    ///
+    /// # Errors
+    /// Refuses registry or declaration drift and a source version or pin mismatch.
+    pub fn load_for_release(
+        catalogue: &Catalogue,
+        id: &str,
+        release: OcsfRelease,
+    ) -> Result<Self, Error> {
+        Self::load_many_for_release(catalogue, &[id], release)?
+            .pop()
+            .ok_or_else(|| invalid("missing conversion plan"))
     }
 
     /// Load one to four distinct registry IDs in input order with shared preparation.
@@ -390,19 +406,32 @@ impl ConversionPlan {
         registry::load_many(catalogue, ids)
     }
 
+    /// Prepare a bounded batch from a single release-specific registry.
+    ///
+    /// # Errors
+    /// Refuses the same failures as [`Self::load_many`] and a mismatched release.
+    pub fn load_many_for_release(
+        catalogue: &Catalogue,
+        ids: &[&str],
+        release: OcsfRelease,
+    ) -> Result<Vec<Self>, Error> {
+        registry::load_many_for_release(catalogue, ids, release)
+    }
+
     /// Compile bounded standalone trusted Nickel and all native target routes.
     /// Imports are refused; event data never enters the Nickel interpreter.
     ///
     /// # Errors
     /// Refuses pin/type/coverage drift, unsupported declarations and unclassified
-    /// routes that would invent known activities. Source vocabulary is OCSF 1.9.0.
+    /// routes that would invent known activities. The declaration selects the source release.
     pub fn compile(catalogue: &Catalogue, nickel: &[u8]) -> Result<Self, Error> {
         // Declaration refusals precede catalogue preparation, as in the single path.
         let spec = decode_spec(nickel)?;
         let root = catalogue.repository_root()?;
         let before = snapshot::capture(root)?;
         let fresh = Catalogue::load(root)?;
-        Preparation::new(&fresh, &before).compile(nickel, spec)
+        Preparation::new(&fresh, &before, OcsfRelease::parse(&spec.source.version)?)
+            .compile(nickel, spec)
     }
     pub fn identity(&self) -> &ProjectionIdentity {
         &self.identity
@@ -545,19 +574,8 @@ impl ConversionPlan {
         let route = activity
             .and_then(|id| self.activity_routes.get(&id))
             .copied();
-        let version = observe(root, &["metadata", "version"]);
-        let metadata_valid = root
-            .get("metadata")
-            .is_none_or(|m| m.kind() == Kind::Object)
-            && matches!(
-                version.observation.state,
-                ObservationState::Present | ObservationState::Absent
-            )
-            && version
-                .node
-                .is_none_or(|v| v.string() == Some(self.identity.source.version.as_str()));
         if class != Some(self.identity.source.class_uid)
-            || !metadata_valid
+            || !release::accepts_metadata(root, &self.identity.source.version)
             || !type_valid
             || !category_valid
             || route.is_none()
