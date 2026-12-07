@@ -25,10 +25,18 @@ function switcher(current, versions, hrefFor) {
     versions.map(version => version === current ? `<strong aria-current="true">${escape(version)}</strong>` : link(hrefFor(version),version)).join('') + '</nav>';
 }
 
-function ownerList(base, version, section, records) {
+function ownerList(base, version, section, records, scope) {
   const grouped = Map.groupBy(sorted(Object.entries(records)), ([,record]) => section === 'classes' ? record.category_name || 'Other classes' : caption(record)[0].toUpperCase());
-  return [...grouped].sort(([a],[b]) => a.localeCompare(b,'en')).map(([group, entries]) =>
-    `<section class="owner-group"><h3>${escape(group)}</h3>${list(entries.map(([name,record]) => link(base + pathFor(version,section,name), caption(record)) + (record['@deprecated'] ? ' <small>Deprecated</small>' : '')))}</section>`).join('');
+  const excludedClass = name => section === 'classes' && scope?.owners['classes/' + name] !== undefined;
+  const unsupported = ' <small>Unsupported by ECSpect</small>';
+  return [...grouped].sort(([a],[b]) => a.localeCompare(b,'en')).map(([group, entries]) => {
+    const excludedGroup = entries.every(([name]) => excludedClass(name));
+    const rows = entries.map(([name, record]) => {
+      const status = !excludedGroup && excludedClass(name) ? unsupported : '';
+      return link(base + pathFor(version,section,name), caption(record)) + status + (record['@deprecated'] ? ' <small>Deprecated</small>' : '');
+    });
+    return `<section class="owner-group"><h3>${escape(group)}${excludedGroup ? unsupported : ''}</h3>${list(rows)}</section>`;
+  }).join('');
 }
 
 function diffSummary(base, report) {
@@ -71,15 +79,17 @@ function compareFromHome(base, report) {
 function ownerContent({base, version, section, name, record, fields, sources, reports, active, nativeFiles, scope}) {
   const parent = base + pathFor(version,section);
   const owner = base + section + '/' + segment(name) + '/';
-  let html = `<p class="crumb">${link(parent,sections[section])} / ${escape(name)}</p><h1>${escape(caption(record))}</h1>
-<p>${escape(description(record.description))}</p>`;
   const excluded = scope?.owners[section + '/' + name];
+  const unsupportedClass = section === 'classes' && excluded !== undefined;
+  let html = `<p class="crumb">${link(parent,sections[section])} / ${escape(name)}</p><h1>${escape(caption(record))}</h1>`;
+  if (!unsupportedClass) html += `\n<p>${escape(description(record.description))}</p>`;
   if (excluded !== undefined) {
     const reason = section === 'classes'
       ? 'This event class belongs to OCSF Unmanned Systems. ECSpect excludes this category from its ECS mappings.'
       : 'This object is used only by OCSF Unmanned Systems classes. The ECSpect aviation exclusion covers its ECS mappings.';
     const decision = 'https://github.com/f1b0-gh/ecspect/blob/' + scope.nativeCommit + '/knowledge/ocsf-scope.okf.md';
-    html += `<aside data-mapping-exclusion aria-label="ECS mapping scope"><strong>Outside ECSpect mapping scope</strong><p>${reason} You can browse all ${excluded} attributes from OCSF ${escape(version)} below.</p>${link(decision,'Mapping scope decision')}</aside>`;
+    const status = unsupportedClass ? 'Unsupported by ECSpect' : 'Outside ECSpect mapping scope';
+    html += `<aside data-mapping-exclusion aria-label="ECS mapping scope"><strong>${status}</strong><p>${reason} You can browse all ${excluded} attributes from OCSF ${escape(version)} below.</p>${link(decision,'Mapping scope decision')}</aside>`;
   }
   const note = record['@deprecated'];
   if (note) {
@@ -187,7 +197,7 @@ export function buildBrowser({base, referenceRoot, active, observables, availabl
     const choice = switcher(version,versions,v => base + pathFor(v));
     const overview = `<h1>OCSF ${escape(version)}</h1><p>Browse event classes by category, open a reusable object, or look up an attribute in this release.</p>
 <nav class="schema-sections" aria-label="Browse this release">${Object.entries(sections).map(([key,title]) => link(root + key + '/',title + ' (' + Object.keys(schema[key]).length + ')')).join('')}${link(root + 'dictionary/','Attributes (' + number(fields.generic.size) + ')')}${link(deprecationRoot(base,version),'Deprecations')}</nav>
-${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes by category</h2>${ownerList(base,version,'classes',schema.classes)}`;
+${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes by category</h2>${ownerList(base,version,'classes',schema.classes,scope)}`;
     add(pathFor(version,'observables'),'Observables · OCSF ' + version,version,
       observableContent(base,version,schema,fields,active,observables),
       switcher(version,versions,v => base + pathFor(v,'observables')));
@@ -195,7 +205,7 @@ ${related.length ? compareFromHome(base,related.at(-1)) : ''}<h2>Event classes b
     if (version === latest) add('','OCSF ' + version,version,overview,choice);
     for (const [section,title] of Object.entries(sections)) {
       const sectionChoice = switcher(version,versions,v => base + pathFor(v,section));
-      add(pathFor(version,section),title + ' in OCSF ' + version,version,`<h1>${title}</h1><p>OCSF ${version} · ${Object.keys(schema[section]).length} ${section}</p>` + ownerList(base,version,section,schema[section]),sectionChoice);
+      add(pathFor(version,section),title + ' in OCSF ' + version,version,`<h1>${title}</h1><p>OCSF ${version} · ${Object.keys(schema[section]).length} ${section}</p>` + ownerList(base,version,section,schema[section],scope),sectionChoice);
       for (const [name,record] of Object.entries(schema[section])) {
         const ownerChoice = switcher(version,versions,v => base + pathFor(v,section,schemas.get(v)[section][name] ? name : ''));
         const body = ownerContent({base,version,section,name,record,fields,sources:schema,reports:related,active,nativeFiles,scope});
