@@ -191,6 +191,8 @@ Install the candidate CLI, SDK and catalogue beside the working versions. Select
 
 Promote the exact tested artefacts after CI, dependency review, migration exceptions, site timing, consumer readback and rollback have been accepted. Change the release and contract pins together and record the time, previous and new digests, reader versions and destination snapshots.
 
+Check the dependency graph in each deploying Rust workspace. ECSpect pins the upstream Nickel vector repair in the workspace manifest. Cargo reads dependency patches from the build's top-level manifest. A consumer that embeds the SDK must carry the same pin until its lockfile resolves a published Nickel dependency with the fix. Run `cargo tree --locked -i imbl-sized-chunks` and the advisory audit in that consumer's checkout. The worked release resolves version 0.2.0. [Upstream Nickel fix](https://github.com/nickel-lang/nickel/commit/b81ebe3346971a2cab6d8c618732e65a08776c44) · [RustSec advisory](https://rustsec.org/advisories/RUSTSEC-2026-0292.html)
+
 ## 7. Roll back and close the record
 
 Rehearse the CLI and catalogue switch with the installed packages. The helper selects the control, selects the candidate, then restores the control even if the candidate refuses unexpectedly. It checks the exact diagnostics for every input and compares the two control receipts byte for byte. Its selection file lives inside the new evidence directory. Supply the actual release and dataset IDs for the installation being rehearsed.

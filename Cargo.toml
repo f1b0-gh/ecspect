@@ -35,3 +35,7 @@ incremental = false
 debug = 0
 strip = "symbols"
 incremental = false
+
+# Use Nickel's upstream dependency repair until it ships in nickel-lang-vector.
+[patch.crates-io]
+nickel-lang-vector = { git = "https://github.com/tweag/nickel.git", rev = "b81ebe3346971a2cab6d8c618732e65a08776c44" }
