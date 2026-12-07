@@ -1,0 +1,31 @@
+---
+import Version from '../../../../../layouts/Version.astro';
+import { deprecations, deprecationRoot, itemUrl, targetUrl, manifestPath, kindLabels, statusLabels, messageParts, successorMessage } from '../../../../../../scripts/deprecations.mjs';
+export function getStaticPaths() {
+  return deprecations().releases.flatMap(release => [...release.entries.values()].map(entry => ({
+    params:{release:'ocsf-' + release.version,id:entry.id},props:{version:release.version,other:release.other,entry},
+  })));
+}
+const {version,other,entry} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const {before:previous,after:next} = deprecations();
+const source = entry.annotation;
+const absent = entry.status === 'added_occurrence' && version === previous ? 'This occurrence did not exist in this release.'
+  : entry.status === 'item_removed' && version !== previous ? 'This item was removed from this release.' : 'This item has no deprecation annotation in this release.';
+---
+<Version title={entry.pointer} sourceUrl={base + manifestPath} crumbs={[{title:`OCSF ${version} deprecations`,href:deprecationRoot(base,version)}]}>
+  <p>{kindLabels[entry.kind]} · OCSF {version}</p>
+  {source ? <>
+    <h2>Deprecated since OCSF {source.since}</h2>
+    <p data-deprecation-message>{messageParts(source.message).map(part => part.code !== undefined ? <code>{part.code}</code> : part.text)}</p>
+    <h2>Successors</h2>
+    {entry.successors.length ? <ul data-successors>{entry.successors.map(successor => <li>{successor.pointer
+      ? <a href={targetUrl(base, version, successor.pointer)}><code>{successor.reference}</code></a>
+      : <><code>{successor.reference}</code> · No unique target in the compiled release.</>}</li>)}</ul> : <p>{successorMessage(source)}</p>}
+  </> : <p>{absent}</p>}
+  <h2>Release history</h2>
+  <p>{statusLabels[entry.status]} in the {previous} → {next} comparison.</p>
+  {entry.prior_dictionary_pointer && <p>This occurrence inherits a deprecation already present on the dictionary attribute in OCSF {previous}.
+    {' '}<a href={itemUrl(base, previous, entry.prior_dictionary_pointer)}><code>{entry.prior_dictionary_pointer}</code></a></p>}
+  <p><a href={itemUrl(base, other, entry.pointer)}>View this item in OCSF {other}</a></p>
+</Version>

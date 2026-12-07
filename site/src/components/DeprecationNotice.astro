@@ -1,0 +1,21 @@
+---
+import { receipt } from '../../scripts/inputs.mjs';
+import { deprecationRoot, itemUrl, nativeOccurrences, kindLabels } from '../../scripts/deprecations.mjs';
+interface Props { url: string }
+const version = receipt.summary?.ocsf_version;
+const base = import.meta.env.BASE_URL;
+const entries = nativeOccurrences(base, Astro.props.url, version);
+---
+{entries.length > 0 && <aside class="deprecation-notice" lang="en" aria-label="OCSF deprecations">
+  <h2>Deprecations in this definition</h2>
+  <ul>{entries.map(entry => <li><a href={itemUrl(base, version, entry.pointer)}><code>{entry.pointer}</code></a>
+    {' · '}{kindLabels[entry.kind]} deprecated since OCSF {entry.annotation?.since}
+    {entry.status === 'added_occurrence' && ' · Inherited deprecation on this new occurrence'}</li>)}</ul>
+  <a href={deprecationRoot(base, version)}>All OCSF {version} deprecations</a>
+</aside>}
+<style is:global>
+  .deprecation-notice { border-inline-start: .25rem solid var(--accent-text); padding-inline: 1rem; margin-block: 1.5rem; }
+  .deprecation-notice h2 { margin-top: 0; }
+  .deprecation-notice code { overflow-wrap: anywhere; }
+  .deprecated-field { display: block; font-size: .82em; font-weight: 600; }
+</style>

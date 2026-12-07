@@ -2,6 +2,7 @@
 import { presentation } from '../../scripts/presentation.mjs';
 import Inventory from '../components/Inventory.astro';
 import Catalogue from '../layouts/Catalogue.astro';
+import DeprecationNotice from '../components/DeprecationNotice.astro';
 export async function getStaticPaths() {
   const base = import.meta.env.BASE_URL;
   const { pages } = await presentation(base);
@@ -21,6 +22,7 @@ const observableDetail = (document.url.startsWith(`${base}observables/`) && docu
         <label class="filter">Filtrer les lignes et les liens de cette page<input type="search" id="filter" placeholder="Champ, classe, observable, composant…" /></label>
         <p id="filter-status" aria-live="polite"></p>
       </>}
+      <DeprecationNotice url={document.url} />
       <article set:html={html} />
       </>}
     <script>

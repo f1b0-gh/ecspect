@@ -19,6 +19,12 @@ if (process.env.ECSPECT_MEASURE_VERSIONS === '1') {
   routes.push('versions/', `versions/${pair}/observables/`);
   if (changes.length) routes.push(changes.reduce((largest, change) => change.bytes > largest.bytes ? change : largest).url);
 }
+if (process.env.ECSPECT_MEASURE_DEPRECATIONS === '1') {
+  const {deprecations, deprecationRoot, itemUrl, targetUrl} = await import('./deprecations.mjs');
+  const {after} = deprecations();
+  const occurrence = '/classes/dns_zone_transfer_activity/attributes/proxy';
+  routes.push(deprecationRoot('',after),itemUrl('',after,occurrence),targetUrl('',after,occurrence + '_endpoint'));
+}
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true });
 const budgets = { lcp_ms: 2500, first_search_ms: 2000, repeat_search_ms: 200 };
 const measurements = [];

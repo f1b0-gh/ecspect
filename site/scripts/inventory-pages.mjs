@@ -1,6 +1,7 @@
 // Presentation-only partitioning of the native Markdown inventory. Catalogue
 // semantics and source receipts remain the Rust exporter's responsibility.
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
+import { literalUrlExamples } from './literal-url-examples.mjs';
 
 const PAGE_SIZE = 50;
 const inventories = new Set(['targets/', 'catalogue/', 'observables/', 'observables-ocsf/', 'correspondences/', 'sources/', 'packages/', 'deprecations/']);
@@ -20,7 +21,7 @@ export async function prepareInventory(document, { base }) {
   if (!document.url.startsWith(base) || !inventories.has(document.url.slice(base.length))) return null;
   let table;
   const scanner = await createMarkdownProcessor({
-    remarkPlugins: [() => tree => {
+    remarkPlugins: [literalUrlExamples, () => tree => {
       const tables = tree.children.filter(node => node.type === 'table');
       // The native exporter emits a plain notice when the catalogue has no
       // observable declaration. Keep that page intact; there is nothing to page.
@@ -45,6 +46,7 @@ export async function prepareInventory(document, { base }) {
   const pages = [];
   const search = [];
   const renderer = await createMarkdownProcessor({
+    remarkPlugins: [literalUrlExamples],
     rehypePlugins: [() => (tree, file) => {
       let index = file.data.astro.frontmatter.inventoryStart;
       visit(tree, node => {
