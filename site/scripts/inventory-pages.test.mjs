@@ -66,3 +66,12 @@ test('unexpected inventory structures fail instead of dropping content', async (
   input.body += '\n| Autre |\n| --- |\n| valeur |\n';
   await assert.rejects(prepareInventory(input, { base: '/ecspect/' }), /one inventory table/);
 });
+
+test('native inventory text retains exact punctuation in large table cells', async () => {
+  const input = document(0, '/');
+  const value = 'A. ' + 'lower '.repeat(70000) + '"exact"';
+  input.body = '| Field | Source |\n| --- | --- |\n| source | ' + value + ' |\n';
+  const result = await prepareInventory(input, {base:'/'});
+  assert.equal(result.search[0].text, 'source ' + value);
+  assert.ok(result.pages[0].html.includes(value));
+});
