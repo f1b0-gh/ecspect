@@ -43,6 +43,13 @@ try {
       assert.equal(new URL(page.url()).pathname,base.pathname + 'versions/' + pair + '/');
       await page.locator('header').getByRole('link',{name:'How it works'}).click();
       assert.match(await page.locator('article').innerText(),/ecspect export-json-schema/);
+      for (const [version, name] of [[previous,'Airborne Broadcast Activity'], [latest,'Drone Flights Activity']]) {
+        await page.goto(new URL('versions/' + version + '/classes/', base).href);
+        const group = page.locator('section.owner-group').filter({has:page.getByRole('heading', {name:'Unmanned Systems Unsupported by ECSpect', exact:true})});
+        await group.getByRole('link', {name, exact:true}).click();
+        assert.equal(await page.locator('h1 + aside[data-mapping-exclusion] strong').innerText(), 'Unsupported by ECSpect');
+        assert.ok(await page.getByRole('heading', {name:'Attributes', exact:true}).isVisible());
+      }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true);
       assert.ok(requests.every(req => !/\/search-index\/|\.ncl$|\.json(?:\.gz)?$/.test(req.url())));
       assert.deepEqual(failures,[]);

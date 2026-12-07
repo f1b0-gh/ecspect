@@ -60,7 +60,7 @@ The OCSF 1.10.0 release reproduced all 121,755 files and all 120,784 original so
 
 ## Refresh mapping scope when upgrading OCSF
 
-The five aviation definitions stay visible as OCSF references. Their scope notes come from the qualified field correspondence CSVs. A missing mapping page alone tells the browser nothing about the owner's scope. Shared objects such as Location retain their normal mapping links.
+The five aviation definitions stay visible as OCSF references. Their scope notes come from the qualified field correspondence CSVs. Class lists mark an entirely excluded category as unsupported. Its class detail pages open with the scope note and retain the upstream attributes. Shared objects such as Location retain their normal mapping links.
 
 After publishing the new CSV release, download its `csv-manifest.json` and both versioned field CSVs (plain or gzip) into one directory. From the repository root, regenerate the evidence for the release pair.
 
