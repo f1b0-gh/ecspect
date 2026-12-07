@@ -37,8 +37,16 @@ jobs:
             --pattern pages-site.tar.gz --output pages-site.tar.gz
           echo "$EXPECTED_SHA256  pages-site.tar.gz" | sha256sum --check
           mkdir qualified-site
-          tar --extract --gzip --file pages-site.tar.gz --directory qualified-site \
-            --no-same-owner --no-same-permissions
+          python3 - <<'PYTHON'
+          from pathlib import PurePosixPath
+          import tarfile
+          with tarfile.open("pages-site.tar.gz", "r|gz") as archive:
+              for member in archive:
+                  path = PurePosixPath(member.name)
+                  if path.is_absolute() or ".." in path.parts or not (member.isfile() or member.isdir()):
+                      raise ValueError(f"Unexpected Pages archive entry {member.name!r}")
+                  archive.extract(member, "qualified-site", filter="data", set_attrs=False)
+          PYTHON
           test -s qualified-site/index.html
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
