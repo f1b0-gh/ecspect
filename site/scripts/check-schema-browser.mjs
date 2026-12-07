@@ -7,6 +7,46 @@ const {manifest,pair} = comparison();
 const {from_version:previous,to_version:latest} = manifest;
 const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/usr/bin/google-chrome'});
 const sdkCompositeJourneys = [];
+async function nativeCompositeRecipes(context) {
+  const catalogue = new URL('observables/', base);
+  const page = await context.newPage();
+  const composites = new Map();
+  try {
+    const response = await page.goto(catalogue.href);
+    if (response.status() === 404 && ['127.0.0.1','localhost','[::1]'].includes(catalogue.hostname)) return composites;
+    assert.equal(response.status(), 200, 'native observable catalogue must be readable');
+    const inventory = page.locator('[data-inventory]');
+    if (!await inventory.count()) {
+      assert.match(await page.locator('article').innerText(), /Aucune déclaration d’observable dans ce catalogue/);
+      return composites;
+    }
+    const total = Number(await inventory.getAttribute('data-total'));
+    assert.ok(Number.isInteger(total) && total > 0);
+    const seen = new Set();
+    while (true) {
+      const table = inventory.locator('article table');
+      const headers = await table.locator('thead th').allTextContents();
+      const kind = headers.indexOf('Nature');
+      assert.ok(kind >= 0, 'native observable inventory must identify recipe kinds');
+      const rows = await table.locator('tbody tr').evaluateAll((rows, kind) => rows.map(row => {
+        const link = row.cells[0].querySelector('a');
+        return {name:link.textContent.trim(), href:link.href, kind:row.cells[kind].textContent.trim()};
+      }), kind);
+      assert.ok(rows.length, 'native observable inventory page must contain recipes');
+      for (const row of rows) {
+        assert.ok(!seen.has(row.name), 'duplicate native observable ' + row.name);
+        seen.add(row.name);
+        if (row.kind === 'Composite') composites.set(row.name, row.href);
+      }
+      const next = inventory.locator('[data-pages]').getByRole('link',{name:'Suivant',exact:true});
+      if (!await next.count()) break;
+      await next.click();
+    }
+    assert.equal(seen.size, total, 'native pagination must cover the entire observable inventory');
+    return composites;
+  } finally { await page.close(); }
+}
+
 try {
   for (const javaScriptEnabled of [false,true]) {
     const context = await browser.newContext({javaScriptEnabled, viewport:{width:390,height:844}});
@@ -49,9 +89,12 @@ try {
       const observableIndex = new URL('versions/' + latest + '/observables/',base).href;
       assert.equal(page.url(),observableIndex);
       const collection = page.locator('section#composite-observables');
-      const count = await collection.locator('li a').count();
-      if (process.env.ECSPECT_EXPECT_SDK_COMPOSITES) assert.equal(count,Number(process.env.ECSPECT_EXPECT_SDK_COMPOSITES));
-      if (count) {
+      const native = await nativeCompositeRecipes(context);
+      const links = await collection.locator('li a').evaluateAll(anchors => anchors.map(a => [a.textContent.trim(), a.href]));
+      assert.equal(links.length, native.size, observableIndex + ' must list every native composite');
+      assert.deepEqual(new Map(links), native, 'versioned composite names and destinations must match the native catalogue');
+      if (process.env.ECSPECT_EXPECT_SDK_COMPOSITES) assert.equal(native.size,Number(process.env.ECSPECT_EXPECT_SDK_COMPOSITES));
+      if (native.size) {
         const beforeRecipes = requests.length;
         await page.goto(observableIndex);
         assert.ok(await collection.getByRole('link',{name:'ip-port',exact:true}).isVisible());
@@ -68,7 +111,7 @@ try {
           await page.goto(observableIndex);
         }
         assert.ok(requests.slice(beforeRecipes).every(req => !req.url().includes('/fields/type_id/')));
-        sdkCompositeJourneys.push({javaScriptEnabled,compositeLinks:count,recipes:['ip-port','account']});
+        sdkCompositeJourneys.push({javaScriptEnabled,compositeLinks:native.size,recipes:['ip-port','account']});
       }
       await page.locator('header').getByRole('link',{name:'Compare releases'}).click();
       assert.ok((await page.locator('article').innerText()).includes(manifest.total.toLocaleString('en-US')));
