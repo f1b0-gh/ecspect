@@ -24,6 +24,7 @@ FOOTER = re.compile(rb'<footer\b[^>]*>.*?</footer\s*>', re.I | re.S)
 ANCHOR = re.compile(rb'<a\b([^>]*)>(.*?)</a\s*>', re.I | re.S)
 HREF = re.compile(rb'''\bhref\s*=\s*(["'])(.*?)\1''', re.I | re.S)
 RECONSTRUCTION = re.compile(rb'<p\b(?=[^>]*\bclass=["\']status["\'])[^>]*>\s*Reconstruction\b[^<]*</p\s*>', re.I)
+BROWSER_SHEET = re.compile(rb'<link rel="stylesheet" href="[^"]*/_astro/schema-browser-[0-9a-f]{12}\.css">')
 SOURCE_LABELS = {'source okf', 'source nickel', 'json source', 'source json', 'okf source', 'nickel source'}
 
 
@@ -137,9 +138,15 @@ def old_context(page, name, base):
             if len(brand) != 1 or not brand[0] or unescape(brand[0][2].decode()) != base:
                 raise ValueError('Browser base differs from the qualified site home')
         context = [(href, label) for href, label in anchors(header[0]) if label.casefold() in SOURCE_LABELS]
-        if not context:
-            raise ValueError(f'No contextual source in the legacy header at {name}')
-        return context
+        if context:
+            return context
+        if header[0].startswith(b'<header class="schema-mast">'):
+            footer = FOOTER.search(page)
+            if footer:
+                context = [(href, label) for href, label in anchors(footer[0]) if label.casefold() in SOURCE_LABELS]
+                if context or b'<body class="schema-browser">' in page or name == 'downloads/index.html':
+                    return context
+        raise ValueError(f'No contextual source in the legacy header at {name}')
     if name == 'downloads/index.html' and b'Correspondence CSV downloads' in page:
         return []
     raise ValueError(f'Unrecognised legacy layout at {name}')
@@ -212,6 +219,8 @@ def render(name, old, replacement, nav, css, module, destinations):
         if count != 1:
             raise ValueError(f'Missing legacy footer at {name}')
         page = RECONSTRUCTION.sub(b'', page, count=1)
+        if BROWSER_SHEET.search(page):
+            return BROWSER_SHEET.sub(lambda _: sheet, page, count=1), len(context)
     if page.count(b'</head>') != 1:
         raise ValueError(f'Missing HTML head at {name}')
     return page.replace(b'</head>', sheet + b'</head>', 1), len(context)
@@ -282,10 +291,16 @@ def build_package(source, expected_sha, overlay, output):
                     counter['legacy_context_links'] += links
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
                 else:
-                    if name in additions or name == 'browser-nav.json':
+                    if name == 'browser-nav.json':
                         raise ValueError(f'Overlay collides with retained asset {name}')
                     counter['unchanged_assets'] += 1
                     inventory[name] = emit(target, name, entry.size, stream)
+                    existing = additions.pop(name, None)
+                    if existing is not None:
+                        with existing.open('rb') as asset:
+                            overlay_hashes[name] = hashlib.file_digest(asset, 'sha256').hexdigest()
+                        if inventory[name][1] != overlay_hashes[name]:
+                            raise ValueError(f'Overlay collides with retained asset {name}')
             if counter['updated_html'] + counter['replaced_html'] == 0:
                 raise ValueError('No HTML in qualified Pages archive')
             for name, path in sorted(additions.items()):
@@ -300,8 +315,8 @@ def build_package(source, expected_sha, overlay, output):
                     with path.open('rb') as stream:
                         inventory[name] = emit(target, name, path.stat().st_size, stream)
                     overlay_hashes[name] = inventory[name][1]
-                    if name == module and overlay_hashes[name][:12] != FILTER.fullmatch(module)[1]:
-                        raise ValueError('Field filter module digest differs from its name')
+            if module and overlay_hashes[module][:12] != FILTER.fullmatch(module)[1]:
+                raise ValueError('Field filter module digest differs from its name')
             tar_bytes = ((target.offset + 1024 + tarfile.RECORDSIZE - 1) // tarfile.RECORDSIZE) * tarfile.RECORDSIZE
         for destination, route in destinations.items():
             if destination not in inventory:

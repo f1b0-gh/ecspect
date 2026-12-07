@@ -19,7 +19,7 @@ LEGACY = (b'<!doctype html><html><head><title>Field</title></head><body>'
 DOWNLOADS = (b'<!doctype html><html><head><title>Downloads</title></head><body><main>'
              b'<a href="../">ECSpect catalogue</a><h1>Correspondence CSV downloads</h1>'
              b'<a href="https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv">CSV</a></main></body></html>')
-CSS = 'assets/browser.css'
+CSS = '_astro/schema-browser-' + hashlib.sha256(b'nav{display:flex}').hexdigest()[:12] + '.css'
 RELEASE = 'https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e'
 
 
@@ -47,15 +47,16 @@ class BrowserPackageTests(unittest.TestCase):
         self.overlay = self.root / 'overlay'
         self.overlay.mkdir()
         self.nav = {'base': '/ecspect/', 'latest': '1.10.0', 'headers': {
-            v: '<header class="browser"><nav><a href="/ecspect/versions/'+v+'/">OCSF '+v+'</a></nav></header>' for v in ['1.9.0','1.10.0']},
+            v: ('<header class="schema-mast"><a class="brand" href="/ecspect/">ECSpect</a>'
+                f'<nav><a href="/ecspect/versions/{v}/">OCSF {v}</a></nav></header>') for v in ['1.9.0','1.10.0']},
                     'footerLinks': '<a href="'+RELEASE+'">Download CSVs</a>'}
         (self.overlay/'browser-nav.json').write_text(json.dumps(self.nav))
-        (self.overlay/'assets').mkdir()
+        (self.overlay/'_astro').mkdir()
         (self.overlay/CSS).write_bytes(b'nav{display:flex}')
 
     def full(self, version, text, source=False):
         context = '<a href="../proof.json#item">JSON source</a>' if source else ''
-        return ('<!doctype html><html><head><link rel="stylesheet" href="/ecspect/'+CSS+'"></head><body>' +
+        return ('<!doctype html><html><head><link rel="stylesheet" href="/ecspect/'+CSS+'"></head><body class="schema-browser">' +
                 self.nav['headers'][version]+'<main>'+text+'</main><footer>'+self.nav['footerLinks']+context+'</footer></body></html>').encode()
 
     def test_preserves_union_sources_csv_links_and_unchanged_assets(self):
@@ -80,7 +81,7 @@ class BrowserPackageTests(unittest.TestCase):
             self.assertNotIn(b'Definitions',old)
             self.assertEqual(old.count(b'../proof.json#item'),1)
             self.assertIn(b'../proof.json#item',old.split(b'<footer')[1])
-            self.assertIn(b'/ecspect/assets/browser.css',old)
+            self.assertIn(('/ecspect/' + CSS).encode(),old)
             self.assertIn(b'OCSF 1.10.0',result.extractfile('classes/index.html').read())
             self.assertEqual(result.extractfile('versions/1.9.0/index.html').read(),overlay_page.read_bytes())
             self.assertIn(b'https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv',result.extractfile('downloads/index.html').read())
@@ -115,8 +116,8 @@ class BrowserPackageTests(unittest.TestCase):
         build_package(self.source, pin, self.overlay, self.destination)
         with tarfile.open(self.destination) as result:
             data = result.extractfile('downloads/index.html').read()
-        self.assertIn(b'<header class="browser">', data)
-        self.assertIn(b'/ecspect/assets/browser.css', data)
+        self.assertIn(b'<header class="schema-mast">', data)
+        self.assertIn(('/ecspect/' + CSS).encode(), data)
         self.assertIn(b'https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv', data)
         self.assertNotIn(b'>ECSpect catalogue</a>', data)
 
@@ -144,6 +145,35 @@ class BrowserPackageTests(unittest.TestCase):
                     build_package(self.source, pin, self.overlay, self.destination)
                 self.assertFalse(self.destination.exists())
 
+    def test_republish_preserves_prior_sources_and_yields_an_identical_archive(self):
+        (self.overlay / 'index.html').write_bytes(self.full('1.10.0', 'Browse'))
+        owner = self.overlay / 'versions/1.10.0/objects/aircraft/index.html'
+        owner.parent.mkdir(parents=True)
+        owner.write_bytes(self.full('1.10.0', 'Aircraft'))
+        pin = archive(self.source, [('index.html', LEGACY), ('classes/index.html', LEGACY)])
+        first = build_package(self.source, pin, self.overlay, self.destination)
+        again = self.root / 'again.tgz'
+        replay = build_package(self.destination, first['archive_sha256'], self.overlay, again)
+        self.assertEqual(first['archive_sha256'], replay['archive_sha256'])
+        self.assertEqual(first['overlay_sha256'], replay['overlay_sha256'])
+
+        stylesheet = self.overlay / CSS
+        stylesheet.unlink()
+        new_css = '_astro/schema-browser-' + hashlib.sha256(b'new rules').hexdigest()[:12] + '.css'
+        (self.overlay / new_css).parent.mkdir(exist_ok=True)
+        (self.overlay / new_css).write_bytes(b'new rules')
+        for page in [self.overlay / 'index.html', owner]:
+            page.write_bytes(page.read_bytes().replace(CSS.encode(), new_css.encode()))
+        changed = self.root / 'changed.tgz'
+        build_package(self.destination, first['archive_sha256'], self.overlay, changed)
+        with tarfile.open(changed) as release:
+            page = release.extractfile('classes/index.html').read()
+            self.assertEqual(page.count(new_css.encode()), 1)
+            self.assertNotIn(CSS.encode(), page)
+            self.assertEqual(page.count(b'../proof.json#item'), 1)
+            self.assertEqual(release.extractfile('index.html').read().count(b'../proof.json#item'), 1)
+            self.assertEqual(release.extractfile(CSS).read(), b'nav{display:flex}')
+
     def test_scopes_prefixed_version_routes_to_their_own_release(self):
         old = 'versions/ocsf-1.9.0/deprecations/attributes/old/index.html'
         comparison = 'versions/ocsf-1.9.0-to-1.10.0/classes/index.html'
@@ -161,7 +191,7 @@ class BrowserPackageTests(unittest.TestCase):
         hashed = hashlib.sha256(code).hexdigest()[:12]
         module = f'_astro/schema-field-filter-{hashed}.mjs'
         module_file = self.overlay / module
-        module_file.parent.mkdir()
+        module_file.parent.mkdir(exist_ok=True)
         module_file.write_bytes(code)
         script = f'<script type="module" src="/ecspect/{module}"></script>'.encode()
         owner = 'versions/1.9.0/classes/authentication/index.html'

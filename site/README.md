@@ -28,6 +28,8 @@ still require native validation. Version-1 retained previews remain readable.
 
 The homepage opens the latest registered OCSF release. Browse classes, objects, profiles and their attributes, switch releases in context, or follow a change to its before and after values. “How it works” explains the Nickel source, YAML and JSON Schema exports.
 
+For a GitHub Pages release, select the input for a website change or a new native OCSF export and follow the reproducible packaging steps. [Publish the schema browser](SCHEMA-BROWSER.md)
+
 The site also publishes simple and composite observables, with
 constituents, occurrences, roles, conditions, provenance and OCSF correspondence.
 Admission of a recipe is distinct from semantic conversion or historical-search
