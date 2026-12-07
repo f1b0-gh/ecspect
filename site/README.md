@@ -62,6 +62,7 @@ git -C "$scratch/documents.git" push "https://github.com/$repo.git" \
   "refs/heads/documents:refs/tags/$WEB_TAG-documents"
 python3 -B site/scripts/package_pages.py site --archive "$STATIC_ARCHIVE" \
   --base /ecspect/ --repository "$repo" --documents-commit "$docs_commit" \
+  --documents-git-dir "$scratch/documents.git" --manifest-sha256 "$(sha256sum "$scratch/okf-manifest.json" | cut -d' ' -f1)" \
   --manifest-url "https://github.com/$repo/releases/download/$WEB_TAG/okf-manifest.json" \
   --csv-manifest "$CSV_MANIFEST" --csv-tag "$CSV_TAG" --output "$scratch/pages-site.tar.gz"
 gh release create "$WEB_TAG" --repo "$repo" --target "$NATIVE_COMMIT" \

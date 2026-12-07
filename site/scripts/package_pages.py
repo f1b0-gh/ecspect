@@ -120,6 +120,32 @@ def add_file(archive, name, data):
     return entry.size
 
 
+def document_tree(git_dir, commit):
+    raw = subprocess.check_output(["git", "-C", git_dir, "ls-tree", "-rz", commit])
+    files = {}
+    for entry in raw.split(b"\0"):
+        if entry:
+            info, path = entry.split(b"\t", 1)
+            mode, kind, oid = info.split()
+            if (mode, kind) != (b"100644", b"blob"):
+                raise ValueError(f"Unexpected document Git entry {path!r}")
+            files["okf/" + path.decode()] = oid.decode()
+    return files
+
+
+def verify_document(name, entry, stream, documents, manifest_sha256):
+    if name == "okf/manifest.json":
+        actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        if actual != manifest_sha256:
+            raise ValueError("The bulk OKF manifest differs from its release asset")
+        return
+    blob = hashlib.sha1(f"blob {entry.size}\0".encode(), usedforsecurity=False)
+    for block in iter(lambda: stream.read(1024 * 1024), b""):
+        blob.update(block)
+    if documents.pop(name, None) != blob.hexdigest():
+        raise ValueError(f"Published raw source differs from the qualified archive: {name}")
+
+
 def package(args):
     if not re.fullmatch(r"/(?:[a-zA-Z0-9._-]+/)*", args.base):
         raise ValueError("Invalid Pages base path")
@@ -131,10 +157,15 @@ def package(args):
     total = 0
     pages = 0
     release = f"https://github.com/{args.repository}/releases/download/{quote(args.csv_tag, safe='')}/"
+    documents = document_tree(args.documents_git_dir, args.documents_commit)
+    document_count = len(documents)
+    manifest_seen = False
     raw = f"https://raw.githubusercontent.com/{args.repository}/{args.documents_commit}/"
     with tarfile.open(args.archive, "r|gz") as source, tarfile.open(args.output, "x:gz", compresslevel=2) as target:
         for name, entry in archive_files(source):
             if name.startswith("okf/"):
+                verify_document(name, entry, source.extractfile(entry), documents, args.manifest_sha256)
+                manifest_seen |= name == "okf/manifest.json"
                 continue
             data = source.extractfile(entry).read()
             if name.endswith(".html"):
@@ -147,11 +178,15 @@ def package(args):
             total += add_file(target, name, css)
         total += add_file(target, "downloads/index.html", downloads_page(json.loads(args.csv_manifest.read_bytes()), release))
         add_file(target, ".nojekyll", b"")
+    if documents or not manifest_seen:
+        args.output.unlink()
+        raise ValueError("Qualified source inventory differs from the published document tree")
     if total > LIMIT or pages == 0:
         args.output.unlink()
         raise ValueError(f"Site has {pages} HTML files and {total:,} bytes (limit {LIMIT:,})")
     print(json.dumps({"qualified_html_pages": pages, "published_bytes": total,
-                      "shared_stylesheets": len(styles), "documents_commit": args.documents_commit}))
+                      "shared_stylesheets": len(styles), "documents_commit": args.documents_commit,
+                      "verified_raw_documents": document_count, "bulk_manifest_sha256": args.manifest_sha256}))
 
 
 def main():
@@ -168,6 +203,8 @@ def main():
     site.add_argument("--base", required=True)
     site.add_argument("--repository", required=True)
     site.add_argument("--documents-commit", required=True)
+    site.add_argument("--documents-git-dir", required=True, type=Path)
+    site.add_argument("--manifest-sha256", required=True)
     site.add_argument("--manifest-url", required=True)
     site.add_argument("--csv-manifest", type=Path, required=True)
     site.add_argument("--csv-tag", required=True)
