@@ -2,11 +2,11 @@
   "format_version": 1,
   "pairs": [
     {
+      "mapping_exclusions_sha256": "31e77e9377da1590e0c884c285d567567519c1564f10fa6988777df4d93f8ae4",
       "from_version": "1.9.0",
       "to_version": "1.10.0",
       "directory": "ocsf-1.10.0",
-      "mapping_review_sha256": "a4eea35653742ae339d3215dc58ed1204a98335c0549223de99dbf8f4d74579f",
-      "mapping_exclusions_sha256": "31e77e9377da1590e0c884c285d567567519c1564f10fa6988777df4d93f8ae4"
+      "mapping_review_sha256": "a4eea35653742ae339d3215dc58ed1204a98335c0549223de99dbf8f4d74579f"
     }
   ]
 }

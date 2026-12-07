@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import sys
 
 
 def summarize(directory, asset):
@@ -47,6 +48,7 @@ def summarize(directory, asset):
 
 
 def main():
+    csv.field_size_limit(sys.maxsize)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--exports", type=Path, required=True)
