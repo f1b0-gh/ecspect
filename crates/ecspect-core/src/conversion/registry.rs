@@ -112,10 +112,6 @@ fn decode_entries(bytes: &[u8]) -> Result<Vec<Entry>, Error> {
     Ok(manifest.entries)
 }
 
-pub(crate) fn list(catalogue: &Catalogue) -> Result<Vec<Entry>, Error> {
-    list_for_release(catalogue, OcsfRelease::V1_9_0)
-}
-
 pub(crate) fn list_for_release(
     catalogue: &Catalogue,
     release: OcsfRelease,

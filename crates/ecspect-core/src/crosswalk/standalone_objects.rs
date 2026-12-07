@@ -1,5 +1,5 @@
 //! Structural correspondences for source objects without an event route.
-use super::{invalid, native::Links, pinned_reference, resolve_source, schema_selection};
+use super::{invalid, native::Links, resolve_source, schema_selection};
 use crate::{
     Error,
     catalogue::Catalogue,
@@ -10,8 +10,6 @@ use crate::{
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
-
-const REGISTRY: &str = "correspondences/standalone-objects.ncl";
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -30,12 +28,19 @@ pub(super) fn append(
     snapshot: &Snapshot,
     first_id: usize,
     links: &mut Links,
+    release: crate::conversion::OcsfRelease,
 ) -> Result<(), Error> {
-    let Some(pin) = snapshot.files.get(REGISTRY) else {
-        return Ok(());
+    let registry_path = match release {
+        crate::conversion::OcsfRelease::V1_9_0 => "correspondences/standalone-objects.ncl",
+        crate::conversion::OcsfRelease::V1_10_0 => "correspondences/standalone-objects-1.10.0.ncl",
     };
-    let registry = catalogue.repository_root()?.join(REGISTRY);
-    let declarations: Vec<Mapping> = serde_json::from_value(pinned_reference(&registry, pin)?)?;
+    if !snapshot.files.contains_key(registry_path) {
+        return Ok(());
+    }
+    let root = catalogue.repository_root()?;
+    let bytes = crate::packages::files::read(&root.join(registry_path), 256 * 1024)?;
+    let declarations: Vec<Mapping> =
+        crate::packages::registry_sources::decode(root, snapshot, registry_path, &bytes)?;
     let mut identities = BTreeSet::new();
     if declarations.len() > 64 {
         return Err(invalid("standalone object mapping limit exceeded"));
@@ -162,7 +167,7 @@ pub(super) fn append(
                 "target":target,"target_type":kind,"nickel_definitions":modules,
                 "target_context":{"operation":"standalone_object_mapping","layout":layout,
                     "record":selection,"source_description":descriptor["description"],"event_routes":[]},
-                "provenance":{"declaration":REGISTRY,"source_object":mapping.source_object,
+                "provenance":{"declaration":registry_path,"source_object":mapping.source_object,
                     "catalogue_sha256":snapshot.sha256,"qualification":"compiled_standalone_record_paths"},
                 "in_scope":true,"path_verified":true,"diagnostics":[],"semantic_equivalence":"not_certified"
             }));
@@ -170,7 +175,7 @@ pub(super) fn append(
         links.selected_modules.extend(modules);
         links
             .groups
-            .push(json!({"id":group,"path":REGISTRY,"declaration":{
+            .push(json!({"id":group,"path":registry_path,"declaration":{
                 "kind":"standalone_object","source_object":mapping.source_object,"record":selection,
                 "object":mapping.object,"target_root":mapping.root,"event_routes":[]
             }}));
