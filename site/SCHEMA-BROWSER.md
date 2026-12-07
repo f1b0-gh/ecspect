@@ -65,7 +65,8 @@ The overlay builder reads `knowledge/observables.md` beside the native `export.j
 After an upgrade, serve the packaged site and run the browser check with the composite count from that export. Set `PREVIEW_URL` to the full deployment base, including its trailing slash.
 
 ```sh
-COMPOSITE_COUNT=$(awk -F ' *\| *' '$3 == "Composite" { n++ } END { print n+0 }' "$SDK_INDEX")
+SDK_INDEX=${SDK_INDEX:-"$NATIVE_EXPORT/knowledge/observables.md"}
+COMPOSITE_COUNT=$(awk -F ' *[|] *' '$3 == "Composite" { n++ } END { print n+0 }' "$SDK_INDEX")
 (cd site && ECSPECT_SITE_URL="$PREVIEW_URL" ECSPECT_EXPECT_SDK_COMPOSITES="$COMPOSITE_COUNT" \
   node scripts/check-schema-browser.mjs)
 ```
