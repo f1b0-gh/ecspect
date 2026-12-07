@@ -40,7 +40,7 @@ cargo build --locked --workspace --all-features
 ./target/debug/ecspect ecs-field-doc . source.ip
 ```
 
-The [site guide](site/README.md) explains how to build a versioned catalogue from a native audit. The [OCSF upgrade procedure](https://github.com/f1b0-gh/ecspect/blob/bc6a414944e62d6c52a208bb98efb38a8f526b0b/UPGRADING.md) covers release diffs, deprecations, custom schemas and rollback. Qualification evidence identifies the source revisions and tested behavior for each release. [1.9 to 1.10 mapping decisions](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-review.json)
+The [site guide](site/README.md) explains how to build a versioned catalogue from a native audit. The [OCSF upgrade procedure](UPGRADING.md) covers release diffs, deprecations, custom schemas and rollback. The [migration plan](upgradeplan.md) records the release gates. Qualification evidence identifies the source revisions and tested behavior for each release. [1.9 to 1.10 mapping decisions](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-review.json)
 
 ## License
 

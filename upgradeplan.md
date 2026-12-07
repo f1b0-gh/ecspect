@@ -1,5 +1,7 @@
 # ECSpect upgrade plan and operator runbook
 
+For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md).
+
 ## Release decision
 
 Upgrade the OCSF source reference from **1.9.0 to the published 1.10.0 release**. Keep both versions addressable through qualification and rollback. ECSpect's maintained catalogue remains Nickel. The compiled upstream OCSF documents are reference inputs. Run deployment rehearsals against isolated destinations and retain the current consumer pins until the candidate passes the gates below.
@@ -69,7 +71,7 @@ For comparison with the ECSpect reference, obtain the all-profile, all-platform 
 
 **Verified starting point.** Both release commits compile. Their complete compiled JSON documents equal the corresponding upstream v2 exports. The decoded ECSpect 1.9.0 Nickel reference also matches the 1.9.0 export. The upstream compatibility validator passed all five checks for the two release commits. The run produced a downloadable source diff and retained both sets of hashes. [Full upstream source comparison](https://github.com/ocsf/ocsf-schema/compare/856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba...2d209039d9c476ab76e83fb58b6f99374d40a994) · [Version and hash receipt](migration/ocsf-1.10.0/ocsf-versions.json) · [Validator output](migration/ocsf-1.10.0/ocsf-upstream-compatibility.log)
 
-Run `python3 migration/ocsf-1.10.0/schema_diff.py "$evidence_dir/1.9.0.compiled.json" "$evidence_dir/1.10.0.compiled.json" "$evidence_dir/comparison"` to generate the typed diff. The last argument must be a new directory. Its manifest gives the version and canonical hash at both ends, with pages of up to 100 changes. Each change includes its JSON Pointer, operation, and previous or new value. The published pair has 1,369 changes. Applying them forward and backward reconstructed each complete release. [Comparison manifest](migration/ocsf-1.10.0/comparison/manifest.json)
+Run `python3 migration/ocsf/schema_diff.py "$evidence_dir/1.9.0.compiled.json" "$evidence_dir/1.10.0.compiled.json" "$evidence_dir/comparison"` to generate the typed diff. The last argument must be a new directory. Its manifest gives the version and canonical hash at both ends, with pages of up to 100 changes. Each change includes its JSON Pointer, operation, and previous or new value. The published pair has 1,369 changes. Applying them forward and backward reconstructed each complete release. [Comparison manifest](migration/ocsf-1.10.0/comparison/manifest.json)
 
 The eight-node replay resolved every historical mapping source on both references. On 1.10.0, 74,637 previously verified rows retained the same source resolution and 137 changed. Of 42 existing review rows, eight still resolve structurally and 34 remain unresolved. All 2,588 registered declarations per release referenced valid classes and activities. Native conversion receipts separately check whether each target plan prepares and behaves as declared. [Sharded qualification receipt](migration/ocsf-1.10.0/lab-verification.json)
 
