@@ -1,0 +1,1 @@
+{"name"="organization_metadata","instantiated_as"="structure","roles"=["target"],"state_graph"=false,"fields"=[{"path"="organization.ecspect.structure.identity_layout","type"="keyword","allowed_values"=["producer","producer_numeric"],}],}

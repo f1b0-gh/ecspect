@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1states~1osint_inventory.yml","definition"="schema/states/osint_inventory.yml","definition_deprecated"=false,"pointer"="/schema/fields/email/fields/ecspect.source",}

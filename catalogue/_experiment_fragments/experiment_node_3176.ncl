@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_logger","variant"="agent","descend"=[{"field"="uid_numeric_ref",}],},"target"={"root"="agent","value_type"="string","descend"=[{"field"="id",}],"predicates"={"lexical"="long_decimal",},},"within"={"kind"="source_reference","field"="native_ref",},}

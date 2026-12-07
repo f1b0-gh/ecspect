@@ -1,0 +1,1 @@
+{"name"="indicator_dns_context","instantiated_as"="dns","roles"=["target"],"state_graph"=false,"fields"=[{"path"="threat.indicator.ecspect.dns.answer_refs","type"="keyword",},{"path"="threat.enrichments.indicator.ecspect.dns.answer_refs","type"="keyword",}],}

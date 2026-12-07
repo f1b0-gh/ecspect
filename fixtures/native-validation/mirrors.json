@@ -1,0 +1,163 @@
+{
+  "provenance": "Historical tests/referenced_native_mirrors.rs fixture, plus indexed native projection counterexamples",
+  "objects": [
+    {
+      "name": "manager_fixture",
+      "instantiated_as": "manager_fixture",
+      "roles": [
+        "target"
+      ],
+      "fields": [
+        {
+          "path": "event.ecspect.manager_fixture.manager_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.manager_fixture.parent_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.manager_fixture.native_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.manager_fixture.projection_ref",
+          "type": "keyword"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "format_version": 1,
+    "fields": {
+      "user.id": {},
+      "user.name": {},
+      "user.domain": {},
+      "user.email": {},
+      "user.entity.relationships.supervises.user": {
+        "cardinality": "scalar",
+        "fields": {
+          "id": {},
+          "name": {},
+          "domain": {},
+          "email": {}
+        }
+      },
+      "user.target": {
+        "cardinality": "scalar_or_array",
+        "fields": {
+          "id": {},
+          "name": {},
+          "domain": {},
+          "email": {}
+        }
+      },
+      "event.ecspect.manager_fixture": {
+        "cardinality": "array",
+        "fields": {
+          "manager_ref": {
+            "cardinality": "scalar"
+          },
+          "parent_ref": {
+            "cardinality": "scalar",
+            "required": true
+          },
+          "native_ref": {
+            "cardinality": "scalar"
+          },
+          "projection_ref": {
+            "cardinality": "scalar"
+          }
+        }
+      }
+    },
+    "record_references": {
+      "manager": {
+        "source": {
+          "root": "event.ecspect.manager_fixture",
+          "descend": [
+            {
+              "field": "manager_ref"
+            }
+          ]
+        },
+        "target": {
+          "root": "event.ecspect.manager_fixture"
+        },
+        "within": {
+          "kind": "target_reference",
+          "field": "parent_ref"
+        },
+        "mirror": {
+          "source_reference": "native_ref",
+          "target_reference": "native_ref",
+          "source": {
+            "root": "user.target"
+          },
+          "target": {
+            "root": "user"
+          },
+          "field": "entity.relationships.supervises.user",
+          "fields": [
+            "id",
+            "name",
+            "domain",
+            "email"
+          ]
+        }
+      }
+    }
+  },
+  "event": {
+    "user": {
+      "id": "manager",
+      "entity": {
+        "relationships": {
+          "supervises": {
+            "user": {
+              "id": [
+                "alice",
+                "alias",
+                "alice"
+              ],
+              "name": [
+                "Alice"
+              ],
+              "email": []
+            }
+          }
+        }
+      },
+      "target": [
+        {
+          "id": [
+            "alice",
+            "alias",
+            "alice"
+          ],
+          "name": "Alice",
+          "email": []
+        },
+        {
+          "id": "unrelated",
+          "name": "Other"
+        }
+      ]
+    },
+    "event": {
+      "ecspect": {
+        "manager_fixture": [
+          {
+            "native_ref": "/user/target/0",
+            "manager_ref": "/event/ecspect/manager_fixture/1",
+            "parent_ref": "/event"
+          },
+          {
+            "native_ref": "/user",
+            "parent_ref": "/event/ecspect/manager_fixture/0"
+          }
+        ]
+      }
+    }
+  }
+}

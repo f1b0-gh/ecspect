@@ -1,0 +1,1 @@
+{"name"="ecs_session","instantiated_as"="session","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.id","entity.type","entity.reference","entity.relationships.owns.entity.id","entity.relationships.administers.entity.id","entity.relationships.depends_on.entity.id","entity.attributes.permissions"],},"fields"=[],}

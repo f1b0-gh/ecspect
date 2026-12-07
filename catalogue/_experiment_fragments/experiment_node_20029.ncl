@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.classification",},{"field"="discoveries",},{"field"="occurrence_refs",}],},"target"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.classification",},{"field"="discoveries",},{"field"="occurrences",}],},"within"={"kind"="source_ancestor","depth"=3,},}

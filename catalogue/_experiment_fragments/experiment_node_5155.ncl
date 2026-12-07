@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.host_observation","descend"=[{"field"="region_ref",}],},"target"={"root"="cloud","descend"=[{"field"="region",}],"value_type"="string","alternatives"=[{"root"="cloud.target","descend"=[{"field"="region",}],"value_type"="string",}],},"within"={"kind"="source_ancestor_reference","field"="cloud_ref","depth"=0,"target_field"="region",},}

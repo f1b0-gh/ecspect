@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "win_registry_key_query_query_result_registry_key_inventory.ncl") "records/windows_registry_key_query_source_roots" "query_action" "ocsf.win_registry_key_query.query_info.query_action.registry_key_inventory"

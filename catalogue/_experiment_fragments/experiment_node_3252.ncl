@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_reporter","variant"="observer_uid","descend"=[{"field"="uid_ref",}],},"target"={"root"="observer.ecspect.sensor.uid","value_type"="string",},"within"={"kind"="source_ancestor_reference_fields","field"="native_ref","depth"=0,"target_fields"=["ecspect.sensor.uid"],},}

@@ -1,0 +1,1 @@
+{"arrays"=["related.ip"],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1states~1live_evidence.yml","definition"="schema/states/live_evidence.yml","definition_deprecated"=false,"pointer"="/schema/fields/related/fields/ip",}

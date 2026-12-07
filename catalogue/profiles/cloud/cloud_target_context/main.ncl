@@ -1,0 +1,1 @@
+{"name"="cloud_target_context","requirements"={"format_version"=1,"domain"="cloud","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"cloud.target.provider"={"type"="keyword",},"cloud.target.account.id"={"type"="keyword",},"cloud.target.region"={"type"="keyword",},},},}

@@ -1,0 +1,1 @@
+{"name"="software_inventory_source","instantiated_as"="software_inventory","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.software_inventory.product_ref","type"="keyword",}],}

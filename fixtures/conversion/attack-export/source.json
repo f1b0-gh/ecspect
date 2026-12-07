@@ -1,0 +1,72 @@
+[
+  {
+    "version": "14",
+    "tactic": {
+      "uid": "TA0043",
+      "uid_numeric": 43,
+      "name": "Recon",
+      "src_url": "https://example/tactic"
+    },
+    "tactics": [
+      {
+        "name": "Old"
+      },
+      {
+        "name": "Old"
+      }
+    ],
+    "technique": {
+      "uid": "T1595",
+      "uid_numeric": 1595,
+      "name": "Scan",
+      "src_url": "https://example/technique"
+    },
+    "sub_technique": {
+      "uid": "T1595.001",
+      "uid_numeric": 9007199254740993,
+      "name": "Sub",
+      "src_url": "https://example/sub"
+    },
+    "mitigation": {
+      "uid": "M1",
+      "uid_numeric": 1,
+      "name": "Policy",
+      "src_url": "https://example/mitigation",
+      "countermeasures": [
+        {
+          "version": "1",
+          "d3f_tactic": {
+            "uid": "D3T",
+            "uid_numeric": 2,
+            "name": "Defend",
+            "src_url": "https://example/defense-tactic"
+          }
+        },
+        {
+          "d3f_technique": {
+            "uid": "D3P",
+            "uid_numeric": 3,
+            "name": "Protect",
+            "src_url": "https://example/defense-technique"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "tactic": {
+      "name": "Recon"
+    },
+    "technique": {
+      "uid": "T2"
+    }
+  },
+  {
+    "tactic": {
+      "name": "Recon"
+    },
+    "technique": {
+      "uid": "T2"
+    }
+  }
+]

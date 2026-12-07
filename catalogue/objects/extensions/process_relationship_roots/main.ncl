@@ -1,0 +1,1 @@
+{"name"="process_relationship_roots","instantiated_as"="process_relationships","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.process_relationships.primary_ref","type"="keyword",}],}

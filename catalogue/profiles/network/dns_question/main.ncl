@@ -1,0 +1,1 @@
+{"name"="dns_question","requirements"={"format_version"=1,"domain"="network","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"dns.question.name"={"type"="keyword",},"dns.question.class"={"type"="keyword",},"dns.question.type"={"type"="keyword",},},},}

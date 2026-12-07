@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.metadata_observation","descend"=[{"field"="tenant_service_ref",}],},"target"={"root"="service","descend"=[{"field"="id",}],"value_type"="string","alternatives"=[{"root"="service.origin","descend"=[{"field"="id",}],"value_type"="string",},{"root"="service.target","descend"=[{"field"="id",}],"value_type"="string",}],},}

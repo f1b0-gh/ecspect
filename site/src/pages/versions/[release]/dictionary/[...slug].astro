@@ -1,0 +1,23 @@
+---
+import { knowledgeRoot, receipt } from '../../../../../scripts/inputs.mjs';
+import { loadOfficialDictionary, officialReferences, dictionaryFieldHtml, fieldSource } from '../../../../../scripts/schema-dictionary.mjs';
+import Catalogue from '../../../../layouts/Catalogue.astro';
+export function getStaticPaths() {
+  const base = import.meta.env.BASE_URL;
+  const paths = [];
+  for (const path of Object.keys(receipt.files)) {
+    const version = /^sources\/reference\/ocsf\/(\d+\.\d+\.\d+)\.ncl$/.exec(path)?.[1];
+    if (!version || !officialReferences().has(version)) continue;
+    const d = loadOfficialDictionary(knowledgeRoot, version, base);
+    for (const field of d.pages) {
+      const slug = field.url.slice(d.root.length, -1);
+      paths.push({ params: {release: version, slug}, props: {title: field.name, version, html: dictionaryFieldHtml(field, d)} });
+    }
+  }
+  return paths;
+}
+const { title, version, html } = Astro.props;
+---
+<Catalogue title={title} sourceUrl={import.meta.env.BASE_URL + 'okf/' + fieldSource(version)} sourceLabel="Source Nickel" showStatus={false} language="en">
+  <article set:html={html} />
+</Catalogue>

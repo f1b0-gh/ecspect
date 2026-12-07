@@ -1,0 +1,1 @@
+{"ecspect.target.authentication_factor_email_link"={"factor_ref"={"root"="ecspect.target.authentication_factor","unique"=true,},"email_ref"={"root"="user.email","value_type"="string","alternatives"=[{"root"="user.target","descend"=[{"field"="email",}],"value_type"="string",},{"root"="user.effective","descend"=[{"field"="email",}],"value_type"="string",}],},},}

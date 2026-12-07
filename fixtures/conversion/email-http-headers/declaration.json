@@ -1,0 +1,159 @@
+{
+  "format_version": 1,
+  "id": "ocsf.email_activity.http_headers",
+  "source": {
+    "class": "email_activity",
+    "class_uid": 4009,
+    "nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "version": "1.9.0"
+  },
+  "routes": [
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        1
+      ],
+      "target": {
+        "activity": "send",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        2
+      ],
+      "target": {
+        "activity": "receive",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        3
+      ],
+      "target": {
+        "activity": "scan",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        4
+      ],
+      "target": {
+        "activity": "trace",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        5
+      ],
+      "target": {
+        "activity": "relay",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        0,
+        99
+      ],
+      "target": {
+        "definition": "records/email_activity_source_roots",
+        "kind": "record"
+      }
+    }
+  ],
+  "rules": [],
+  "anchored_record_groups": [
+    {
+      "id": "http_headers",
+      "meaning": "HTTP request/response header name/value pairs, preserving order and repeated names.",
+      "source_path": "email",
+      "source_object": "email",
+      "source_identity": "message_uid",
+      "anchor": "ecspect.target.email_source",
+      "identity_link": {
+        "binding": "email_source_message_uid_ref",
+        "reference": "message_uid_ref",
+        "owner": "email",
+        "field": "message_id"
+      },
+      "source_collection": "http_headers",
+      "source_record": "http_header",
+      "target_collection": "ecspect.http_headers",
+      "fields": [
+        {
+          "source": "name",
+          "target": "name"
+        },
+        {
+          "source": "value",
+          "target": "value"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+--- a/migration/ocsf-1.10.0/historical-review/parquet_readback.rs
++++ b/migration/ocsf-1.10.0/historical-review/parquet_readback.rs
+@@ -28,8 +28,9 @@
+         "ocsf.compliance_finding.reported_risk_assessment",
+         OcsfRelease::V1_10_0,
+     )?;
++    let dataset_catalogue = Catalogue::load(&work.join("dataset-source"))?;
+     let plan = DatasetPlan::compile(
+-        &catalogue,
++        &dataset_catalogue,
+         "release/ocsf_1_10_0",
+         "datasets/review/finding_risk",
+     )?;
+@@ -99,7 +100,7 @@
+     }
+     println!(
+         "{}",
+-        json!({"dataset":plan.config().dataset,"selection":"finding","rule":rule.identity(),"parquet_bytes":fs::metadata(file)?.len(),"readback":evidenced})
++        json!({"dataset":plan.config().dataset,"dataset_catalogue_sha256":plan.catalogue_fingerprint(),"dataset_config":plan.config_source(),"dataset_source_sha256":plan.source_fingerprint(),"selection":"finding","rule":rule.identity(),"parquet_bytes":fs::metadata(file)?.len(),"readback":evidenced})
+     );
+     Ok(())
+ }

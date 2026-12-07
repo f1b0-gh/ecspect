@@ -1,0 +1,86 @@
+{
+  "@timestamp": "2026-11-26T00:00:00Z",
+  "message": "raw retained",
+  "event": {
+    "kind": "event",
+    "category": [
+      "email"
+    ],
+    "action": "vendor.mail",
+    "dataset": "qualification.email_originating_ip",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "source_schema": {
+        "classification": {
+          "schema_class": "email_activity"
+        }
+      }
+    }
+  },
+  "ecspect": {
+    "class": "email",
+    "activity": "send",
+    "target": {
+      "email_source": {
+        "source_class": "message",
+        "message_uid_ref": "/email/message_id",
+        "direction_unmapped_code": 0,
+        "from_ref": "/email/from/address/0"
+      }
+    }
+  },
+  "email": {
+    "message_id": "mail-1",
+    "from": {
+      "address": [
+        "sender@example.test"
+      ]
+    },
+    "ecspect": {
+      "classification": [
+        {
+          "data_category": "personal",
+          "data_category_label": "Personal",
+          "confidentiality": "secret",
+          "confidentiality_label": "Secret",
+          "job_status": "partial",
+          "job_status_label": "Partial",
+          "job_uid": "job-one"
+        },
+        {
+          "unmapped": {
+            "data_category_code": 99,
+            "confidentiality_code": 0
+          },
+          "data_category_label": "Customer category",
+          "confidentiality_label": "Unknown"
+        },
+        {
+          "unmapped": {
+            "data_category_code": 99,
+            "confidentiality_code": 0
+          },
+          "data_category_label": "Customer category",
+          "confidentiality_label": "Unknown"
+        }
+      ],
+      "classification_sources": {
+        "single_ref": "/email/ecspect/classification/0",
+        "list_refs": [
+          "/email/ecspect/classification/1",
+          "/email/ecspect/classification/2"
+        ]
+      }
+    }
+  },
+  "related": {
+    "user": [
+      "not-an-email-role@example.test"
+    ],
+    "ip": [
+      "192.0.2.44",
+      "192.0.2.44",
+      "203.0.113.9"
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"name"="governing_policy_group_link","instantiated_as"="governing_policy_group_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.governing_policy_group_link.policy_ref","type"="keyword",},{"path"="ecspect.target.governing_policy_group_link.group_ref","type"="keyword",}],}

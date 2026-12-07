@@ -1,0 +1,1 @@
+{"name"="package_classification","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"package.name"={"type"="keyword",},"package.version"={"type"="keyword",},"ecspect.target.package.category"={"type"="keyword",},},},}

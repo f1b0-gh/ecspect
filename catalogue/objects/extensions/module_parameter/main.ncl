@@ -1,0 +1,1 @@
+{"name"="module_parameter","instantiated_as"="module_parameter","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.module_parameter.name","type"="keyword",},{"path"="ecspect.target.module_parameter.pre_value","type"="keyword",},{"path"="ecspect.target.module_parameter.post_value","type"="keyword",}],}

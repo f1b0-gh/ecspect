@@ -1,0 +1,13 @@
+{
+  "scope": "synthetic full-field test using pinned source objects; not registered class conversion",
+  "source_inputs": {
+    "evidence/correspondence-priorities/network-traffic-assessment-v1/source.json": "689c99e7ecd80c36c51b3a45b15a3a90e80490c2235cf34400f75e0f9bfc791f",
+    "evidence/network-traffic-temporal/source/timespan.json": "3c226a8f52216b3069f3448fbf4e1e96134b9cbe9d5994526236784b0ecfef42"
+  },
+  "native_counter_domains": "Existing ECS network/source/destination bytes/packets scalar nonnegative integer domains. Endpoints explicitly scalar in this fixture; native multi-owner routes remain to qualify.",
+  "remaining_semantics": [
+    "No comparison of window duration with composite units",
+    "Native SDK does not yet enforce all descriptive timespan should clauses",
+    "Class endpoint association is not proved by this object fixture"
+  ]
+}

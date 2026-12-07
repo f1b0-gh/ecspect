@@ -1,0 +1,1 @@
+{"fields"={"groups"={"cardinality"="array","fields"={"group_ref"={"cardinality"="scalar","required"=true,},"privilege_refs"={"cardinality"="array","max_items"=0,},},},"directory_email_refs"={"cardinality"="array",},},"forbidden"=["user_ref","domain_ref","type_kind_ref","type_label_ref","risk_level_ref","risk_label_ref","account_identity_ref","directory_manager_relation_ref"],}

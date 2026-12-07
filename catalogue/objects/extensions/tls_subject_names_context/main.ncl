@@ -1,0 +1,1 @@
+{"name"="tls_subject_names_context","instantiated_as"="subject_names","roles"=["target"],"state_graph"=false,"fields"=[{"path"="tls.ecspect.subject_names.peer","type"="keyword","allowed_values"=["client","server"],}],}

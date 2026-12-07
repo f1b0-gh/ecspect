@@ -1,0 +1,49 @@
+{
+  "source_commit": "3dd586f1f62e225336c2c7f3e93e4a45ca89c72e",
+  "installed_archive_sha256": "32003d3d70f5ec55ff59e6c72085173a8df4252693fe7b5d84912c45c5b83082",
+  "documentation_source_sha256": "141633b25c5e6c50f3acdfa175875834acb3dd48042e251d883077056ab1541b",
+  "definition": {
+    "evaluated_sha256": "0850941ea00a5fadcd3c4453acee4109f1ef466bca24816eb1d352b4d41c77ff",
+    "id": "states/file_inventory",
+    "kind": "state",
+    "metadata": {
+      "deprecated": true,
+      "event_kind": "asset",
+      "name": "file_inventory"
+    },
+    "module": "states/file_inventory/main.ncl"
+  },
+  "query": "ecspect.target.query.result",
+  "documentation_status": "additive_definition_available",
+  "native": null,
+  "additive": {
+    "documentation_status": "description_not_authored",
+    "field": {
+      "allowed_values": [
+        "exists",
+        "partial",
+        "not_found",
+        "error",
+        "unsupported"
+      ],
+      "path": "ecspect.target.query.result",
+      "type": "keyword"
+    },
+    "origin": "ecspect",
+    "owner": {
+      "evaluated_sha256": "cbf2cbc2bb8724438740da470b5b0e25c10e64a39708f2984fcc610320ae71a1",
+      "id": "objects/extensions/query_result_metadata",
+      "kind": "extension_object",
+      "module": "objects/extensions/query_result_metadata/main.ncl",
+      "pointer": "/fields/0"
+    },
+    "ownership_admission": "checked"
+  },
+  "qualification": {
+    "absence_means_forbidden": false,
+    "plan_admission": "not_evaluated",
+    "scope": "exact declarations within one definition; relations and inherited usages are not expanded",
+    "semantic_mapping": "not_evaluated",
+    "typed_grammar": "checked"
+  }
+}

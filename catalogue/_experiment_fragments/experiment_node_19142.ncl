@@ -1,0 +1,1 @@
+{"root"="user.risk.static_score","value_type"="number","predicates"={"numeric"="exact_float32_integer",},"alternatives"=[{"root"="user.target","descend"=[{"field"="risk.static_score",}],"value_type"="number","predicates"={"numeric"="exact_float32_integer",},}],}

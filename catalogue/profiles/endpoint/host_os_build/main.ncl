@@ -1,0 +1,1 @@
+{"name"="host_os_build","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"host.id"={"type"="keyword",},"ecspect.actor.host.os_build"={"type"="keyword",},},},}

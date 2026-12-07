@@ -1,0 +1,60 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "ecspect": {
+    "activity": "create",
+    "class": "api_activity",
+    "target": {
+      "endpoint_observation": [
+        {
+          "ip_ref": "/source/ip",
+          "native_ref": "/source",
+          "native_scope": "source",
+          "source_kind": "network_endpoint"
+        }
+      ],
+      "event": {
+        "actor_observation_ref": "/event/ecspect/actor_observation/0",
+        "src_endpoint_ref": "/ecspect/target/endpoint_observation/0"
+      }
+    }
+  },
+  "event": {
+    "action": "provider.create_resource",
+    "category": [
+      "api"
+    ],
+    "dataset": "qualification.actor_application",
+    "ecspect": {
+      "actor_observation": [
+        {
+          "application_ref": "/event/ecspect/application_observation/0"
+        }
+      ],
+      "application_observation": [
+        {
+          "name_ref": "/service/origin/1/name",
+          "native_ref": "/service/origin/1",
+          "native_scope": "origin",
+          "uid_ref": "/service/origin/1/id"
+        }
+      ]
+    },
+    "kind": "event"
+  },
+  "service": {
+    "id": "observed-api",
+    "name": "API server",
+    "origin": [
+      {
+        "id": "other-client",
+        "name": "Untouched"
+      },
+      {
+        "id": "client-7"
+      }
+    ]
+  },
+  "source": {
+    "ip": "192.0.2.10"
+  }
+}

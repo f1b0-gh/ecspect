@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="ecspect.user","variant"="native_user",},{"field"="groups",},{"field"="privilege_refs",}],},"target"={"root"="user","descend"=[{"field"="entity.attributes.permissions",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="entity.attributes.permissions",},}

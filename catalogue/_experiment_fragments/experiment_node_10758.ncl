@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_logger","variant"="service","descend"=[{"field"="uid_numeric_ref",}],},"target"={"root"="service","value_type"="string","descend"=[{"field"="id",}],"predicates"={"lexical"="long_decimal",},},"within"={"kind"="source_reference","field"="native_ref",},}

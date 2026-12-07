@@ -1,0 +1,1 @@
+{"name"="affected_package_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="package.ecspect.affected_package.unmapped.category_code","type"="long",},{"path"="package.ecspect.affected_package.unmapped.category_label","type"="wildcard","substring_searchable"=true,}],"within"=["affected_package_metadata"],}

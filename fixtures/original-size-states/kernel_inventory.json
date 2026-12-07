@@ -1,0 +1,21 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "asset",
+    "action": "query",
+    "dataset": "qualification.state.context"
+  },
+  "ecspect": {
+    "target": {
+      "query": {
+        "result": "exists"
+      },
+      "kernel": {
+        "unmapped_type_code": 0
+      }
+    }
+  },
+  "entity": {
+    "name": "observed-kernel-object"
+  }
+}

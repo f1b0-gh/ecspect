@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"={"ecspect.context.role"={"cardinality"="scalar",},"original"={"cardinality"="scalar","min_length"=0,},"full"={},"port"={},},"variant"=(import "experiment_node_5237.ncl"),"presence"={"untagged"=true,"max_occurrences"=1,},}

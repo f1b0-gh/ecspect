@@ -1,0 +1,100 @@
+{
+  "scope": "Partial source projection of the Patch State constraint and observed-device identity against independent native context",
+  "source": {
+    "class_uid": 5004,
+    "category_uid": 5,
+    "device": {
+      "name": "observed-device",
+      "type_id": 0,
+      "os": { "name": "Observed OS", "type_id": 0 }
+    }
+  },
+  "context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "event": {
+      "dataset": "qualification.patch_state",
+      "ecspect": { "source_schema": { "classification": { "schema_class": "patch_state" } } }
+    },
+    "host": { "name": "observed-device", "os": { "name": "Observed OS" } },
+    "ecspect": {
+      "target": {
+        "event": { "host_observation_ref": "/ecspect/target/host_observation/0" },
+        "host_observation": [
+          {
+            "native_ref": "/host",
+            "native_scope": "primary",
+            "source_context": "device",
+            "name_ref": "/host/name",
+            "unmapped_type_code": 0
+          }
+        ]
+      }
+    }
+  },
+  "routes": [
+    { "activity_id": 1, "type_uid": 500401, "definition": "states/patch_installation_event", "kind": "event", "action": "log" },
+    { "activity_id": 2, "type_uid": 500402, "definition": "states/patch_installation_event", "kind": "event", "action": "collect" },
+    { "activity_id": 1, "type_uid": 500401, "definition": "states/patch_installation_state", "kind": "state", "action": "log" },
+    { "activity_id": 2, "type_uid": 500402, "definition": "states/patch_installation_state", "kind": "state", "action": "collect" },
+    { "activity_id": 0, "type_uid": 500400, "definition": "records/patch_state_source_roots", "kind": "event", "action": "observed-patch-action" },
+    { "activity_id": 99, "type_uid": 500499, "definition": "records/patch_state_source_roots", "kind": "event", "action": "reported-patch-action" }
+  ],
+  "cases": [
+    {
+      "name": "observed_version",
+      "source_os_members": { "version": "11.2" },
+      "expected_values": {
+        "/host/os/version": "11.2",
+        "/ecspect/target/host_observation/0/os/version_ref": "/host/os/version"
+      }
+    },
+    {
+      "name": "observed_service_pack_name",
+      "source_os_members": { "sp_name": "Service Pack A" },
+      "expected_values": {
+        "/ecspect/target/host_observation/0/os/service_pack": "Service Pack A"
+      }
+    },
+    {
+      "name": "observed_service_pack_zero",
+      "source_os_members": { "sp_ver": 0 },
+      "expected_values": {
+        "/ecspect/target/host_observation/0/os/service_pack_version": 0
+      }
+    },
+    {
+      "name": "no_patch_operand",
+      "source_os_members": {},
+      "refusal": "source_presence"
+    },
+    {
+      "name": "actor_value_does_not_replace_observed_value",
+      "source_os_members": {},
+      "context_values": { "/ecspect/actor/host/os_service_pack": "Actor Pack" },
+      "refusal": "source_presence"
+    },
+    {
+      "name": "service_pack_value_has_wrong_type",
+      "source_os_members": { "sp_ver": "0" },
+      "refusal": "source_type"
+    },
+    {
+      "name": "observed_device_identity_conflicts",
+      "source_os_members": { "sp_name": "Service Pack A" },
+      "context_values": { "/host/name": "different-device" },
+      "refusal": "device_identity"
+    },
+    {
+      "name": "observed_version_conflicts",
+      "source_os_members": { "version": "11.2" },
+      "context_values": { "/host/os/version": "10.1" },
+      "refusal": "target_conflict"
+    }
+  ],
+  "expected_common_values": {
+    "/ecspect/target/event/host_observation_ref": "/ecspect/target/host_observation/0",
+    "/ecspect/target/host_observation/0/source_context": "device",
+    "/ecspect/target/host_observation/0/os/name_ref": "/host/os/name",
+    "/ecspect/target/host_observation/0/os/unmapped_type_code": 0
+  }
+}

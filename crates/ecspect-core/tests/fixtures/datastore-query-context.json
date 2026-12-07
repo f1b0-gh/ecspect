@@ -1,0 +1,39 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "event",
+    "dataset": "qualification.original_size.event_rest",
+    "category": [
+      "database"
+    ]
+  },
+  "ecspect": {
+    "class": "datastore",
+    "activity": "query",
+    "target": {
+      "resource_context": {
+        "layout": "scoped",
+        "database_ref": "/entity/target/0"
+      }
+    }
+  },
+  "source": {
+    "ip": "192.0.2.10"
+  },
+  "entity": {
+    "target": [
+      {
+        "name": "independently-observed-database",
+        "ecspect": {
+          "context": {
+            "role": "database"
+          },
+          "resource": {
+            "source_kind": "database",
+            "unmapped_type_code": 0
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"name"="cvss_metric","instantiated_as"="metrics","roles"=["target"],"state_graph"=false,"fields"=[{"path"="vulnerability.score.ecspect.cvss.metrics.name","type"="keyword",},{"path"="vulnerability.score.ecspect.cvss.metrics.value","type"="keyword",}],"within"=["cvss_assessment"],}

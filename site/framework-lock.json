@@ -1,0 +1,24 @@
+{
+  "source": "Published npm packages; no sibling checkout or local tarball required",
+  "repository": "https://github.com/f1b0-gh/astrok",
+  "packages": {
+    "@astrokjs/astro": {
+      "version": "0.1.0-beta.1",
+      "resolved": "https://registry.npmjs.org/@astrokjs/astro/-/astro-0.1.0-beta.1.tgz",
+      "integrity": "sha512-H7+dtWbA1bKKOeqzSA+PxjHp0IQUT5m7GicXTxxCjqZ/ZWftVmc00aZzbaDkD1qc06YTqArNvHHDUIH9R2oJSg==",
+      "gitHead": null
+    },
+    "@astrokjs/okf": {
+      "version": "0.1.0-beta.1",
+      "resolved": "https://registry.npmjs.org/@astrokjs/okf/-/okf-0.1.0-beta.1.tgz",
+      "integrity": "sha512-Z/ENaNpHgLo9KjPMHQSWMCyLht+MC4RfUACm9DepPkuw0UFGmpYiO+WMRho9joHEUHNyfLTR/FLDC+C+YH2+ug==",
+      "gitHead": null
+    },
+    "@astrokjs/theme": {
+      "version": "0.1.0-beta.1",
+      "resolved": "https://registry.npmjs.org/@astrokjs/theme/-/theme-0.1.0-beta.1.tgz",
+      "integrity": "sha512-m6Ez/Xj/SkMqJt7w4iVWVVnAl+7evba36IwVDTS74LSVebWICFWdhR6j2OK+1Ct9KRJZ2vSpEEJExifJCBwOPg==",
+      "gitHead": null
+    }
+  }
+}

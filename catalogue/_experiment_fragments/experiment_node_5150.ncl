@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.host_observation","descend"=[{"field"="location_ref",}],},"target"={"root"="host","descend"=[{"field"="geo",}],"alternatives"=[{"root"="host","descend"=[{"field"="target",},{"field"="geo",}],}],},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="geo",},}

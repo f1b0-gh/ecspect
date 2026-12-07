@@ -1,0 +1,1 @@
+{"root"="user.ecspect.account.identity_layout","value_type"="string","alternatives"=[{"root"="user.target","descend"=[{"field"="ecspect.account.identity_layout",}],"value_type"="string",},{"root"="user.effective","descend"=[{"field"="ecspect.account.identity_layout",}],"value_type"="string",}],}

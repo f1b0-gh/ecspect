@@ -1,0 +1,107 @@
+{
+  "@timestamp": "2026-11-26T12:00:00Z",
+  "event": {
+    "kind": "enrichment",
+    "action": "log",
+    "dataset": "qualification.whois"
+  },
+  "threat": {
+    "indicator": [
+      {
+        "name": "first.example",
+        "type": "domain-name"
+      },
+      {
+        "name": "second.example",
+        "type": "domain-name"
+      }
+    ]
+  },
+  "entity": {
+    "target": [
+      {
+        "name": "same.example",
+        "ecspect": {
+          "context": {
+            "role": "whois"
+          },
+          "whois": {
+            "created_at": 0,
+            "created_at_datetime": "1970-01-01T00:00:00Z",
+            "last_updated_or_seen_at": 1,
+            "last_updated_or_seen_at_datetime": "1970-01-01T00:00:00.001Z",
+            "dnssec_status": "signed",
+            "dnssec_status_label": "Signed",
+            "abuse_email": "abuse@registrar.example",
+            "abuse_phone": "+33 1 00 00 00 00",
+            "isp": "ISP",
+            "isp_org": "ISP parent",
+            "name_servers": [
+              "ns.example",
+              "ns.example"
+            ],
+            "registrar": "Registrar",
+            "status": "clientTransferProhibited",
+            "subdomains": [],
+            "subnet": "192.0.2.0/24",
+            "contacts_reported": true
+          }
+        }
+      },
+      {
+        "name": "same.example",
+        "ecspect": {
+          "context": {
+            "role": "whois"
+          }
+        }
+      },
+      {
+        "name": "A company or person",
+        "sub_type": "registrant",
+        "ecspect": {
+          "context": {
+            "role": "domain_contact"
+          },
+          "domain_contact": {
+            "email": "contact@example.test",
+            "phone": "+33 2 00 00 00 00",
+            "type_label": "Registrant"
+          }
+        }
+      },
+      {
+        "sub_type": "technical",
+        "ecspect": {
+          "context": {
+            "role": "domain_contact"
+          }
+        }
+      }
+    ]
+  },
+  "ecspect": {
+    "target": {
+      "indicator_whois_link": [
+        {
+          "indicator_ref": "/threat/indicator/0",
+          "whois_ref": "/entity/target/0"
+        },
+        {
+          "indicator_ref": "/threat/indicator/1",
+          "whois_ref": "/entity/target/1"
+        }
+      ],
+      "whois_contact_link": [
+        {
+          "whois_ref": "/entity/target/0",
+          "contact_ref": "/entity/target/2"
+        },
+        {
+          "whois_ref": "/entity/target/0",
+          "contact_ref": "/entity/target/3"
+        }
+      ]
+    }
+  }
+}

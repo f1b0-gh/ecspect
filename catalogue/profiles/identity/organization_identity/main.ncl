@@ -1,0 +1,1 @@
+{"name"="organization_identity","requirements"={"format_version"=1,"domain"="identity","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"organization.id"={"type"="keyword",},},{"organization.name"={"type"="keyword",},}],},}

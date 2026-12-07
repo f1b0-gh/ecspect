@@ -1,0 +1,1 @@
+{"name"="ja4_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.ja4_fingerprints.unmapped.fingerprint_type_code","type"="long",},{"path"="event.ecspect.ja4_fingerprints.unmapped.fingerprint_type_label","type"="wildcard","substring_searchable"=true,}],"within"=["ja4_fingerprint"],}

@@ -1,0 +1,1 @@
+{"name"="peripheral_identity","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"entity.name"={"type"="keyword",},},},}

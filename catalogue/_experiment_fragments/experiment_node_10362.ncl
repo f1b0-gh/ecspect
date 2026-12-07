@@ -1,0 +1,1 @@
+{"root"="source","descend"=[{"field"="user",},{"field"="id",}],"value_type"="string","alternatives"=[{"root"="destination","descend"=[{"field"="user",},{"field"="id",}],"value_type"="string",},{"root"="client.user","descend"=[{"field"="id",}],"value_type"="string",},{"root"="server.user","descend"=[{"field"="id",}],"value_type"="string",}],}

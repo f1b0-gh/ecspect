@@ -1,0 +1,1 @@
+{"name"="benchmark_observation","instantiated_as"="benchmark_observation","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.benchmark_observation.native_ref","type"="keyword",},{"path"="event.ecspect.benchmark_observation.control_refs","type"="keyword",}],}

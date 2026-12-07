@@ -1,0 +1,2 @@
+# Additive independent-context constraints for the source byte-count projection.
+{"name"="original_size_file","classes"=["email"],"requirements"={"format_version"=1,"domain"="messaging"},"schema"={"format_version"=1,"fields"={"ecspect.target.email_source"={"required"=true,"cardinality"="scalar","fields"={"source_class"={"required"=true,"cardinality"="scalar","allowed_values"=["file"]},"file_ref"={"required"=true,"cardinality"="scalar"}}}}}}

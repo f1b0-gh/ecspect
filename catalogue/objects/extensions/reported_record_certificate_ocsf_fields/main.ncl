@@ -1,0 +1,4 @@
+let direct = import "direct-fields.ncl" in
+std.record.remove "fields" direct & {
+  fields = direct.fields @ [{"path"="ecspect.target.reported_record_certificate.fingerprints.algorithm","type"="keyword"},{"path"="ecspect.target.reported_record_certificate.fingerprints.algorithm_id","type"="long"},{"path"="ecspect.target.reported_record_certificate.fingerprints.encoding","type"="keyword"},{"path"="ecspect.target.reported_record_certificate.fingerprints.encoding_id","type"="long"},{"path"="ecspect.target.reported_record_certificate.fingerprints.serialization","type"="keyword"},{"path"="ecspect.target.reported_record_certificate.fingerprints.serialization_id","type"="long"},{"path"="ecspect.target.reported_record_certificate.fingerprints.value","type"="keyword"},{"path"="ecspect.target.reported_record_certificate.sans.name","type"="keyword"},{"path"="ecspect.target.reported_record_certificate.sans.type","type"="keyword"}],
+}

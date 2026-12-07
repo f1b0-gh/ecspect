@@ -1,0 +1,1 @@
+{"name"="host_management","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"host.id"={"type"="keyword",},"host.entity.attributes.managed"={"type"="boolean",},"ecspect.actor.host.is_compliant"={"type"="boolean",},"ecspect.actor.host.is_trusted"={"type"="boolean",},},},}

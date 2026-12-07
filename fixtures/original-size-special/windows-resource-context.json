@@ -1,0 +1,72 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "event",
+    "dataset": "qualification.original_size.windows_resource",
+    "type": [
+      "access"
+    ],
+    "ecspect": {
+      "source_schema": {
+        "version": "1.9.0"
+      },
+      "windows_resource": {
+        "resource_ref": "/entity/target/0"
+      },
+      "actor_observation": [
+        {
+          "process_source_ref": "/event/ecspect/process_source_observation/0"
+        }
+      ],
+      "process_source_observation": [
+        {
+          "context": "process",
+          "native": {
+            "binding": "primary",
+            "native_ref": "/process",
+            "pid_ref": "/process/pid"
+          }
+        }
+      ]
+    }
+  },
+  "process": {
+    "pid": 42
+  },
+  "host": {
+    "name": "observed-windows-host"
+  },
+  "entity": {
+    "target": [
+      {
+        "name": "observed-object",
+        "ecspect": {
+          "context": {
+            "role": "windows_resource"
+          },
+          "windows_resource": {
+            "source_ref": "/event/ecspect/windows_resource",
+            "unmapped_type_code": 0
+          }
+        }
+      }
+    ]
+  },
+  "ecspect": {
+    "target": {
+      "event": {
+        "actor_observation_ref": "/event/ecspect/actor_observation/0",
+        "host_observation_ref": "/ecspect/target/host_observation/0"
+      },
+      "host_observation": [
+        {
+          "native_ref": "/host",
+          "native_scope": "primary",
+          "source_context": "device",
+          "name_ref": "/host/name",
+          "unmapped_type_code": 0
+        }
+      ]
+    }
+  }
+}

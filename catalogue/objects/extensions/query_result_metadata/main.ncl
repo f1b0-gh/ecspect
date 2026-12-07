@@ -1,0 +1,1 @@
+{"name"="query_result_metadata","instantiated_as"="query","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.query.result","type"="keyword","allowed_values"=["exists","partial","not_found","error","unsupported"],},{"path"="ecspect.target.query.unmapped_result_code","type"="long",},{"path"="ecspect.target.query.result_label","type"="keyword",}],}

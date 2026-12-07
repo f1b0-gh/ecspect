@@ -1,0 +1,1 @@
+{"source"={"root"="cloud.target","variant"="databucket","descend"=[{"field"="ecspect.resource",},{"field"="zone_ref",}],},"target"={"root"="cloud.target","descend"=[{"field"="availability_zone",}],"value_type"="string","variant"="databucket",},"within"={"kind"="source_root",},}

@@ -1,0 +1,1 @@
+{"service_application_graph_nodes_data"={"source"={"root"="event.ecspect.application_observation","descend"=[{"field"="resource_relationship",},{"field"="nodes",},{"field"="data_json",}],},},"service_application_graph_edges_data"={"source"={"root"="event.ecspect.application_observation","descend"=[{"field"="resource_relationship",},{"field"="edges",},{"field"="data_json",}],},},}

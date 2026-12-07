@@ -1,0 +1,1 @@
+{"name"="http_response_header","instantiated_as"="http_response_headers","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.http_response_headers.name","type"="keyword",},{"path"="event.ecspect.http_response_headers.value","type"="wildcard","substring_searchable"=true,}],}

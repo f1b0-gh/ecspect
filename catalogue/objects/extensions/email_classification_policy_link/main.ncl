@@ -1,0 +1,1 @@
+{"name"="email_classification_policy_link","instantiated_as"="email_classification_policy_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.email_classification_policy_link.classification_ref","type"="keyword",},{"path"="ecspect.target.email_classification_policy_link.policy_ref","type"="keyword",}],}

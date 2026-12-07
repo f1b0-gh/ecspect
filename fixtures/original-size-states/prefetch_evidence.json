@@ -1,0 +1,20 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "enrichment",
+    "action": "query",
+    "dataset": "qualification.state.context"
+  },
+  "ecspect": {
+    "target": {
+      "query": {
+        "result": "exists"
+      }
+    }
+  },
+  "file": {
+    "name": "OBSERVED.PF",
+    "path": "C:\\Windows\\Prefetch\\OBSERVED.PF",
+    "extension": "pf"
+  }
+}

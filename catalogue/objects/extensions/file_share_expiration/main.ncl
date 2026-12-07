@@ -1,0 +1,1 @@
+{"name"="file_share_expiration","instantiated_as"="file_share","roles"=["target"],"fields"=[{"path"="event.ecspect.file_share.expiration_time","type"="date","description"="The share expiration time."}]}

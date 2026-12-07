@@ -1,0 +1,1 @@
+{"name"="indicator_whois_link","instantiated_as"="indicator_whois_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.indicator_whois_link.indicator_ref","type"="keyword",},{"path"="ecspect.target.indicator_whois_link.whois_ref","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"name"="indicator_file_signature_link","instantiated_as"="indicator_file_signature_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.indicator_file_signature_link.file_ref","type"="keyword",},{"path"="ecspect.target.indicator_file_signature_link.signature_ref","type"="keyword",}],}

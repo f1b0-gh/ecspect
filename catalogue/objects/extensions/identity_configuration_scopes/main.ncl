@@ -1,0 +1,1 @@
+{"name"="identity_configuration_scopes","instantiated_as"="scopes","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.identity_configuration.scopes.owner_ref","type"="keyword",},{"path"="event.ecspect.identity_configuration.scopes.value_refs","type"="keyword",}],"within"=["identity_configuration"],}

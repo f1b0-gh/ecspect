@@ -1,0 +1,1 @@
+{"cardinality"="array","fields"={"extension_type"={"cardinality"="scalar",},"unmapped_type_code"={"cardinality"="scalar","allowed_values"=[99],},"type_label"={"cardinality"="scalar","min_length"=0,},"data_json"={"cardinality"="scalar","min_length"=0,},},"one_of"=[["extension_type"],["unmapped_type_code"]],}

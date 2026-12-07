@@ -1,0 +1,1 @@
+{"name"="permission_attack_capability","instantiated_as"="attack_capabilities","roles"=["target"],"state_graph"=false,"within"=["permission_analysis_summary","permission_service_analysis"],"fields"=[{"path"="event.ecspect.permission_analysis.service_analysis.attack_capabilities.privilege_refs","type"="keyword",}],}

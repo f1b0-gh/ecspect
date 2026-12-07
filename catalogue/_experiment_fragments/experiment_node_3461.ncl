@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.observer","descend"=[{"field"="product_installation_ref",}],},"target"={"root"="package","alternatives"=[{"root"="file","variant"={"cases"=["source_file","related_file","infected_file","observable_file"],"untagged"=true,},}],},}

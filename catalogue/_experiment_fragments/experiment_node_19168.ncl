@@ -1,0 +1,1 @@
+{"fields"={"id"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"domain"={"cardinality"="scalar",},"ecspect.context.role"={"cardinality"="scalar",},"ecspect.group"={"cardinality"="scalar","fields"={"description"={"cardinality"="scalar",},"type"={"cardinality"="scalar",},},},},"any_of"=[["id"],["name"]],}

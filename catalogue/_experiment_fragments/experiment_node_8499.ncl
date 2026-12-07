@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.user",},{"field"="account","variant"="associated_cloud_account",},{"field"="cloud_account_ref",}],},"target"={"root"="cloud","alternatives"=[{"root"="cloud.origin",},{"root"="cloud.target",}],},"requires"=["ecspect.account.identity_layout"],}

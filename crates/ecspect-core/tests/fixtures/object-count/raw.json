@@ -1,0 +1,72 @@
+{
+  "class_uid": 2004,
+  "activity_id": 1,
+  "anomaly_analyses": [
+    {
+      "analysis_targets": [
+        {
+          "name": "alice",
+          "type": "User Account"
+        }
+      ],
+      "anomalies": [
+        {
+          "observation_parameter": "user_agent",
+          "observations": [
+            {
+              "value": "curl",
+              "count": 2
+            },
+            {
+              "value": "curl",
+              "count": 9007199254740993
+            },
+            {
+              "value": "python"
+            }
+          ]
+        },
+        {
+          "observation_parameter": "address",
+          "observations": [
+            {
+              "value": "192.0.2.1",
+              "count": 0
+            }
+          ]
+        }
+      ],
+      "baselines": [
+        {
+          "observation_parameter": "user_agent",
+          "observations": [
+            {
+              "value": "curl",
+              "count": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "analysis_targets": [
+        {
+          "name": "alice",
+          "type": "User Account"
+        }
+      ],
+      "anomalies": [
+        {
+          "observation_parameter": "user_agent",
+          "observations": [
+            {
+              "value": "curl",
+              "count": 11
+            }
+          ]
+        }
+      ],
+      "baselines": []
+    }
+  ]
+}

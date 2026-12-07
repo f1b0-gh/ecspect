@@ -1,0 +1,56 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "enrichment",
+    "action": "query",
+    "dataset": "qualification.state.context",
+    "ecspect": {
+      "source_schema": {
+        "classification": {
+          "schema_class": "evidence_info"
+        }
+      },
+      "process_source_observation": [
+        {
+          "context": "process",
+          "native": {
+            "binding": "primary",
+            "native_ref": "/process",
+            "pid_ref": "/process/pid"
+          }
+        }
+      ]
+    }
+  },
+  "ecspect": {
+    "target": {
+      "query": {
+        "result": "exists",
+        "source_evidence": {
+          "child": "process",
+          "reported_type_id": 10,
+          "process_ref": "/event/ecspect/process_source_observation/0"
+        }
+      },
+      "host_observation": [
+        {
+          "native_ref": "/host",
+          "native_scope": "primary",
+          "source_context": "device",
+          "name_ref": "/host/name",
+          "unmapped_type_code": 0
+        }
+      ],
+      "event": {
+        "host_observation_ref": "/ecspect/target/host_observation/0"
+      }
+    }
+  },
+  "host": {
+    "name": "independently-observed-host"
+  },
+  "process": {
+    "pid": 42,
+    "entity_id": "independently-observed-process"
+  }
+}

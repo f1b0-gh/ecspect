@@ -1,0 +1,1 @@
+[{"ip"="source.ip","port"="source.port",},{"ip"="source.nat.ip","port"="source.nat.port",},{"ip"="destination.ip","port"="destination.port",},{"ip"="destination.nat.ip","port"="destination.nat.port",},{"ip"="client.ip","port"="client.port",},{"ip"="client.nat.ip","port"="client.nat.port",},{"ip"="server.ip","port"="server.port",},{"ip"="server.nat.ip","port"="server.nat.port",}]

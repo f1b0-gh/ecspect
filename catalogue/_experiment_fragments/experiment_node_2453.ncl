@@ -1,0 +1,1 @@
+{"fields"={"id"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"type"={},"sub_type"={"min_items"=1,},"raw.uid_numeric"={"raw_type"="long","cardinality"="scalar",},"raw.uid_alt"={"raw_type"="keyword","cardinality"="scalar",},},"any_of"=[["id"],["name"]],"dependent_any_of"={"raw.uid_numeric"=[["id"]],},}

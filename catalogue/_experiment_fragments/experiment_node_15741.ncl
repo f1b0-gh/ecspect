@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.iam_role_observation","descend"=[{"field"="session","variant"={"untagged"=true,"cases"=["primary_session"],},},{"field"="uid_alt_ref",}],},"target"={"root"="entity.id","value_type"="string","alternatives"=[{"root"="entity.reference","value_type"="string",}],},}

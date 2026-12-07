@@ -1,0 +1,7 @@
+{
+  "independent_fixture": true,
+  "input": "migration/assignee-group-probe/fixture.json",
+  "input_sha256": "e8de050d98d68d625c865b470f37116759bd0eb6848294d848f569d9844f2503",
+  "fixture_sha256": "bde23d27bc69df5b233fd3ebc31dc74781023bc5c6598cff69d7a728a59f11f0",
+  "changes": "Wrap source group in its OCSF class record; replace proposed source-owned declaration with the planned fresh declaration. Context and complete expected output unchanged."
+}

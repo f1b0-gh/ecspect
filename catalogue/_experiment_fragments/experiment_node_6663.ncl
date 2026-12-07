@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="process_name_process_session_leader",},"target"={"root"="process","descend"=[{"field"="session_leader",},{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="name",},}

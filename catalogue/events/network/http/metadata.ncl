@@ -1,0 +1,1 @@
+{"class"="http","domain"="network","compatible_event_category"=["network","web"],"activities"=[{"name"="request","description"="Requête HTTP.",},{"name"="response","description"="Réponse HTTP.",},{"name"="redirect","description"="Redirection.",}],}

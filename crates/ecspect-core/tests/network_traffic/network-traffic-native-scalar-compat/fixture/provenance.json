@@ -1,0 +1,9 @@
+{
+  "base": "migration/network-traffic-complete/fixture/catalogue",
+  "sha256": {
+    "traffic.ncl": "62d548d8ac7ca599c9f395db0d9a7b37049c999191f639b56e47cce9f08a5d37",
+    "timespan.ncl": "8dcd5c9b0ad02e257335c391573d3b44ac3ddb003efa411b9ad1f70481354488",
+    "record.ncl": "008c965626598ebfe9461d0b7e614d5df29780859d0b84d383cc21ccf7f9bb02"
+  },
+  "changes": "Only the six native ECS bytes/packets leaf cardinalities: omitted/native or explicit array. Owners, fields, references and numeric domains retained."
+}

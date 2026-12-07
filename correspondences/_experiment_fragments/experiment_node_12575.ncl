@@ -1,0 +1,1 @@
+{"arrays"=["related.hash"],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1network~1dns.yml","definition"="schema/events/network/dns.yml","definition_deprecated"=false,"pointer"="/schema/fields/related/fields/hash",}

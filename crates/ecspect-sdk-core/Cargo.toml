@@ -1,0 +1,23 @@
+[package]
+name = "ecspect-sdk-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[lints]
+workspace = true
+[dependencies]
+sha2 = { workspace = true, optional = true }
+antalya-rs = { workspace = true, optional = true }
+ecspect-core = { path = "../ecspect-core", version = "0.2.0" }
+arrow-array = { workspace = true, optional = true }
+arrow-schema = { workspace = true, optional = true }
+parquet = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+[features]
+antalya = ["analytics", "dep:antalya-rs", "dep:sha2"]
+antalya-tls = ["antalya", "antalya-rs/tls"]
+analytics = ["dep:arrow-array", "dep:arrow-schema", "dep:parquet", "dep:serde_json"]
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }

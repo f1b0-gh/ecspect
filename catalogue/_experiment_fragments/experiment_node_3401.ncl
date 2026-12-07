@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="classifications",},{"field"="discoveries",},{"field"="occurrence_refs",}],},"target"={"root"="event.ecspect.collection_product","descend"=[{"field"="classifications",},{"field"="discoveries",},{"field"="occurrences",}],},"within"={"kind"="source_ancestor","depth"=2,},}

@@ -1,0 +1,1 @@
+{"event.ecspect.user_source_observation"={"fields"={"event.ecspect.user_source_observation"={"cardinality"="array","fields"={"related_manager_ref"={"cardinality"="scalar",},"user.directory_manager_relation_ref"={"cardinality"="scalar",},},"not_together"=[["related_manager_ref","user.directory_manager_relation_ref"]],},},},}

@@ -1,0 +1,1 @@
+{"base_address"={"cardinality"="scalar",},"start_address"={"cardinality"="scalar",},"function_name"={"cardinality"="scalar",},"load_type"={"cardinality"="scalar",},"load_type_label"={"cardinality"="scalar",},"unmapped_load_type_code"={"cardinality"="scalar","allowed_values"=[0,99],},"invocation_ref"={"cardinality"="scalar",},"file_ref"={"cardinality"="scalar",},}

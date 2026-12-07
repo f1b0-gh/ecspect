@@ -1,0 +1,1 @@
+{"name"="datastore_identity","requirements"={"format_version"=1,"domain"="data","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"entity.target.id"={"type"="keyword",},},{"entity.target.name"={"type"="keyword",},}],},}

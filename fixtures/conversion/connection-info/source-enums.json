@@ -1,0 +1,133 @@
+{
+  "provenance": {
+    "source": "evidence/connection-info-probe/source-assessment-v1/source.json",
+    "source_sha256": "ef1b81f9d052b58c6da16e6c134cbedf48af6d5ec4f9b155f1311854e03ee6b1",
+    "scope": "three pinned enum attributes retained for export tests"
+  },
+  "objects": {
+    "network_connection_info": {
+      "attributes": {
+        "boundary_id": {
+          "caption": "Boundary ID",
+          "description": "<p>The normalized identifier of the boundary of the connection. </p><p> For cloud connections, this translates to the traffic-boundary (same VPC, through IGW, etc.). For traditional networks, this is described as Local, Internal, or External.</p>",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The connection boundary is unknown."
+            },
+            "1": {
+              "caption": "Localhost",
+              "description": "Local network traffic on the same endpoint."
+            },
+            "10": {
+              "caption": "Gateway VPC",
+              "description": "Through a gateway VPC endpoint (Nitro-based instances only)"
+            },
+            "11": {
+              "caption": "Internet Gateway",
+              "description": "Through an Internet gateway (Nitro-based instances only)"
+            },
+            "2": {
+              "caption": "Internal",
+              "description": "Internal network traffic between two endpoints inside network."
+            },
+            "3": {
+              "caption": "External",
+              "description": "External network traffic between two endpoints on the Internet or outside the network."
+            },
+            "4": {
+              "caption": "Same VPC",
+              "description": "Through another resource in the same VPC"
+            },
+            "5": {
+              "caption": "Internet/VPC Gateway",
+              "description": "Through an Internet gateway or a gateway VPC endpoint"
+            },
+            "6": {
+              "caption": "Virtual Private Gateway",
+              "description": "Through a virtual private gateway"
+            },
+            "7": {
+              "caption": "Intra-region VPC",
+              "description": "Through an intra-region VPC peering connection"
+            },
+            "8": {
+              "caption": "Inter-region VPC",
+              "description": "Through an inter-region VPC peering connection"
+            },
+            "9": {
+              "caption": "Local Gateway",
+              "description": "Through a local gateway"
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The boundary is not mapped. See the <code>boundary</code> attribute, which contains a data source specific value."
+            }
+          },
+          "requirement": "recommended",
+          "sibling": "boundary",
+          "type": "integer_t",
+          "type_name": "Integer"
+        },
+        "direction_id": {
+          "caption": "Direction ID",
+          "description": "The normalized identifier of the direction of the initiated connection, traffic, or email.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The connection direction is unknown."
+            },
+            "1": {
+              "caption": "Inbound",
+              "description": "Inbound network connection. The connection originated from the Internet or outside network, destined for services on the inside network."
+            },
+            "2": {
+              "caption": "Outbound",
+              "description": "Outbound network connection. The connection originated from inside the network, destined for services on the Internet or outside network."
+            },
+            "3": {
+              "caption": "Lateral",
+              "description": "Lateral network connection. The connection originated from inside the network, destined for services on the inside network."
+            },
+            "4": {
+              "caption": "Local",
+              "description": "Local network connection (<code>localhost</code>). The connection is intra-device, originating from and destined for services running on the same device."
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The direction is not mapped. See the <code>direction</code> attribute, which contains a data source specific value."
+            }
+          },
+          "requirement": "required",
+          "sibling": "direction",
+          "type": "integer_t",
+          "type_name": "Integer"
+        },
+        "protocol_ver_id": {
+          "caption": "IP Version ID",
+          "description": "The Internet Protocol version identifier.",
+          "enum": {
+            "0": {
+              "caption": "Unknown",
+              "description": "The protocol version is unknown."
+            },
+            "4": {
+              "caption": "Internet Protocol version 4 (IPv4)"
+            },
+            "6": {
+              "caption": "Internet Protocol version 6 (IPv6)"
+            },
+            "99": {
+              "caption": "Other",
+              "description": "The protocol version is not mapped. See the <code>protocol_ver</code> attribute, which contains a data source specific value."
+            }
+          },
+          "requirement": "recommended",
+          "sibling": "protocol_ver",
+          "type": "integer_t",
+          "type_name": "Integer"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "event": {
+    "ecspect": {
+      "proxy_traffic_observation": [
+        {
+          "bytes_missed": 0,
+          "chunks": 3,
+          "chunks_in": 1,
+          "chunks_out": 2,
+          "start_millis": 1750,
+          "start_millis_datetime": "1970-01-01T00:00:01.75Z",
+          "end_millis": 2500,
+          "end_millis_datetime": "1970-01-01T00:00:02.5Z",
+          "timespan": {
+            "duration_milliseconds": 1,
+            "duration_seconds": 2,
+            "duration_minutes": 3,
+            "duration_hours": 4,
+            "duration_days": 5,
+            "duration_weeks": 6,
+            "duration_months": 7,
+            "duration_years_decimal": "9223372036854775808",
+            "start_millis": 1000,
+            "start_millis_datetime": "1970-01-01T00:00:01Z",
+            "end_millis": 2000,
+            "end_millis_datetime": "1970-01-01T00:00:02Z",
+            "span_type_unmapped_code": 99,
+            "span_type_label": "compound reported span"
+          },
+          "network": {
+            "bytes": 9007199254741005,
+            "packets": 11
+          },
+          "source": {
+            "bytes": 9007199254740995,
+            "packets": 7
+          },
+          "destination": {
+            "bytes": 10,
+            "packets": 4
+          }
+        }
+      ]
+    }
+  },
+  "ecspect": {
+    "target": {
+      "event": {
+        "proxy_traffic_ref": "/event/ecspect/proxy_traffic_observation/0"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"fields"={"ecspect.identity.layout"={"cardinality"="scalar",},},"variant"=(import "experiment_node_4187.ncl"),"forbidden"=["ecspect.group.privileges","ecspect.group.privilege_layout","ecspect.group.privilege_refs","ecspect.group.primary_subject_ref","ecspect.group.type_ref","ecspect.group.permission_owner_ref"],}

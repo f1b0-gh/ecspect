@@ -1,0 +1,442 @@
+{
+  "format_version": 1,
+  "source": {
+    "class": "email_activity",
+    "class_uid": 4009,
+    "nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "version": "1.9.0"
+  },
+  "routes": [
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        1
+      ],
+      "target": {
+        "activity": "send",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        2
+      ],
+      "target": {
+        "activity": "receive",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        3
+      ],
+      "target": {
+        "activity": "scan",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        4
+      ],
+      "target": {
+        "activity": "trace",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        5
+      ],
+      "target": {
+        "activity": "relay",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        0,
+        99
+      ],
+      "target": {
+        "definition": "records/email_activity_source_roots",
+        "kind": "record"
+      }
+    }
+  ],
+  "id": "ocsf.email_activity.attacks",
+  "rules": [],
+  "source_owned_groups": [
+    {
+      "id": "attacks",
+      "source_field": "attacks",
+      "meaning": "Complete source-owned attack occurrences with exact supplied values and ordered event ownership; no inferred identifiers or relationships.",
+      "records": {
+        "children": [
+          {
+            "array": false,
+            "children": [],
+            "fields": [
+              {
+                "binding": "attack_tactic_id_ref",
+                "carrier": "threat.tactic.id",
+                "encoding": "text",
+                "source": "uid",
+                "target": "id_ref"
+              },
+              {
+                "binding": "attack_tactic_numeric_id_ref",
+                "carrier": "threat.tactic.id",
+                "encoding": "long_decimal",
+                "source": "uid_numeric",
+                "target": "numeric_id_ref"
+              },
+              {
+                "binding": "attack_tactic_name_ref",
+                "carrier": "threat.tactic.name",
+                "encoding": "text",
+                "source": "name",
+                "target": "name_ref"
+              },
+              {
+                "binding": "attack_tactic_reference_ref",
+                "carrier": "threat.tactic.reference",
+                "encoding": "text",
+                "source": "src_url",
+                "target": "reference_ref"
+              }
+            ],
+            "source": "tactic",
+            "source_object": "tactic",
+            "target": "tactic"
+          },
+          {
+            "array": true,
+            "children": [],
+            "fields": [
+              {
+                "binding": "attack_tactics_id_ref",
+                "carrier": "threat.tactic.id",
+                "encoding": "text",
+                "source": "uid",
+                "target": "id_ref"
+              },
+              {
+                "binding": "attack_tactics_numeric_id_ref",
+                "carrier": "threat.tactic.id",
+                "encoding": "long_decimal",
+                "source": "uid_numeric",
+                "target": "numeric_id_ref"
+              },
+              {
+                "binding": "attack_tactics_name_ref",
+                "carrier": "threat.tactic.name",
+                "encoding": "text",
+                "source": "name",
+                "target": "name_ref"
+              },
+              {
+                "binding": "attack_tactics_reference_ref",
+                "carrier": "threat.tactic.reference",
+                "encoding": "text",
+                "source": "src_url",
+                "target": "reference_ref"
+              }
+            ],
+            "source": "tactics",
+            "source_object": "tactic",
+            "target": "tactics"
+          },
+          {
+            "array": false,
+            "children": [],
+            "fields": [
+              {
+                "binding": "attack_technique_id_ref",
+                "carrier": "threat.technique.id",
+                "encoding": "text",
+                "source": "uid",
+                "target": "id_ref"
+              },
+              {
+                "binding": "attack_technique_numeric_id_ref",
+                "carrier": "threat.technique.id",
+                "encoding": "long_decimal",
+                "source": "uid_numeric",
+                "target": "numeric_id_ref"
+              },
+              {
+                "binding": "attack_technique_name_ref",
+                "carrier": "threat.technique.name",
+                "encoding": "text",
+                "source": "name",
+                "target": "name_ref"
+              },
+              {
+                "binding": "attack_technique_reference_ref",
+                "carrier": "threat.technique.reference",
+                "encoding": "text",
+                "source": "src_url",
+                "target": "reference_ref"
+              }
+            ],
+            "source": "technique",
+            "source_object": "technique",
+            "target": "technique"
+          },
+          {
+            "array": false,
+            "children": [],
+            "fields": [
+              {
+                "binding": "attack_subtechnique_id_ref",
+                "carrier": "threat.technique.subtechnique.id",
+                "encoding": "text",
+                "source": "uid",
+                "target": "id_ref"
+              },
+              {
+                "binding": "attack_subtechnique_numeric_id_ref",
+                "carrier": "threat.technique.subtechnique.id",
+                "encoding": "long_decimal",
+                "source": "uid_numeric",
+                "target": "numeric_id_ref"
+              },
+              {
+                "binding": "attack_subtechnique_name_ref",
+                "carrier": "threat.technique.subtechnique.name",
+                "encoding": "text",
+                "source": "name",
+                "target": "name_ref"
+              },
+              {
+                "binding": "attack_subtechnique_reference_ref",
+                "carrier": "threat.technique.subtechnique.reference",
+                "encoding": "text",
+                "source": "src_url",
+                "target": "reference_ref"
+              }
+            ],
+            "source": "sub_technique",
+            "source_object": "sub_technique",
+            "target": "subtechnique"
+          },
+          {
+            "array": false,
+            "children": [
+              {
+                "array": true,
+                "children": [
+                  {
+                    "array": false,
+                    "children": [],
+                    "fields": [
+                      {
+                        "encoding": "text",
+                        "source": "uid",
+                        "target": "uid"
+                      },
+                      {
+                        "encoding": "long_decimal",
+                        "source": "uid_numeric",
+                        "target": "numeric_uid"
+                      },
+                      {
+                        "encoding": "text",
+                        "source": "name",
+                        "target": "name"
+                      },
+                      {
+                        "binding": "native_source_url_0d82715953da8657",
+                        "carrier": "url.original",
+                        "encoding": "url",
+                        "source": "src_url",
+                        "target": "reference_url_ref"
+                      }
+                    ],
+                    "source": "d3f_tactic",
+                    "source_object": "d3f_tactic",
+                    "target": "tactic"
+                  },
+                  {
+                    "array": false,
+                    "children": [],
+                    "fields": [
+                      {
+                        "encoding": "text",
+                        "source": "uid",
+                        "target": "uid"
+                      },
+                      {
+                        "encoding": "long_decimal",
+                        "source": "uid_numeric",
+                        "target": "numeric_uid"
+                      },
+                      {
+                        "encoding": "text",
+                        "source": "name",
+                        "target": "name"
+                      },
+                      {
+                        "binding": "native_source_url_372ecf41ba8de204",
+                        "carrier": "url.original",
+                        "encoding": "url",
+                        "source": "src_url",
+                        "target": "reference_url_ref"
+                      }
+                    ],
+                    "source": "d3f_technique",
+                    "source_object": "d3f_technique",
+                    "target": "technique"
+                  }
+                ],
+                "fields": [
+                  {
+                    "encoding": "text",
+                    "source": "version",
+                    "target": "framework_version"
+                  }
+                ],
+                "source": "countermeasures",
+                "source_object": "d3fend",
+                "target": "countermeasures"
+              }
+            ],
+            "fields": [
+              {
+                "encoding": "text",
+                "source": "uid",
+                "target": "uid"
+              },
+              {
+                "encoding": "long_decimal",
+                "source": "uid_numeric",
+                "target": "numeric_uid"
+              },
+              {
+                "encoding": "text",
+                "source": "name",
+                "target": "name"
+              },
+              {
+                "binding": "native_source_url_3858045087894125",
+                "carrier": "url.original",
+                "encoding": "url",
+                "source": "src_url",
+                "target": "reference_url_ref"
+              }
+            ],
+            "source": "mitigation",
+            "source_object": "mitigation",
+            "target": "mitigation"
+          }
+        ],
+        "companions": [
+          {
+            "companion": "uid_numeric",
+            "owner": "tactic",
+            "primary": "uid"
+          },
+          {
+            "companion": "uid_numeric",
+            "owner": "technique",
+            "primary": "uid"
+          },
+          {
+            "companion": "uid_numeric",
+            "owner": "sub_technique",
+            "primary": "uid"
+          },
+          {
+            "companion": "uid_numeric",
+            "owner": "mitigation",
+            "primary": "uid"
+          },
+          {
+            "companion": "uid_numeric",
+            "owner": "d3f_tactic",
+            "primary": "uid"
+          },
+          {
+            "companion": "uid_numeric",
+            "owner": "d3f_technique",
+            "primary": "uid"
+          }
+        ],
+        "event_binding": "event_attack_occurrences",
+        "event_reference": "ecspect.target.event.attack_refs",
+        "fields": [
+          {
+            "encoding": "text",
+            "source": "version",
+            "target": "framework_version"
+          }
+        ],
+        "id": "ocsf.attack.records",
+        "source_object": "attack",
+        "target_collection": "event.ecspect.attacks"
+      }
+    }
+  ]
+}

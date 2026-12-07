@@ -1,0 +1,1 @@
+{"classification_ref"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.classification",}],"unique"=true,},"policy_ref"={"root"="rule","variant"="generating_policy","alternatives"=[{"root"="entity.target","variant"="classification_policy",}],},}

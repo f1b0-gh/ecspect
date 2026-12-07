@@ -1,0 +1,1 @@
+{"fields"={"threat.enrichments"={"cardinality"="array","fields"={"indicator"={"cardinality"="scalar","fields"=(import "experiment_node_41511.ncl"),},},},},"record_references"={"embedded_email_parent_matched_osint"=(import "experiment_node_20076.ncl"),},}

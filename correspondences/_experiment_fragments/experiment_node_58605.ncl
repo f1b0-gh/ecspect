@@ -1,0 +1,1 @@
+[{"context_fields"=[{"owner"="container","path"="container.runtime",},{"owner"="container","path"="container.image.hash.all",},{"owner"="container","path"="container.image.tag",}],"fields"={"container-id"="container.id",},"optional_fields"={"container-image-name"="container.image.name","container-name"="container.name",},}]

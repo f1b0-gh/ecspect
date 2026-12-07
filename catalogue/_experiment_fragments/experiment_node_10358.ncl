@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.user_source_observation","descend"=[{"field"="user","variant"="endpoint_user",},{"field"="user_ref",}],},"target"={"root"="source","descend"=[{"field"="user",}],"alternatives"=[{"root"="destination","descend"=[{"field"="user",}],},{"root"="client.user",},{"root"="server.user",}],},}

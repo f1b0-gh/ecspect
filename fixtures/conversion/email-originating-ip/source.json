@@ -1,0 +1,13 @@
+{
+  "class_uid": 4009,
+  "activity_id": 1,
+  "email": {
+    "message_uid": "mail-1",
+    "from": "sender@example.test",
+    "x_originating_ip": [
+      "2001:db8::5",
+      "192.0.2.44",
+      "2001:db8::5"
+    ]
+  }
+}

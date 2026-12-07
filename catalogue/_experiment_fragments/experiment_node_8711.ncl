@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.user",},{"field"="directory_manager_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="directory_manager",},"within"={"kind"="target_ancestor_reference","depth"=2,"field"="parent_ref",},"mirror"=(import "experiment_node_1742.ncl"),}

@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.user","variant"="native_user",},{"field"="directory_display_name_ref",}],},"target"=(import "experiment_node_12580.ncl"),"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=2,"target_field"="entity.display_name",},}

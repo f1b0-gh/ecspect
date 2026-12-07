@@ -1,0 +1,1 @@
+{"name"="indicator_analytic_context","instantiated_as"="indicator","roles"=["target"],"state_graph"=false,"fields"=[{"path"="threat.indicator.ecspect.indicator.related_analytic_refs","type"="keyword",},{"path"="threat.enrichments.indicator.ecspect.indicator.related_analytic_refs","type"="keyword",}],}

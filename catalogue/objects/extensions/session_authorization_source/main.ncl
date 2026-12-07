@@ -1,0 +1,1 @@
+{"name"="session_authorization_source","instantiated_as"="session_authorization","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.session_authorization.group_ref","type"="keyword",},{"path"="event.ecspect.session_authorization.group_refs","type"="keyword",},{"path"="event.ecspect.session_authorization.iam_role_refs","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"name"="affected_package_link","instantiated_as"="affected_package_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.affected_package_link.vulnerability_ref","type"="keyword",},{"path"="ecspect.target.affected_package_link.package_refs","type"="keyword",}],}

@@ -1,0 +1,22 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "asset",
+    "action": "log",
+    "dataset": "qualification.state.context"
+  },
+  "host": {
+    "name": "independently-observed-host"
+  },
+  "package": [
+    {
+      "name": "observed-component",
+      "version": "1.0",
+      "ecspect": {
+        "component": {
+          "role": "subject"
+        }
+      }
+    }
+  ]
+}

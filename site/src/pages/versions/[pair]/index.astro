@@ -1,0 +1,8 @@
+---
+import Overview from '../index.astro';
+import { comparisons } from '../../../../scripts/version-comparison.mjs';
+export function getStaticPaths() {
+  return comparisons().map(({pair}) => ({params:{pair}}));
+}
+---
+<Overview pair={Astro.params.pair} />

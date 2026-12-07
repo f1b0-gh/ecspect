@@ -1,0 +1,1 @@
+({"name"="ai_message_context","classes"=["dns","http","network"],"requirements"={"format_version"=1,"domain"="network"}}) & {schema=(import "../../../records/ai_operation_context_overlay/main.ncl").schema}

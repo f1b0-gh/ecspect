@@ -1,0 +1,38 @@
+{
+  "class_uid": 4009,
+  "activity_id": 1,
+  "email": {
+    "message_uid": "mail-1",
+    "from": "from-one@example.test",
+    "from_list": [
+      "from-one@example.test",
+      "from-two@example.test",
+      "from-one@example.test"
+    ],
+    "to": [
+      "to-one@example.test",
+      "to-two@example.test",
+      "to-one@example.test"
+    ],
+    "cc": [
+      "cc@example.test"
+    ],
+    "bcc": [],
+    "reply_to": "reply-scalar@example.test",
+    "reply_to_list": [
+      "reply-list@example.test",
+      "reply-scalar@example.test"
+    ],
+    "sender": "sender@example.test",
+    "delivered_to": "delivered@example.test",
+    "delivered_to_list": [
+      "delivered@example.test",
+      "to-two@example.test"
+    ],
+    "smtp_to": [
+      "smtp@example.test",
+      "to-two@example.test",
+      "smtp@example.test"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+---
+import { isMappingEvidence } from '../../scripts/mapping-evidence.mjs';
+import { presentation } from '../../scripts/presentation.mjs';
+import pageFilterUrl from '../scripts/page-filter.mjs?url&no-inline';
+import Inventory from '../components/Inventory.astro';
+import Catalogue from '../layouts/Catalogue.astro';
+import DeprecationNotice from '../components/DeprecationNotice.astro';
+export async function getStaticPaths() {
+  const base = import.meta.env.BASE_URL;
+  const { pages } = await presentation(base);
+  return pages.map(page => ({
+    params: { slug: decodeURIComponent(page.document.url.slice(base.length).replace(/\/$/, '')) || undefined },
+    props: page,
+  }));
+}
+const { document, hasObservables, html, inventory } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const correspondenceDetail = isMappingEvidence(document.url, base);
+const observableDetail = (document.url.startsWith(`${base}observables/`) && document.url !== `${base}observables/`) || document.url.startsWith(`${base}ocsf-observables/`);
+---
+<Catalogue title={document.title} sourceUrl={document.sourceUrl} hasObservables={hasObservables}>
+      {inventory ? <Inventory html={html} inventory={inventory} /> : <>
+      {!observableDetail && !correspondenceDetail && <>
+        <label class="filter">Filtrer les lignes et les liens de cette page<input type="search" id="filter" placeholder="Champ, classe, observable, composant…" /></label>
+        <p id="filter-status" aria-live="polite"></p>
+        <script is:inline type="module" src={pageFilterUrl}></script>
+      </>}
+      <DeprecationNotice url={document.url} />
+      <article set:html={html} />
+      </>}
+</Catalogue>

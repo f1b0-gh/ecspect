@@ -1,0 +1,1 @@
+{"cardinality"="array","fields"=(import "experiment_node_183.ncl"),"not_together"=[["algorithm","unmapped_algorithm_code"],["encoding","unmapped_encoding_code"],["serialization","unmapped_serialization_code"]],"one_of"=[["algorithm"],["unmapped_algorithm_code"]],}

@@ -1,0 +1,1 @@
+{"name"="registry_value","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"registry.hive"={"type"="keyword",},"registry.key"={"type"="keyword",},"registry.value"={"type"="keyword",},},},}

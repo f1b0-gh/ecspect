@@ -1,0 +1,1 @@
+({"name"="event_aggregation","classes"=["network","dns","http"],"requirements"={"domain"="network","format_version"=1}}) & {schema=({"format_version"=1}) & {fields=(import "../../../library/event-aggregation-count-fields.ncl") & {"event.action"={"cardinality"="scalar"},"network.protocol"={"cardinality"="scalar"}}}}

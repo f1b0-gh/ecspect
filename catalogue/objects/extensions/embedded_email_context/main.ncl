@@ -1,0 +1,1 @@
+{"name"="embedded_email_context","instantiated_as"="context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="email.ecspect.context.role","type"="keyword","allowed_values"=["source_email"],}],}

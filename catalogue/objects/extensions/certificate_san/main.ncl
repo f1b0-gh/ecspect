@@ -1,0 +1,1 @@
+{"name"="certificate_san","instantiated_as"="san","roles"=["target"],"state_graph"=false,"fields"=[{"path"="file.x509.ecspect.san.type","type"="keyword",},{"path"="threat.indicator.file.x509.ecspect.san.type","type"="keyword",}],}

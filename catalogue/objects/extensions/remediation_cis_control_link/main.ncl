@@ -1,0 +1,1 @@
+{"name"="remediation_cis_control_link","instantiated_as"="remediation_cis_control_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.remediation_cis_control_link.remediation_ref","type"="keyword",},{"path"="ecspect.target.remediation_cis_control_link.control_refs","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"entity.id"={},"entity.name"={},"entity.raw.uid_numeric"={"cardinality"="scalar","raw_type"="long",},"entity.relationships.owns.entity.id"={},"entity.relationships.administers.entity.id"={},"entity.relationships.depends_on.entity.id"={},"entity.relationships.supervises.entity.id"={},"entity.sub_type"={},}

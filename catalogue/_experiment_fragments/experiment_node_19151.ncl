@@ -1,0 +1,1 @@
+{"root"="user.risk.calculated_score_norm","value_type"="number","predicates"={"numeric"="exact_float32_integer",},"alternatives"=[{"root"="user.target","descend"=[{"field"="risk.calculated_score_norm",}],"value_type"="number","predicates"={"numeric"="exact_float32_integer",},}],}

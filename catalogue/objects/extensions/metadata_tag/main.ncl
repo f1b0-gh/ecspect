@@ -1,0 +1,1 @@
+{"name"="metadata_tag","instantiated_as"="tags","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.metadata_observation.tags.key_ref","type"="keyword",},{"path"="event.ecspect.metadata_observation.tags.value_ref","type"="keyword",},{"path"="event.ecspect.metadata_observation.tags.values_refs","type"="keyword",}],"within"=["metadata_observation"],}

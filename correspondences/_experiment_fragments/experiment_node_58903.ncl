@@ -1,0 +1,1 @@
+[{"conditions"=[{"equals"="A","field"="dns.answers.type",}],"fields"={"dns-answer-data"="dns.answers.data","dns-answer-name"="dns.answers.name","dns-answer-type"="dns.answers.type",},},{"conditions"=[{"equals"="AAAA","field"="dns.answers.type",}],"fields"={"dns-answer-data"="dns.answers.data","dns-answer-name"="dns.answers.name","dns-answer-type"="dns.answers.type",},}]

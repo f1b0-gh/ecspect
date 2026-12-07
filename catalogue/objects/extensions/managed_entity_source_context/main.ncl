@@ -1,0 +1,1 @@
+{"name"="managed_entity_source_context","instantiated_as"="managed_entity","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.managed_entity.subject","type"="keyword","allowed_values"=["policy","logical_group"],},{"path"="event.ecspect.managed_entity.policy_ref","type"="keyword",},{"path"="event.ecspect.managed_entity.logical_group_ref","type"="keyword",}],}

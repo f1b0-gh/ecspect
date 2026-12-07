@@ -1,0 +1,1 @@
+{"name"="prefetch_metadata","instantiated_as"="prefetch","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.prefetch.run_count","type"="long",},{"path"="ecspect.target.prefetch.run_count_decimal","type"="keyword",},{"path"="ecspect.target.prefetch.last_run_at","type"="date",}],}

@@ -1,0 +1,1 @@
+{"field"="ecspect.context.role","required"=false,"untagged"={"fields"={"id"={"cardinality"="scalar","min_length"=1,},"name"={"cardinality"="scalar","min_length"=1,},"type"={},"sub_type"={"cardinality"="scalar",},},"any_of"=[["id"],["name"]],"forbidden"=(import "experiment_node_253.ncl"),},"cases"=(import "experiment_node_534.ncl"),}

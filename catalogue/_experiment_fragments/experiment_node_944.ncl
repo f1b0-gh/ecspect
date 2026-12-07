@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="application","descend"=[{"field"="ecspect.application",},{"field"="sbom",},{"field"="format_ref",}],},"target"={"root"="entity.sub_type","value_type"="string","predicates"={"allowed_values"=["spdx","cyclonedx","swid"],},},}

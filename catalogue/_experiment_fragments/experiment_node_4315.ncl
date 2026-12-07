@@ -1,0 +1,1 @@
+{"source"={"root"="group","variant"="proxy_pool","descend"=[{"field"="ecspect.group","variant"="native_user",},{"field"="privilege_refs",}],},"target"={"root"="user","descend"=[{"field"="entity.attributes.permissions",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=1,"field"="permission_owner_ref","target_field"="entity.attributes.permissions",},}

@@ -1,0 +1,1 @@
+{"name"="target_partial_coordinates","instantiated_as"="partial_coordinates","within"=["target_location_metadata"],"roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.location.partial_coordinates.latitude","type"="keyword",},{"path"="entity.target.ecspect.location.partial_coordinates.longitude","type"="keyword",}],}

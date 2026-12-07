@@ -1,0 +1,1 @@
+({"name"="event_aggregation","classes"=["finding","scan"],"requirements"={"domain"="findings","format_version"=1}}) & {schema=({"format_version"=1}) & {fields=(import "../../../library/event-aggregation-count-fields.ncl") & {"entity.sub_type"={"cardinality"="scalar"}}}}

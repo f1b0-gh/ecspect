@@ -1,0 +1,164 @@
+# Local reproduction and artifact layout: .github/RUST-CI.md
+name: Rust workspace
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  CARGO_BUILD_JOBS: "1"
+  CARGO_TERM_COLOR: never
+  ECSPECT_NATIVE_CATALOGUE: ${{ github.workspace }}
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      full: ${{ steps.route.outputs.full }}
+      matrix: ${{ steps.route.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Exercise the planner and local Cargo fixture
+        run: python3 -B -m unittest discover -s .github/scripts -p test_workspace_tests.py -v
+      - id: route
+        env:
+          CI_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 -B .github/scripts/workspace_tests.py route
+
+  prepare:
+    needs: changes
+    if: needs.changes.outputs.full == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [debug, release]
+    env:
+      CI_PROFILE: ${{ matrix.profile }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/rust-workspace
+        with:
+          verify-source: "true"
+      - name: Build examples, check Clippy, and freeze the profile's Cargo selections
+        run: |
+          profile=()
+          if [[ "$CI_PROFILE" == release ]]; then profile=(--release); fi
+          cargo build --workspace --locked --offline --all-features "${profile[@]}" --examples
+          cargo clippy --workspace --locked --offline --all-features "${profile[@]}" --all-targets -- -D warnings
+          python3 -B .github/scripts/workspace_tests.py plan --profile "$CI_PROFILE" --plan "$CI_LOG_DIR/plan.json"
+      - name: Retain the plan and preparation logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: >-
+            ${{ job.status == 'success' && format('rust-{0}-plan', matrix.profile)
+                || format('failed-rust-{0}-plan-attempt-{1}', matrix.profile, github.run_attempt) }}
+          path: ${{ runner.temp }}/ecspect-logs/
+          overwrite: true
+          retention-days: 7
+
+  selection:
+    needs: [changes, prepare]
+    if: >-
+      ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.full == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.changes.outputs.matrix) }}
+    name: ${{ matrix.profile }} lane ${{ matrix.lane }}
+    env:
+      CI_PROFILE: ${{ matrix.profile }}
+      CI_LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: rust-${{ matrix.profile }}-plan
+          path: ${{ runner.temp }}/plan
+      - name: Require this profile's completed preparation
+        run: test -s "$RUNNER_TEMP/plan/plan.json"
+      - uses: ./.github/actions/rust-workspace
+      - name: Run and reconcile this lane
+        run: |
+          python3 -Bu .github/scripts/workspace_tests.py run --profile "$CI_PROFILE" \
+            --plan "$RUNNER_TEMP/plan/plan.json" --lane "$CI_LANE" --logs "$CI_LOG_DIR"
+      - name: Retain each Cargo listing and terminal output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: >-
+            ${{ job.status == 'success' && format('rust-{0}-lane-{1}', matrix.profile, matrix.lane)
+                || format('failed-rust-{0}-lane-{1}-attempt-{2}', matrix.profile, matrix.lane, github.run_attempt) }}
+          path: ${{ runner.temp }}/ecspect-logs/
+          overwrite: true
+          retention-days: 7
+
+  workspace:
+    name: Rust ${{ matrix.profile }}
+    if: always()
+    needs: [changes, prepare, selection]
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [debug, release]
+    env:
+      CI_PROFILE: ${{ matrix.profile }}
+    steps:
+      - if: needs.changes.outputs.full == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - if: needs.changes.outputs.full == 'true'
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          name: rust-${{ matrix.profile }}-plan
+          path: ${{ runner.temp }}/plan
+      - if: needs.changes.outputs.full == 'true'
+        uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with:
+          pattern: rust-${{ matrix.profile }}-lane-*
+          path: ${{ runner.temp }}/lanes
+      - if: needs.changes.outputs.full == 'true'
+        name: Reconcile every lane with the source-bound plan
+        run: |
+          python3 -B .github/scripts/workspace_tests.py verify --profile "$CI_PROFILE" \
+            --plan "$RUNNER_TEMP/plan/plan.json" --logs "$RUNNER_TEMP/lanes"
+      - name: Require all scheduled jobs
+        if: always()
+        env:
+          CHANGES: ${{ needs.changes.result }}
+          FULL: ${{ needs.changes.outputs.full }}
+          PREPARE: ${{ needs.prepare.result }}
+          SELECTION: ${{ needs.selection.result }}
+        run: |
+          [[ "$CHANGES" == success ]]
+          case "$FULL" in
+            true) [[ "$PREPARE" == success && "$SELECTION" == success ]] ;;
+            false) [[ "$PREPARE" == skipped && "$SELECTION" == skipped ]] ;;
+            *) exit 1 ;;
+          esac

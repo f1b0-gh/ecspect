@@ -1,0 +1,27 @@
+---
+import Version from '../../../../../layouts/Version.astro';
+import { deprecations, deprecationRoot, targetUrl, itemUrl } from '../../../../../../scripts/deprecations.mjs';
+export function getStaticPaths() {
+  return deprecations().releases.flatMap(release => [...release.targets.values()].map(target => ({
+    params:{release:'ocsf-' + release.version,id:target.id},props:{version:release.version,pointer:target.pointer},
+  })));
+}
+const {version,pointer} = Astro.props;
+const report = deprecations();
+const release = report.release(version);
+const target = release.targets.get(pointer);
+if (!target) throw new Error('Missing compiled source item: ' + pointer);
+const value = target.value;
+const caption = value && typeof value === 'object' && 'caption' in value ? value.caption : undefined;
+const base = import.meta.env.BASE_URL;
+const url = `${deprecationRoot(base,version)}targets/${target.id}.json`;
+---
+<Version title={pointer} sourceUrl={url} crumbs={[{title:`OCSF ${version} deprecations`,href:deprecationRoot(base,version)}]}>
+  <p>Source definition in OCSF {version}.</p>
+  {typeof caption === 'string' && <h2>{caption}</h2>}
+  <p><a download href={url}>Download the exact compiled value as JSON</a></p>
+  {release.entries.get(pointer)?.annotation && <p><a href={itemUrl(base,version,pointer)}>View this item's deprecation</a></p>}
+  {release.neighbors.filter(other => report.release(other).targets.has(pointer)).map(other => <p><a href={targetUrl(base,other,pointer)}>View this source item in OCSF {other}</a></p>)}
+  <dl><dt>Compiled schema SHA-256</dt><dd><code>{release.compiled_sha256}</code></dd>
+    <dt>Canonical JSON value SHA-256</dt><dd><code>{target.digest}</code></dd></dl>
+</Version>
