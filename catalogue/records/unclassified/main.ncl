@@ -1,3 +1,5 @@
+(import "../../library/original-syslog-facility.ncl") (
+(import "../../library/process-container-privilege.ncl") (
 let previous = (
 let previous = (
 let previous = (
@@ -180,7 +182,8 @@ let prior_entity = prior_fields.entity in
 }
 ) in
 let model = import "../../library/security-control-source-decisions.ncl" in
-std.record.remove "schema" previous & {schema = model.extend previous.schema}
+let risk = import "../../library/reported-finding-risk-score.ncl" in
+std.record.remove "schema" previous & {schema = risk.extend (model.extend previous.schema)}
 
 ) in
 let network = import "../../library/catalogue/discovery-bodies/connection_state/network/endpoints.ncl" in
@@ -266,3 +269,5 @@ let expanded = original.fields & {"%{owner}" = {
   fields = {data_port = donor.fields.data_port},
 }} in
 std.record.remove "schema" previous & {schema = std.record.remove "fields" original & {fields = expanded}}
+)
+)

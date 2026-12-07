@@ -29,7 +29,7 @@ pub(crate) struct Member {
     pub target: &'static str,
     pub kind: &'static str,
 }
-pub(crate) const MEMBERS: [Member; 6] = [
+const MEMBERS: [Member; 6] = [
     Member {
         source: "version",
         target: "event.ecspect.source_schema.version",
@@ -62,8 +62,18 @@ pub(crate) const MEMBERS: [Member; 6] = [
     },
 ];
 
+pub(crate) fn members(with_facility: bool) -> impl Iterator<Item = &'static Member> {
+    MEMBERS.iter().chain(
+        with_facility
+            .then_some(&super::syslog_facility::MEMBERS)
+            .into_iter()
+            .flatten(),
+    )
+}
+
 pub(in crate::conversion) struct Prepared {
     selector: SourceObjectSelector,
+    with_facility: bool,
     presence: source_presence::Plan,
 }
 
@@ -77,12 +87,13 @@ fn attribute<'a>(reference: &'a Value, member: &str) -> &'a Value {
 pub(super) fn descriptions(
     reference: &Value,
     class: &str,
+    with_facility: bool,
 ) -> Result<BTreeMap<String, String>, Error> {
     std::iter::once((
         ROOT.to_owned(),
         &reference["classes"][class]["attributes"][ROOT],
     ))
-    .chain(MEMBERS.iter().map(|field| {
+    .chain(members(with_facility).map(|field| {
         (
             format!("{ROOT}.{}", field.source),
             attribute(reference, field.source),
@@ -103,6 +114,7 @@ impl Prepared {
         source: &Value,
         class: &str,
         plans: &[ValidationPlan],
+        with_facility: bool,
     ) -> Result<Self, Error> {
         let selector = SourceObjectSelector::from_reference(source, class, &[ROOT])?;
         let product = SourceObjectSelector::from_reference(source, class, &[ROOT, PRODUCT])?;
@@ -121,7 +133,10 @@ impl Prepared {
                 "reporting metadata source ownership or required presence changed",
             ));
         }
-        for field in &MEMBERS {
+        if with_facility {
+            super::syslog_facility::check(source)?;
+        }
+        for field in members(with_facility) {
             let attr = attribute(source, field.source);
             if field.kind == "keyword"
                 && (!source_text::scalar(source, attr) || attr.get("enum").is_some())
@@ -140,6 +155,7 @@ impl Prepared {
         }
         Ok(Self {
             selector,
+            with_facility,
             presence: source_presence::Plan::compile_with_record_domains(source, ROOT)?,
         })
     }
@@ -183,8 +199,9 @@ impl Prepared {
         });
         let prior_product = original.root().get("observer").is_some()
             || observe(original.root(), EXTENSION_OWNER).node.is_some();
-        let facts = MEMBERS
-            .iter()
+        let facility =
+            self.with_facility && super::syslog_facility::standard(metadata, original.root())?;
+        let facts = members(facility)
             .filter_map(|field| {
                 let value = match field.source.strip_prefix("product.") {
                     Some(member) => product.get(member),
@@ -260,7 +277,9 @@ impl Prepared {
         ] {
             let product_owner = owner.ends_with("/product");
             for (name, _) in node.members().ok_or(Refusal::SourceValue)? {
-                if (!product_owner && matches!(name, "product" | "version"))
+                if (!product_owner
+                    && (matches!(name, "product" | "version")
+                        || (facility && matches!(name, "log_facility" | "log_facility_id"))))
                     || (product_owner
                         && MEMBERS
                             .iter()

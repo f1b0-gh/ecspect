@@ -13,6 +13,8 @@ pub(crate) mod process_container_orchestrator_projection;
 use process_container_facts::{MEMBERS, NATIVE_TEXT};
 
 pub(crate) const SOURCE: &str = "container";
+pub(crate) const PRIVILEGED: &str = "is_privileged";
+pub(crate) const SECURITY_CONTEXT: &str = "security_context.privileged";
 pub(crate) const POOL: &str = "container";
 pub(crate) const OBSERVATION: &str = "ecspect.target.container_observation";
 pub(crate) const OWNER_REF: &str = "ecspect.details.container_ref";
@@ -28,6 +30,8 @@ pub(crate) const OBSERVATION_MEMBERS: [(&str, &str, &str); 3] = [
 #[serde(deny_unknown_fields)]
 pub(crate) struct Rule {
     pub(crate) binding: String,
+    #[serde(default)]
+    pub(crate) privileged: bool,
     #[serde(default)]
     pub(crate) root_tags: bool,
     #[serde(default)]
@@ -62,6 +66,24 @@ impl Rule {
             return Err(invalid(
                 "Process container requires its exact source and native occurrence shapes",
             ));
+        }
+        if self.privileged {
+            let flag = fields::attribute(reference, SOURCE, PRIVILEGED)?;
+            if flag["type"] != "boolean_t"
+                || flag["requirement"] != "optional"
+                || flag.get("enum").is_some()
+                || !matches!(flag.get("is_array"), None | Some(Value::Bool(false)))
+                || !native.linked_record_value(
+                    POOL,
+                    SECURITY_CONTEXT,
+                    &[],
+                    LinkedRecordValue::Boolean,
+                )
+            {
+                return Err(invalid(
+                    "Container privilege requires an optional OCSF boolean and an ECS boolean on the same container",
+                ));
+            }
         }
         for member in MEMBERS {
             let attr = fields::attribute(reference, SOURCE, member)?;
@@ -159,6 +181,25 @@ impl Rule {
         let native = work.linked.next_pointer(POOL)?;
         let observation = work.linked.next_pointer(OBSERVATION)?;
         let mut facts = process_container_facts::stage(container, &native, budget)?;
+        if let Some(flag) = self.privileged.then(|| container.get(PRIVILEGED)).flatten() {
+            let value = flag.boolean().ok_or(Refusal::SourceValue)?;
+            add_pair(
+                PRIVILEGED,
+                SECURITY_CONTEXT,
+                (&container_source, &native),
+                fields,
+                budget,
+            )?;
+            charge(budget, 64)?;
+            facts
+                .native
+                .as_object_mut()
+                .ok_or(Refusal::Representation)?
+                .insert(
+                    "security_context".into(),
+                    serde_json::json!({"privileged": value}),
+                );
+        }
         if self.image_projection {
             process_container_image_projection::attach(
                 (self.image_tags, self.image_path),
@@ -234,6 +275,7 @@ impl Rule {
         )?;
         let mut members = MEMBERS
             .into_iter()
+            .chain(self.privileged.then_some(PRIVILEGED))
             .chain(self.image_projection.then_some("image"))
             .chain(has_fingerprint.then_some(process_container_fingerprint_projection::SOURCE))
             .collect::<Vec<_>>();

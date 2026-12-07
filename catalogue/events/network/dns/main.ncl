@@ -29,4 +29,6 @@ let admit = import "../../../library/reported-event-severity.ncl" in
 admit definition
 
 ) in
-(import "../../../library/dns-reported-response-label.ncl") previous
+let dns = (import "../../../library/dns-reported-response-label.ncl") previous in
+let risk = import "../../../library/reported-finding-risk-score.ncl" in
+std.record.remove "schema" dns & {schema = risk.extend dns.schema}

@@ -21,7 +21,7 @@ use crate::conversion::{
     FreshRecordGroup, RecordTimestamp,
     fresh_records::proactive_scan as scan,
     fresh_records::reporting_metadata::{
-        MEMBERS as METADATA_MEMBERS, ROOT as METADATA_ROOT, SCHEMA as METADATA_SCHEMA,
+        ROOT as METADATA_ROOT, SCHEMA as METADATA_SCHEMA, members as metadata_members,
     },
 };
 const ANALYSIS_ROLE: &str = "record_reported_finding_anomaly_analysis";
@@ -274,24 +274,40 @@ pub(super) fn branches(group: &FreshRecordGroup) -> Result<Vec<RecordProjectionB
         return attestation_export::branches(source, layout);
     }
     if group.is_reporting_metadata()? {
+        let (_, targets) = group.paths()?;
         let owner = RecordProjectionBranch {
             field: METADATA_ROOT.into(),
             target: METADATA_SCHEMA.into(),
             role: METADATA_ROOT_ROLE,
             predicate: json!({"required_members":["version","product"],"product_identity_any_of":["name","uid"],
-                "scope":"partial_native_projection","owners":["event.ecspect.source_schema","observer","ecspect.target.observer"]}),
+                "scope":"partial_native_projection","owners":targets}),
         };
-        return Ok(std::iter::once(owner).chain(METADATA_MEMBERS.iter().map(|field| RecordProjectionBranch {
-            field: format!("{METADATA_ROOT}.{}", field.source),
-            target: field.target.into(),
-            role: METADATA_MEMBER_ROLE,
-            predicate: json!({
+        let members = metadata_members(group.original_syslog_facility()).map(|field| {
+            let mut predicate = json!({
                 "target_encoding": field.kind,
                 "source_encoding": if field.kind == "long" { "signed_long" } else { "scalar_text" },
-                "transformation":"exact_copy",
-                "requires_uid":field.source == "product.uid_numeric",
-            }),
-        })).collect());
+                "transformation": "exact_copy",
+                "requires_uid": field.source == "product.uid_numeric",
+            });
+            if matches!(field.source, "log_facility" | "log_facility_id") {
+                predicate["transformation"] =
+                    json!("copy_original_standard_code_or_its_observed_matching_caption");
+                predicate["original_syslog_facility"] = json!({
+                    "inclusive_code_range": [0, 23],
+                    "caption": "exact_ocsf_caption_when_present",
+                    "source_other_code": 99,
+                    "other_or_unqualified": "retained_in_original",
+                    "source_owner": "original_metadata_only",
+                });
+            }
+            RecordProjectionBranch {
+                field: format!("{METADATA_ROOT}.{}", field.source),
+                target: field.target.into(),
+                role: METADATA_MEMBER_ROLE,
+                predicate,
+            }
+        });
+        return Ok(std::iter::once(owner).chain(members).collect());
     }
     let records = &group.records;
     let target = records["target_collection"]
@@ -1757,6 +1773,60 @@ pub(super) fn target_authority(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn original_syslog_export_qualifies_only_its_two_new_branches() -> Result<(), Error> {
+        let group = |selection| FreshRecordGroup {
+            id: "source_reporting_metadata".into(),
+            meaning: "Reporting envelope".into(),
+            records: json!({"reporting_metadata":selection}),
+        };
+        let historical = branches(&group(json!(true)))?;
+        let candidate = branches(&group(json!("with_original_syslog_facility")))?;
+        assert_eq!(historical.len(), 7);
+        assert_eq!(candidate.len(), 9);
+        let owners = json!([
+            "event.ecspect.source_schema",
+            "observer",
+            "ecspect.target.observer"
+        ]);
+        assert_eq!(historical[0].predicate["owners"], owners);
+        assert_eq!(
+            candidate[0].predicate["owners"],
+            json!([
+                "event.ecspect.source_schema",
+                "observer",
+                "ecspect.target.observer",
+                "log.syslog.facility"
+            ])
+        );
+        for (old, new) in historical.iter().zip(&candidate).skip(1) {
+            assert_eq!(old.field, new.field);
+            assert_eq!(old.target, new.target);
+            assert_eq!(old.role, new.role);
+            assert_eq!(
+                serde_json::to_vec(&old.predicate)?,
+                serde_json::to_vec(&new.predicate)?
+            );
+            assert!(old.predicate.get("original_syslog_facility").is_none());
+            assert_eq!(old.predicate["transformation"], "exact_copy");
+        }
+        for (row, source) in candidate[7..]
+            .iter()
+            .zip(["metadata.log_facility_id", "metadata.log_facility"])
+        {
+            assert_eq!(row.field, source);
+            assert_eq!(
+                row.predicate["original_syslog_facility"]["source_other_code"],
+                99
+            );
+            assert_eq!(
+                row.predicate["transformation"],
+                "copy_original_standard_code_or_its_observed_matching_caption"
+            );
+        }
+        Ok(())
+    }
 
     #[test]
     fn fresh_root_authority_uses_projected_inline_members() -> Result<(), Error> {
