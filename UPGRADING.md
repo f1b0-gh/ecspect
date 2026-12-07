@@ -74,6 +74,19 @@ For a **deprecated custom Nickel field**, declare its replacement, `since`, reas
 
 For an **ECSpect Nickel package**, update its declared catalogue, ECS and OCSF compatibility, recompute its payload hashes, and prepare the package against the candidate base fingerprint. Save the new composition and dataset contract identities. Test a valid event, a refused event, duplicate ownership, stale pins and historical readback. The upstream extension comparison and native package admission exercise different contracts. [Native package contract](crates/ecspect-core/src/packages/contract.rs)
 
+Exercise the custom Nickel package on each registered base. Pin the package manifest's `compatibility.ocsf_version` and `compatibility.catalogue_version` to that base. For 1.10.0, the composition selects `base_release="release/ocsf_1_10_0"`, `base_catalogue_version="V20261206"` and the derived `catalogue_version="V20261206.1"`. Use the original release ID and catalogue version for the 1.9.0 arm. In the candidate checkout run both whole-catalogue tests explicitly.
+
+```bash
+for case in whole_catalogue_composition_replay_and_dataset \
+            whole_catalogue_ocsf_1_10_composition_replay_and_dataset
+do
+  cargo test --release --locked --offline --all-features -p ecspect-core \
+    --test packages -- "full_catalogue::$case" --exact --ignored --nocapture --test-threads=1
+done
+```
+
+Check that each pin admits its own package and refuses the other version. Verify and relocate the composed package, remove acquisition inputs, then replay an accepted and a refused event using the installed package alone. Save the two composition fingerprints and case logs. [Worked two-release package replay](migration/ocsf-1.10.0/custom-package-replay.json)
+
 ## 4. Register the candidate in ECSpect
 
 1. Add the compiled release as a pinned Nickel reference and record its upstream commit, decoded source SHA-256 and Nickel file SHA-256. Keep the previous reference, provenance and release record. Add the version to the SDK selector and register the scope policy for that exact version.
@@ -118,6 +131,15 @@ PYTHON
 
 ### Reconcile mapping decisions against the native audits
 
+Before dispatching either version to the lab, run both ownership tests from the frozen candidate checkout. They compare the complete native catalogue with its correspondence index, including modules introduced by the upgrade.
+
+```bash
+cargo test --release --locked --offline --all-features -p ecspect-core \
+  --test correspondence_ownership --test maintained_correspondence_ownership
+```
+
+If they report missing owners, register each corresponding module and alias in `correspondences/catalogue_manifest.ncl`, freeze the corrected source and rerun the tests. The 1.10 migration needed entries for both `objects/extensions/physical_site` and `records/physical_site`. Rebuild both release audits from that source. [Worked ownership correction](migration/ocsf-1.10.0/catalogue-ownership.json)
+
 Freeze the first complete audit of the new OCSF version before repairing its mappings. Keep the ordered audit archive and its independently recorded SHA-256. After the repairs, run the same release selector again and retain the second archive. Both archives include the sealed registration run, native inventory, field CSV and independent all-cell CSV verification. Use the same upstream OCSF reference and delivery scope for this comparison.
 
 For each initially unlinked canonical attribute, record the exact OCSF attribute descriptor digest and a decision in Nickel. A mapped attribute names its target and the evidence for the source occurrence. A source-only exception describes what the source reports, why emitting a target would lose or change its meaning, and the supported action for the consumer. For every historical review row, identify the original source, target and audit group. Retain the original assertion when directing readers to a verified replacement.
@@ -158,6 +180,8 @@ python3 -B migration/ocsf/compare_control_audits.py --version "$FROM_VERSION" \
 Run the repository's Rust workflow for the original source and the candidate in both debug and release profiles. Each profile records source independence, formatting, the all-feature build, evaluated native test fixtures, listed and executed tests, and all-target Clippy. Retain the full Cargo listing and test log. Reconcile test identities and statuses by package and suite, including compile-only and compile-fail doctests. If a repair is required, retain the original failure, identify the exact correction commit, then repeat the affected target and profile. [Workspace commands and environment](.github/workflows/rust.yml)
 
 For each ignored test, record its declared scope and required input or external service. Execute every applicable case by its full name with the release's authenticated fixtures. For provider tests, retain a readback from the actual destination. Keep the individual case results and the delivery-scope reason for each exclusion with the release evidence.
+
+The original 1.9 corpus is a reproducible example. Its inventory binds each test to the Rust source digest, exact libtest name, inputs and selectors. It records all 565 maintained cases and the separate authenticated Antalya run. When reproducing a historical failure, run the original inputs first. Record a revised DNS context or repaired package as a separate replay, and link both results to the same original case. Four DNS cases and one package case in this corpus include that evidence. [Original 1.9 inventory, fixtures and replay commands](https://github.com/f1b0-gh/ecspect/blob/55ab688d0cc2038e550ad5da834af7b2ac10b24d/migration/ocsf-1.9.0/explicit-tests/README.md)
 
 Build the old and candidate locked workspaces in separate checkouts using their pinned toolchains and `cargo build --release --workspace --locked --all-features`. Verify and retain the binary hashes. Supply the absolute checkout and executable paths below. Set the release, dataset and selection IDs to those registered for this deployment. The example uses a three-record canary that must accept one record and refuse two with known diagnostics. Run it from the checkout containing this guide with `jq` available.
 
@@ -211,6 +235,10 @@ python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
 Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
 
 Benchmark the candidate against the official versioned OCSF Schema Browser. Open the same source class or object in both browsers, confirm the displayed release, and perform the same keyboard or pointer action. Run the prior ECSpect build alongside the candidate to attribute improvements. Record the exact URLs, hosting locations, browser, viewport, network and CPU settings, cache state, raw samples and p75 for desktop and mobile. Report LCP, CLS and measured interaction latency separately from the time until a query returns usable results. Label controlled browser timings as lab data. For a matched task, start on Authentication in each browser and find the meaning of `severity_id = 4`. Both should return **High** and “Action is required immediately.” Record completion and time to the visible answer. For an ECSpect correspondence search, record time to its audited target and evidence as a separate task. An OCSF attribute definition alone supplies no target-mapping evidence. [Official Authentication class](https://schema.ocsf.io/1.10.0/classes/authentication#severity_id-4)
+
+Before collecting the timed visits, exercise the filter in the browser at both deployment bases. Confirm that a visible, nonmatching attribute disappears, a matching row stays visible and the expected answer is present after opening its link. Inspect each application script’s response content type and record the HTML response’s `Content-Encoding`, encoded body size and decoded body size. Repeat those checks on the largest HTML route from the full build. When comparing hosts, record the time to first byte separately so the reader can see how much time each browser spent waiting for the server.
+
+For a worked comparison, the 1,300-visit rehearsal measured a mobile first mapping search of 1.69 s on the optimized OCSF 1.10 site and 3.99 s on its predecessor. The 1.10 severity lookup took 1.34 s from cold navigation on locally served ECSpect and 7.84 s on public schema.ocsf.io. From the first interaction on an open page, the official browser displayed the answer in 0.54 s and ECSpect in 0.63 s. The report retains the raw samples, browser settings, hosting and both deployment bases. [Matched browser report](https://github.com/f1b0-gh/ecspect/blob/a380d1cfeb1e16c4b145324f9eaf05390a21e63b/migration/website/matched-12276e4c/README.md)
 
 ```bash
 "$CANDIDATE_CLI" crosswalk-audit "$CANDIDATE_ROOT" "$EVIDENCE/candidate.audit" \

@@ -2,6 +2,12 @@
 
 For the repeatable procedure used on every release, follow [Upgrading ECSpect and OCSF](UPGRADING.md).
 
+## Mapping review in progress
+
+The eight dedicated migration nodes are rebuilding both native audits at `9cf38196ffbdad5c16266f31499387954047e9f4`. The previous candidate prepared all 1,299 batches. Its collector then found two physical-site entries missing from the correspondence ownership manifest. The corrected manifest covers all 1,382 owners, and both ownership regression tests pass. [Ownership correction and test evidence](https://github.com/f1b0-gh/ecspect/blob/9cf38196ffbdad5c16266f31499387954047e9f4/migration/ocsf-1.10.0/catalogue-ownership.json)
+
+The decisions submitted for verification cover all 454 initially unlinked OCSF 1.10 attributes. They propose 72 target mappings and preserve 382 attributes as source-only. The review of 66 historical assertions identifies 38 with scoped replacement evidence and retains 28 as historical-only. The final report requires both completed audits and independent comparison with the previous OCSF 1.9 control. [Attribute decisions](https://github.com/f1b0-gh/ecspect/pull/43) · [Historical review and amendments](https://github.com/f1b0-gh/ecspect/blob/66f8956bb07427017b6eed46285105d94c2dd1a5/migration/ocsf-1.10.0/historical-review/README.md)
+
 ## Rehearsal results on 6 December 2026
 
 The eight-node private rehearsal completed on native commit `12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f`. Each release passed all 647 four-registration batches. Independent reconciliation checked every exported CSV cell. Production cutover remains open.
@@ -50,6 +56,10 @@ Open the runbook against `main`. Open each following PR against the branch in th
 | 6 | Produce typed diffs and qualify mappings, observables and custom packages | Disposition of existing and new paths, independently checked conversions, collision and rollback fixtures |
 | 7 | Qualify the release package and consumer cutover | Exact binaries, locked dependencies, destination readbacks, duplicate protection and a rollback drill on the eight dedicated lab nodes |
 | 8 | Finish ECSpect and publish the release record | Full website journeys and timing distributions, observables with historical readback, accepted conversion coverage, reproducible installation and restored previous release |
+
+The 1.10.0 rehearsal recorded its first audit in [#41](https://github.com/f1b0-gh/ecspect/pull/41). The next four PRs add the review procedure, native field bindings, the cross-build 1.9 control and historical decision amendments. The website PR uses that stack for its native inputs. [Review procedure #42](https://github.com/f1b0-gh/ecspect/pull/42) · [Mappings #43](https://github.com/f1b0-gh/ecspect/pull/43) · [1.9 control #44](https://github.com/f1b0-gh/ecspect/pull/44) · [Amendments #45](https://github.com/f1b0-gh/ecspect/pull/45) · [Website #46](https://github.com/f1b0-gh/ecspect/pull/46)
+
+The original 1.9 checks have their own repair branch from `main` so reviewers can reproduce the historical failures. The dual-release package PR incorporates that repair and uses the website branch as its parent. The final ownership and migration qualification PR builds on the dual-release package PR. [Original workspace #47](https://github.com/f1b0-gh/ecspect/pull/47) · [Original package repair and corpus #48](https://github.com/f1b0-gh/ecspect/pull/48) · [Dual-release packages #49](https://github.com/f1b0-gh/ecspect/pull/49) · [Corrected native qualification #50](https://github.com/f1b0-gh/ecspect/pull/50)
 
 Keep infrastructure changes in Factory and ScaleOps. Link the reviewed infrastructure revision and node inventory from the ECSpect qualification PR. Keep deployment credentials and customer schema contents in their approved private stores.
 
