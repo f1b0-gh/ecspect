@@ -42,4 +42,4 @@ The [site guide](site/README.md) explains how to build a versioned catalogue fro
 
 ## License
 
-The ECSpect Rust workspace declares Apache-2.0. Upstream schema references retain their own attribution and terms. [Apache License 2.0](LICENSE) · [ECS source license](https://github.com/elastic/ecs/blob/v9.5.0/LICENSE.txt) · [OCSF source license](https://github.com/ocsf/ocsf-schema/blob/1.10/LICENSE)
+The ECSpect Rust workspace declares Apache-2.0. The upstream reference notices identify Elasticsearch, OCSF and the Symantec ICD Schema. [Upstream notices](NOTICE). [Apache License 2.0](LICENSE) · [ECS source license](https://github.com/elastic/ecs/blob/v9.5.0/LICENSE.txt) · [OCSF source license](https://github.com/ocsf/ocsf-schema/blob/1.10/LICENSE)

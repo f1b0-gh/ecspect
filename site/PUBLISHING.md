@@ -27,7 +27,7 @@ python3 -B site/scripts/pages_manifest.py --original "$scratch/okf-qualified-man
   --manifest-url "https://github.com/$repo/releases/download/$WEB_TAG/okf-manifest.json"
 gh release create "$WEB_TAG" --repo "$repo" --target "$NATIVE_COMMIT" \
   --title "Catalogue $WEB_TAG" --notes "Qualified website and bulk OKF manifest." \
-  "$scratch/pages-site.tar.gz" "$scratch/okf-manifest.json" "$scratch/okf-qualified-manifest.json"
+  "$scratch/pages-site.tar.gz" "$scratch/okf-manifest.json" "$scratch/okf-qualified-manifest.json" LICENSE NOTICE
 digest=$(sha256sum "$scratch/pages-site.tar.gz" | cut -d' ' -f1)
 gh workflow run pages.yml --repo "$repo" --ref main -f release="$WEB_TAG" -f sha256="$digest"
 ```
