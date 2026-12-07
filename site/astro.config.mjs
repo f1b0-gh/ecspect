@@ -16,7 +16,7 @@ export default defineConfig({
       'astro:build:done': ({dir}) => {
         // The Pages publisher adds the browser after archiving the native source links.
         if (process.env.ECSPECT_DEFER_SCHEMA_BROWSER === '1') return;
-        const inputs = browserInputs(receipt);
+        const inputs = browserInputs(receipt,join(knowledgeRoot,'observables.md'));
         if (!inputs.available.length) return;
         writeBrowser(fileURLToPath(dir), {
           ...inputs, base:process.env.ECSPECT_SITE_BASE || '/',
