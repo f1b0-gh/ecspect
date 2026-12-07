@@ -174,6 +174,36 @@ class BrowserPackageTests(unittest.TestCase):
             self.assertEqual(release.extractfile('index.html').read().count(b'../proof.json#item'), 1)
             self.assertEqual(release.extractfile(CSS).read(), b'nav{display:flex}')
 
+    def test_upgrade_combines_reordered_header_and_footer_sources(self):
+        page = self.full('1.10.0', 'New home', source=True).replace(
+            b'<header class="schema-mast">', b'<header data-astro-cid-x class="wide schema-mast">')
+        page = page.replace(b'</nav>', b'<a href="other.json">JSON source</a></nav>')
+        (self.overlay / 'index.html').write_bytes(self.full('1.10.0', 'Next'))
+        pin = archive(self.source, [('index.html', page)])
+        build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            footer = result.extractfile('index.html').read().split(b'<footer>')[1]
+            self.assertEqual(footer.count(b'other.json'), 1)
+            self.assertEqual(footer.count(b'../proof.json#item'), 1)
+
+    def test_browser_stylesheet_uses_actual_head_links(self):
+        current = ('/ecspect/' + CSS).encode()
+        alternate = b'/ecspect/_astro/schema-browser-000000000000.css'
+        links = (b'<link data-other href="' + alternate + b'" rel="stylesheet">'
+                 b'<link rel="stylesheet" href="' + alternate + b'">')
+        retained = LEGACY.replace(b'</head>', links + b'</head>')
+        pin = archive(self.source, [('classes/index.html', retained)])
+        build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            page = result.extractfile('classes/index.html').read()
+            self.assertNotIn(alternate, page)
+            self.assertEqual(page.count(current), 1)
+        self.destination.unlink()
+        bogus = self.full('1.10.0', current.decode()).replace(b'<link rel="stylesheet" href="' + current + b'">', b'')
+        (self.overlay / 'index.html').write_bytes(bogus)
+        with self.assertRaisesRegex(ValueError, 'stylesheet'):
+            build_package(self.source, pin, self.overlay, self.destination)
+
     def test_scopes_prefixed_version_routes_to_their_own_release(self):
         old = 'versions/ocsf-1.9.0/deprecations/attributes/old/index.html'
         comparison = 'versions/ocsf-1.9.0-to-1.10.0/classes/index.html'

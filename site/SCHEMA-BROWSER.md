@@ -32,7 +32,29 @@ The packager keeps the prior archive’s assets and renders the new navigation i
 
 Before the output becomes available, the packager reopens the completed archive and checks the file count, paths, sizes and SHA-256 digests of the combined tree. It also checks that every local link in generated page content has a destination in that tree. Its receipt includes the input, overlay and output digests, HTML changes, copied asset count, content bytes and uncompressed tar bytes. The Pages content limit is 1 GB. GitHub’s official upload action creates the deployment tar and applies its separate artifact limit. [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Artifact requirements](https://github.com/actions/upload-pages-artifact#artifact-validation)
 
-Before deployment, verify the release switch, version-specific class and object routes, a legacy mapping’s source link, the CSV release link and a static asset against the package. Wait for any public measurements of the previous release to finish. Follow the repository’s Pages publication workflow using the new package’s SHA-256, then check those routes and source downloads at the public HTTPS URL.
+Before deployment, verify the release switch, version-specific class and object routes, a legacy mapping’s source link, the CSV release link and a static asset against the package. Wait for public measurements of the previous release to finish. Upload the final `$STAGE/pages-site.tar.gz` from the browser step. For a fresh catalogue release, set `NATIVE_MANIFEST_DIR` to the directory containing the two manifests prepared in the native publication step. For a website-only release, leave it unset to retain their existing URLs. In Bash, with `repo`, `WEB_TAG`, `WEB_COMMIT` and `NATIVE_COMMIT` set, run the following from the repository root.
+
+```bash
+(
+set -euo pipefail
+final_archive="$STAGE/pages-site.tar.gz"
+digest=$(sha256sum "$final_archive" | cut -d' ' -f1)
+test "$digest" = "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["archive_sha256"])' "$STAGE/browser-package.json")"
+assets=("$final_archive" "$STAGE/browser-package.json" LICENSE NOTICE)
+if [[ -n ${NATIVE_MANIFEST_DIR:-} ]]; then
+  assets+=("$NATIVE_MANIFEST_DIR/okf-manifest.json" "$NATIVE_MANIFEST_DIR/okf-qualified-manifest.json")
+fi
+gh release create "$WEB_TAG" --repo "$repo" --target "$WEB_COMMIT" \
+  --title "Catalogue $WEB_TAG" --notes "Native catalogue $NATIVE_COMMIT and website renderer $WEB_COMMIT." \
+  "${assets[@]}"
+uploaded=$(gh release view "$WEB_TAG" --repo "$repo" --json assets \
+  --jq '.assets[] | select(.name == "pages-site.tar.gz") | .digest')
+test "$uploaded" = "sha256:$digest"
+gh workflow run pages.yml --repo "$repo" --ref main -f release="$WEB_TAG" -f sha256="$digest"
+)
+```
+
+After the Pages workflow succeeds, check the routes and source downloads at the public HTTPS URL.
 
 The OCSF 1.10.0 release reproduced all 121,755 files and all 120,784 original source links on a second pass. Its input and output archives had the same SHA-256, `a202a6323da3d9fad727b34cc5fc1559afeb1fb124bd083a0cffb615e1be7c2f`. Maintainers can repeat this check by running the same command with the first output archive and digest as inputs and a new output path. [Qualified release and archive receipts](https://github.com/f1b0-gh/ecspect/releases/tag/catalogue-1.10.0-browser-acbac3c0)
 
