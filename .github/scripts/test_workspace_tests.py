@@ -12,13 +12,13 @@ def target(name, kind, doctest=False):
 
 
 def package(name, targets):
-    return {"id": f"path+{name}", "name": name, "targets": targets}
+    return {"id": f"path+{name}", "name": name, "targets": targets, "manifest_path": f"/fixture/{name}/Cargo.toml"}
 
 
 def inventory():
     packages = [package("a", [target("a", "lib", True), target("shared", "test")]),
                 package("b", [target("b", "bin"), target("shared", "test")])]
-    return {"workspace_members": [p["id"] for p in packages], "packages": packages}
+    return {"workspace_members": [p["id"] for p in packages], "packages": packages, "workspace_root": "/fixture"}
 
 
 def listing(names):
@@ -31,6 +31,13 @@ def results(outcomes):
     return ("     Running src/lib.rs (/target/debug/deps/a-abcd)\n"
             + "".join(f"test {name} ... {status}\n" for name, status in outcomes)
             + f"test result: ok. {passed} passed; 0 failed; {len(outcomes)-passed} ignored;\n")
+
+
+def record_owner(folder, package):
+    import json
+    row = json.dumps({"package": package, "manifest": f"{package}/Cargo.toml", "selected": True}) + "\n"
+    for phase in ("list", "tests"):
+        (folder / (phase + ".owners.jsonl")).write_text(row)
 
 
 class InventoryTests(unittest.TestCase):
@@ -90,18 +97,19 @@ class InventoryTests(unittest.TestCase):
                 for s in lane:
                     folder = path / s["id"]
                     folder.mkdir()
+                    record_owner(folder, s["package"])
                     names = s.get("tests", [])
                     (folder / "list.log").write_text(listing(names))
                     (folder / "tests.log").write_text(results([(n, "ok") for n in names]))
                 work.write_receipt(plan, i, path)
-            self.assertEqual(work.aggregate(plan, root)["selections"], 5)
+            self.assertEqual(work.aggregate(plan, root, inventory())["selections"], 5)
             changed = copy.deepcopy(plan)
             changed["source"] = "another"
             with self.assertRaises(ValueError):
-                work.aggregate(changed, root)
+                work.aggregate(changed, root, inventory())
             (root / "rust-debug-lane-1" / "receipt.json").unlink()
             with self.assertRaises((ValueError, FileNotFoundError)):
-                work.aggregate(plan, root)
+                work.aggregate(plan, root, inventory())
 
     def test_duplicate_named_case_across_distinct_library_shards(self):
         plan = self.plan(names=["same"])
@@ -116,12 +124,13 @@ class InventoryTests(unittest.TestCase):
                 for s in lane:
                     folder = path / s["id"]
                     folder.mkdir()
+                    record_owner(folder, s["package"])
                     names = s.get("tests", [])
                     (folder / "list.log").write_text(listing(names))
                     (folder / "tests.log").write_text(results([(n, "ok") for n in names]))
                 work.write_receipt(plan, i, path)
             with self.assertRaisesRegex(ValueError, "duplicate named"):
-                work.aggregate(plan, root)
+                work.aggregate(plan, root, inventory())
 
     def test_failed_selection_still_runs_its_lane_siblings(self):
         import subprocess
@@ -134,9 +143,43 @@ class InventoryTests(unittest.TestCase):
             with patch.object(work, "run_selection", create=True,
                               side_effect=[subprocess.CalledProcessError(101, "cargo"), None]) as run:
                 with self.assertRaisesRegex(ValueError, "red"):
-                    work.run_lane(plan, 0, root)
+                    work.run_lane(plan, 0, root, inventory())
                 self.assertEqual([c.args[0]["id"] for c in run.call_args_list], ["red", "green"])
                 self.assertFalse((root / "receipt.json").exists())
+
+    def test_cleanup_confined_to_cargo_reported_target_in_both_layouts(self):
+        item = {"package": "fixture-pkg", "target": "one-test"}
+        fingerprint = "0123456789abcdef"
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            profile = root / "debug"
+            build = profile / "build" / item["package"] / fingerprint / "out"
+            for folder in (profile / "deps", build):
+                folder.mkdir(parents=True)
+                executable = folder / ("one_test-" + fingerprint)
+                executable.touch()
+                work.remove_integration(executable, item, profile)
+                self.assertFalse(executable.exists())
+            for path in (root / ("one_test-" + fingerprint), build / "unrelated",
+                         profile / "build" / "other" / fingerprint / "out" / ("one_test-" + fingerprint)):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch()
+                with self.assertRaises(ValueError):
+                    work.remove_integration(path, item, profile)
+                self.assertTrue(path.exists())
+            link = build / ("one_test-" + fingerprint)
+            link.symlink_to(root / ("one_test-" + fingerprint))
+            with self.assertRaises(ValueError):
+                work.remove_integration(link, item, profile)
+            self.assertTrue(link.is_symlink())
+
+    def test_format_uses_explicit_workspace_members_including_new_crate(self):
+        data = inventory()
+        added = package("new-owner", [])
+        data["packages"].extend([added, package("external", [])])
+        data["workspace_members"].append(added["id"])
+        self.assertEqual(work.format_command(data),
+                         ["cargo", "fmt", "-p", "a", "-p", "b", "-p", "new-owner", "--", "--check"])
 
     def test_compute_routing(self):
         for event in ("push", "pull_request"):
@@ -161,24 +204,48 @@ class CargoFixtureTests(unittest.TestCase):
             root = Path(d)
             env = dict(os.environ, CARGO_TARGET_DIR=str(root / "target"), CARGO_TERM_COLOR="never")
             def run(args, **options):
-                return subprocess.run(args, cwd=root, env=env, check=options.get("check", True),
-                                      capture_output=True, text=True)
-            (root / "Cargo.toml").write_text('[package]\nname="hosted-fixture"\nversion="0.1.0"\nedition="2021"\n[workspace]\nmembers=["empty"]\n')
+                result = subprocess.run(args, cwd=root, env=env, capture_output=True, text=True)
+                if options.get("check", True) and result.returncode:
+                    diagnostics = [result.stdout, result.stderr]
+                    if "--logs" in args:
+                        logs = Path(args[args.index("--logs") + 1])
+                        for file in sorted(logs.glob("*/*.log")):
+                            diagnostics.extend([str(file.relative_to(root)), file.read_text()[-4000:]])
+                    self.fail(f"{args} returned {result.returncode}\n" + "\n".join(diagnostics))
+                return result
+            (root / "Cargo.toml").write_text('[package]\nname="hosted-fixture"\nversion="0.1.0"\nedition="2021"\n[workspace]\nmembers=["empty","bridge"]\n[dependencies]\nbridge={path="bridge"}\n')
+            (root / "bridge/src").mkdir(parents=True)
+            (root / "bridge/Cargo.toml").write_text(
+                '[package]\nname="bridge"\nversion="0.1.0"\nedition="2021"\n'
+                '[dependencies]\nrenamed={package="empty",path="../empty"}\n')
+            (root / "bridge/src/lib.rs").write_text("pub fn active()->bool {renamed::active()}\n")
             (root / "empty/src").mkdir(parents=True)
             (root / "empty/tests").mkdir()
-            (root / "empty/Cargo.toml").write_text('[package]\nname="empty"\nversion="0.1.0"\nedition="2021"\n')
-            (root / "empty/src/lib.rs").write_text("pub fn empty() {}\n")
+            (root / "empty/Cargo.toml").write_text('[package]\nname="empty"\nversion="0.1.0"\nedition="2021"\n[features]\nextra=[]\n')
+            (root / "empty/src/lib.rs").write_text('pub fn active()->bool {cfg!(feature="extra")}\n')
             (root / "empty/tests/inventory.rs").write_text("#[test] fn declared() {}\n")
             (root / "src").mkdir()
             (root / "src/main.rs").write_text("fn main() {}\n")
             (root / "src/lib.rs").write_text(
-                "/// ```\n/// assert_eq!(2 + 2, 4);\n/// ```\npub fn documented() {}\n"
+                "/// ```\n/// assert!(bridge::active());\n/// ```\n/// ```should_panic\n/// panic!(\"fixture\");\n/// ```\npub fn documented() {}\n"
+                + '#[test] #[should_panic] fn panics_as_declared(){panic!("fixture");}\n'
                 + "".join(f"#[test] fn unit_{i:02}() {{}}\n" for i in range(10)))
             (root / "tests").mkdir()
-            (root / "tests/inventory.rs").write_text("#[test] fn declared() {}\n#[test] #[ignore] fn deferred() {}\n")
+            (root / "tests/inventory.rs").write_text('#[test] fn declared() {assert!(bridge::active()); assert!(std::env::var("ECSPECT_CI_OWNER_MODE").is_err());}\n#[test] #[ignore] fn deferred() {}\n')
             run(["cargo", "generate-lockfile", "--offline"])
+            metadata = root / "metadata.json"
+            metadata.write_text(run(["cargo", "metadata", "--locked", "--offline", "--no-deps",
+                                     "--format-version", "1"]).stdout)
+            fmt = [sys.executable, "-B", script, "format", "--metadata", str(metadata)]
+            run(["cargo", "fmt", "-p", "hosted-fixture", "-p", "empty", "-p", "bridge"])
+            run(fmt)
+            source = root / "empty/src/lib.rs"
+            formatted = source.read_text()
+            source.write_text("pub fn empty(     )      {}\n")
+            self.assertNotEqual(run(fmt, check=False).returncode, 0)
+            source.write_text(formatted)
             run(["git", "init", "-q"])
-            run(["git", "add", "empty", "src", "tests", "Cargo.toml", "Cargo.lock"])
+            run(["git", "add", "empty", "bridge", "src", "tests", "Cargo.toml", "Cargo.lock"])
             run(["git", "-c", "user.name=CI", "-c", "user.email=ci@localhost",
                  "-c", "commit.gpgsign=false", "commit", "-qm", "fixture"])
             for profile in work.LANES:
@@ -193,9 +260,18 @@ class CargoFixtureTests(unittest.TestCase):
                     lane.mkdir()
                     run([*command, "run", *args, "--lane", str(index), "--logs", str(lane)])
                 verify = [*command, "verify", *args, "--logs", str(log)]
-                self.assertEqual(json.loads(run(verify).stdout), {"selections": 8, "passed": 13, "ignored": 1})
+                self.assertEqual(json.loads(run(verify).stdout), {"selections": 10, "passed": 15, "ignored": 1})
                 self.assertFalse(any(p.is_file() and os.access(p, os.X_OK) for p in
-                                     (root / "target" / profile / "deps").glob("inventory-*")))
+                                     (root / "target" / profile).rglob("inventory-*")))
+                empty_receipt = next(log.glob("*/empty-lib-empty-0000/tests.owners.jsonl"))
+                recorded = empty_receipt.read_text()
+                empty_receipt.write_text("")
+                self.assertIn("did not invoke the selected owner", run(verify, check=False).stderr)
+                empty_receipt.write_text(recorded + recorded)
+                self.assertIn("inconsistent Cargo owner receipt", run(verify, check=False).stderr)
+                empty_receipt.write_text(recorded.replace("empty/Cargo.toml", "wrong/Cargo.toml"))
+                self.assertIn("inconsistent Cargo owner receipt", run(verify, check=False).stderr)
+                empty_receipt.write_text(recorded)
                 census = root / (profile + "-inputs") / "hosted-fixture.list"
                 original = census.read_text()
                 census.write_text(original.replace("unit_00: test", "added_in_future: test"))

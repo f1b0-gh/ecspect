@@ -34,7 +34,7 @@ runs:
         python3 -B migration/check_independence.py --root . --metadata "$CI_LOG_DIR/metadata.json" | tee "$CI_LOG_DIR/independence.json"
         python3 -B -m unittest discover -s migration -p test_independence.py -v
         PYTHONPATH=migration python3 -B -m unittest test_exports_workspace_gate test_rustdoc_workspace_population -v
-        cargo fmt -p ecspect-core -p ecspect-sdk-core -p ecspect-cli -- --check
+        python3 -B .github/scripts/workspace_tests.py format --metadata "$CI_LOG_DIR/metadata.json"
     - name: Build all features and generate native fixtures
       shell: bash
       run: |
