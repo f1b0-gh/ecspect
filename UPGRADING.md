@@ -120,20 +120,26 @@ Build the old and candidate locked workspaces in separate checkouts using their 
 
 ```bash
 : "${CONTROL_ROOT:?}" "${CONTROL_CLI:?}" "${CANDIDATE_ROOT:?}" "${CANDIDATE_CLI:?}"
+# Deployment bindings for the worked 1.9.0 → 1.10.0 rehearsal.
+CONTROL_RELEASE=release
+CANDIDATE_RELEASE=release/ocsf_1_10_0
+CONTROL_DATASET=datasets/pipeline/sysmon_process_access
+CANDIDATE_DATASET=datasets/ocsf_1_10_0/pipeline/sysmon_process_access
+CONTROL_REGISTRY=correspondences/native
+CANDIDATE_REGISTRY="correspondences/native/$TO_VERSION"
+SELECTION=process_access
 events="$PWD/migration/ocsf-1.10.0/process-access-canary.ndjson"
 for arm in control candidate; do
   if [[ $arm == control ]]; then
-    root=$CONTROL_ROOT cli=$CONTROL_CLI release=release
-    config=datasets/pipeline/sysmon_process_access
+    root=$CONTROL_ROOT cli=$CONTROL_CLI release=$CONTROL_RELEASE config=$CONTROL_DATASET
   else
-    root=$CANDIDATE_ROOT cli=$CANDIDATE_CLI release=release/ocsf_1_10_0
-    config=datasets/ocsf_1_10_0/pipeline/sysmon_process_access
+    root=$CANDIDATE_ROOT cli=$CANDIDATE_CLI release=$CANDIDATE_RELEASE config=$CANDIDATE_DATASET
   fi
   sha256sum "$cli" > "$EVIDENCE/$arm.cli.sha256"
   git -C "$root" rev-parse HEAD > "$EVIDENCE/$arm.commit"
   "$cli" catalogue-get "$root" "$release" > "$EVIDENCE/$arm.release.json"
   rc=0
-  "$cli" check-data "$root" "$release" "$config" process_access "$events" \
+  "$cli" check-data "$root" "$release" "$config" "$SELECTION" "$events" \
     > "$EVIDENCE/$arm.canary.ndjson" || rc=$?
   test "$rc" -eq 1
   jq -es --arg release "$release" --arg config "$config" '
@@ -146,17 +152,17 @@ for arm in control candidate; do
 done
 ```
 
-Repeat with each deployed selection and customer package. Match the event's `metadata.version` to the source version supplied to `ConversionPlan::load_for_release`. Test wrong pins and wrong versions, and check projected values and omissions with independent expectations.
+When 1.10.0 becomes the control in the next rehearsal, move its qualified release ID, dataset ID and `correspondences/native/1.10.0` registry into the control bindings. Repeat with each deployed selection and customer package. Match the event's `metadata.version` to the source version supplied to `ConversionPlan::load_for_release`. Test wrong pins and wrong versions, and check projected values and omissions with independent expectations.
 
 Check all activity IDs on both releases before running the native audit. Set each registry path to the exact directory the SDK selects for that release.
 
 ```bash
 python3 migration/ocsf/check_routes.py --cli "$CONTROL_CLI" \
   --reference "$CONTROL_ROOT/reference/ocsf/$FROM_VERSION.ncl" \
-  --registry "$CONTROL_ROOT/correspondences/native" > "$EVIDENCE/control.routes.json"
+  --registry "$CONTROL_ROOT/$CONTROL_REGISTRY" > "$EVIDENCE/control.routes.json"
 python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
   --reference "$CANDIDATE_ROOT/reference/ocsf/$TO_VERSION.ncl" \
-  --registry "$CANDIDATE_ROOT/correspondences/native/$TO_VERSION" > "$EVIDENCE/candidate.routes.json"
+  --registry "$CANDIDATE_ROOT/$CANDIDATE_REGISTRY" > "$EVIDENCE/candidate.routes.json"
 ```
 
 Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
@@ -181,8 +187,8 @@ Rehearse the CLI and catalogue switch with the installed packages. The helper se
 ```bash
 fixtures="$PWD/migration/ocsf-1.10.0"
 python3 migration/ocsf/rehearse_rollback.py \
-  --control "$CONTROL_CLI" "$CONTROL_ROOT" release datasets/pipeline/sysmon_process_access process_access \
-  --candidate "$CANDIDATE_CLI" "$CANDIDATE_ROOT" release/ocsf_1_10_0 datasets/ocsf_1_10_0/pipeline/sysmon_process_access process_access \
+  --control "$CONTROL_CLI" "$CONTROL_ROOT" "$CONTROL_RELEASE" "$CONTROL_DATASET" "$SELECTION" \
+  --candidate "$CANDIDATE_CLI" "$CANDIDATE_ROOT" "$CANDIDATE_RELEASE" "$CANDIDATE_DATASET" "$SELECTION" \
   --events "$fixtures/process-access-canary.ndjson" --expect "$fixtures/process-access-expectations.json" \
   --output "$EVIDENCE/cli-rollback"
 jq -e '.status == "passed"' "$EVIDENCE/cli-rollback/receipt.json"

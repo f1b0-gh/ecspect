@@ -16,7 +16,8 @@ let with_list = fun routes =>
     { source_activities = [5], target = list_target } in
   std.array.concat routes [list_route]
 in
-fun decl =>
+fun previous =>
+  let decl = (import "upgrade-owned.ncl") previous in
   let old | previous_source = decl.source in
   std.record.remove "routes" (std.record.remove "source" decl) & {
     routes = if old.class == "api_activity" then with_list decl.routes else decl.routes,

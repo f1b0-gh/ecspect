@@ -355,3 +355,59 @@ class_tests!(
     web_resources_activity,
     web_resource_access_activity
 );
+
+#[test]
+fn versioned_payload_counts_keep_original_source_and_distinct_transfer_counters()
+-> Result<(), Error> {
+    let catalogue = Catalogue::load(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."))?;
+    let plan = ConversionPlan::load_for_release(
+        &catalogue,
+        "ocsf.network_activity.proxy_traffic",
+        ecspect_core::conversion::OcsfRelease::V1_10_0,
+    )?;
+    let examples = cases("network_activity")?;
+    let case = examples
+        .first()
+        .ok_or_else(|| Error::Invalid("missing traffic fixture".into()))?;
+    let mut event = source(case)?;
+    event["metadata"]["version"] = json!("1.10.0");
+    let context = serde_json::to_vec(&case["context"])?;
+    let control_bytes = serde_json::to_vec(&event)?;
+    let control = plan.project(&control_bytes, &context)?;
+    assert!(control.candidate.is_some());
+    assert!(
+        control
+            .report
+            .source_owned_groups
+            .iter()
+            .all(|group| group.advisories.is_empty())
+    );
+    event["proxy_traffic"]["data_bytes"] = json!(9007199254740993_u64);
+    event["proxy_traffic"]["data_bytes_in"] = json!(1);
+    event["proxy_traffic"]["data_bytes_out"] = json!(0);
+    let bytes = serde_json::to_vec(&event)?;
+    let converted = plan.project(&bytes, &context)?;
+    assert_eq!(converted.candidate, control.candidate);
+    assert_eq!(converted.original, bytes);
+    let pointers: std::collections::BTreeSet<_> = converted
+        .report
+        .source_owned_groups
+        .iter()
+        .flat_map(|group| &group.advisories)
+        .map(|advisory| {
+            assert_eq!(advisory.id, "unconverted_source_member");
+            assert_eq!(advisory.source_object, "network_traffic");
+            advisory.source_pointer.as_str()
+        })
+        .collect();
+    assert_eq!(
+        pointers,
+        [
+            "/proxy_traffic/data_bytes",
+            "/proxy_traffic/data_bytes_in",
+            "/proxy_traffic/data_bytes_out"
+        ]
+        .into()
+    );
+    Ok(())
+}
