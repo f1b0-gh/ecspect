@@ -55,6 +55,8 @@ Prefer the reviewed successor for new writes. Keep the historical name or UID an
 
 In the 1.10 rehearsal all 191 existing annotation occurrences were retained. The new DNS Zone Transfer class exposes one additional occurrence of `proxy`. Its deprecation dates to **1.1.0**, and its successor is `proxy_endpoint`. The real data also includes `coordinates` with two successors, `lat` and `long`. Both registered releases accepted legacy coordinates, successors alone and matching pairs with exact numeric precision. Each refused conflicting axes and an explicit null legacy pair. A synthetic extension also flagged its own newly deprecated field separately from the native changes. [Worked deprecation inventory](migration/ocsf-1.10.0/deprecations.json) · [Verification and custom fixture](migration/ocsf-1.10.0/deprecations-verification.json)
 
+On DNS Zone Transfer, the `proxy_connection_info` writer uses a supplied `/proxy` as an identity check against the original proxy context. A matching legacy object and a different `/proxy_endpoint` can coexist. A contradictory legacy witness causes refusal even if the successor matches the context. The source retains both objects at their original paths. The 1.10 test covers legacy-only, successor-only, equal and conflicting pairs. [Proxy migration regression](crates/ecspect-core/tests/dns_zone_transfer.rs)
+
 ## 3. Check custom schemas
 
 For **private OCSF source extensions**, pass the before and after extension directories to the same command. Each argument is a parent whose children contain an `extension.json`. Use the same parent twice when checking whether an unchanged extension still works. Use distinct parents when testing an extension revision.
@@ -134,6 +136,15 @@ To publish the decisions on the static comparison page, copy the output to the p
 
 Record semantic readbacks alongside the relevant decision. Exercise equal-looking values from different owners, repeated occurrences, numeric boundaries and refusals as applicable. A retained historical exception stays visible through the original audit row and its diagnostic.
 
+Run the previous release selector against the same repaired checkout. Compare its sealed output with the archived control from before the upgrade. This checks the complete source inventory and every field, group and class-route CSV cell, including nested source owners, cardinality, profiles, typed target predicates, and delivery-scope decisions. When a row differs, the verifier identifies its mapping ID, source canonical, group or class. It authenticates each archive’s enclosing catalogue fingerprint before comparing version-specific provenance. The result includes the hashes of both independently verified archives.
+
+```bash
+python3 -B migration/ocsf/compare_control_audits.py --version "$FROM_VERSION" \
+  --baseline "$ORIGINAL_CONTROL_AUDIT" --baseline-sha256 "$ORIGINAL_CONTROL_SHA256" \
+  --audit "$REPLAYED_CONTROL_AUDIT" --audit-sha256 "$REPLAYED_CONTROL_SHA256" \
+  --output "$EVIDENCE/historical-compatibility.json"
+```
+
 ## 5. Exercise the exact packages
 
 Build the old and candidate locked workspaces in separate checkouts using their pinned toolchains and `cargo build --release --workspace --locked --all-features`. Verify and retain the binary hashes. Supply the absolute checkout and executable paths below. Set the release, dataset and selection IDs to those registered for this deployment. The example uses a three-record canary that must accept one record and refuse two with known diagnostics. Run it from the checkout containing this guide with `jq` available.
@@ -193,6 +204,33 @@ Generate the candidate audit and site input using the same source version. Revie
 "$CANDIDATE_CLI" site-export "$CANDIDATE_ROOT" "$EVIDENCE/candidate.audit" \
   "$EVIDENCE/candidate.site-input" --ocsf-version "$TO_VERSION"
 ```
+
+### Verify an installed conversion catalogue
+
+For the authoring installation or an explicitly selected OCSF conversion feature, package the four input directories recorded by the native snapshot. Give this archive its own digest and retain the separate minimal production catalogue used by the validation canary. Extract the archive in an empty directory, compare its complete Nickel fingerprint with the candidate audit, then prepare a new or changed mapping through the installed registry. Set `REGISTERED_MAPPING` to an ID from the candidate’s versioned manifest.
+
+```bash
+candidate_commit=$(git -C "$CANDIDATE_ROOT" rev-parse HEAD)
+git -C "$CANDIDATE_ROOT" archive --format=tar.gz "$candidate_commit" -- \
+  catalogue correspondences reference crates/ecspect-core/reference \
+  > "$EVIDENCE/conversion-catalogue.tar.gz"
+sha256sum "$EVIDENCE/conversion-catalogue.tar.gz" > "$EVIDENCE/conversion-catalogue.sha256"
+(
+  set -eu
+  scratch_parent=${ECSPECT_SCRATCH_ROOT:-/tmp/ecspect}
+  mkdir -p -- "$scratch_parent"
+  install_dir=$(mktemp -d "$scratch_parent/installed-conversion.XXXXXXXX")
+  trap 'rm -rf -- "$install_dir"' EXIT
+  tar -xzf "$EVIDENCE/conversion-catalogue.tar.gz" -C "$install_dir"
+  "$COLLECTOR" snapshot "$install_dir" > "$EVIDENCE/installed-inputs.json"
+  jq -e --arg sha "$(jq -er .sha256 "$EVIDENCE/candidate.audit/inputs.json")" \
+    '.sha256 == $sha' "$EVIDENCE/installed-inputs.json"
+  "$CANDIDATE_CLI" crosswalk-native-prepare-batch "$install_dir" \
+    --ocsf-version "$TO_VERSION" "${REGISTERED_MAPPING:?}" > "$EVIDENCE/installed-mapping.json"
+)
+```
+
+Check the prepared declaration’s ID, source version, target owner and expected fields. Repeat with a retained mapping on the previous selector. For a newly introduced declaration, exercise its refusal on the old selector. Archive the matching CLI and collector alongside these receipts.
 
 Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 24, regenerate the website data from the same compiled snapshots used in step 2.
 
