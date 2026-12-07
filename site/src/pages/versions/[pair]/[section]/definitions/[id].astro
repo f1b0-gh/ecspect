@@ -1,12 +1,11 @@
 ---
 import Version from '../../../../../layouts/Version.astro';
-import { comparison, sectionNames, operationNames, kindNames } from '../../../../../../scripts/version-comparison.mjs';
+import { comparisons, sectionNames, operationNames, kindNames } from '../../../../../../scripts/version-comparison.mjs';
 import { receipt } from '../../../../../../scripts/inputs.mjs';
 export function getStaticPaths() {
-  const { pair, bySection } = comparison();
-  return bySection.flatMap(section => section.groups.map(group => ({
+  return comparisons().flatMap(({pair, bySection}) => bySection.flatMap(section => section.groups.map(group => ({
     params: { pair, section: section.key, id: group.id }, props: { group, key: section.key },
-  })));
+  }))));
 }
 const { group, key } = Astro.props;
 const base = import.meta.env.BASE_URL;

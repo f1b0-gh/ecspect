@@ -1,17 +1,16 @@
 ---
 import Version from '../../../../../layouts/Version.astro';
-import { comparison, sectionNames, operationNames, kindNames } from '../../../../../../scripts/version-comparison.mjs';
+import { comparison, comparisons, sectionNames, operationNames, kindNames } from '../../../../../../scripts/version-comparison.mjs';
 export function getStaticPaths() {
-  const { pair, bySection } = comparison();
-  return bySection.flatMap(section => section.groups.flatMap(group => group.changes.map(change => ({
+  return comparisons().flatMap(({pair, bySection}) => bySection.flatMap(section => section.groups.flatMap(group => group.changes.map(change => ({
     params: { pair, section: section.key, id: change.id },
     props: { change, key: section.key, groupLabel: group.label, groupId: group.id },
-  }))));
+  })))));
 }
 const { change, key, groupLabel, groupId } = Astro.props;
 const prefix = `${import.meta.env.BASE_URL}versions/${Astro.params.pair}/`;
 const section = `${prefix}${key}/`;
-const { from_version, to_version } = comparison().manifest;
+const { from_version, to_version } = comparison(Astro.params.pair).manifest;
 const versions = [{ field: 'before', version: from_version }, { field: 'after', version: to_version }] as const;
 ---
 <Version title={change.path} sourceUrl={`${prefix}data/${change.file}`}

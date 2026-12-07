@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { readComparison } from './version-comparison.mjs';
 
 test('version navigation and JSON downloads cover the complete pinned patch', () => {
-  const report = readComparison();
+  const report = readComparison('../migration/ocsf-1.10.0/comparison');
   assert.equal(report.pair, 'ocsf-1.9.0-to-1.10.0');
   assert.equal(report.manifest.total, 1369);
   const changes = report.bySection.flatMap(section => section.changes);
