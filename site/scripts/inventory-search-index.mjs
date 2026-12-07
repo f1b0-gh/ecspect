@@ -1,5 +1,5 @@
 // Format 1: prefix-coded labels, shared searchable tails, implicit destinations.
-// Decode while scanning; do not retain an expanded copy of every searchable row.
+// Display labels and destinations are decoded from compact rows on demand.
 const PAGE_SIZE = 50;
 
 function checkRoot(root) {
@@ -41,55 +41,130 @@ export function packInventoryIndex(entries, root) {
   return { version: 1, root, tails, rows };
 }
 
-export function* inventoryEntries(index) {
+function validateIndex(index) {
   if (!index || index.version !== 1 || !Array.isArray(index.rows) ||
       !Array.isArray(index.tails) || !index.tails.every(tail => typeof tail === 'string')) {
     throw new Error('invalid inventory index');
   }
   checkRoot(index.root);
-  let previous = '';
+}
+
+function decodeLabel(row, previous, tailCount) {
+  if (!Array.isArray(row) || row.length !== 3 || typeof row[1] !== 'string' ||
+      !Number.isSafeInteger(row[0]) || row[0] < 0 || row[0] > previous.length) {
+    throw new Error('invalid inventory label prefix');
+  }
+  if (!Number.isSafeInteger(row[2]) || row[2] < 0 || row[2] >= tailCount) {
+    throw new Error('invalid inventory tail reference');
+  }
+  return previous.slice(0, row[0]) + row[1];
+}
+
+export function* inventoryEntries(index) {
+  validateIndex(index);
+  let label = '';
   for (const [position, row] of index.rows.entries()) {
-    if (!Array.isArray(row) || row.length !== 3 || typeof row[1] !== 'string' ||
-        !Number.isSafeInteger(row[0]) || row[0] < 0 || row[0] > previous.length) {
-      throw new Error('invalid inventory label prefix');
-    }
-    if (!Number.isSafeInteger(row[2]) || row[2] < 0 || row[2] >= index.tails.length) {
-      throw new Error('invalid inventory tail reference');
-    }
-    const label = previous.slice(0, row[0]) + row[1];
+    label = decodeLabel(row, label, index.tails.length);
     yield { label, text: label + index.tails[row[2]], href: destination(index.root, position) };
-    previous = label;
   }
 }
 
-function* scanInventoryIndex(index, query, offset) {
+const BLOCK_SIZE = 256;
+const searchBlocks = new WeakMap();
+
+function prepareBlock(index, start, previous) {
+  const values = [];
+  let label = previous;
+  for (let i = start; i < Math.min(start + BLOCK_SIZE, index.rows.length); i++) {
+    const row = index.rows[i];
+    label = decodeLabel(row, label, index.tails.length);
+    values.push(label + index.tails[row[2]]);
+  }
+  const ends = new Uint32Array(values.length);
+  let body;
+  if (values.some(value => value.includes('\0'))) {
+    // Embedded delimiters are legal input. Case conversion can change length.
+    const normalized = values.map(value => value.toLocaleLowerCase());
+    let offset = 0;
+    normalized.forEach((value, i) => { ends[i] = offset + value.length; offset = ends[i] + 1; });
+    body = normalized.join('\0');
+  } else {
+    body = values.join('\0').toLocaleLowerCase();
+    let offset = 0;
+    for (let i = 0; i + 1 < values.length; i++) {
+      ends[i] = body.indexOf('\0', offset);
+      offset = ends[i] + 1;
+    }
+    ends[values.length - 1] = body.length;
+  }
+  return { body, ends, lastLabel: label };
+}
+
+function* matchingRows(block, term) {
+  let row = 0;
+  let hit = block.body.indexOf(term);
+  while (hit >= 0 && row < block.ends.length) {
+    while (row < block.ends.length && hit > block.ends[row]) row++;
+    if (row === block.ends.length) break;
+    if (hit + term.length <= block.ends[row]) {
+      yield row;
+      if (++row === block.ends.length) break;
+      hit = block.body.indexOf(term, block.ends[row - 1] + 1);
+    } else {
+      hit = block.body.indexOf(term, hit + 1);
+    }
+  }
+}
+
+function* scanInventoryIndex(index, query, offset, blocks) {
   if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('invalid search offset');
+  validateIndex(index);
   const term = query.trim().toLocaleLowerCase();
   const items = [];
   let total = 0;
-  let scanned = 0;
-  for (const row of inventoryEntries(index)) {
-    if (row.text.toLocaleLowerCase().includes(term)) {
-      if (total >= offset && items.length < PAGE_SIZE) items.push(row);
+  let label = '';
+  let lastYield = 0;
+  for (let start = 0; start < index.rows.length; start += BLOCK_SIZE) {
+    const ordinal = start / BLOCK_SIZE;
+    const block = blocks[ordinal] ??= prepareBlock(index, start, label);
+    let nextLabel = start;
+    for (const local of matchingRows(block, term)) {
+      if (total >= offset && items.length < PAGE_SIZE) {
+        const position = start + local;
+        while (nextLabel <= position) label = decodeLabel(index.rows[nextLabel++], label, index.tails.length);
+        items.push({ label, text: label + index.tails[index.rows[position][2]], href: destination(index.root, position) });
+      }
       total++;
     }
-    if (++scanned % 1024 === 0) yield;
+    label = block.lastLabel;
+    if (performance.now() - lastYield >= 8) {
+      yield;
+      lastYield = performance.now();
+    }
   }
   return { total, items };
 }
 
 export function searchInventoryIndex(index, query, offset = 0) {
-  const scan = scanInventoryIndex(index, query, offset);
+  const scan = scanInventoryIndex(index, query, offset, []);
   let step = scan.next();
   while (!step.done) step = scan.next();
   return step.value;
 }
 
 export async function searchInventoryIndexAsync(index, query, offset, isCurrent) {
-  const scan = scanInventoryIndex(index, query, offset);
+  // Cache only normalized text blocks and their row boundaries. Link targets
+  // and display labels are reconstructed for the current page of results.
+  let blocks = searchBlocks.get(index);
+  if (!blocks) {
+    blocks = [];
+    searchBlocks.set(index, blocks);
+  }
+  const scan = scanInventoryIndex(index, query, offset, blocks);
   let step = scan.next();
   while (!step.done) {
-    await new Promise(resolve => setTimeout(resolve, 0));
+    if (globalThis.scheduler?.yield) await globalThis.scheduler.yield();
+    else await new Promise(resolve => setTimeout(resolve, 0));
     if (!isCurrent()) return null;
     step = scan.next();
   }

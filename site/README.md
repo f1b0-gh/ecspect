@@ -46,3 +46,9 @@ python3 scripts/preview.py --directory dist --base /ecspect/ --port 8787
 The build source contains no copied dependency cache or prebuilt distribution.
 Independent dependency installation and final full-catalogue acceptance are
 separate qualification steps; a successful fixture build does not prove either.
+
+Run `ECSPECT_SITE_URL=http://127.0.0.1:8787/ecspect/ node scripts/measure-browser-budgets.mjs`
+against a complete preview at each deployment base. The gate takes five cold
+Chromium samples per route on a 10 Mbit/s link with 40 ms configured latency.
+The p75 budgets are 2.5 seconds for largest contentful paint, 2 seconds for
+the first inventory query, and 200 milliseconds for repeated queries.
