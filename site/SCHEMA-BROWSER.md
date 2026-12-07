@@ -4,13 +4,13 @@ Start with the Pages archive from the previously deployed catalogue release and 
 
 Generate the browser overlay for the deployment base. The overlay contains complete HTML pages, one shared CSS file and `browser-nav.json`. The JSON contains `base`, `latest`, a complete `header` element for each release in `headers`, and the contents of the common footer in `footerLinks`. The public CSV link belongs in `footerLinks`. A normal GitHub project deployment uses `/ecspect/`.
 
-Run the packager from the repository root with a new output file. The shell variables below refer to the verified input archive, its published digest and the generated overlay directory. Keep the output and JSON receipt in your release staging directory.
+Run the packager from the repository root with a new output file. Use absolute paths. The shell variables below refer to the verified input archive, its published digest and the generated overlay directory. Keep the output and JSON receipt in your release staging directory.
 
 ```sh
-node site/scripts/build-schema-browser.mjs \
-  --reference-root reference/ocsf --base /ecspect/ --active 1.10.0 --observables \
+(cd site && node scripts/build-schema-browser.mjs \
+  --reference-root ../reference/ocsf --base /ecspect/ --active 1.10.0 --observables \
   --csv-release https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e \
-  --output "$BROWSER_OVERLAY"
+  --output "$BROWSER_OVERLAY")
 python3 -B -m unittest discover -s site/scripts -p test_repackage_browser.py
 python3 -B site/scripts/repackage_browser.py \
   --archive "$PRIOR_PAGES_ARCHIVE" --sha256 "$PRIOR_PAGES_SHA256" \
@@ -18,7 +18,7 @@ python3 -B site/scripts/repackage_browser.py \
   > "$STAGE/browser-package.json"
 ```
 
-The packager keeps the prior archive’s assets and renders the new navigation into each retained HTML page. A route under `versions/<version>/` uses that version’s header when available. Other routes use the latest version. Each retained page’s original source link moves to its footer, where a relative link still resolves from the same document. Matching overlay HTML replaces its old page and inherits any missing contextual source. The standalone CSV downloads page retains its release links.
+The packager keeps the prior archive’s assets and renders the new navigation into each retained HTML page. A route under `versions/<version>/` uses that version’s header when available. Other routes use the latest version. Each retained page’s original source link moves to its footer, where a relative link still resolves from the same document. Matching overlay HTML replaces its old page and inherits any missing contextual source. The canonical CSV redirect retains its exact bytes. Older standalone CSV pages retain their release links.
 
 Before the output becomes available, the packager reopens the completed archive and checks the file count, paths, sizes and SHA-256 digests of the combined tree. Its receipt includes the input, overlay and output digests, HTML changes, copied asset count, content bytes and uncompressed tar bytes. The Pages content limit is 1 GB. GitHub’s official upload action creates the deployment tar and applies its separate artifact limit. [Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Artifact requirements](https://github.com/actions/upload-pages-artifact#artifact-validation)
 

@@ -120,6 +120,16 @@ class BrowserPackageTests(unittest.TestCase):
         self.assertIn(b'https://github.com/f1b0-gh/ecspect/releases/download/csv/data.csv', data)
         self.assertNotIn(b'>ECSpect catalogue</a>', data)
 
+    def test_retains_canonical_public_github_download_redirect(self):
+        redirect = (f'<!doctype html><html lang="en"><meta charset="utf-8"><title>ECSpect CSV release</title>'
+                    f'<link rel="canonical" href="{RELEASE}"><meta http-equiv="refresh" content="0;url={RELEASE}">'
+                    f'<p><a href="{RELEASE}">Download the correspondence CSVs on GitHub</a></p></html>').encode()
+        pin = archive(self.source, [('index.html', LEGACY), ('downloads/index.html', redirect)])
+        report = build_package(self.source, pin, self.overlay, self.destination)
+        with tarfile.open(self.destination) as result:
+            self.assertEqual(result.extractfile('downloads/index.html').read(), redirect)
+        self.assertEqual(report['unchanged_csv_redirects'], 1)
+
     def test_requires_matching_public_base_and_one_csv_release_link(self):
         pin = archive(self.source, [('index.html', LEGACY)])
         base = dict(self.nav)

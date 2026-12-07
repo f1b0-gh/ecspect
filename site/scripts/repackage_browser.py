@@ -110,6 +110,18 @@ def anchors(fragment):
             yield url, text
 
 
+def is_csv_redirect(name, page, nav):
+    if name != 'downloads/index.html' or b'<title>ECSpect CSV release</title>' not in page:
+        return False
+    csv, = [href for href, label in anchors(nav['footerLinks'].encode()) if 'csv' in label.casefold()]
+    escaped = escape(csv, quote=True)
+    if (f'<meta http-equiv="refresh" content="0;url={escaped}">'.encode() not in page
+            or f'<link rel="canonical" href="{escaped}">'.encode() not in page
+            or [href for href, _ in anchors(page)] != [csv]):
+        raise ValueError('The public downloads redirect must resolve to the browser footer CSV release')
+    return True
+
+
 def old_context(page, name, base):
     header = HEADER.search(page)
     if header:
@@ -224,11 +236,18 @@ def build_package(source, expected_sha, overlay, output):
                 stream = old.extractfile(entry)
                 if name.endswith('.html'):
                     overlay_page = additions.pop(name, None)
+                    prior = stream.read()
+                    if is_csv_redirect(name, prior, nav):
+                        if overlay_page:
+                            raise ValueError('Overlay would replace the public CSV redirect')
+                        inventory[name] = emit(target, name, len(prior), io.BytesIO(prior))
+                        counter['unchanged_csv_redirects'] += 1
+                        continue
                     replacement = None
                     if overlay_page:
                         replacement = overlay_page.read_bytes()
                         overlay_hashes[name] = hashlib.sha256(replacement).hexdigest()
-                    data, links = render(name, stream.read(), replacement, nav, css)
+                    data, links = render(name, prior, replacement, nav, css)
                     counter['replaced_html' if overlay_page else 'updated_html'] += 1
                     counter['legacy_context_links'] += links
                     inventory[name] = emit(target, name, len(data), io.BytesIO(data))
