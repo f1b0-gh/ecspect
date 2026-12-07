@@ -3,7 +3,7 @@ import io
 from tarfile import TarInfo
 import unittest
 
-from package_pages import html_page, member_path, downloads_page, verify_document
+from package_pages import html_page, member_path, downloads_redirect, verify_document
 
 
 class PagesTests(unittest.TestCase):
@@ -55,15 +55,19 @@ class PagesTests(unittest.TestCase):
         self.assertEqual(list(styles.values()), [b'a{color:red}'])
         self.assertNotIn(b'<style>', page)
 
-    def test_rejects_parent_paths_and_links_downloads_without_javascript(self):
+    def test_home_and_existing_downloads_bookmarks_lead_to_the_csv_release(self):
         with self.assertRaises(ValueError):
             member_path('./a/../../outer')
         self.assertEqual(member_path('./classes/test/index.html'), 'classes/test/index.html')
-        doc = downloads_page({'exports':[{'name':'1.10.0-field-correspondences.csv','rows':123,'bytes':1000,
-                                          'gzip_bytes':40,'version':'1.10.0'}]}, 'https://github.com/a/b/releases/download/x/', 'https://assets/manifest.json')
-        self.assertIn(b'1.10.0-field-correspondences.csv.gz', doc)
-        self.assertIn(b'1.10.0-field-correspondences.csv"', doc)
-        self.assertIn(b'123', doc)
+        release = "https://github.com/a/b/releases/tag/crosswalk-test"
+        home = html_page(b'<a class="brand" href="/ecspect/">Home</a><nav></nav>',
+                         "/ecspect/", "https://raw/id/", "https://assets/manifest", {}, home=True,
+                         csv_release=release)
+        self.assertIn(f'<a href="{release}">CSV downloads</a>'.encode(), home)
+        bookmark = downloads_redirect(release)
+        self.assertIn(f'<meta http-equiv="refresh" content="0;url={release}">'.encode(), bookmark)
+        self.assertIn(f'<a href="{release}">'.encode(), bookmark)
+        self.assertNotIn(b".csv", bookmark)
 
     def test_public_manifest_preserves_source_fields_and_external_links_across_chunks(self):
         import json
