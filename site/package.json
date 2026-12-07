@@ -11,6 +11,7 @@
     "validate:okf": "node scripts/validate.mjs",
     "preview": "astro preview",
     "check": "astro check",
+    "test:theme": "node scripts/check-theme.mjs",
     "test:schema-browser": "node scripts/check-schema-browser.mjs",
     "test:browser": "node scripts/check-browser.mjs",
     "test:observables": "node scripts/check-observables.mjs",
