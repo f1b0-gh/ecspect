@@ -262,7 +262,7 @@ python3 -B migration/ocsf/upgrade_preflight.py qualify \
 sha256sum "$preflight"
 ```
 
-The report verifies each tag’s declared version, compiled schema and Nickel reference. It regenerates the paged schema diff, the deprecation inventory and every scoped successor value. An extended comparison also verifies each side’s extension changes and the combined schema and lifecycle diff. Keep private extension digests and receipts with that customer’s release. Run the preflight once per distinct extension deployment.
+The report verifies each tag’s declared version, compiled schema and Nickel reference. For releases with mapping exclusions, it also records the exact scope report used by the website. The staging check rejects a changed or missing report. It regenerates the paged schema diff, the deprecation inventory and every scoped successor value. An extended comparison also verifies each side’s extension changes and the combined schema and lifecycle diff. Keep private extension digests and receipts with that customer’s release. Run the preflight once per distinct extension deployment.
 
 The report checks the actual custom-package composition and crossed-pin refusal receipts for both releases. It authenticates the control observable vectors and expected output against the native replay receipts and records both ECSpect source commits. Run the native checks in steps 3–5 whenever those packages or recipes change. A changed observable output stops the unchanged-behavior check. Review the affected owner, role and occurrence against independent expected results before admitting a new behavior.
 
