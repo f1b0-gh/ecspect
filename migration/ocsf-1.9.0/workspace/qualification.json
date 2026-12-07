@@ -1,0 +1,647 @@
+{
+  "inputs": {
+    "archives_sha256": {
+      "cargo": "06ff872b937aae572ffd33d8fd8e5c9bbe9cf09e8232ba189b287fe2b5a4634d",
+      "python": "31b82d22af31f1b99250d46a90de7889299ea4a8a500eb855517f52b7f6837f9",
+      "source": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+      "tools": "f04b75449e590ae6de8ddb88ed9dcb88f834f30999ffabbfc6f629cbbb56397a"
+    },
+    "locked_crates": 328,
+    "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+    "toolchain": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n"
+  },
+  "populations": {
+    "debug": {
+      "clippy_workspace_all_targets": true,
+      "exact_unique_test_identities": 1986,
+      "ignored": 54,
+      "integration_targets": 286,
+      "library_tests": 562,
+      "original_nonzero_and_disposition": {
+        "ecspect-core-doc-ecspect_core": {
+          "kind": "original executions reconciled with corrected rustdoc verifier",
+          "verifier": "f0d96342a25dbf3b2f2ad487457437e5969c8904"
+        },
+        "ecspect-core-test-osint_profile_malware": {
+          "archive_sha256": "5bf4dc660faf5696fa43e0ebfc5d58f50be10151867f5043c20ef081f87c82c0",
+          "batch_receipts_sha256": {
+            "00-04": "c0338860bacb99c6c2eb96fe03233ef342ba436167cef6064fddf448bbe01c16",
+            "04-08": "1f8bbc343c62204cc9c1d3c52fccc3b34431c5c766d02f7747037b0a3d60d570",
+            "08-12": "7cc0d1812dd31eb790ff8f7e287e3412723c7bdc79e055af5947784441cbfef5",
+            "12-16": "181f04e21e8fdc8fcd8bfc5c3d51453810e491fdc51adadeaef7e5c7a47a0f77",
+            "16-20": "db1c64328a8dfbcadcaedc5bd261069ec0e11001d700424062c6e085298b4c20",
+            "20-24": "2c61706cfc1c1cf5b59b9526794ffc4716af20338f47dbe86497b9f21a7c080d",
+            "24-28": "8c5f0b3e4930b3b8eed7aed615da5fcfe2183aa96c69c79b3e5fffb9b1698845",
+            "28-32": "2ff6505b427a152a9e9048a4ddcfbb01eddfe013e2ae1fa88929aaa5f873c991",
+            "32-36": "67e4247cd4be29936ebdee72e3ad4b3ff81a516f1f993ba20e7be577a42cdc4f",
+            "36-40": "0f59a8df6ad85724258f3d63617cde23bb24620893f33d8176ec355290a1f41b",
+            "40-44": "d69c749a480b2738c46ce2bf29a862074ee410b57cc07bcaf6cd33d75daf68a7",
+            "44-48": "416c1b97773cf50824c231d5327c9a3ca877b50e63dcd2d0aa684b0dbd107b2d",
+            "48-52": "e7463d25fda9299a11ede29d33ed1bb1c8de716fda81b05ae52554eac6438464",
+            "52-56": "8cff01e83ce3d21f9b432da3efdb0ace4c343826d1572d130e329944d87c5c55",
+            "56-60": "02e2731f8162b0de59ac160420a0ba30a26b652b41d530345196ae1f40cbd17b",
+            "60-64": "23cc08604d2c5d03b5ffadb099a7746c4c9c0f956a2865e7956f236f0e421ddd",
+            "64-68": "1c9194ad578bbd72effbd345a1b97b6cb9850c94b283c4bf06c1e37f50f3639e",
+            "68-72": "8b249a8a54979f7f98d2f877281a504650e98be4f9f390cd650819266ec6bc96",
+            "72-76": "9ec6dc40ecff82186518878490ed97f256217ed14b05207644905bf38fdf6bee",
+            "76-80": "6ffb50c8248ff81f838bc27dee51c7a2a9ae084459818e6bcbc72a6c277373d8",
+            "80-84": "6a67e1cccf08c03f74cc7081f817222b7973f7988959c35a922c53465f74bd50",
+            "84-88": "f61095233bd0a3e61067c4533460a6c4120c5a4c6797d5fe53d083eaf9d3e6b4",
+            "88-89": "d428ada5cf1cf920a5f3de806b7023f2846d8975d2355338e84acab1da29bb1a"
+          },
+          "bounded_test_sha256": "0264f3515762a638cfaf0e61d9d8d74db0fee3e199f6af8b69c435a2a11654f6",
+          "context_count": 624,
+          "executable_sha256": "de9178e15c5a7cc908102cce483ed1aaef123c08d978044ed058172531931e28",
+          "group_count": 89,
+          "kind": "Frozen assertions replayed in 23 disjoint original four-group batches",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "status": 0
+        },
+        "ecspect-core-test-packages": {
+          "archive_sha256": "7d28bcec3ad06f5d0551d23405960028f3a78ab5b88c736727cd652442c9755a",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-query_conversion": {
+          "archive_sha256": "d597f185da88607c46e7ea13e0e8d946358c302da3ceed3a7c56663befc6eccb",
+          "corrected_passed": 2,
+          "executable_sha256": "116820cb2e0917535b6564cf62d4fa72560073ed2e993530a3ffa5f5ab3671a3",
+          "kind": "44 original successes and two corrected complete query-owner contract tests",
+          "observed_definitions": 35,
+          "original_passed": 44,
+          "original_source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "pod_uid": "6290962f-717d-4a24-9ad2-36c633f506cc",
+          "source_archive_sha256": "d68d578b8b0f94252ac98dd56dbc8956dd962f9fe0a8fc2df23f77a5b41529aa",
+          "source_commit": "fef26d91efe9b1b8ed41b3d6202385d250828d0e",
+          "status": 0
+        },
+        "ecspect-core-test-site_correspondences": {
+          "archive_sha256": "0e72f05e6352231f7d10e51e3b2f4f5bd2c1aa2c08cbe4b90dfc6a29af55974b",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_export": {
+          "archive_sha256": "54ca2631b1936de3f0a9176a6b25523945c21ee1bbc39afb699f17e035e42576",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_export_observables": {
+          "archive_sha256": "577123cd27d72610bdfcb08fa7309dc1413762362ff294f6b1fdc52512fcf7fd",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_source_downloads": {
+          "archive_sha256": "426dffa5adade8d7371cb37238e69eb5796866d96293aa0736c58bc67f7d99f1",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_source_paths": {
+          "archive_sha256": "cca7002d8b08b787b17f7c6958607bca71841969198b3e408d796feca96d292e",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-unclassified_process_parentage": {
+          "archive_sha256": "f48ac8d49cffed52f884e4694e2b882e9b15d48481e0122257f0e8ebb044ae8b",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-sdk-core-test-native_antalya_read_owner": {
+          "archive_sha256": "6439012a453320fc5f69461f0cfb3a4e7166876f9fd310f45990637021599e35",
+          "executable_sha256": "ec1812cae20ecbe340e6d563acc8a44588f1e2ac507f1ee8dba1b3b78ed5070a",
+          "kind": "test-only correction and full target replay",
+          "original_source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "pod_uid": "6290962f-717d-4a24-9ad2-36c633f506cc",
+          "runner": "Complete original Rust test harness linked against the frozen Cargo-profile SDK, with six generated test fixture inputs replaced.",
+          "source_archive_sha256": "3ccfe96533dd2465d6a1f73bea1884bba0bc0c6536138f8f368598b7fe43f114",
+          "source_commit": "6bfa0f881153c758d434774b923d8648ead243d6",
+          "status": 0
+        },
+        "workspace-all-targets-clippy": {
+          "archive_sha256": "8d3e7f5366b9455d41d4891139a2806848fe711b20e227c1040de5623a4f22ce",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        }
+      },
+      "original_tasks_passed": 349,
+      "passed": 1932,
+      "plan_sha256": "e19e795a6c88506746d2f377f55757e270469469bd4d48902b8ff771d01e5213",
+      "targets": 291,
+      "task_count": 361,
+      "worker_preparations": {
+        "0f0f8268-1cb9-4827-b47d-5b3396163eef": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-37b07186",
+          "pod": "legacy19-f396-debug-0",
+          "preparation_archive_sha256": "16dc4028dd0e35ae4f2d94d19e4d1d5884f7225fe60f22489b309852843099eb",
+          "profile": "debug",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "3aba9f7e-240a-4528-b629-0cff39b2016c": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-58bbe575",
+          "pod": "legacy19-f396-debug-1",
+          "preparation_archive_sha256": "901b0c5cd478cef37b3a97832f9e83c409287875fc01f1659d164a7a687e43df",
+          "profile": "debug",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "46fdd909-4e40-41ad-9d9a-4e9237c6daf7": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-d0603849",
+          "pod": "legacy19-f396-debug-3",
+          "preparation_archive_sha256": "5d1d2ff471108856413dbbbc55d1bbcfee9f318cd6a68b5a4c6fc448998c94fb",
+          "profile": "debug",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "6290962f-717d-4a24-9ad2-36c633f506cc": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "dependency_cache_transfer": {
+            "bytes": 3233792000,
+            "donor_uid": "46fdd909-4e40-41ad-9d9a-4e9237c6daf7",
+            "tar_sha256": "148431a8a94d218fb3295fc0e305cf08a1bd5acc1a195b217d37cb201cfc821f"
+          },
+          "eviction_after_site_hold": {
+            "closed_library_content_reverified": 118,
+            "corrected_query_focus": "44f5ec9ca4ec75259d436145d4b4c43ab32f1dbd68f753f7a00d79ba4c684a1b",
+            "eviction_status": "Evicted",
+            "exact_osint_windows": {
+              "release/00-04": "ce0a35836f006348f0e5de460ee3aa9a43e1b9dcd547d01e7d5a5002d4b70864",
+              "release/28-32": "8805d5a2de49c929dfa4c4401d324f78a4fe86c77178aba3a815852c881a7149",
+              "release/60-64": "af378c8b39e8b066696eb271551cd6c62e15bda01b0b7ae04e34f92c22bb2806"
+            },
+            "kubernetes_message": "The node was low on resource: ephemeral-storage. Threshold quantity: 1825345972, available: 1734252Ki. ",
+            "original_selections": {
+              "ecspect-core-test-finding_impact_projection": "8c06cb9fc445aa8e4df2aeb349ea37ee3c9fb328b38f3305ae70edc11fa9f7ca",
+              "ecspect-core-test-network_traffic": "3d5977d9d5fe15ed8c9920d55d1ffded81836ed5a69a4baea0361801e9a88dde"
+            },
+            "restoration_terminal_record_found": false,
+            "reverified_live_donor": "a2025fd2-30d0-4aeb-b749-3ed854d63257"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-569771ce",
+          "pod": "recovery19-f396-debug-0",
+          "preparation_archive_sha256": "ab3c768eb051f871c7b5289d57f9df41516ac89b2d3b695140b91e01d0ee25c5",
+          "profile": "debug",
+          "replaced_worker": {
+            "pod": "legacy19-f396-release-0",
+            "profile": "release",
+            "uid": "d4bb5959-22aa-483a-a17d-99c6295c1f64"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "704e0f30-fb8d-457a-888a-d93416e1afc8": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "dependency_cache_transfer": {
+            "bytes": 3233792000,
+            "donor_uid": "46fdd909-4e40-41ad-9d9a-4e9237c6daf7",
+            "tar_sha256": "148431a8a94d218fb3295fc0e305cf08a1bd5acc1a195b217d37cb201cfc821f"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-dbc16b2d",
+          "pod": "recovery19-f396-debug-3",
+          "preparation_archive_sha256": "812d2ff01be31c58e408145f703a6b4241a4c42d46f6bc8988a2835b8642ba83",
+          "profile": "debug",
+          "replaced_worker": {
+            "pod": "legacy19-f396-release-3",
+            "profile": "release",
+            "uid": "3e4cc45d-c17d-47af-92fb-a1c7079436df"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "9b79c0fc-58cc-4fd3-b925-0d9779e3ba72": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-89b339eb",
+          "pod": "legacy19-f396-debug-2",
+          "preparation_archive_sha256": "214784b515924feab70136a22e1433dbb2ce0bad25817dabf904f433e6c44527",
+          "profile": "debug",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "a2025fd2-30d0-4aeb-b749-3ed854d63257": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "dependency_cache_transfer": {
+            "bytes": 3143372800,
+            "donor_uid": "704e0f30-fb8d-457a-888a-d93416e1afc8",
+            "tar_sha256": "5b50182ad620ed210b52d2fcc49749e7f3c931bf6f544020cb8e2478b64ebe62"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-d0603849",
+          "pod": "recovery19-f396-rotated-debug-3",
+          "preparation_archive_sha256": "d5d167cdbbff7cc5acf1dd1a64fea339a6fae0ef7b380918bed2881964b16176",
+          "profile": "debug",
+          "recovery_admission": {
+            "cpu_limit": "1",
+            "disk_available_bytes": 11974811648,
+            "installed_input_readback_sha256": "49edbd9cef6507956689a67d574f95b782f720204a5b9aa89353f3575661d735",
+            "memory_limit": "6Gi",
+            "original_terminal_archive_sha256": "823598114988c58722b9f9c824a696eae733f897b5cc8f9a42542fc92e3049ec",
+            "physical_available_bytes": 30875205632,
+            "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44"
+          },
+          "replaced_worker": {
+            "pod": "legacy19-f396-debug-3",
+            "profile": "debug",
+            "uid": "46fdd909-4e40-41ad-9d9a-4e9237c6daf7"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "ed09bad2-2617-4c8a-b39b-3540d9ca4d75": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "dependency_cache_transfer": {
+            "bytes": 3530434560,
+            "donor_uid": "46fdd909-4e40-41ad-9d9a-4e9237c6daf7",
+            "tar_sha256": "9959fac5a173cbb7c17b9fcd59313d01f3d9099cef0411a595d6b4f4ab670ca3"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-59a6506c",
+          "pod": "recovery19-f396-rotated-debug-1",
+          "preparation_archive_sha256": "788641aed6751fa51f990b9f69a014ace85956e215cc6560a89081cc413f0d49",
+          "profile": "debug",
+          "shared_enrolled_node_with": {
+            "pod": "recovery19-f396-release-1",
+            "uid": "36055e86-76f3-4ee1-b24e-d03b2cdbe12e"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "f411f446-03de-4d44-a30e-1d1900816a01": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "dependency_cache_transfer": {
+            "bytes": 3530434560,
+            "donor_uid": "46fdd909-4e40-41ad-9d9a-4e9237c6daf7",
+            "tar_sha256": "9959fac5a173cbb7c17b9fcd59313d01f3d9099cef0411a595d6b4f4ab670ca3"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-b5991e67",
+          "pod": "recovery19-f396-rotated-debug-2",
+          "preparation_archive_sha256": "8d858a719e3427849a74b2ff8eeefb9835e4d7e22eda3faa4f43f9f18ba89b02",
+          "profile": "debug",
+          "shared_enrolled_node_with": {
+            "pod": "recovery19-f396-release-2",
+            "uid": "d57f93b1-9797-4dd7-bce5-c5d8418bfd6b"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "f49dee9f-c2d9-45c0-b06b-e55b76fdf317": {
+          "cli_sha256": "55c796d117fb0590b45f42bdf90ee6bb2bcd9a60db3277aab693acf821f988ac",
+          "dependency_cache_transfer": {
+            "bytes": 3143372800,
+            "donor_uid": "a2025fd2-30d0-4aeb-b749-3ed854d63257",
+            "tar_sha256": "0841735cf3cf9d7a28b00e7e886fb0079c7ea3fc1b09d2746cc928ca79c0f978"
+          },
+          "idle_compiler_cache_custody": {
+            "absent": true,
+            "after": {
+              "at": 1796605252.0494726,
+              "cgroup": 929734656,
+              "limit": 8589934592,
+              "shmem": 837746688
+            },
+            "at": 1796605252.3232634,
+            "available_original_terminal_receipts": 360,
+            "before": {
+              "at": 1796605251.164935,
+              "cgroup": 3531616256,
+              "limit": 8589934592,
+              "shmem": 3406680064
+            },
+            "compiler_and_registry_files": 21715,
+            "content_bytes": 2516706519,
+            "donor_pod": "recovery19-f396-rotated-debug-3",
+            "donor_uid": "a2025fd2-30d0-4aeb-b749-3ed854d63257",
+            "ineligible_release_status": 101,
+            "manifest_sha256": "e743db8252bd3753b22ada5383aa3f226de8fa503adc5bf3cf985c2de34a8a32",
+            "pod": "recovery19-f396-ram-debug-0",
+            "remaining_ordinary": [
+              "ecspect-core-test-query_conversion"
+            ],
+            "remaining_release_archive_sha256": "84f02d9b2a6a7f77cd0c3483dcc5478cad6c1cede49e60183b8d53682d47d64f",
+            "source": "f396bab22c5414689788dae177a6a06076e7a522",
+            "uid": "f49dee9f-c2d9-45c0-b06b-e55b76fdf317"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-569771ce",
+          "pod": "recovery19-f396-ram-debug-0",
+          "preparation_archive_sha256": "fbbfc1f9b4f24bb4cc9c924c6b3fb66594fae5682b737e289537cd7e3ab466da",
+          "profile": "debug",
+          "recovery_after_eviction": {
+            "capacity_at_admission": {
+              "at": 1796602242.3874319,
+              "concurrent_reservation": {
+                "candidate": "ci110-9cf3819-debug-0",
+                "limit": 13958643712,
+                "projected_available_after_both_budgets": 8559534080,
+                "required_physical_reserve": 6442450944,
+                "uid": "a41b7dd8-4745-49af-a3cd-5671fbf514f4",
+                "used": 5987196928
+              },
+              "new": "recovery19-f396-ram-debug-0",
+              "node": "scw-testarchi-ursus-ecspect-migration-569771ce",
+              "observer": "ci110-9cf3819-debug-0",
+              "physical_available_disk": 6985187328,
+              "physical_available_memory": 25120915456
+            },
+            "cpu_limit": "1",
+            "memory_limit": "8Gi",
+            "pod": "recovery19-f396-debug-0",
+            "uid": "6290962f-717d-4a24-9ad2-36c633f506cc",
+            "workspace_medium": "Memory"
+          },
+          "shared_enrolled_node_with": {
+            "pod": "recovery19-f396-debug-0",
+            "uid": "6290962f-717d-4a24-9ad2-36c633f506cc"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        }
+      },
+      "workflow_controls": [
+        {
+          "locked_offline_fetch_exit_code": 0,
+          "log_sha256": "b4cef0976eb56d94ceb9c67bff2630682f0a4cad92365e26d61dcce1f25a28a9",
+          "pod_uid": "9b79c0fc-58cc-4fd3-b925-0d9779e3ba72",
+          "population_verifier_tests": 17,
+          "profile": "debug",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "source_independence_tests": 3
+        }
+      ]
+    },
+    "release": {
+      "clippy_workspace_all_targets": true,
+      "exact_unique_test_identities": 1986,
+      "ignored": 54,
+      "integration_targets": 286,
+      "library_tests": 562,
+      "original_nonzero_and_disposition": {
+        "ecspect-core-doc-ecspect_core": {
+          "kind": "original executions reconciled with corrected rustdoc verifier",
+          "verifier": "f0d96342a25dbf3b2f2ad487457437e5969c8904"
+        },
+        "ecspect-core-test-osint_profile_malware": {
+          "archive_sha256": "35e60a837b015c7429d67c98a419c519e7903d86ae8012f3ce9c43a71108d6a5",
+          "batch_receipts_sha256": {
+            "00-04": "ce0a35836f006348f0e5de460ee3aa9a43e1b9dcd547d01e7d5a5002d4b70864",
+            "04-08": "bb06e48c76fe7290bf076b9a4258837717da6a08de578fd15db9adfd647c54a5",
+            "08-12": "0cb61c1b4d22d1da70b1805fed86e952943eabc9340398fb7ee0701fece69e30",
+            "12-16": "f8c9faa61de0ee4811103f2998ebda2d18218c6ef75ac64f7ffdf66dd13ed870",
+            "16-20": "91fdbef23cc7a1c083856b90479c5229edc96ca7fb877976d27d85073fee40ae",
+            "20-24": "27df6225dbbd6e3ace69f76272eea732cb88fa1c57aa82dea287473fe5456d11",
+            "24-28": "cfb9c9330412ae05bf62850bbc3644397f71c8e2a8d8fe5fc535a61232496fee",
+            "28-32": "8805d5a2de49c929dfa4c4401d324f78a4fe86c77178aba3a815852c881a7149",
+            "32-36": "212e052ab614d406b073a0c455405b43aa19b5c07b64b71f3b4e3905af9b94f6",
+            "36-40": "aaa6d76f8737f602823325eed49bd2de0d98630754d7ae1346a4c18215d16639",
+            "40-44": "3c178a56f180a9b0edcb1ecf7df6714f70372e9972ad08730bb6ddb909010f67",
+            "44-48": "4d98797f715e35e9134a9c1793766830868c35c3ee6c013805a0eaacfeeb960c",
+            "48-52": "51c73385099ae9a18353de1fd0b59219c123537408860e2a47ee0fafd788388e",
+            "52-56": "eb8e16e958988b4c4a4597f83949a704486ba0651902f5bf760982b72689f5a6",
+            "56-60": "81dfa7090ec07efe60574629cfc8e079c96b68fc15fee8b4eaa43c23d931ec6f",
+            "60-64": "af378c8b39e8b066696eb271551cd6c62e15bda01b0b7ae04e34f92c22bb2806",
+            "64-68": "7a58b24f9e05da0d1d3e22b2722b6ff2b5def08c0d129cfa373da96819210a66",
+            "68-72": "912f0d771f2716f0aca11d7da3ddfa11f1b24d652941973e98ad0347b2d076a0",
+            "72-76": "09c1cbf7e0038b2cd25aae5b5eeec37b3e6420efd4c17a219d73a9ac4b189664",
+            "76-80": "b8de87f175b09566a47977c7cdb0dcb4ac2e543523e35c312c3bdab240b49f49",
+            "80-84": "06e44f4a7a2867538341b199ae3804e9bdaa08119e8873b9db655bfbdb86db47",
+            "84-88": "9103d44eee02508dcf1c6d9bf1c3f6882c32c509f06cc396cdd54e00f4835525",
+            "88-89": "c0982a7f160189fd3f8f502a13fbdc885034ad4ee67a292fc369bab882dae763"
+          },
+          "bounded_test_sha256": "0264f3515762a638cfaf0e61d9d8d74db0fee3e199f6af8b69c435a2a11654f6",
+          "context_count": 624,
+          "executable_sha256": "953a659845e37833bcef2e7c269e09d09878ab329afe005aee00ed989a3e25d9",
+          "group_count": 89,
+          "kind": "Frozen assertions replayed in 23 disjoint original four-group batches",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "status": 0
+        },
+        "ecspect-core-test-packages": {
+          "archive_sha256": "4ccccd164b4ab8c6701c37fab6cfe4ed5d33149940b47ecf6d67c0c6e3555a5d",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-query_conversion": {
+          "archive_sha256": "a4d22e3fa74ca117eb3d72851b85a3f62b9b6d961dd71c8fac252ac3d894a0b6",
+          "corrected_passed": 2,
+          "executable_sha256": "12111be72108f4d7157a2e154ef73f6c82dadeecdbf1c26077ec462ffaff93f9",
+          "kind": "44 original successes and two corrected complete query-owner contract tests",
+          "observed_definitions": 35,
+          "original_passed": 44,
+          "original_source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "pod_uid": "36055e86-76f3-4ee1-b24e-d03b2cdbe12e",
+          "source_archive_sha256": "d68d578b8b0f94252ac98dd56dbc8956dd962f9fe0a8fc2df23f77a5b41529aa",
+          "source_commit": "fef26d91efe9b1b8ed41b3d6202385d250828d0e",
+          "status": 0
+        },
+        "ecspect-core-test-site_correspondences": {
+          "archive_sha256": "2dcbccfc2b5d0529777f95166ca489e7208dc542995ca7efc18be432d887b7ca",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_export": {
+          "archive_sha256": "64d330fd58ad1af0458fd46a40bb3e8c3dbd7662ff25d7c8b3ce6cf332717b8a",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_export_observables": {
+          "archive_sha256": "dcfb8f91eeb6be0806bc7c2d3e96515a2a6c57827a1df1c633626783926db028",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_source_downloads": {
+          "archive_sha256": "c99e5e18882837fcf65d63a25f002cd54d0cab7ef2afe0079ae90173ab5e5a82",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-site_source_paths": {
+          "archive_sha256": "c673e2369d0d0f67bcc7b254cbcbf84d18e894d51e548a4892797ad63d142517",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-core-test-unclassified_process_parentage": {
+          "archive_sha256": "522fd53acabc64156ab74046cedaee888ff97e32b78fd707134ebe59d89a3206",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        },
+        "ecspect-sdk-core-test-native_antalya_read_owner": {
+          "archive_sha256": "2728debc083d8a0931d109894c3e955ffff45aea9f54fc14f202772fce9262cc",
+          "executable_sha256": "0bb5e3444d0be24303e1839597130f55afcc8d576898cfc423d541ff371af642",
+          "kind": "test-only correction and full target replay",
+          "original_source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "pod_uid": "d57f93b1-9797-4dd7-bce5-c5d8418bfd6b",
+          "runner": "Complete original Rust test harness linked against the frozen Cargo-profile SDK, with six generated test fixture inputs replaced.",
+          "source_archive_sha256": "3ccfe96533dd2465d6a1f73bea1884bba0bc0c6536138f8f368598b7fe43f114",
+          "source_commit": "6bfa0f881153c758d434774b923d8648ead243d6",
+          "status": 0
+        },
+        "workspace-all-targets-clippy": {
+          "archive_sha256": "6806c1ee25447460db867d37cb5bcbb02ddf9d559b43399d706a326b81221f9e",
+          "kind": "test-only correction and full target replay",
+          "source_archive_sha256": "97a00ae2f631410324facaf46b3cb11eae7356790e751bb0f80616ab4c3a1a4b",
+          "source_commit": "f0d96342a25dbf3b2f2ad487457437e5969c8904",
+          "status": 0
+        }
+      },
+      "original_tasks_passed": 349,
+      "passed": 1932,
+      "plan_sha256": "e19e795a6c88506746d2f377f55757e270469469bd4d48902b8ff771d01e5213",
+      "targets": 291,
+      "task_count": 361,
+      "worker_preparations": {
+        "36055e86-76f3-4ee1-b24e-d03b2cdbe12e": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "dependency_cache_transfer": {
+            "bytes": 2641981440,
+            "donor_uid": "6b16646e-baa2-42ca-8bcb-7b2168c040dc",
+            "tar_sha256": "e916832a5d4180d92d52942725d19ebb8557aae6256271e162b59b914113870f"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-59a6506c",
+          "pod": "recovery19-f396-release-1",
+          "preparation_archive_sha256": "3325b3e8ce4a88633be151cadfcfc5513c84ee87a4eb45949ab1fa494587740c",
+          "profile": "release",
+          "shared_enrolled_node_with": {
+            "pod": "legacy19-f396-release-1",
+            "uid": "6b16646e-baa2-42ca-8bcb-7b2168c040dc"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "3e4cc45d-c17d-47af-92fb-a1c7079436df": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-dbc16b2d",
+          "pod": "legacy19-f396-release-3",
+          "preparation_archive_sha256": "d6ca3694da10ef01c03b1927627f362117df11b3382bd904e63d16e37c1fb791",
+          "profile": "release",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "6b16646e-baa2-42ca-8bcb-7b2168c040dc": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-59a6506c",
+          "pod": "legacy19-f396-release-1",
+          "preparation_archive_sha256": "bd23b4edf3af033170bc13f7e0968076efe7b633ed1803ff0ddaf631d112cd49",
+          "profile": "release",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "8dbb072b-f683-4acd-a1ee-e009c2c4ffc9": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "dependency_cache_transfer": {
+            "bytes": 2641981440,
+            "donor_uid": "d57f93b1-9797-4dd7-bce5-c5d8418bfd6b",
+            "tar_sha256": "c1205b8a9de0a3b22f2e10a98538d3e35ab0a5adfc8f569cb8a248fd87f880e4"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-89b339eb",
+          "pod": "recovery19-f396-release-4",
+          "preparation_archive_sha256": "e13175b897cb7051f5a55d4c6d8d4e38a27ac8da75dffe97b3a8c81cc4d0302a",
+          "profile": "release",
+          "shared_enrolled_node_with": {
+            "pod": "legacy19-f396-debug-2",
+            "uid": "9b79c0fc-58cc-4fd3-b925-0d9779e3ba72"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "8ee7120d-3da9-4216-8f99-a14d38a3a2cb": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-b5991e67",
+          "pod": "legacy19-f396-release-2",
+          "preparation_archive_sha256": "4ebf081999721b68dab37de47a512d8190245fbb287daade50cb436fbc42752b",
+          "profile": "release",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "d4bb5959-22aa-483a-a17d-99c6295c1f64": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-569771ce",
+          "pod": "legacy19-f396-release-0",
+          "preparation_archive_sha256": "ee1e658427969c6e0c67e064356fba1076655111c217eb338bbdf00c1504a105",
+          "profile": "release",
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        },
+        "d57f93b1-9797-4dd7-bce5-c5d8418bfd6b": {
+          "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+          "dependency_cache_transfer": {
+            "bytes": 2546227200,
+            "donor_uid": "6b16646e-baa2-42ca-8bcb-7b2168c040dc",
+            "tar_sha256": "c30e72fc1f57ae145954219eb2387b898e36cb68524de546691804fd65f5b6fa"
+          },
+          "image_id": "docker.io/library/rust@sha256:e97df055c54a05160e7c67ba3b2963de6ddb95903911baf8922dbcd1b394f698",
+          "physical_node": "scw-testarchi-ursus-ecspect-migration-b5991e67",
+          "pod": "recovery19-f396-release-2",
+          "preparation_archive_sha256": "bf7ea5f5330a1bfe44706cd7a5e148a2b7085e98f32864c672b396a2816610c4",
+          "profile": "release",
+          "replaced_worker": {
+            "pod": "legacy19-f396-release-2",
+            "profile": "release",
+            "uid": "8ee7120d-3da9-4216-8f99-a14d38a3a2cb"
+          },
+          "source_archive_sha256": "3c9a17c9eb6099c00934cd7aefafdba2724ca57f2ac43016601ea91252cabc44",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522"
+        }
+      },
+      "workflow_controls": [
+        {
+          "locked_offline_fetch_exit_code": 0,
+          "log_sha256": "acebb2707bf60916ac17764b63f4f46b87de803a2c84aaad43a8aa68586bd734",
+          "pod_uid": "8ee7120d-3da9-4216-8f99-a14d38a3a2cb",
+          "population_verifier_tests": 17,
+          "profile": "release",
+          "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+          "source_independence_tests": 3
+        }
+      ]
+    }
+  },
+  "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+  "terminal_archives_manifest_sha256": "0835b534674a681746dfe1b0c8369f38ddb5407b562ed9b2cb376659836b0b83",
+  "unique_identities_archive_sha256": "aa1ff9e634857699a7250edef8b9e9ed5d178278cbcc925fd331ec64c41a51c5",
+  "workflow": ".github/workflows/rust.yml"
+}
