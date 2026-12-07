@@ -27,14 +27,13 @@ they are not presented as a package-count reduction. The four resolved SDK
 profiles contain 149/208/279/331 packages (default/analytics/Antalya/TLS).
 Checksums, sources and the 328 registry identities in the full lock match the
 reviewed same-day advisory capture. Six inherited advisories on five packages
-remain open; there is no security approval. See
-[the profile coverage and limits](../migration/identity-sdk-advisories.md).
+remained open at the time of this capture.
 The adoption proof is `evidence/common-main-adoption/verification.json`.
 Combined tests, native-library coverage and standalone packaging remain required.
 
 ## Compact candidate observation — 2026-11-24
 
-[Fresh complete-lock registry queries](../migration/compact-advisories-20261124.md)
+The complete-lock registry queries from that run
 cover all 328 crates.io versions without reusing the prior day's responses. The
 same six advisories on five packages remain open. Four dependency contexts are
 associated after checking unchanged manifests, lock and toolchain. This does
