@@ -11,7 +11,7 @@ L'autorité exécutable est répartie entre les contrôles de compatibilité, le
 plans de validation et les contrats de datasets, avec le vocabulaire ECS et la
 politique Nickel embarqués. Le tableau ci-dessous indique les contrôles et tests
 maintenus ; leur présence ne remplace pas le résultat de la campagne de
-qualification. Les [preuves courantes](../migration/current-delivery.md) gardent
+qualification. Les [preuves courantes](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-verification.json) gardent
 la distinction entre admission statique, validation d'événements et publication.
 
 ## Traçabilité des exigences

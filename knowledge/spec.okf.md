@@ -24,8 +24,8 @@ ne remplace ces signaux. Une absence de données suffisantes doit rester
 distinguée d’une conformité démontrée.
 
 Ce document décrit la cible et les responsabilités. Il ne certifie pas que
-toutes les capacités sont livrées. L’[état de qualification](../migration/current-delivery.md)
-et le [plan de finalisation](../migration/remaining-work-plan.md) recensent les
+toutes les capacités sont livrées. L’[état de qualification](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-verification.json)
+et le [plan de finalisation](https://github.com/f1b0-gh/ecspect/blob/bc6a414944e62d6c52a208bb98efb38a8f526b0b/upgradeplan.md) recensent les
 preuves et les travaux ouverts, séparément des exigences ci-dessous.
 
 ## Autorités
