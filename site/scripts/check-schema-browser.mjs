@@ -40,7 +40,9 @@ async function nativeCompositeRecipes(context) {
       }
       const next = inventory.locator('[data-pages]').getByRole('link',{name:'Suivant',exact:true});
       if (!await next.count()) break;
+      const destination = await next.evaluate(link => link.href);
       await next.click();
+      await page.waitForURL(destination, {waitUntil:'domcontentloaded'});
     }
     assert.equal(seen.size, total, 'native pagination must cover the entire observable inventory');
     return composites;
