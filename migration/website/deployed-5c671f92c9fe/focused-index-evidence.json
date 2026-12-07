@@ -1,0 +1,162 @@
+[
+  {
+    "version": "1.9.0",
+    "base": "/",
+    "inventory": "targets",
+    "rows": 25357,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 133563,
+    "new_gzip_bytes": 63294,
+    "old_json_sha256": "79f5c31281eae7ec7c62b2c3f92dae244bca015cf952d60d8b4678d3ab6745df",
+    "new_json_sha256": "41b2036765152fd6b51fbaa03306bc5ea852545aec5dac39a343a0df29a3e6b2",
+    "native_row_equivalence": 25357,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.9.0",
+    "base": "/",
+    "inventory": "correspondences",
+    "rows": 74816,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 225413,
+    "new_gzip_bytes": 89802,
+    "old_json_sha256": "ee7044dd32b1261ca239772006d015b902f75d9154aa13857c20e7e28491e03c",
+    "new_json_sha256": "e1595b3bbadf69cd88aca4f8375ae8a30faf4112c69fbdf7aa327d1a1439fa58",
+    "native_row_equivalence": 74816,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.9.0",
+    "base": "/ecspect/",
+    "inventory": "targets",
+    "rows": 25357,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 133569,
+    "new_gzip_bytes": 63299,
+    "old_json_sha256": "0df8819448c65f7d806758a6d5640cb0c19e91590267effe7385226f84e449fe",
+    "new_json_sha256": "1c691c65491a99c16087f85738db894f2356c789cfd2b3f5beeca6a6cb7bafbc",
+    "native_row_equivalence": 25357,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.9.0",
+    "base": "/ecspect/",
+    "inventory": "correspondences",
+    "rows": 74816,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 225421,
+    "new_gzip_bytes": 89811,
+    "old_json_sha256": "006410138e25ef91c9007e3695cd46addcc020172accc4763b31c2fef600f2cb",
+    "new_json_sha256": "6d17c096f6ef1295846690ca9ea4768f6dd4f6871bed5520448dc9b0e669c876",
+    "native_row_equivalence": 74816,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.10.0",
+    "base": "/",
+    "inventory": "targets",
+    "rows": 25360,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 133648,
+    "new_gzip_bytes": 63371,
+    "old_json_sha256": "a8417e4176ef25ccf1110a89283f079205d2a7c8fa0b3d83173b0aa86d5649c6",
+    "new_json_sha256": "198bd03c820f295ed0e4cb3c9734bb1539032abaaa7e520f298caa473858fa39",
+    "native_row_equivalence": 25360,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.10.0",
+    "base": "/",
+    "inventory": "correspondences",
+    "rows": 75229,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 227120,
+    "new_gzip_bytes": 91067,
+    "old_json_sha256": "5f3e770a47885ffa85f40704c83110defe906d80a00070b82d185afa748bef8b",
+    "new_json_sha256": "23639bd98f33cd2f11dfc0cdf40943939c835e8620bdb3916d055fda4c9862db",
+    "native_row_equivalence": 75229,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.10.0",
+    "base": "/ecspect/",
+    "inventory": "targets",
+    "rows": 25360,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 133654,
+    "new_gzip_bytes": 63376,
+    "old_json_sha256": "595c8349106e549e99be39f3444279ceba1b61439f36d3e3bf4d30edd3239d10",
+    "new_json_sha256": "70a62e91d5d37e009d892d59b01c9df1ddcbe70280ff2d3e5db3e25b368bf152",
+    "native_row_equivalence": 25360,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  },
+  {
+    "version": "1.10.0",
+    "base": "/ecspect/",
+    "inventory": "correspondences",
+    "rows": 75229,
+    "source_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "old_gzip_bytes": 227126,
+    "new_gzip_bytes": 91076,
+    "old_json_sha256": "b094f5cec47fab523a0ae9d89ae2b4375750e96652a4340a79fdde097aab41ec",
+    "new_json_sha256": "80f3a38bfb9237dfba6f5c2fcb640aec914771213b045740a42e87170f6e0a3c",
+    "native_row_equivalence": 75229,
+    "searches": [
+      "port",
+      "name",
+      "uid",
+      "x.org",
+      "168.",
+      "Class:"
+    ]
+  }
+]

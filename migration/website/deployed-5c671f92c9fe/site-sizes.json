@@ -1,0 +1,42 @@
+{
+  "complete_static_output": {
+    "astro_assets": {
+      "files": 5,
+      "bytes": 12242
+    },
+    "html": {
+      "files": 120784,
+      "bytes": 976487191
+    },
+    "native_raw": {
+      "files": 111173,
+      "bytes": 1278161864
+    },
+    "search_assets": {
+      "files": 16,
+      "bytes": 3769148
+    },
+    "other": {
+      "files": 334,
+      "bytes": 2892216
+    }
+  },
+  "shared_stylesheets": {
+    "Catalogue.C4HaRrdu.css": {
+      "bytes": 2980,
+      "sha256": "0edb7056d5f7d53a5c026d6fdcef7384e783f01293e7f1ef1ce0624f8133f109"
+    },
+    "Version.8iuiAPoG.css": {
+      "bytes": 589,
+      "sha256": "c4aefb4a43b7a535d875892dcd885c5fdba27f98fd56e405574c0b9ab8c69f51"
+    },
+    "_..DzwUGb9X.css": {
+      "bytes": 547,
+      "sha256": "4d93edd248a0d5bcdb4d1877f5a788b6391fdd8d338eb106412cdefa2f457190"
+    }
+  },
+  "prior_html_pages": 120784,
+  "prior_html_bytes": 1376981084,
+  "prior_size_report_sha256": "7d7b2772f3d3d4fbbdbdd128b648d581e59079eb4f3a8608ee6e5e19fc1cf140",
+  "prior_website_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a"
+}

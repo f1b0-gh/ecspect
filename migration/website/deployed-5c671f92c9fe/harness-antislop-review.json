@@ -1,0 +1,53 @@
+{
+  "website_source": "5c671f92c9fe6db11ebf97609bf849614a27a8f4",
+  "base": "4e5211f22b83a8f9745cae8183cf4fe6bf330415",
+  "tool_revision": "f0079bdeadd1e4d77a7a9f34a7bdff3b2a4ca775",
+  "tool_sha256": "72e721842d89a5ba46b9eb9efa36b39502a6c03a4b2a67e44d68773382547423",
+  "policy_sha256": "8603e18317b54a51c0bb407956967065bc121ee33170d2a8a0b6856e4908c849",
+  "runner_sha256": "93a12528cf3c2f7473ce7ef40c13cf833b08b43ad8028451c44d0b5b79cb4381",
+  "source_sha256": {
+    "site/astro.config.mjs": "e573bbccbd5f3b9cf4460c9cf6b4e2c6f73f7120c5c92cb94807339a4ea85dc5",
+    "site/scripts/check-dictionary.mjs": "54ae0e48bff654c9bca9e8df866219ec568413c09a4e63198b6166714a82724a",
+    "site/scripts/inventory-paths.mjs": "f9fab79cc14f98f406313f7a6eca430c24db6c9ff50fcd3bb297a3a4509ba664",
+    "site/scripts/inventory-search-index.mjs": "5c35010d94a22e0a4c948382a3eef48e3f161000298ce87087226a8dcd7a1dbd",
+    "site/scripts/inventory-search-index.test.mjs": "70793e60daae357806d203716adf01ccb85c4af365d9ee28a302d5e2fa165552",
+    "site/scripts/measure-web-vitals.mjs": "e2ca926d2546cd12b29ba1aa1315842e20a02a82563fcf54ec72afe9d9229cdc",
+    "site/scripts/numbered-inventory.mjs": "363682e5fb3a390dee4b7ab18079f5f299ce8edf78125f2196cd6bb25289b583",
+    "site/scripts/presentation.mjs": "b7330282a96ae563da044802fc9f141b4bb0bb285590783c7e046ae5fbe4b1c6",
+    "site/scripts/schema-dictionary.mjs": "2ac3dd824f1885f452ff7d262270f3ef76257879f60456c3207cdf1e7662ef54",
+    "site/scripts/schema-dictionary.test.mjs": "ddb896ecb5efda2f1b067a2ce0395ea47e5b0f0de267e54b0b7453e57101a1f5"
+  },
+  "files_scanned": 10,
+  "raw_findings": 4,
+  "newly_introduced": 0,
+  "review": [
+    {
+      "file": "site/scripts/inventory-search-index.mjs",
+      "line": 225,
+      "matched_code": "if (!isCurrent()) return null;",
+      "base_line": 191,
+      "review": "Cancels asynchronous inventory traversal when the search request changes."
+    },
+    {
+      "file": "site/scripts/numbered-inventory.mjs",
+      "line": 4,
+      "matched_code": "if (entries.length < 1024) return null;",
+      "base_line": 10,
+      "review": "Rejects ineligible numbered inventory encoding so the caller can serialize the complete general index."
+    },
+    {
+      "file": "site/scripts/numbered-inventory.mjs",
+      "line": 11,
+      "matched_code": "if (row.label !== label || typeof row.text !== 'string' || !row.text.startsWith(label)) return null;",
+      "base_line": 18,
+      "review": "Rejects ineligible numbered inventory encoding so the caller can serialize the complete general index."
+    },
+    {
+      "file": "site/scripts/numbered-inventory.mjs",
+      "line": 13,
+      "matched_code": "if (!match) return null;",
+      "base_line": 20,
+      "review": "Rejects ineligible numbered inventory encoding so the caller can serialize the complete general index."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "deployment": "https://f1b0-gh.github.io/ecspect/",
+  "browser": "156.0.8078.47",
+  "observations": [
+    {
+      "javaScriptEnabled": false,
+      "csv_release": "https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e",
+      "home_release_links": 1,
+      "home_csv_assets": [],
+      "downloads_compatibility": "HTML refresh",
+      "owner": "https://f1b0-gh.github.io/ecspect/classes/authentication/",
+      "owner_fragment": "https://f1b0-gh.github.io/ecspect/classes/authentication/#field-severity_id-value-4",
+      "dictionary": "https://f1b0-gh.github.io/ecspect/versions/1.10.0/dictionary/owners/classes/authentication/fields/severity_id/#value-4",
+      "spaced_enum": "https://f1b0-gh.github.io/ecspect/objects/osint/#field-tlp-value-AMBER%2520STRICT",
+      "keyboard_open": true,
+      "same_document_answer": true,
+      "eager_inventory_or_report": [],
+      "stylesheets": {
+        "https://f1b0-gh.github.io/ecspect/_astro/Catalogue.C4HaRrdu.css": {
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        "https://f1b0-gh.github.io/ecspect/_astro/_..DzwUGb9X.css": {
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        }
+      }
+    },
+    {
+      "javaScriptEnabled": true,
+      "csv_release": "https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e",
+      "home_release_links": 1,
+      "home_csv_assets": [],
+      "downloads_compatibility": "HTML refresh",
+      "owner": "https://f1b0-gh.github.io/ecspect/classes/authentication/",
+      "owner_fragment": "https://f1b0-gh.github.io/ecspect/classes/authentication/#field-severity_id-value-4",
+      "dictionary": "https://f1b0-gh.github.io/ecspect/versions/1.10.0/dictionary/owners/classes/authentication/fields/severity_id/#value-4",
+      "spaced_enum": "https://f1b0-gh.github.io/ecspect/objects/osint/#field-tlp-value-AMBER%2520STRICT",
+      "keyboard_open": true,
+      "same_document_answer": true,
+      "eager_inventory_or_report": [],
+      "stylesheets": {
+        "https://f1b0-gh.github.io/ecspect/_astro/_..DzwUGb9X.css": {
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        },
+        "https://f1b0-gh.github.io/ecspect/_astro/Catalogue.C4HaRrdu.css": {
+          "status": 200,
+          "type": "text/css; charset=utf-8"
+        }
+      }
+    }
+  ]
+}

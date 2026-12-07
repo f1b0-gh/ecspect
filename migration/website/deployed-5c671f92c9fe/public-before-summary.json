@@ -1,0 +1,52 @@
+{
+  "website_git": "ea3f4cc4acb93616be027683831f0cb27cfbf06a",
+  "harness_git": "42855ef4753b545430877c678355507413f7015a",
+  "release": "catalogue-1.10.0-ea3f4cc4-pages2",
+  "origin": "https://f1b0-gh.github.io/ecspect/",
+  "visits": 20,
+  "groups": [
+    {
+      "workflow": "mapping_inventory",
+      "samples": 10,
+      "first_search_p75_ms": 1754.8999999985099,
+      "repeat_search_p75_ms": 107.39999999850988,
+      "lcp_p75_ms": 448,
+      "visible_results": {
+        "port": "1–50 / 37324",
+        "name": "1–50 / 8142",
+        "uid": "1–50 / 9377"
+      }
+    },
+    {
+      "workflow": "target_inventory",
+      "samples": 10,
+      "first_search_p75_ms": 990.3000000044703,
+      "repeat_search_p75_ms": 129.5,
+      "lcp_p75_ms": 436,
+      "visible_results": {
+        "port": "1–50 / 17350",
+        "name": "1–50 / 2332",
+        "uid": "1–50 / 2533"
+      }
+    }
+  ],
+  "browser": "156.0.8078.47",
+  "plan_sha256": "51807cfc3e9ba9363497b2c11a2941b6b0bd9ac7afe5c6e6effdffec9c28bbd8",
+  "raw_sha256": "d6cbc3d5a76e14c064fdb6eac6510c232a98c09bc813f9a954618df10daae4f7",
+  "gzip_sha256": "63887f87254d9d5c1ba5c1b2f57f786d06b009637c7430b5387c12fc74cbb72f",
+  "index_sha256": {
+    "targets": "595c8349106e549e99be39f3444279ceba1b61439f36d3e3bf4d30edd3239d10",
+    "correspondences": "b094f5cec47fab523a0ae9d89ae2b4375750e96652a4340a79fdde097aab41ec"
+  },
+  "method": "Twenty cold mobile Chromium visits to the authenticated baseline on the same public HTTPS origin as the improved release. The unfinished improved renderer on the browser host was recorded for this baseline window.",
+  "deployment": {
+    "deployment_id": 8336759035,
+    "workflow_commit": "356f34b9946a17bffdbbc32be6f51e6f08347311",
+    "environment": "github-pages",
+    "status": "success",
+    "deployment_utc": "2026-12-07T02:17:59Z",
+    "target_url": "https://github.com/f1b0-gh/ecspect/actions/runs/47734227066/job/146351643518",
+    "environment_url": "https://f1b0-gh.github.io/ecspect/"
+  },
+  "release_url": "https://github.com/f1b0-gh/ecspect/releases/tag/catalogue-1.10.0-ea3f4cc4-pages2"
+}
