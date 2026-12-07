@@ -17,6 +17,14 @@ class RustdocPopulation(unittest.TestCase):
         self.assertEqual(check_listed_population(LIST, RUN, RUN),
                          dict(passed=1, ignored=0, suites=1))
 
+    def test_compile_only_listing_keeps_rustdocs_runtime_annotation(self):
+        listed = LIST.replace(' - (line 8)', ' - conversion::ConversionPlan::load_many (line 379)')
+        baseline = RUN.replace(' - (line 8)', ' - conversion::ConversionPlan::load_many (line 379)')
+        actual = baseline.replace("compile fail", "compile")
+        self.assertEqual(check_listed_population(listed, actual, actual), dict(passed=1, ignored=0, suites=1))
+        with self.assertRaises(ValueError):
+            check_listed_population(listed, actual, baseline)
+
     def test_ordinary_doctest_keeps_its_identity(self):
         run = RUN.replace(' - compile fail', '')
         self.assertEqual(check_listed_population(LIST, run, run),

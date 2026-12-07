@@ -1,4 +1,4 @@
-"""Reconcile Cargo's listing with rustdoc's compile-fail result annotation."""
+"""Reconcile Cargo's listing with rustdoc's compile-only and compile-fail result annotations."""
 import re
 from exports_workspace_gate import check_listed_population as check_exact_population
 from workspace_debug_resume import identities
@@ -18,10 +18,12 @@ def check_listed_population(listing, actual, baseline=''):
         header = re.fullmatch(r'\s*Doc-tests (\S+)\s*', line)
         if header:
             suite = 'doc-' + header[1]
-        test = re.fullmatch(r'(.+ - \(line [0-9]+\)): test(\n?)', line)
+        test = re.fullmatch(r'(.+ - (?:.+ )?\(line [0-9]+\)): test(\n?)', line)
         if suite is not None and test:
-            annotated = test[1] + ' - compile fail'
-            if (suite, annotated) in executed:
-                line = annotated + ': test' + test[2]
+            for suffix in (' - compile', ' - compile fail'):
+                annotated = test[1] + suffix
+                if (suite, annotated) in executed:
+                    line = annotated + ': test' + test[2]
+                    break
         lines.append(line)
     return check_exact_population(''.join(lines), actual, baseline)

@@ -50,7 +50,7 @@ pub(super) fn check(
     let mut profile_owners = BTreeMap::new();
     let mut field_owners = BTreeMap::new();
     let mut all_fields = BTreeMap::new();
-    let mut all_profiles = BTreeSet::new();
+    let mut profile_domains = BTreeMap::<String, BTreeSet<String>>::new();
     let mut profiles = BTreeMap::<String, serde_json::Value>::new();
     let mut classes = BTreeMap::<String, Vec<String>>::new();
     let mut evaluator = EvaluationSession::default();
@@ -82,7 +82,14 @@ pub(super) fn check(
             }
             Kind::Profile => {
                 let identity = catalogue.definition_identity(&entry.id, &mut evaluator)?;
-                if !all_profiles.insert(identity.name.clone()) {
+                let domain = identity
+                    .domain
+                    .ok_or_else(|| invalid("profile domain missing"))?;
+                let domains = profile_domains.entry(identity.name.clone()).or_default();
+                // Base profiles select a domain. Package ownership declares an unqualified name.
+                let owned_name = profile_owners.contains_key(&identity.name)
+                    || (owner.is_some() && !domains.is_empty());
+                if owned_name || !domains.insert(domain) {
                     return Err(invalid(format!(
                         "profile ownership collision: {}",
                         identity.name

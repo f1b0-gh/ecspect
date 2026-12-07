@@ -52,5 +52,5 @@ consumer responsibility.
 Unknown/other activities can retain an explicit assignee through
 `records/unclassified`, using the existing finding reference and group role.
 This does not infer an event class, activity or outcome. The
-[qualification status](../migration/current-delivery.md) distinguishes tested
+[qualification status](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-verification.json) distinguishes tested
 local behavior, registered-family qualification and cumulative audit credit.
