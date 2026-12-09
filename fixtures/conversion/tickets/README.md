@@ -1,26 +1,9 @@
-# Exemples indépendants de tickets OCSF
+# OCSF ticket conversion fixture
 
-`source.json` est un fragment de conversion OCSF 1.9.0 pour detection_finding,
-activité 1. Il contient les huit attributs de ticket, dans les formes scalaire
-`ticket` et tableau `tickets`. Les trois valeurs égales désignent trois
-occurrences distinctes. Ce fragment n'est pas une qualification d'événement
-OCSF complet.
+`source.json` is a fragment of an OCSF 1.9.0 `detection_finding` with activity 1. It carries all eight ticket attributes in the scalar `ticket` and array `tickets` forms. Three equal values represent three distinct occurrences. This fixture covers a fragment of an event.
 
-`context.json` contient le contexte natif fourni indépendamment : classification,
-date, identité de finding et séquence exacte supérieure à 2^53. Ces valeurs ne
-sont pas déduites du fragment source. `expected.json` conserve ce contexte et
-ajoute trois records `foreign_record`, leurs références séparées et une valeur
-URL partagée sans rôle. Les textes, y compris les répétitions et le texte vide
-de status_details, restent inchangés. Aucune propriété ni cible d'action du
-ticket n'est déduite.
+`context.json` supplies the native classification, date, finding identity and exact sequence number above 2^53 independently of the source fragment. `expected.json` preserves this context and adds three `foreign_record` records with separate references and one shared URL without a role. Repeated and empty text, including `status_details`, survives unchanged. No ticket owner or action target is inferred.
 
-Le test `crates/ecspect-core/tests/ticket_targets.rs` contrôle l'admission native
-de la cible et les refus de références, de rôles, de cardinalités et d'enums
-incompatibles. Il ne fait pas encore appel à un convertisseur de tickets. Une
-admission structurelle ne prouve ni la conversion, ni la conservation des
-occurrences lors de son exécution, ni toutes les classes/activités findings.
+The `ticket_targets` test checks native target admission and refusal of incompatible references, roles, cardinalities and enum values. Structural admission alone cannot establish that the converter preserves all occurrences or covers every finding class and activity. [Admission tests](../../../crates/ecspect-core/tests/ticket_targets.rs)
 
-Référence consultée : `reference/ocsf/1.9.0.ncl`, membre `objects.ticket`.
-L'extraction consultée et le reçu de qualification sont conservés sous
-`evidence/ticket-target-admission/`. La correspondance détaillée et les limites
-restent décrites dans `migration/ticket-whois-readiness.md`.
+The pinned source is `objects.ticket` in the [OCSF 1.9.0 reference](../../../reference/ocsf/1.9.0.ncl). The historical extraction and receipt were retained under `evidence/ticket-target-admission/`. The mapping and its limits are described in `migration/ticket-whois-readiness.md`.

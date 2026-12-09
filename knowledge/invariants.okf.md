@@ -1,155 +1,62 @@
 ---
 okf_version: "0.2"
 id: ecspect-next/invariants
-title: Contrats d'invariants du catalogue Nickel natif
+title: Native Nickel catalogue invariants
 status: draft
 ---
 
-# Invariants du SDK natif
+# Native SDK invariants
 
-L'autorité exécutable est répartie entre les contrôles de compatibilité, les
-plans de validation et les contrats de datasets, avec le vocabulaire ECS et la
-politique Nickel embarqués. Le tableau ci-dessous indique les contrôles et tests
-maintenus ; leur présence ne remplace pas le résultat de la campagne de
-qualification. Les [preuves courantes](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-verification.json) gardent
-la distinction entre admission statique, validation d'événements et publication.
+Compatibility checks, event validation plans and dataset contracts enforce the embedded ECS vocabulary and Nickel policy. Static catalogue admission, event validation and destination publication require different evidence. [Recorded mapping qualification](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-verification.json)
 
-## Traçabilité des exigences
+## Requirements and tests
 
-| Code | Responsabilité et limite | Code et tests maintenus |
+| ID | Contract and limits | Implementation and tests |
 | --- | --- | --- |
-| I1 | Espaces d'extension autorisés, segments non vides ; aucune autorisation implicite d'un nouveau namespace. | [Compatibilité](../crates/ecspect-core/src/compatibility.rs), [acceptations et refus](../crates/ecspect-core/tests/compatibility.rs) |
-| I2 | Types et réutilisation native ECS ; protection contre les copies de faits natifs selon les scopes de la politique. Une détection lexicale ne prouve pas l'absence de tout doublon sémantique. | [Compatibilité](../crates/ecspect-core/src/compatibility.rs), [copies et bindings custom](../crates/ecspect-core/src/compatibility/custom.rs), [rôles natifs](../crates/ecspect-core/tests/native_roles.rs), [bindings custom](../crates/ecspect-core/tests/custom_bindings.rs) |
-| I3 | Conserver les faits et employer leurs champs ECS lorsqu'ils sont applicables. La lecture exacte et les conversions qualifiées ne permettent pas de déduire les faits absents ni de certifier toutes les normalisations. | [Document brut](../crates/ecspect-core/src/raw_document.rs), [tests de nombres et clés](../crates/ecspect-core/tests/raw_document.rs), [conversions par famille](../crates/ecspect-core/tests/conversion.rs) ; preuve sémantique à établir par conversion |
-| I4 | Cohérence de la classe, de l'activité et des catégories ECS, sans inventer une classification depuis les autres champs. | [Compatibilité](../crates/ecspect-core/src/compatibility.rs), [événements natifs](../crates/ecspect-core/tests/native_events.rs), [classes sans catégorie](../crates/ecspect-core/tests/uncategorized_events.rs) |
-| I5 | Rôles, entités et ancêtres explicites ; les chemins de métadonnées spécialisés gardent leur propriétaire. | [Ancêtres](../crates/ecspect-core/src/compatibility/ownership.rs), [bindings](../crates/ecspect-core/src/compatibility/custom.rs), [localisation](../crates/ecspect-core/tests/custom_location.rs), [associations Discovery](../crates/ecspect-core/tests/custom_discovery.rs) |
-| I6 | Une identité de graphe déclarée doit sélectionner un identifiant natif autorisé. Le type et la sélection ne prouvent pas sa stabilité réelle chez le producteur. | [Contrôle des objets](../crates/ecspect-core/src/compatibility.rs), [cas positifs et négatifs](../crates/ecspect-core/tests/compatibility.rs) |
-| I7 | Une extension déclarée recherchable par sous-chaîne utilise le type prévu ; aucun retypage d'un champ ECS n'en découle. L'indexation réelle reste une qualification de destination. | [Contrôle des champs](../crates/ecspect-core/src/compatibility.rs), [tests de compatibilité](../crates/ecspect-core/tests/compatibility.rs) |
-| D1 | Domaine déclaré d'une classe, appartenant à la politique admise. | [Contrôle des événements](../crates/ecspect-core/src/compatibility.rs), [tests de compatibilité](../crates/ecspect-core/tests/compatibility.rs) |
-| C3 | Identités de dataset et sélections explicites sans jokers ; les recherches de contrats sont exactes. | [Admission des datasets](../crates/ecspect-core/src/dataset.rs), [index des contrats](../crates/ecspect-core/src/dataset/contracts.rs), [configurations refusées](../crates/ecspect-sdk-core/tests/dataset.rs), [recherches et provenance](../crates/ecspect-sdk-core/tests/dataset/batch.rs) |
+| I1 | An extension uses an authorized namespace and nonempty path segments. An unlisted namespace requires explicit authorization. | [Compatibility](../crates/ecspect-core/src/compatibility.rs), [acceptance and refusal cases](../crates/ecspect-core/tests/compatibility.rs) |
+| I2 | Check ECS types, native reuse and prohibited copies within policy scope. A lexical check cannot rule out every semantic duplicate. | [Compatibility](../crates/ecspect-core/src/compatibility.rs), [custom bindings](../crates/ecspect-core/src/compatibility/custom.rs), [native roles](../crates/ecspect-core/tests/native_roles.rs), [binding cases](../crates/ecspect-core/tests/custom_bindings.rs) |
+| I3 | Preserve source facts and place them in applicable ECS fields. Exact reads and qualified conversions cannot establish absent facts or correctness of every normalization. | [Raw document](../crates/ecspect-core/src/raw_document.rs), [numbers and keys](../crates/ecspect-core/tests/raw_document.rs), [family-specific conversion checks](../crates/ecspect-core/tests/conversion.rs) |
+| I4 | An event's class, activity and ECS categories must be consistent. Other fields cannot supply an inferred classification. | [Compatibility](../crates/ecspect-core/src/compatibility.rs), [native events](../crates/ecspect-core/tests/native_events.rs), [uncategorized events](../crates/ecspect-core/tests/uncategorized_events.rs) |
+| I5 | Roles, entities and ancestors are explicit. Specialized metadata retains its owner. | [Ownership](../crates/ecspect-core/src/compatibility/ownership.rs), [bindings](../crates/ecspect-core/src/compatibility/custom.rs), [location](../crates/ecspect-core/tests/custom_location.rs), [Discovery associations](../crates/ecspect-core/tests/custom_discovery.rs) |
+| I6 | A declared graph identity selects an authorized native ID. Its type and selection alone cannot establish identifier stability at the producer. | [Object checks](../crates/ecspect-core/src/compatibility.rs), [positive and negative cases](../crates/ecspect-core/tests/compatibility.rs) |
+| I7 | A substring-searchable extension uses the designated type. ECS fields retain their original types. Actual indexing requires destination qualification. | [Field checks](../crates/ecspect-core/src/compatibility.rs), [compatibility tests](../crates/ecspect-core/tests/compatibility.rs) |
+| D1 | A class declares a domain admitted by the compiled policy. | [Event checks](../crates/ecspect-core/src/compatibility.rs), [compatibility tests](../crates/ecspect-core/tests/compatibility.rs) |
+| C3 | Dataset identities and selections are explicit, without wildcards. Contract lookups match exactly. | [Admission](../crates/ecspect-core/src/dataset.rs), [contract index](../crates/ecspect-core/src/dataset/contracts.rs), [refusals](../crates/ecspect-sdk-core/tests/dataset.rs), [lookups and provenance](../crates/ecspect-sdk-core/tests/dataset/batch.rs) |
 
-Les mentions générales « I1..I9 » ne définissent pas à elles seules I8 et I9.
-Aucune définition de ces deux identifiants n'a été retrouvée dans l'autorité
-historique inspectée (`knowledge/invariants.okf.md` et le code/tests du cœur),
-ni dans les diagnostics du cœur natif. Ils ne sont donc ni inventés ici ni
-comptés comme contrôles validés. L'audit de conservation doit porter sur les
-règles et tests effectivement définis, au-delà de cette nomenclature : cette
-table ne certifie pas la parité de toutes les fonctions de l'ancien SDK.
+Historical references to I1–I9 do not define I8 or I9. The inspected historical invariants, core tests and native diagnostics supplied no definitions. Neither ID counts as a validated control. Assess predecessor parity against the defined rules and tests.
 
-## I2 — réutilisation native d'un champ ECS
+## Native ECS field reuse
 
-Une déclaration d'objet qui cite un champ ECS doit référencer un vrai champ de
-la référence épinglée et un champ explicitement permis pour son couple entité/rôle.
-Une permission voisine ou un champ autorisé dans un autre rôle ne suffit pas.
-La politique compilée fait autorité ; un catalogue fourni par un appelant ne peut
-pas l'assouplir. Une projection directe vers un champ ECS et sa présence dans une
-déclaration d'objet réutilisable sont deux contrôles distincts.
+An object declaration must name a real pinned ECS field and an explicitly allowed entity/role pair. Policy is compiled independently of caller-supplied catalogues. Direct projection into ECS and declaring the field on a reusable object are separate checks. For example, `matched_indicator/target` permits `threat.enrichments.indicator.reference`. Descendants and adjacent roles need their own permissions. The [owner test](../crates/ecspect-core/tests/matched_reference_owner.rs) covers the exact selection and rejections. An admitted binding alone cannot establish a full OSINT conversion.
 
-La politique actuelle admet `threat.enrichments.indicator.reference` pour
-`matched_indicator/target`, en accord avec le champ ECS existant. Il ne s'agit
-pas d'une permission générique sur les descendants ou d'autres rôles. Le test
-[matched_reference_owner](../crates/ecspect-core/tests/matched_reference_owner.rs)
-couvre cette sélection et les refus de champs/rôles voisins. La présence de ce
-binding n'établit pas à elle seule une conversion OSINT complète.
+<a id="i2i5--placement-dérivé-decs-autorisé"></a>
 
-## I2/I5 — placement dérivé d’ECS autorisé
+## Derived ECS placements
 
-Sur accord utilisateur, deux branches d’extension peuvent réemployer les types
-ECS épinglés : `entity.target.ecspect.whois.as.*` depuis `threat.indicator.as.*`
-et `entity.target.ecspect.domain_contact.geo.*` depuis `threat.indicator.geo.*`.
-Ce sont des **extensions ECSpect**, pas des chemins ECS natifs. Leur propriétaire
-reste respectivement WHOIS ou contact ; aucune identité d’hôte ou d’indicateur
-n’est inventée pour transporter ces données.
+I2 and I5 allow two specific ECSpect extension branches to reuse pinned ECS types. WHOIS owns `entity.target.ecspect.whois.as.*`, derived from `threat.indicator.as.*`. Domain contact owns `entity.target.ecspect.domain_contact.geo.*`, derived from `threat.indicator.geo.*`. Both store metadata on the target role, without inventing a host or indicator identity.
 
-Chaque feuille porte `ecs_reuse`, le chemin source exact. La politique compilée
-vérifie le suffixe, le vrai champ ECS (sans multifield ni conteneur implicite),
-le type et le vocabulaire. L’objet reste une métadonnée du rôle `target`, sans
-ancêtre, identité de graphe ni champs ECS propres. Une provenance absente ou
-invalide ne permet pas de contourner les gardes custom. Les autres copies de
-concepts ECS restent refusées. Nickel compose les déclarations à partir de la
-référence ; Rust vérifie le résultat indépendamment de cette composition.
+Every leaf specifies its exact `ecs_reuse` source. The policy checks suffix, actual ECS field, type and vocabulary, with no implicit container or multifield. The object cannot add its own ECS fields, ancestor or graph identity. An invalid or missing origin cannot bypass the custom-field checks. Nickel composes the declarations from the reference. Rust validates the evaluated result. See `compatibility/reuse.rs` and the positive and negative `ecs_reuse` cases. Admission establishes neither event conversion nor OCSF semantics.
 
-Contrôle : `compatibility/reuse.rs` ; cas positifs et négatifs : `ecs_reuse`.
-L’admission ne prouve ni la sémantique OCSF ni la conversion d’un événement.
+## Event categories
 
-## I4 — catégorie et classification événementielles
+Ordinary classes declare their compatible ECS categories. If present, `event.category` must be an array of ECS values that intersects that list. When no ECS category fits, a class can declare `uncategorized_reason` with an absent or empty compatible category list. The reason must contain nonblank text, no control characters and at most 1,024 UTF-8 bytes. Catalogue admission rejects a reason combined with categories, a missing reason with an empty list, null, the wrong type or an out-of-bounds reason.
 
-Une classe ordinaire déclare ses catégories ECS compatibles. Si `event.category`
-est fourni, le plan Rust exige un tableau de valeurs ECS ayant une intersection
-non vide avec les catégories de la classe. La catégorie n'est pas déduite des
-autres champs de l'événement.
+An admitted uncategorized event may omit the category or use an empty array. Supplied values must still be ECS categories in an array. A producer needs to qualify their relevance. Class, activity, domain and role checks still apply. The `uncategorized_events`, `native_events` and `flat_keys` cases exercise this rule. See `migration/event-category-exceptions.md` for the rationale and reproduction. A reason alone establishes no OCSF correspondence.
 
-Une classe dont le sens ne correspond à aucune catégorie ECS peut déclarer
-`uncategorized_reason` : texte non blanc, sans caractères de contrôle et limité à
-1 024 octets UTF-8, avec une liste de catégories compatibles vide ou absente.
-Cette métadonnée est soumise à l'admission du catalogue de confiance. Une raison
-combinée à une catégorie, manquante lorsque la liste est vide, `null`, mal typée
-ou hors limites est refusée.
+D1 excludes the native `aviation` domain, including uncategorized classes. The delivered catalogue omits these events and their extensions. The `aviation_scope` test checks the refusal and the eight retained domains. The full OCSF reference remains pinned.
 
-Dans ce cas, la catégorie de l'événement peut être absente ou vide. Les valeurs
-éventuellement fournies restent des valeurs ECS, dans un tableau ; leur pertinence
-exige une qualification du producteur. La classe et son activité restent contrôlées.
-L'exception n'élargit ni le vocabulaire ECS, ni les domaines admis, ni les rôles.
+## Geographic extension points
 
-Tests : `uncategorized_events`, `native_events` et `flat_keys`. Contrat, motivation
-et reproduction : `migration/event-category-exceptions.md`. Le champ de justification
-ne vaut pas correspondance OCSF ni preuve de conversion complète d'une classe.
+T1 admits the `geo_point` leaf type for an extension. Constraint compilation uses the same geographic domain as ECS. Arbitrary strings cannot supply coordinates. Namespace, ECS type, owner and ancestor checks still apply. The `geographic_extension_type`, `geographic_extension_runtime` and `native_validation` tests cover the retained domains. Historical UAS/aviation tests remain outside the maintained suite.
 
-Le domaine natif `aviation` est hors périmètre et refusé par la politique D1,
-y compris pour une classe sans catégorie ECS. Ses événements et extensions
-spécifiques ne sont pas sélectionnés dans le catalogue livré. Le test
-`aviation_scope` vérifie ce refus et le maintien des huit domaines de sécurité.
-La référence OCSF complète reste épinglée ; elle ne vaut pas admission native.
+## Cumulative traffic observations
 
-## T1 — point géographique d’extension
+The six `event.ecspect.cumulative_traffic_observation.{network,source,destination}.{bytes,packets}` leaves reuse the corresponding ECS `long` fields. The policy admits only these pairs with the `cumulative_traffic_observation` owner and target role. It rejects incompatible metadata, types and owners while retaining the existing WHOIS restrictions. Equal values still belong to separate observations. No total or time window is inferred. The `cumulative_traffic` tests cover exact values, ownership, refusal and ten classes. The `ecs_reuse` regression covers existing placements. Timespan recommendations remain explicit and a structural link alone does not establish semantic equivalence.
 
-Le candidat géographique admet explicitement le type geo_point pour une feuille
-d’extension. Le compilateur de contraintes réutilise le même domaine géographique
-exact que pour ECS ; il ne transforme pas une chaîne quelconque en coordonnées.
-I1 (namespace), I2 (types ECS) et I5 (propriétaire et ancêtres) restent inchangés.
-Les points géographiques des domaines retenus restent disponibles ; aucune
-position, géométrie de zone ou relation propriétaire n'est inventée.
+## Proxy traffic observations
 
-Tests : `geographic_extension_type`, `geographic_extension_runtime` et
-`native_validation`. Les anciens tests UAS/aviation sont conservés comme sources
-historiques hors livraison et ignorés par la suite maintenue. Ils ne constituent
-plus une condition de clôture.
+The six `event.ecspect.proxy_traffic_observation.{network,source,destination}.{bytes,packets}` leaves reuse corresponding ECS `long` types on the `proxy_traffic_observation` owner and target role. Incorrect or missing origin, type and owner are rejected.
 
+Directions refer only to the reported proxy segment. They cannot establish a physical peer, IP, port, NAT or initiator. Current, cumulative and proxy observations remain separate even with identical values. The CSV retains partial conversions and timespan recommendations. It derives no sum, difference or window.
 
-### Compteurs cumulatifs : placements ECS dérivés exacts
-
-Les compteurs cumulés ne partagent pas les valeurs des compteurs courants.
-Six feuilles `event.ecspect.cumulative_traffic_observation.{network,source,destination}.{bytes,packets}`
-sont admises avec `ecs_reuse` vers la feuille ECS correspondante, de type `long`.
-La politique compilée autorise ces six couples exacts, le propriétaire
-`cumulative_traffic_observation` et le rôle `target`, sans élargir les préfixes
-WHOIS. Ce sont des extensions ECSpect, pas des champs ECS natifs. Les types,
-propriétaires et métadonnées incompatibles sont refusés. L’égalité des valeurs
-ne fusionne jamais deux observations et aucune somme ou fenêtre n’est déduite.
-Les tests maintenus `cumulative_traffic` couvrent les refus de compatibilité,
-les propriétaires, valeurs exactes et dix classes ; `ecs_reuse` reste la
-régression des emplacements existants. Le lien structurel ne certifie pas une
-équivalence sémantique complète ; les recommandations timespan restent explicites.
-
-
-### Compteurs proxy : observation distincte et placements ECS exacts
-
-Six feuilles `event.ecspect.proxy_traffic_observation.{network,source,destination}.{bytes,packets}`
-réemploient les contrats ECS correspondants de type `long`, dans le propriétaire
-`proxy_traffic_observation`, rôle `target`. La politique compilée autorise ces
-couples exacts ; ce sont des extensions ECSpect, pas des chemins ECS natifs.
-L'absence d'origine ECS, les types et propriétaires incompatibles sont refusés.
-
-Les directions source/destination concernent seulement le segment proxy rapporté.
-Aucun pair physique, IP, port, NAT ou initiateur n'est inféré. Les observations
-courante, cumulative et proxy restent distinctes, même si leurs valeurs sont
-égales. Aucune somme, soustraction ou fenêtre n'est fabriquée. Les recommandations
-timespan et les conversions partielles restent explicites dans le CSV.
-
-La cible publique `proxy_traffic` couvre les treize classes, 150 contextes,
-les valeurs exactes, les propriétaires, le rejeu et les refus atomiques.
-Les cibles `network_traffic`, `cumulative_traffic` et `ecs_reuse` restent maintenues.
-Les profils proxy autonomes des classes web ne supposent pas de trafic courant
-ou cumulatif absent de leur schéma source. Tunnel conserve ses faits proxy sans
-revendiquer la conversion de ses autres compteurs. Le lien structurel ne
-certifie pas une équivalence sémantique complète ni une association de pairs.
+The `proxy_traffic` target covers 13 classes, 150 contexts, exact values, ownership, replay and atomic refusal. The `network_traffic`, `cumulative_traffic` and `ecs_reuse` targets remain applicable. Standalone web profiles require only traffic present in the source schema. Tunnel retains proxy facts without asserting a conversion for its other counters or a physical peer association.
