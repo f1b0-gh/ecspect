@@ -5,13 +5,14 @@ import { browserCss } from '../../scripts/schema-browser.mjs';
 import { fieldSource, officialReferences } from '../../scripts/schema-dictionary.mjs';
 import { receipt } from '../../scripts/inputs.mjs';
 interface Props { title: string; sourceUrl: string; sourceLabel?: string; hasObservables?: boolean; showStatus?: boolean; language?: 'fr' | 'en' }
-const { title, sourceUrl, sourceLabel = 'Source OKF', hasObservables = Object.hasOwn(receipt.files, 'observables.md'), showStatus = true, language = 'fr' } = Astro.props;
+const { title, sourceUrl, sourceLabel, hasObservables = Object.hasOwn(receipt.files, 'observables.md'), showStatus = true, language = 'fr' } = Astro.props;
 const activeVersion = receipt.summary?.ocsf_version;
 const base = import.meta.env.BASE_URL;
 const available = [...officialReferences().keys()].filter(v => Object.hasOwn(receipt.files,fieldSource(v)));
 const selected = Astro.url.pathname.slice(base.length).split('/')[1]?.replace(/^ocsf-/, '');
 const browserVersion = available.includes(selected) ? selected : available.at(-1);
 const english = language === 'en';
+const sourceText = sourceLabel ?? (english ? 'OKF source' : 'Source OKF');
 ---
 <!doctype html>
 <html lang={language}>
@@ -28,13 +29,13 @@ const english = language === 'en';
     <a class="skip" href="#content">{english ? 'Skip to content' : 'Aller au contenu'}</a>
     {browserVersion ? <Fragment set:html={browserHeader(base,browserVersion)} /> : <header>
       <a class="brand" href={import.meta.env.BASE_URL}>ECSpect <span>Nickel catalogue{activeVersion && ` · OCSF ${activeVersion}`}</span></a>
-      <nav aria-label={english ? 'Main navigation' : 'Navigation principale'}><a href={`${import.meta.env.BASE_URL}catalogue/`}>{english ? 'Definitions' : 'Définitions'}</a><a href={`${import.meta.env.BASE_URL}targets/`}>{english ? 'Fields' : 'Champs'}</a>{hasObservables && <a href={`${import.meta.env.BASE_URL}observables/`}>Observables</a>}<a href={`${import.meta.env.BASE_URL}versions/`}>Versions</a><a href={sourceUrl}>{sourceLabel}</a></nav>
+      <nav aria-label={english ? 'Main navigation' : 'Navigation principale'}><a href={`${import.meta.env.BASE_URL}catalogue/`}>{english ? 'Definitions' : 'Définitions'}</a><a href={`${import.meta.env.BASE_URL}targets/`}>{english ? 'Fields' : 'Champs'}</a>{hasObservables && <a href={`${import.meta.env.BASE_URL}observables/`}>Observables</a>}<a href={`${import.meta.env.BASE_URL}versions/`}>Versions</a><a href={sourceUrl}>{sourceText}</a></nav>
     </header>}
     <main id="content">
-      {!browserVersion && showStatus && <p class="status">Reconstruction · correspondances en qualification</p>}
+      {!browserVersion && showStatus && <p class="status">{english ? 'See each mapping for its qualification status.' : 'Reconstruction · correspondances en qualification'}</p>}
       <slot />
     </main>
-    {browserVersion ? <footer><span set:html={browserFooter(base)} /> · <a href={sourceUrl}>{sourceLabel}</a></footer> : <footer>{english ? 'Nickel is the catalogue source. Each mapping page records its structural evidence and conversion qualifications.'
+    {browserVersion ? <footer><span set:html={browserFooter(base)} /> · <a href={sourceUrl}>{sourceText}</a></footer> : <footer>{english ? 'Nickel is the catalogue source. Each mapping page records its structural evidence and conversion qualifications.'
       : 'Nickel est la source du catalogue. Les liens structurels ne certifient pas une conversion sémantique.'}</footer>}
 
   </body>

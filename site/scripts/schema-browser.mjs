@@ -124,14 +124,17 @@ function ownerContent({base, version, section, name, record, fields, sources, re
 }
 
 function purpose(base, mapping) {
-  const proof = mapping ? ' ' + link(base + mapping, 'Inspect the Authentication mapping') + '.' : '';
+  const proof = mapping ? ' ' + link(base + 'how-it-works/#authentication-source-ip', 'Inspect the Authentication mapping') + '.' : '';
   return '<p>Does your data source deliver the fields and relationships a detection needs? ECSpect defines those requirements as data contracts. Its SDK checks actual events against the contracts.</p>' +
     '<p>For a detection that reads <code>source.ip</code>, an OCSF Authentication event can supply the address at <code>src_endpoint.ip</code>. ECSpect records this correspondence for teams normalizing OCSF events into ECS-shaped fields. The mapping verifies both paths. Check the values and their meaning before using them in a detection.' + proof + '</p>';
 }
 
 function exportGuide(base, nativeFiles, mapping) {
   return `<h1>How ECSpect works</h1>
-${purpose(base,mapping)}
+${purpose(base,null)}
+${mapping ? `<section id="authentication-source-ip"><h2>Authentication source IP</h2>
+<p>The audited row connects <code>class:authentication.src_endpoint.ip</code> in OCSF to <code>source.ip</code> in ECS. The audit verified that both paths exist. It did not establish that the address identifies the same participant in every event. Check which endpoint the producer recorded before using the field in a detection.</p>
+<p>The original record identifies the snapshot and lists the mapping conditions, diagnostics and provenance. ${link(base + mapping, 'Read the original correspondence record (French)')}.</p></section>` : ''}
 <p>A verified structural correspondence establishes that the paths exist. Teams still need to check the meaning of the values and the rest of the event before using a detection. ECSpect also defines extensions, so an ECS-shaped output can include fields outside standard ECS.</p>
 <h2>From an event to a field</h2><p>OCSF organizes events into classes such as Authentication. Classes reuse objects and give attributes a meaning in context. ECS organizes fields into groups such as <code>source</code> and <code>user</code>. ECSpect connects the two so you can look up an OCSF attribute, follow its ECS mapping, and inspect the evidence for that mapping.</p>
 <p>The ${link('https://schema.ocsf.io/','upstream OCSF schema browser')} describes OCSF releases. Its dictionary defines shared attributes. Select a class or object here to see its own requirements and enum values. ECSpect also records field correspondences and observable extraction recipes.</p>
