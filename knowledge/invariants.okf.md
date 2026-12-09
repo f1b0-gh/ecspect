@@ -5,9 +5,13 @@ title: Native Nickel catalogue invariants
 status: draft
 ---
 
+<a id="invariants-du-sdk-natif"></a>
+
 # Native SDK invariants
 
 Compatibility checks, event validation plans and dataset contracts enforce the embedded ECS vocabulary and Nickel policy. Static catalogue admission, event validation and destination publication require different evidence. [Recorded mapping qualification](https://github.com/f1b0-gh/ecspect/blob/ea3f4cc4acb93616be027683831f0cb27cfbf06a/migration/ocsf-1.10.0/mapping-verification.json)
+
+<a id="traçabilité-des-exigences"></a>
 
 ## Requirements and tests
 
@@ -25,6 +29,8 @@ Compatibility checks, event validation plans and dataset contracts enforce the e
 
 Historical references to I1–I9 do not define I8 or I9. The inspected historical invariants, core tests and native diagnostics supplied no definitions. Neither ID counts as a validated control. Assess predecessor parity against the defined rules and tests.
 
+<a id="i2--réutilisation-native-dun-champ-ecs"></a>
+
 ## Native ECS field reuse
 
 An object declaration must name a real pinned ECS field and an explicitly allowed entity/role pair. Policy is compiled independently of caller-supplied catalogues. Direct projection into ECS and declaring the field on a reusable object are separate checks. For example, `matched_indicator/target` permits `threat.enrichments.indicator.reference`. Descendants and adjacent roles need their own permissions. The [owner test](../crates/ecspect-core/tests/matched_reference_owner.rs) covers the exact selection and rejections. An admitted binding alone cannot establish a full OSINT conversion.
@@ -37,6 +43,8 @@ I2 and I5 allow two specific ECSpect extension branches to reuse pinned ECS type
 
 Every leaf specifies its exact `ecs_reuse` source. The policy checks suffix, actual ECS field, type and vocabulary, with no implicit container or multifield. The object cannot add its own ECS fields, ancestor or graph identity. An invalid or missing origin cannot bypass the custom-field checks. Nickel composes the declarations from the reference. Rust validates the evaluated result. See `compatibility/reuse.rs` and the positive and negative `ecs_reuse` cases. Admission establishes neither event conversion nor OCSF semantics.
 
+<a id="i4--catégorie-et-classification-événementielles"></a>
+
 ## Event categories
 
 Ordinary classes declare their compatible ECS categories. If present, `event.category` must be an array of ECS values that intersects that list. When no ECS category fits, a class can declare `uncategorized_reason` with an absent or empty compatible category list. The reason must contain nonblank text, no control characters and at most 1,024 UTF-8 bytes. Catalogue admission rejects a reason combined with categories, a missing reason with an empty list, null, the wrong type or an out-of-bounds reason.
@@ -45,13 +53,19 @@ An admitted uncategorized event may omit the category or use an empty array. Sup
 
 D1 excludes the native `aviation` domain, including uncategorized classes. The delivered catalogue omits these events and their extensions. The `aviation_scope` test checks the refusal and the eight retained domains. The full OCSF reference remains pinned.
 
+<a id="t1--point-géographique-dextension"></a>
+
 ## Geographic extension points
 
 T1 admits the `geo_point` leaf type for an extension. Constraint compilation uses the same geographic domain as ECS. Arbitrary strings cannot supply coordinates. Namespace, ECS type, owner and ancestor checks still apply. The `geographic_extension_type`, `geographic_extension_runtime` and `native_validation` tests cover the retained domains. Historical UAS/aviation tests remain outside the maintained suite.
 
+<a id="compteurs-cumulatifs--placements-ecs-dérivés-exacts"></a>
+
 ## Cumulative traffic observations
 
 The six `event.ecspect.cumulative_traffic_observation.{network,source,destination}.{bytes,packets}` leaves reuse the corresponding ECS `long` fields. The policy admits only these pairs with the `cumulative_traffic_observation` owner and target role. It rejects incompatible metadata, types and owners while retaining the existing WHOIS restrictions. Equal values still belong to separate observations. No total or time window is inferred. The `cumulative_traffic` tests cover exact values, ownership, refusal and ten classes. The `ecs_reuse` regression covers existing placements. Timespan recommendations remain explicit and a structural link alone does not establish semantic equivalence.
+
+<a id="compteurs-proxy--observation-distincte-et-placements-ecs-exacts"></a>
 
 ## Proxy traffic observations
 
