@@ -72,7 +72,11 @@ try {
         const destination = await proof.getAttribute('href');
         await proof.click();
         await page.waitForURL(new URL(destination,base).href,{waitUntil:'domcontentloaded'});
-        const evidence = await page.locator('main').innerText();
+        assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+        const section = page.locator('#authentication-source-ip');
+        const original = section.getByRole('link',{name:'Read the original correspondence record (French)',exact:true});
+        assert.match(await original.getAttribute('href'), /\/correspondences\/[a-f0-9]{64}\/rows\/\d+\/$/);
+        const evidence = await section.innerText();
         assert.match(evidence,/class:authentication\.src_endpoint\.ip/);
         assert.match(evidence,/source\.ip/);
         await page.goto(base.href);

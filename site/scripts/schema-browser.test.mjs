@@ -10,9 +10,17 @@ import { browserInputs, buildBrowser } from './schema-browser.mjs';
 
 for (const base of ['/', '/ecspect/']) {
   test(`version navigation and release-owned fields at ${base}`, () => {
-    const {pages, navigation} = buildBrowser({base, referenceRoot:'../reference/ocsf', active:'1.10.0', observables:true, nativeFiles:{'classes/authentication.md':'test','ocsf-observables/1.md':'native'}});
+    const original = 'correspondences/' + 'a'.repeat(64) + '/rows/30357/';
+    const {pages, navigation} = buildBrowser({base, referenceRoot:'../reference/ocsf', active:'1.10.0', observables:true, nativeFiles:{[original.slice(0,-1) + '.md']:'test','classes/authentication.md':'test','ocsf-observables/1.md':'native'}});
     const home = pages.get('index.html');
     assert.match(home, /<h1>ECSpect catalogue<\/h1>/);
+    const guide = pages.get('how-it-works/index.html');
+    assert.ok(home.includes(`href="${base}how-it-works/#authentication-source-ip"`));
+    assert.ok(!home.includes(original));
+    assert.match(guide, /<html lang="en">/);
+    assert.ok(guide.includes('id="authentication-source-ip"'));
+    assert.ok(guide.includes('class:authentication.src_endpoint.ip'));
+    assert.ok(guide.includes(`href="${base}${original}"`));
     assert.ok(home.includes(`${base}versions/1.9.0/`));
     assert.match(home, /DNS Zone Transfer Activity/);
     assert.doesNotMatch(home, /Nickel|<script\b/);

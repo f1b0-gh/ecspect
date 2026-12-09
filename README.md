@@ -4,6 +4,8 @@
 
 [Browse the catalogue](https://f1b0-gh.github.io/ecspect/) · [Download the correspondence CSVs](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e) · [Read the project specification](knowledge/spec.okf.md)
 
+The GitHub release [crosswalk-e4c4576e](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e) distributes **correspondence data** generated at [e4c4576e](https://github.com/f1b0-gh/ecspect/tree/e4c4576e52ce6e043906ded328a30153d7dadf76). Its [CSV manifest](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/csv-manifest.json) has SHA-256 `ea055a239d045464e940d611ae91ca21b875e7c10f17471455dc79623f7ae782` and lists the byte counts and digests for the CSVs. Build the ECSpect CLI and SDK from the source checkout as described below. The workspace version in Cargo.toml identifies that source.
+
 ## How ECSpect works
 
 1. **Describe the source.** Versioned Nickel definitions describe datasets, event selections, fields, constraints and relationships. The catalogue binds each selection to its release and records where extensions come from. [Catalogue manifest](catalogue/manifest.ncl)

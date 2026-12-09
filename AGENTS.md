@@ -32,3 +32,8 @@ Before completing code changes, run the pinned Antislop tool and policy from
 Scan the changed source and tests; adapt file selection to this repository.
 Review findings in context, fix relevant issues, and explain false positives.
 Report an unavailable tool or an unfinished scan instead of claiming a pass.
+
+
+## Review user documentation
+
+Identify the product that was actually delivered. Verify CSV releases against their manifest and source commit, and verify catalogue sites against the matching published site. Describe the CLI and SDK using their own distribution channel. Keep executable plans, qualification evidence and historical rollback contracts. Keep planning notes in contributor workspaces, outside the user site, guides and release archives. Retain the procedures and evidence that explain current behavior.
