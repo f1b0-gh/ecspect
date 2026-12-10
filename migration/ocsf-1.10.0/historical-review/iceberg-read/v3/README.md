@@ -1,5 +1,7 @@
 # Reading a native ECSpect Parquet file through Iceberg v3
 
+For the subsequent native Rust importer and full-event DuckDB reader, see the [native publication and window qualification](native-window.md).
+
 The released Ursus importer accepts a five-row flat control and rejects the original nested ECSpect file. Apache Iceberg Java 1.12.0 can append that same file without rewriting a byte. DuckDB 2.0.0 reads every original value and can skip the other file when a query selects a primitive leaf. Selecting all columns changes file pruning on the same predicate.
 
 ## Scope and evidence
