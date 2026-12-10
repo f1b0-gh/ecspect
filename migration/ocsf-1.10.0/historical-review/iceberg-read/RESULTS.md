@@ -33,3 +33,14 @@ The source is an actual SDK-written fixture. The timed files are PyArrow-generat
 ## Read the original SDK artifact
 
 A separate local v2 read registered the original 9,620-byte SDK file by name mapping. The table reopened its five complete records with DuckDB. All values, the three ECSpect metadata keys and the original Parquet digest matched. The PyIceberg planner selected the file at its timestamp and eliminated it above its upper bound. Its Arrow materializer converted the null `event.value.sequence.items` list to an empty list in all five records. The manifest uses the ID assigned by the table schema, which differs between this native fixture and the expanded benchmark. [Original file receipt](original-file.json) · [Reproduce](README.md#read-the-unchanged-sdk-file)
+
+## Read the original artifact from Iceberg v3
+
+Apache Iceberg Java 1.12.0 appended the unchanged five-row SDK file and a second file shifted by one second. A recursive name mapping resolved the timestamp to field ID 9. Both v3 manifests carried the full lower and upper bounds collected from the Parquet footers. DuckDB 2.0.0 restored every original value at the first snapshot and all ten records at the second. PyIceberg 0.12.0 converted a null list to an empty list in all five original records. [Reproduction and reader versions](v3/README.md) · [Manifest and value checks](v3/v3-interop.json)
+
+| DuckDB projection | Files opened in a one-second window | Row groups read | Files opened outside both windows |
+| --- | ---: | ---: | ---: |
+| Sequence leaf | 1 of 2 | 1 | 0 |
+| Full event | 2 of 2 | 1 | 2 |
+
+The released Ursus publisher created the nested schema and refused the original file during preparation. Its separate flat control committed five rows in the same catalogue. The nested table retained zero rows and no snapshot. The v3 read measurements above use the independent Apache writer. [Native import and control](v3/README.md#native-publication-boundary)
