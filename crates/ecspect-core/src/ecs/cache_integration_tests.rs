@@ -74,3 +74,35 @@ fn a_warm_embedded_reference_never_masks_changed_or_invalid_supplied_files() -> 
     EcsReference::check_root(&fixture.0)?;
     Ok(())
 }
+
+#[test]
+fn exact_reference_reads_the_current_import_target_before_reusing_the_sdk_value()
+-> Result<(), Error> {
+    let parent = env::var_os("ECSPECT_TEST_RUN")
+        .ok_or_else(|| Error::Invalid("test run required".into()))?;
+    let root = PathBuf::from(parent).join(format!("reference-import-{}", std::process::id()));
+    fs::create_dir(&root)?;
+    let fixture = Fixture(root);
+    let supplied = fixture.0.join("reference/ecs/9.5.0.ncl");
+    let target = fixture
+        .0
+        .join("crates/ecspect-core/reference/ecs/9.5.0.ncl");
+    fs::create_dir_all(fixture.0.join("reference/ecs"))?;
+    fs::create_dir_all(fixture.0.join("crates/ecspect-core/reference/ecs"))?;
+    fs::write(
+        &supplied,
+        "import \"../../crates/ecspect-core/reference/ecs/9.5.0.ncl\"\n",
+    )?;
+    fs::write(&target, ORIGINAL)?;
+    assert!(super::exact_source(&supplied)?);
+    EcsReference::check_root(&fixture.0)?;
+    let changed = ORIGINAL.replacen("keyword", "boolean", 1);
+    assert_eq!(changed.len(), ORIGINAL.len());
+    fs::write(&target, changed)?;
+    assert!(!super::exact_source(&supplied)?);
+    assert!(EcsReference::check_root(&fixture.0).is_err());
+    fs::write(&supplied, format!("# equivalent source\n{ORIGINAL}"))?;
+    assert!(!super::exact_source(&supplied)?);
+    EcsReference::check_root(&fixture.0)?;
+    Ok(())
+}
