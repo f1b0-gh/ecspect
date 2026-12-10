@@ -23,7 +23,17 @@ fn exact_source(path: &Path) -> Result<bool, Error> {
         Ok(bytes)
     }
 
-    if REFERENCE_SOURCE.contains("import") {
+    // Only this reviewed standalone program is independent of its import directory.
+    // A changed SDK reference uses the evaluator until its source is reviewed again.
+    static STANDALONE: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
+        use sha2::{Digest, Sha256};
+        let digest: String = Sha256::digest(REFERENCE_SOURCE.as_bytes())
+            .iter()
+            .map(|byte| format!("{byte:02x}"))
+            .collect();
+        digest == "e82b5c348441588db9ba62ed4fa90b00e75fd2b1ecb5ecb803f02dc843365cfe"
+    });
+    if !*STANDALONE {
         return Ok(false);
     }
     let path = path.canonicalize()?;
