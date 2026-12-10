@@ -3,7 +3,7 @@ use ecspect_sdk_core::{
 };
 use std::{
     env, fs,
-    path::PathBuf,
+    path::{Path, PathBuf},
     sync::atomic::{AtomicUsize, Ordering},
 };
 static NEXT: AtomicUsize = AtomicUsize::new(0);
@@ -53,6 +53,11 @@ impl Fixture {
         Ok(Self(root))
     }
 }
+impl AsRef<Path> for Fixture {
+    fn as_ref(&self) -> &Path {
+        &self.0
+    }
+}
 impl Drop for Fixture {
     fn drop(&mut self) {
         let _ = fs::remove_dir_all(&self.0);
@@ -63,8 +68,10 @@ pub(crate) fn compiled(fixture: &Fixture) -> Result<DatasetPlan, Error> {
     DatasetPlan::compile(&Catalogue::load(&fixture.0)?, "release", "datasets/test")
 }
 
-pub(crate) fn registry(fixture: &Fixture) -> Result<(PathBuf, DescriptorRegistry), Error> {
-    let root = fixture.0.join("registry");
+pub(crate) fn registry(
+    directory: impl AsRef<Path>,
+) -> Result<(PathBuf, DescriptorRegistry), Error> {
+    let root = directory.as_ref().join("registry");
     fs::create_dir(&root)?;
     let store = DescriptorRegistry::open(&root)?;
     Ok((root, store))

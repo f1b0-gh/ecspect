@@ -14,10 +14,12 @@ arrow-array = { workspace = true, optional = true }
 arrow-schema = { workspace = true, optional = true }
 parquet = { workspace = true, optional = true }
 serde_json = { workspace = true, optional = true }
+[target.'cfg(target_os = "linux")'.dependencies]
+rustix = { workspace = true, optional = true }
 [features]
 antalya = ["analytics", "dep:antalya-rs", "dep:sha2"]
 antalya-tls = ["antalya", "antalya-rs/tls"]
-analytics = ["dep:arrow-array", "dep:arrow-schema", "dep:parquet", "dep:serde_json"]
+analytics = ["dep:arrow-array", "dep:arrow-schema", "dep:parquet", "dep:serde_json", "dep:rustix"]
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["rt", "macros"] }

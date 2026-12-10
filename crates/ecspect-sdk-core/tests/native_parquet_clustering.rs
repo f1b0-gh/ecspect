@@ -1,4 +1,4 @@
-#![cfg(feature = "analytics")]
+#![cfg(all(feature = "analytics", target_os = "linux"))]
 #[path = "support/native_parquet.rs"]
 mod fixture;
 use ecspect_sdk_core::{parquet_native::ParquetDataset, raw_document::RawDocument};
@@ -54,7 +54,7 @@ impl From<parquet::errors::ParquetError> for TestError {
 
 #[test]
 fn clustered_files_preserve_rows_and_have_disjoint_observed_bounds() -> Result<(), TestError> {
-    use ecspect_sdk_core::parquet_native::clustering::ClusteringPolicy;
+    use ecspect_sdk_core::parquet_native::clustering::{BatchOrder, ClusteringPolicy};
     let f = Fixture::new()?;
     let plan = compiled(&f)?;
     let codec = ParquetDataset::compile(&plan)?;
@@ -63,8 +63,11 @@ fn clustered_files_preserve_rows_and_have_disjoint_observed_bounds() -> Result<(
         .step_by(2)
         .chain((1..1024_i64).step_by(2))
         .collect::<Vec<_>>();
-    let clustered = ClusteringPolicy::new(256, None)?.plan(&keys)?;
-    let docs=keys.iter().map(|i|format!("{{\"event\":{{\"action\":\"a\",\"dataset\":\"test.raw\"}},\"process\":{{\"pid\":{i}}}}}")).collect::<Vec<_>>();
+    let policy = ClusteringPolicy::new(256, None)?;
+    let document = |key| {
+        format!(r#"{{"event":{{"action":"a","dataset":"test.raw"}},"process":{{"pid":{key}}}}}"#)
+    };
+    let docs = keys.iter().copied().map(document).collect::<Vec<_>>();
     let export = std::env::var_os("ECSPECT_CLUSTER_OUTPUT").map(std::path::PathBuf::from);
     if let Some(path) = &export {
         fs::create_dir(path)?;
@@ -81,20 +84,26 @@ fn clustered_files_preserve_rows_and_have_disjoint_observed_bounds() -> Result<(
             assert_eq!(codec.read(&file, &registry)?, expected);
         }
     }
-    let mut observed = Vec::new();
-    for (part, indices) in clustered.files().enumerate() {
-        let rows = indices
-            .iter()
-            .map(|i| docs[*i].as_bytes())
-            .collect::<Vec<_>>();
-        let file = f.0.join(format!("clustered-{part}.parquet"));
-        codec.write(&file, &registry, "raw", &rows)?;
-        let expected = rows
-            .iter()
-            .map(|r| RawDocument::parse(r)?.write_compact())
+    let documents = docs.iter().map(|d| d.as_bytes()).collect::<Vec<_>>();
+    let files = codec.write_batch(
+        &f.0.join("clustered"),
+        &registry,
+        "raw",
+        &documents,
+        BatchOrder::EventTime {
+            policy,
+            event_micros: &keys,
+        },
+    )?;
+    assert_eq!(files.len(), 4);
+    for (part, file) in files.into_iter().enumerate() {
+        let expected = (part * 256..(part + 1) * 256)
+            .map(|key| {
+                let document = document(key as i64);
+                RawDocument::parse(document.as_bytes())?.write_compact()
+            })
             .collect::<Result<Vec<_>, _>>()?;
         assert_eq!(codec.read(&file, &registry)?, expected);
-        observed.extend(indices.iter().map(|i| keys[*i]));
         let reader = ParquetRecordBatchReaderBuilder::try_new(fs::File::open(&file)?)?;
         let column = reader
             .metadata()
@@ -117,7 +126,6 @@ fn clustered_files_preserve_rows_and_have_disjoint_observed_bounds() -> Result<(
             fs::copy(&file, path.join(format!("{part}.parquet")))?;
         }
     }
-    assert_eq!(observed, (0..1024).collect::<Vec<_>>());
     Ok(())
 }
 
