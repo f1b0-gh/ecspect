@@ -6,9 +6,43 @@ mod cache;
 #[cfg(test)]
 mod cache_integration_tests;
 
+const REFERENCE_SOURCE: &str = include_str!("../reference/ecs/9.5.0.ncl");
+const REFERENCE_IMPORT: &str = "../../crates/ecspect-core/reference/ecs/9.5.0.ncl";
+
+/// A standalone SDK source can reuse the value already checked by Nickel. Reopen
+/// the supplied file every time, including the target of the shipped forwarding
+/// module. Alternate programs still go through normal evaluation and comparison.
+fn exact_source(path: &Path) -> Result<bool, Error> {
+    use std::{fs::File, io::Read};
+
+    fn bytes(path: &Path) -> Result<Vec<u8>, Error> {
+        let file = File::open(path)?;
+        let mut bytes = Vec::new();
+        file.take(REFERENCE_SOURCE.len() as u64 + 1)
+            .read_to_end(&mut bytes)?;
+        Ok(bytes)
+    }
+
+    if REFERENCE_SOURCE.contains("import") {
+        return Ok(false);
+    }
+    let path = path.canonicalize()?;
+    // Apply the same import-path checks as the evaluator on its fast path.
+    crate::import(&path, "ncl")?;
+    let supplied = bytes(&path)?;
+    if supplied == REFERENCE_SOURCE.as_bytes() {
+        return Ok(true);
+    }
+    if supplied != format!("import \"{REFERENCE_IMPORT}\"\n").as_bytes() {
+        return Ok(false);
+    }
+    Ok(bytes(&path.with_file_name(REFERENCE_IMPORT))
+        .is_ok_and(|target| target == REFERENCE_SOURCE.as_bytes()))
+}
+
 fn embedded_reference() -> Result<&'static serde_json::Value, Error> {
     static REFERENCE: cache::EmbeddedReference = cache::EmbeddedReference::new();
-    REFERENCE.get_or_try_init(|| evaluate_expression(include_str!("../reference/ecs/9.5.0.ncl")))
+    REFERENCE.get_or_try_init(|| evaluate_expression(REFERENCE_SOURCE))
 }
 fn invalid(message: impl Into<String>) -> Error {
     Error::Invalid(message.into())
@@ -120,7 +154,12 @@ impl EcsReference {
 
     /// Refuse roots whose pinned reference differs from this compiled SDK.
     pub fn check_root(root: &Path) -> Result<(), Error> {
-        let supplied = evaluate(&root.join("reference/ecs/9.5.0.ncl"), None)?;
+        let path = root.join("reference/ecs/9.5.0.ncl");
+        if exact_source(&path)? {
+            embedded_reference()?;
+            return Ok(());
+        }
+        let supplied = evaluate(&path, None)?;
         let embedded = embedded_reference()?;
         if &supplied != embedded {
             return Err(invalid(
