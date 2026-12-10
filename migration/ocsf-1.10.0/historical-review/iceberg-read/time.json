@@ -1,0 +1,874 @@
+{
+  "duckdb": "2.0.0",
+  "fixture_sha256": "044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d",
+  "rows": 262144,
+  "threads": 2,
+  "repeats": 7,
+  "oracle": {
+    "window_answers": {
+      "sorted.native": [
+        256,
+        2360787687318499369342
+      ],
+      "sorted.augmented_text": [
+        256,
+        2360787687318499369342
+      ],
+      "sorted.augmented_typed": [
+        256,
+        2360787687318499369342
+      ],
+      "shuffled.native": [
+        256,
+        2360787687318499369342
+      ],
+      "shuffled.augmented_text": [
+        256,
+        2360787687318499369342
+      ],
+      "shuffled.augmented_typed": [
+        256,
+        2360787687318499369342
+      ]
+    },
+    "all_source_root_hashes_match": true,
+    "all_derived_timestamps_match": true,
+    "prior_snapshot_hashes_match": true
+  },
+  "generation": {
+    "sorted": {
+      "verified_rows": 262144,
+      "preserved_iceberg_field_ids": true,
+      "unchanged_compressed_parent_column_chunks": 3072,
+      "original_column_chunks": 3072,
+      "base_data_bytes": 2067866,
+      "augmented_data_bytes": 2747362,
+      "snapshots": [
+        6412518747551776805,
+        6299107823193628739
+      ]
+    },
+    "shuffled": {
+      "verified_rows": 262144,
+      "preserved_iceberg_field_ids": true,
+      "unchanged_compressed_parent_column_chunks": 3072,
+      "original_column_chunks": 3072,
+      "base_data_bytes": 3672797,
+      "augmented_data_bytes": 4889366,
+      "snapshots": [
+        297661521434261043,
+        2706531127290100113
+      ]
+    }
+  },
+  "profiles": {
+    "sorted.native": {
+      "files": "8",
+      "row_groups_scanned": 1,
+      "total_row_groups_to_scan": 64,
+      "reader_bytes": 661934
+    },
+    "sorted.augmented_text": {
+      "files": "8",
+      "row_groups_scanned": 1,
+      "total_row_groups_to_scan": 64,
+      "reader_bytes": 672374
+    },
+    "sorted.augmented_typed": {
+      "files": "1",
+      "row_groups_scanned": 1,
+      "total_row_groups_to_scan": 8,
+      "reader_bytes": 103793
+    },
+    "shuffled.native": {
+      "files": "8",
+      "row_groups_scanned": 64,
+      "total_row_groups_to_scan": 64,
+      "reader_bytes": 3783997
+    },
+    "shuffled.augmented_text": {
+      "files": "8",
+      "row_groups_scanned": 64,
+      "total_row_groups_to_scan": 64,
+      "reader_bytes": 3794437
+    },
+    "shuffled.augmented_typed": {
+      "files": "8",
+      "row_groups_scanned": 64,
+      "total_row_groups_to_scan": 64,
+      "reader_bytes": 3414268
+    }
+  },
+  "samples": [
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 57.922626,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 15.655155,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 186.088598,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 17.509092,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 30.015676,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 8.661105,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 98.647749,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 33.49636,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 99.872662,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 34.819659,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 96.651496,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 29.944642,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 78.672772,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 34.158065,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 75.063125,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 28.653385,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 124.210332,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 31.198309,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 31.67238,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 14.420613,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 31.250327,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 13.307572,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 32.579557,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 15.715349,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 15.477741,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 8.107214,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 52.50972,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 15.327278,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 35.709372,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 16.580364,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 69.315848,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 23.495066,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 91.362331,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 31.805892,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 60.31758,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 30.753805,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 31.938601,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 14.574202,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 56.995454,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 14.586467,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 29.997782,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 8.044886,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 116.309838,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 29.665578,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 99.380878,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 29.151251,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 79.050743,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 26.139027,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 58.39708,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 31.659507,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 100.784547,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 27.20447,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 62.530481,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 32.925799,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 56.667627,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 16.041843,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 30.560771,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 9.653301,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 94.032271,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 15.989224,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 30.365525,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 9.15315,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 54.360339,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 16.410927,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 55.882603,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 16.419162,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 58.437514,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 28.276045,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 63.959318,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 34.540894,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 126.101949,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 42.589879,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 55.951291,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 16.27991,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 118.286926,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 733184
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 18.95547,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 32.274022,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 147456
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 10.901367,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "eviction-advised",
+      "wall_ms": 131.850919,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "native",
+      "cache": "warm",
+      "wall_ms": 31.335698,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "eviction-advised",
+      "wall_ms": 67.488925,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 4407296
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "augmented_text",
+      "cache": "warm",
+      "wall_ms": 30.671669,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "eviction-advised",
+      "wall_ms": 61.103188,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 3596288
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "augmented_typed",
+      "cache": "warm",
+      "wall_ms": 26.031454,
+      "eviction_supported": true,
+      "filesystem_read_bytes": 0
+    }
+  ],
+  "medians_ms": {
+    "sorted.native.eviction-advised": 54.36,
+    "sorted.native.warm": 15.715,
+    "sorted.augmented_text.eviction-advised": 56.668,
+    "sorted.augmented_text.warm": 16.419,
+    "sorted.augmented_typed.eviction-advised": 30.366,
+    "sorted.augmented_typed.warm": 9.153,
+    "shuffled.native.eviction-advised": 98.648,
+    "shuffled.native.warm": 31.806,
+    "shuffled.augmented_text.eviction-advised": 78.673,
+    "shuffled.augmented_text.warm": 31.66,
+    "shuffled.augmented_typed.eviction-advised": 75.063,
+    "shuffled.augmented_typed.warm": 27.204
+  }
+}
