@@ -59,3 +59,7 @@ The repeat used Rust 1.99.1 and freshly compiled core and SDK libraries from `3d
 An independent PyArrow 24.0.0 reader found distinct INT64 values 16,777,216 and 16,777,217, both signed 64-bit endpoints, and the out-of-range decimal text `18446744073709551617` on its separate BYTE_ARRAY column. Every row retained the original Unicode details. The Parquet SHA-256 is `044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d`. [Frozen combined Parquet fixture](finding-3dd586f1.parquet)
 
 Apply the retained patch to the probe in a separate build directory to rerun this version. Supply the immutable repository as the projection catalogue and register `finding-dataset.ncl` under the output directory’s `dataset-source` catalogue. [Probe delta for independent projection and dataset catalogues](frozen-catalogue-readback.patch)
+
+## Iceberg read qualification
+
+The read qualification compares nested and flat layouts, physical time order, per-file timestamp bounds and an additional UTC access column on 262,144 generated findings. It also registers the five-row SDK Parquet file unchanged and checks its original values through Iceberg. [Measured reads](iceberg-read/RESULTS.md) · [Reproduction](iceberg-read/README.md)

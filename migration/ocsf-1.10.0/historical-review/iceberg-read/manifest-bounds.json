@@ -1,0 +1,768 @@
+{
+  "sorted": {
+    "original": {
+      "field_id": 10,
+      "rows": 256,
+      "signature": 2360787687318499369342,
+      "prior_snapshot": [
+        131072,
+        1211461253718961753259689
+      ],
+      "snapshots": [
+        3416196538823348477,
+        22865466709443489
+      ],
+      "manifest_bounds": [
+        {
+          "file": "000.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "001.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "002.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "003.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "004.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "005.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "006.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "007.parquet",
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "pyiceberg_planned_files": 8,
+      "duckdb_files": 8,
+      "row_groups_scanned": 1,
+      "groups_in_opened_files": 64,
+      "reader_bytes": 661934
+    },
+    "property_full": {
+      "field_id": 10,
+      "rows": 256,
+      "signature": 2360787687318499369342,
+      "prior_snapshot": [
+        131072,
+        1211461253718961753259689
+      ],
+      "snapshots": [
+        6869244941153987967,
+        1569091284801251354
+      ],
+      "manifest_bounds": [
+        {
+          "file": "000.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "001.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "002.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "003.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "004.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "005.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "006.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "007.parquet",
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "pyiceberg_planned_files": 8,
+      "duckdb_files": 8,
+      "row_groups_scanned": 1,
+      "groups_in_opened_files": 64,
+      "reader_bytes": 661934
+    },
+    "independent_exact": {
+      "field_id": 10,
+      "rows": 256,
+      "signature": 2360787687318499369342,
+      "prior_snapshot": [
+        131072,
+        1211461253718961753259689
+      ],
+      "snapshots": [
+        6711458509687774160,
+        2381195081448446834
+      ],
+      "manifest_bounds": [
+        {
+          "file": "000.parquet",
+          "lower": "2026-11-20T12:00:00.000000Z",
+          "upper": "2026-11-20T12:00:00.032767Z"
+        },
+        {
+          "file": "001.parquet",
+          "lower": "2026-11-20T12:00:00.032768Z",
+          "upper": "2026-11-20T12:00:00.065535Z"
+        },
+        {
+          "file": "002.parquet",
+          "lower": "2026-11-20T12:00:00.065536Z",
+          "upper": "2026-11-20T12:00:00.098303Z"
+        },
+        {
+          "file": "003.parquet",
+          "lower": "2026-11-20T12:00:00.098304Z",
+          "upper": "2026-11-20T12:00:00.131071Z"
+        },
+        {
+          "file": "004.parquet",
+          "lower": "2026-11-20T12:00:00.131072Z",
+          "upper": "2026-11-20T12:00:00.163839Z"
+        },
+        {
+          "file": "005.parquet",
+          "lower": "2026-11-20T12:00:00.163840Z",
+          "upper": "2026-11-20T12:00:00.196607Z"
+        },
+        {
+          "file": "006.parquet",
+          "lower": "2026-11-20T12:00:00.196608Z",
+          "upper": "2026-11-20T12:00:00.229375Z"
+        },
+        {
+          "file": "007.parquet",
+          "lower": "2026-11-20T12:00:00.229376Z",
+          "upper": "2026-11-20T12:00:00.262143Z"
+        }
+      ],
+      "pyiceberg_planned_files": 1,
+      "duckdb_files": 1,
+      "row_groups_scanned": 1,
+      "groups_in_opened_files": 8,
+      "reader_bytes": 103733
+    },
+    "boundary_windows": [
+      {
+        "low_offset_us": -2,
+        "high_offset_us": 0,
+        "exact_rows": 0,
+        "necessary_files": 0,
+        "pyiceberg_planned_files": 0
+      },
+      {
+        "low_offset_us": 0,
+        "high_offset_us": 0,
+        "exact_rows": 0,
+        "necessary_files": 0,
+        "pyiceberg_planned_files": 0
+      },
+      {
+        "low_offset_us": 0,
+        "high_offset_us": 1,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 0,
+        "high_offset_us": 262144,
+        "exact_rows": 262144,
+        "necessary_files": 8,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 32767,
+        "high_offset_us": 32768,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 32767,
+        "high_offset_us": 32769,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 32768,
+        "high_offset_us": 32769,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 65535,
+        "high_offset_us": 65536,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 65535,
+        "high_offset_us": 65537,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 65536,
+        "high_offset_us": 65537,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 98303,
+        "high_offset_us": 98304,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 98303,
+        "high_offset_us": 98305,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 98304,
+        "high_offset_us": 98305,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 131071,
+        "high_offset_us": 131072,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 131071,
+        "high_offset_us": 131073,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 131072,
+        "high_offset_us": 131073,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 163839,
+        "high_offset_us": 163840,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 163839,
+        "high_offset_us": 163841,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 163840,
+        "high_offset_us": 163841,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 196607,
+        "high_offset_us": 196608,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 196607,
+        "high_offset_us": 196609,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 196608,
+        "high_offset_us": 196609,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 229375,
+        "high_offset_us": 229376,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 229375,
+        "high_offset_us": 229377,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 2
+      },
+      {
+        "low_offset_us": 229376,
+        "high_offset_us": 229377,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 262143,
+        "high_offset_us": 262144,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 262144,
+        "high_offset_us": 262146,
+        "exact_rows": 0,
+        "necessary_files": 0,
+        "pyiceberg_planned_files": 0
+      }
+    ],
+    "identical_original_data_files": {
+      "000.parquet": "daef3fa26f1d330e0dfe3424265d2803ee187d3e0708db1351db50888ac3c4be",
+      "001.parquet": "0213d3e7786a6996c78cdb5c3ee9f1d63807696d9976c560c60165d5b573b448",
+      "002.parquet": "2e1a453412d6e9ffc68c7b2a00be1e4de2e33a3a91a02413277638715cc55f72",
+      "003.parquet": "55dd1c6bb5e8cc45587536070fa78f0d913d719b658e653ee271b5d8f2c0e24d",
+      "004.parquet": "443792b64648981eea046c238bd8f876f021cf0f755e463a07cf42170dc80b76",
+      "005.parquet": "5de1a60e63ed1d73160e391402761def4aa8ed4d2277904c064c27401ee2098d",
+      "006.parquet": "89f4c97cf47ff76ee35949b09391f8fc379df1ac4f4a3518aa9d966fd2c69a9b",
+      "007.parquet": "c8ae6b9456315bc3fa7147e2e087b677401bec688e76f34c01c236ab4ea3fb51"
+    }
+  },
+  "shuffled": {
+    "original": {
+      "field_id": 10,
+      "rows": 256,
+      "signature": 2360787687318499369342,
+      "prior_snapshot": [
+        131072,
+        1210635660161827122156370
+      ],
+      "snapshots": [
+        442192451860186846,
+        5720301186416243200
+      ],
+      "manifest_bounds": [
+        {
+          "file": "000.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "001.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "002.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "003.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "004.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "005.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "006.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "007.parquet",
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "pyiceberg_planned_files": 8,
+      "duckdb_files": 8,
+      "row_groups_scanned": 64,
+      "groups_in_opened_files": 64,
+      "reader_bytes": 3783997
+    },
+    "property_full": {
+      "field_id": 10,
+      "rows": 256,
+      "signature": 2360787687318499369342,
+      "prior_snapshot": [
+        131072,
+        1210635660161827122156370
+      ],
+      "snapshots": [
+        4483210691383994413,
+        516578177126347468
+      ],
+      "manifest_bounds": [
+        {
+          "file": "000.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "001.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "002.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "003.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "004.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "005.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "006.parquet",
+          "lower": null,
+          "upper": null
+        },
+        {
+          "file": "007.parquet",
+          "lower": null,
+          "upper": null
+        }
+      ],
+      "pyiceberg_planned_files": 8,
+      "duckdb_files": 8,
+      "row_groups_scanned": 64,
+      "groups_in_opened_files": 64,
+      "reader_bytes": 3783997
+    },
+    "independent_exact": {
+      "field_id": 10,
+      "rows": 256,
+      "signature": 2360787687318499369342,
+      "prior_snapshot": [
+        131072,
+        1210635660161827122156370
+      ],
+      "snapshots": [
+        8633835136804339429,
+        7941402384958997905
+      ],
+      "manifest_bounds": [
+        {
+          "file": "000.parquet",
+          "lower": "2026-11-20T12:00:00.000006Z",
+          "upper": "2026-11-20T12:00:00.262140Z"
+        },
+        {
+          "file": "001.parquet",
+          "lower": "2026-11-20T12:00:00.000009Z",
+          "upper": "2026-11-20T12:00:00.262141Z"
+        },
+        {
+          "file": "002.parquet",
+          "lower": "2026-11-20T12:00:00.000004Z",
+          "upper": "2026-11-20T12:00:00.262142Z"
+        },
+        {
+          "file": "003.parquet",
+          "lower": "2026-11-20T12:00:00.000019Z",
+          "upper": "2026-11-20T12:00:00.262120Z"
+        },
+        {
+          "file": "004.parquet",
+          "lower": "2026-11-20T12:00:00.000008Z",
+          "upper": "2026-11-20T12:00:00.262138Z"
+        },
+        {
+          "file": "005.parquet",
+          "lower": "2026-11-20T12:00:00.000012Z",
+          "upper": "2026-11-20T12:00:00.262130Z"
+        },
+        {
+          "file": "006.parquet",
+          "lower": "2026-11-20T12:00:00.000003Z",
+          "upper": "2026-11-20T12:00:00.262143Z"
+        },
+        {
+          "file": "007.parquet",
+          "lower": "2026-11-20T12:00:00.000000Z",
+          "upper": "2026-11-20T12:00:00.262137Z"
+        }
+      ],
+      "pyiceberg_planned_files": 8,
+      "duckdb_files": 8,
+      "row_groups_scanned": 64,
+      "groups_in_opened_files": 64,
+      "reader_bytes": 3783997
+    },
+    "boundary_windows": [
+      {
+        "low_offset_us": -2,
+        "high_offset_us": 0,
+        "exact_rows": 0,
+        "necessary_files": 0,
+        "pyiceberg_planned_files": 0
+      },
+      {
+        "low_offset_us": 0,
+        "high_offset_us": 0,
+        "exact_rows": 0,
+        "necessary_files": 0,
+        "pyiceberg_planned_files": 0
+      },
+      {
+        "low_offset_us": 0,
+        "high_offset_us": 1,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 0,
+        "high_offset_us": 262144,
+        "exact_rows": 262144,
+        "necessary_files": 8,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 32767,
+        "high_offset_us": 32768,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 32767,
+        "high_offset_us": 32769,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 32768,
+        "high_offset_us": 32769,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 65535,
+        "high_offset_us": 65536,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 65535,
+        "high_offset_us": 65537,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 65536,
+        "high_offset_us": 65537,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 98303,
+        "high_offset_us": 98304,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 98303,
+        "high_offset_us": 98305,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 98304,
+        "high_offset_us": 98305,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 131071,
+        "high_offset_us": 131072,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 131071,
+        "high_offset_us": 131073,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 131072,
+        "high_offset_us": 131073,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 163839,
+        "high_offset_us": 163840,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 163839,
+        "high_offset_us": 163841,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 163840,
+        "high_offset_us": 163841,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 196607,
+        "high_offset_us": 196608,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 196607,
+        "high_offset_us": 196609,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 196608,
+        "high_offset_us": 196609,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 229375,
+        "high_offset_us": 229376,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 229375,
+        "high_offset_us": 229377,
+        "exact_rows": 2,
+        "necessary_files": 2,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 229376,
+        "high_offset_us": 229377,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 8
+      },
+      {
+        "low_offset_us": 262143,
+        "high_offset_us": 262144,
+        "exact_rows": 1,
+        "necessary_files": 1,
+        "pyiceberg_planned_files": 1
+      },
+      {
+        "low_offset_us": 262144,
+        "high_offset_us": 262146,
+        "exact_rows": 0,
+        "necessary_files": 0,
+        "pyiceberg_planned_files": 0
+      }
+    ],
+    "identical_original_data_files": {
+      "000.parquet": "69b90df7feb63c9cba6f5096e0d2893584353899c491f69b783c20d13ba6a916",
+      "001.parquet": "09c029256cbf44447a412eefe71d1aa64846bb2665b87ec290e7246d44e4d858",
+      "002.parquet": "ab89745818f320b8026f864feebfcf2bc3388eec66b09caef76bdc99c30f1efd",
+      "003.parquet": "ecf9beed26d456b9a333706eddca5b37e2188897b9a14c7c70d51f9bc8191886",
+      "004.parquet": "f3e179fbd7fbc53469c2bbfa83bc39701b96f57bee56ea1dfeb34a871d997104",
+      "005.parquet": "8b02703c3d43687a3657deb6d0d0dd0d5d033e01f736b252283108e5d6a388de",
+      "006.parquet": "3d285dcc95cd10a8edd7fd6c7905d19a99007af305f2252d5fd4daa6e3f97484",
+      "007.parquet": "86aa3a13f813161432525a809bd70dfc006362995ab3dcda77b452339287e721"
+    }
+  }
+}

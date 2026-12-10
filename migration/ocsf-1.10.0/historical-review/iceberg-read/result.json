@@ -1,0 +1,2488 @@
+{
+  "duckdb": "2.0.0",
+  "fixture_sha256": "044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d",
+  "rows": 262144,
+  "threads": 2,
+  "repeats": 7,
+  "layouts": [
+    "required and optional native structs/lists",
+    "primitive columns with parent validity, list length and typed ordered occurrence side table"
+  ],
+  "read_engine": "DuckDB iceberg_scan pinned to metadata and snapshot ID",
+  "sql": {
+    "sorted.nested.project": "SELECT count(*),sum(hash(p.bench_id,p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score\".\"value\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score_decimal\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"risk_details\".\"value\")) FROM iceberg_scan('WORK/warehouse/bench/sorted_nested/metadata/00002-4f4ac952-818e-4411-8894-0a010503bad7.metadata.json', snapshot_from_id=22865466709443489) AS p",
+    "sorted.nested.window": "SELECT count(*),sum(hash(p.bench_id,p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score\".\"value\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score_decimal\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"risk_details\".\"value\")) FROM iceberg_scan('WORK/warehouse/bench/sorted_nested/metadata/00002-4f4ac952-818e-4411-8894-0a010503bad7.metadata.json', snapshot_from_id=22865466709443489) AS p WHERE p.\"@timestamp\".\"value\".\"text\">='2026-11-20T12:00:00.131072Z' AND p.\"@timestamp\".\"value\".\"text\"<'2026-11-20T12:00:00.131328Z'",
+    "sorted.nested.full": "SELECT count(*),sum(hash(p.bench_id,p.\"@timestamp\",p.\"ecspect\",p.\"entity\",p.\"event\")) FROM iceberg_scan('WORK/warehouse/bench/sorted_nested/metadata/00002-4f4ac952-818e-4411-8894-0a010503bad7.metadata.json', snapshot_from_id=22865466709443489) AS p",
+    "sorted.flat.project": "SELECT count(*),sum(hash(p.bench_id,p.\"c41\",p.\"c44\",p.\"c46\")) FROM iceberg_scan('WORK/warehouse/bench/sorted_flat/metadata/00002-5dc77782-9f5e-48cf-b8ce-fc9a740568dc.metadata.json', snapshot_from_id=2202325775519569627) AS p",
+    "sorted.flat.window": "SELECT count(*),sum(hash(p.bench_id,p.\"c41\",p.\"c44\",p.\"c46\")) FROM iceberg_scan('WORK/warehouse/bench/sorted_flat/metadata/00002-5dc77782-9f5e-48cf-b8ce-fc9a740568dc.metadata.json', snapshot_from_id=2202325775519569627) AS p WHERE p.\"c06\">='2026-11-20T12:00:00.131072Z' AND p.\"c06\"<'2026-11-20T12:00:00.131328Z'",
+    "sorted.flat.full": "SELECT count(*),sum(hash(p.bench_id,struct_pack(\"state\" := p.c00, \"value\" := CASE WHEN p.c01 THEN struct_pack(\"kind\" := p.c02, \"epoch\" := CASE WHEN p.c03 THEN struct_pack(\"value\" := p.c04, \"token\" := p.c05) END, \"text\" := p.c06) END),struct_pack(\"state\" := p.c07, \"value\" := CASE WHEN p.c08 THEN struct_pack(\"activity\" := struct_pack(\"state\" := p.c09, \"value\" := p.c10), \"class\" := struct_pack(\"state\" := p.c11, \"value\" := p.c12)) END),struct_pack(\"state\" := p.c13, \"value\" := CASE WHEN p.c14 THEN struct_pack(\"display_name\" := struct_pack(\"state\" := p.c15, \"value\" := p.c16), \"id\" := struct_pack(\"state\" := p.c17, \"value\" := p.c18), \"sub_type\" := struct_pack(\"state\" := p.c19, \"value\" := p.c20, \"items\" := CASE WHEN p.c21=0 THEN [] WHEN p.c21>0 THEN a.a0 END)) END),struct_pack(\"state\" := p.c22, \"value\" := CASE WHEN p.c23 THEN struct_pack(\"action\" := struct_pack(\"state\" := p.c24, \"value\" := p.c25, \"items\" := CASE WHEN p.c26=0 THEN [] WHEN p.c26>0 THEN a.a1 END), \"category\" := struct_pack(\"state\" := p.c27, \"items\" := CASE WHEN p.c28=0 THEN [] WHEN p.c28>0 THEN a.a2 END), \"dataset\" := struct_pack(\"state\" := p.c29, \"value\" := p.c30), \"ecspect\" := struct_pack(\"state\" := p.c31, \"value\" := CASE WHEN p.c32 THEN struct_pack(\"finding_context\" := struct_pack(\"state\" := p.c33, \"value\" := CASE WHEN p.c34 THEN struct_pack(\"source_family\" := struct_pack(\"state\" := p.c35, \"value\" := p.c36)) END), \"security_control\" := struct_pack(\"state\" := p.c37, \"value\" := CASE WHEN p.c38 THEN struct_pack(\"reported_risk_score\" := struct_pack(\"state\" := p.c39, \"value\" := CASE WHEN p.c40 THEN struct_pack(\"value\" := p.c41, \"token\" := p.c42) END), \"reported_risk_score_decimal\" := struct_pack(\"state\" := p.c43, \"value\" := p.c44), \"risk_details\" := struct_pack(\"state\" := p.c45, \"value\" := p.c46)) END)) END), \"kind\" := struct_pack(\"state\" := p.c47, \"value\" := p.c48), \"outcome\" := struct_pack(\"state\" := p.c49, \"value\" := p.c50), \"sequence\" := struct_pack(\"state\" := p.c51, \"value\" := CASE WHEN p.c52 THEN struct_pack(\"value\" := p.c53, \"token\" := p.c54) END, \"items\" := CASE WHEN p.c55=0 THEN [] WHEN p.c55>0 THEN a.a3 END)) END))) FROM iceberg_scan('WORK/warehouse/bench/sorted_flat/metadata/00002-5dc77782-9f5e-48cf-b8ce-fc9a740568dc.metadata.json', snapshot_from_id=2202325775519569627) AS p LEFT JOIN (SELECT bench_id, list(text_value ORDER BY pos) FILTER (WHERE kind=0) AS a0, list(text_value ORDER BY pos) FILTER (WHERE kind=1) AS a1, list(text_value ORDER BY pos) FILTER (WHERE kind=2) AS a2, list(struct_pack(value := long_value, token := token) ORDER BY pos) FILTER (WHERE kind=3) AS a3 FROM iceberg_scan('WORK/warehouse/bench/sorted_child/metadata/00002-b0a648bb-94f9-4733-90e2-982377664608.metadata.json', snapshot_from_id=7655843484345159172) GROUP BY bench_id) a ON a.bench_id=p.bench_id",
+    "shuffled.nested.project": "SELECT count(*),sum(hash(p.bench_id,p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score\".\"value\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score_decimal\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"risk_details\".\"value\")) FROM iceberg_scan('WORK/warehouse/bench/shuffled_nested/metadata/00002-5c5f448a-8efc-4375-92af-869d76a5361b.metadata.json', snapshot_from_id=5720301186416243200) AS p",
+    "shuffled.nested.window": "SELECT count(*),sum(hash(p.bench_id,p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score\".\"value\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"reported_risk_score_decimal\".\"value\",p.\"event\".\"value\".\"ecspect\".\"value\".\"security_control\".\"value\".\"risk_details\".\"value\")) FROM iceberg_scan('WORK/warehouse/bench/shuffled_nested/metadata/00002-5c5f448a-8efc-4375-92af-869d76a5361b.metadata.json', snapshot_from_id=5720301186416243200) AS p WHERE p.\"@timestamp\".\"value\".\"text\">='2026-11-20T12:00:00.131072Z' AND p.\"@timestamp\".\"value\".\"text\"<'2026-11-20T12:00:00.131328Z'",
+    "shuffled.nested.full": "SELECT count(*),sum(hash(p.bench_id,p.\"@timestamp\",p.\"ecspect\",p.\"entity\",p.\"event\")) FROM iceberg_scan('WORK/warehouse/bench/shuffled_nested/metadata/00002-5c5f448a-8efc-4375-92af-869d76a5361b.metadata.json', snapshot_from_id=5720301186416243200) AS p",
+    "shuffled.flat.project": "SELECT count(*),sum(hash(p.bench_id,p.\"c41\",p.\"c44\",p.\"c46\")) FROM iceberg_scan('WORK/warehouse/bench/shuffled_flat/metadata/00002-252e5b0b-c8d1-436e-b0de-e9cd2ee54ed7.metadata.json', snapshot_from_id=1101569658991627563) AS p",
+    "shuffled.flat.window": "SELECT count(*),sum(hash(p.bench_id,p.\"c41\",p.\"c44\",p.\"c46\")) FROM iceberg_scan('WORK/warehouse/bench/shuffled_flat/metadata/00002-252e5b0b-c8d1-436e-b0de-e9cd2ee54ed7.metadata.json', snapshot_from_id=1101569658991627563) AS p WHERE p.\"c06\">='2026-11-20T12:00:00.131072Z' AND p.\"c06\"<'2026-11-20T12:00:00.131328Z'",
+    "shuffled.flat.full": "SELECT count(*),sum(hash(p.bench_id,struct_pack(\"state\" := p.c00, \"value\" := CASE WHEN p.c01 THEN struct_pack(\"kind\" := p.c02, \"epoch\" := CASE WHEN p.c03 THEN struct_pack(\"value\" := p.c04, \"token\" := p.c05) END, \"text\" := p.c06) END),struct_pack(\"state\" := p.c07, \"value\" := CASE WHEN p.c08 THEN struct_pack(\"activity\" := struct_pack(\"state\" := p.c09, \"value\" := p.c10), \"class\" := struct_pack(\"state\" := p.c11, \"value\" := p.c12)) END),struct_pack(\"state\" := p.c13, \"value\" := CASE WHEN p.c14 THEN struct_pack(\"display_name\" := struct_pack(\"state\" := p.c15, \"value\" := p.c16), \"id\" := struct_pack(\"state\" := p.c17, \"value\" := p.c18), \"sub_type\" := struct_pack(\"state\" := p.c19, \"value\" := p.c20, \"items\" := CASE WHEN p.c21=0 THEN [] WHEN p.c21>0 THEN a.a0 END)) END),struct_pack(\"state\" := p.c22, \"value\" := CASE WHEN p.c23 THEN struct_pack(\"action\" := struct_pack(\"state\" := p.c24, \"value\" := p.c25, \"items\" := CASE WHEN p.c26=0 THEN [] WHEN p.c26>0 THEN a.a1 END), \"category\" := struct_pack(\"state\" := p.c27, \"items\" := CASE WHEN p.c28=0 THEN [] WHEN p.c28>0 THEN a.a2 END), \"dataset\" := struct_pack(\"state\" := p.c29, \"value\" := p.c30), \"ecspect\" := struct_pack(\"state\" := p.c31, \"value\" := CASE WHEN p.c32 THEN struct_pack(\"finding_context\" := struct_pack(\"state\" := p.c33, \"value\" := CASE WHEN p.c34 THEN struct_pack(\"source_family\" := struct_pack(\"state\" := p.c35, \"value\" := p.c36)) END), \"security_control\" := struct_pack(\"state\" := p.c37, \"value\" := CASE WHEN p.c38 THEN struct_pack(\"reported_risk_score\" := struct_pack(\"state\" := p.c39, \"value\" := CASE WHEN p.c40 THEN struct_pack(\"value\" := p.c41, \"token\" := p.c42) END), \"reported_risk_score_decimal\" := struct_pack(\"state\" := p.c43, \"value\" := p.c44), \"risk_details\" := struct_pack(\"state\" := p.c45, \"value\" := p.c46)) END)) END), \"kind\" := struct_pack(\"state\" := p.c47, \"value\" := p.c48), \"outcome\" := struct_pack(\"state\" := p.c49, \"value\" := p.c50), \"sequence\" := struct_pack(\"state\" := p.c51, \"value\" := CASE WHEN p.c52 THEN struct_pack(\"value\" := p.c53, \"token\" := p.c54) END, \"items\" := CASE WHEN p.c55=0 THEN [] WHEN p.c55>0 THEN a.a3 END)) END))) FROM iceberg_scan('WORK/warehouse/bench/shuffled_flat/metadata/00002-252e5b0b-c8d1-436e-b0de-e9cd2ee54ed7.metadata.json', snapshot_from_id=1101569658991627563) AS p LEFT JOIN (SELECT bench_id, list(text_value ORDER BY pos) FILTER (WHERE kind=0) AS a0, list(text_value ORDER BY pos) FILTER (WHERE kind=1) AS a1, list(text_value ORDER BY pos) FILTER (WHERE kind=2) AS a2, list(struct_pack(value := long_value, token := token) ORDER BY pos) FILTER (WHERE kind=3) AS a3 FROM iceberg_scan('WORK/warehouse/bench/shuffled_child/metadata/00002-edc5b6df-8fe4-4fee-bd30-c882b6a0c4b0.metadata.json', snapshot_from_id=2430317932540837643) GROUP BY bench_id) a ON a.bench_id=p.bench_id"
+  },
+  "oracle": {
+    "reference_python_rows_exact": 13,
+    "historical_snapshots_reopened": 4,
+    "full_hash_columns": "bench_id and all 4 reconstructed root structs",
+    "answers": {
+      "project": [
+        262144,
+        2419334896879685639908580
+      ],
+      "window": [
+        256,
+        2360787687318499369342
+      ],
+      "full": [
+        262144,
+        2419271687621625998842613
+      ]
+    }
+  },
+  "footer_eligible": {
+    "sorted_nested": {
+      "files": 8,
+      "row_groups": 64,
+      "eligible_files": 1,
+      "eligible_row_groups": 1,
+      "eligible_time_column_compressed_bytes": 8804
+    },
+    "sorted_flat": {
+      "files": 8,
+      "row_groups": 64,
+      "eligible_files": 1,
+      "eligible_row_groups": 1,
+      "eligible_time_column_compressed_bytes": 8804
+    },
+    "shuffled_nested": {
+      "files": 8,
+      "row_groups": 64,
+      "eligible_files": 8,
+      "eligible_row_groups": 64,
+      "eligible_time_column_compressed_bytes": 1370490
+    },
+    "shuffled_flat": {
+      "files": 8,
+      "row_groups": 64,
+      "eligible_files": 8,
+      "eligible_row_groups": 64,
+      "eligible_time_column_compressed_bytes": 1370490
+    }
+  },
+  "tables": {
+    "sorted_nested": {
+      "rows": 262144,
+      "data_bytes": 2067866,
+      "snapshots": [
+        3416196538823348477,
+        22865466709443489
+      ],
+      "uuid": "56076def-1df3-4a94-8709-459af8584921"
+    },
+    "sorted_flat": {
+      "rows": 262144,
+      "data_bytes": 1984381,
+      "snapshots": [
+        6533309227427970103,
+        2202325775519569627
+      ],
+      "uuid": "1fea4ac9-0115-40e0-a7db-986e2214d89a"
+    },
+    "sorted_child": {
+      "rows": 262339,
+      "data_bytes": 768848,
+      "snapshots": [
+        8805228172624414297,
+        7655843484345159172
+      ],
+      "uuid": "2e10623d-1328-43c4-bbd9-a2425e78e14b"
+    },
+    "shuffled_nested": {
+      "rows": 262144,
+      "data_bytes": 3672797,
+      "snapshots": [
+        442192451860186846,
+        5720301186416243200
+      ],
+      "uuid": "02ac1ee2-3370-4c57-8079-1b58bee8ef24"
+    },
+    "shuffled_flat": {
+      "rows": 262144,
+      "data_bytes": 3526546,
+      "snapshots": [
+        357950484216691037,
+        1101569658991627563
+      ],
+      "uuid": "46079587-ba61-4635-be73-9c17fb60e769"
+    },
+    "shuffled_child": {
+      "rows": 262339,
+      "data_bytes": 1293601,
+      "snapshots": [
+        7363215112390946461,
+        2430317932540837643
+      ],
+      "uuid": "2f05c75b-112a-42e7-87e1-024d7e2e6242"
+    }
+  },
+  "profiles": {
+    "sorted.nested.project": {
+      "duckdb_io": {
+        "total_bytes_read": 1426884,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "event.value.ecspect.value.security_control.value.reported_risk_score.value.value",
+              "event.value.ecspect.value.security_control.value.reported_risk_score_decimal.value",
+              "event.value.ecspect.value.security_control.value.risk_details.value"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_nested/data/004.parquet, file://WORK/warehouse/bench/sorted_nested/data/006.parquet, file://WORK/warehouse/bench/sorted_nested/data/007.parquet, file://WORK/warehouse/bench/sorted_nested/data/005.parquet, file://WORK/warehouse/bench/sorted_nested/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "sorted.nested.window": {
+      "duckdb_io": {
+        "total_bytes_read": 661934,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "event.value.ecspect.value.security_control.value.reported_risk_score.value.value",
+              "event.value.ecspect.value.security_control.value.reported_risk_score_decimal.value",
+              "event.value.ecspect.value.security_control.value.risk_details.value"
+            ],
+            "Filters": "((@timestamp.value.text >= '2026-11-20T12:00:00.131072Z') AND (@timestamp.value.text < '2026-11-20T12:00:00.131328Z'))",
+            "Estimated Cardinality": "52428",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_nested/data/004.parquet, file://WORK/warehouse/bench/sorted_nested/data/006.parquet, file://WORK/warehouse/bench/sorted_nested/data/007.parquet, file://WORK/warehouse/bench/sorted_nested/data/005.parquet, file://WORK/warehouse/bench/sorted_nested/data/000.parquet, ..."
+          },
+          "intermediate_rows": 256,
+          "row_groups_scanned": 1,
+          "rows_scanned": 256,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "sorted.nested.full": {
+      "duckdb_io": {
+        "total_bytes_read": 2198842,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "@timestamp",
+              "ecspect",
+              "entity",
+              "event"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_nested/data/004.parquet, file://WORK/warehouse/bench/sorted_nested/data/005.parquet, file://WORK/warehouse/bench/sorted_nested/data/006.parquet, file://WORK/warehouse/bench/sorted_nested/data/007.parquet, file://WORK/warehouse/bench/sorted_nested/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "sorted.flat.project": {
+      "duckdb_io": {
+        "total_bytes_read": 1306602,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "c41",
+              "c44",
+              "c46"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_flat/data/004.parquet, file://WORK/warehouse/bench/sorted_flat/data/005.parquet, file://WORK/warehouse/bench/sorted_flat/data/006.parquet, file://WORK/warehouse/bench/sorted_flat/data/007.parquet, file://WORK/warehouse/bench/sorted_flat/data/001.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "sorted.flat.window": {
+      "duckdb_io": {
+        "total_bytes_read": 556070,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "c41",
+              "c44",
+              "c46"
+            ],
+            "Filters": "((c06 >= '2026-11-20T12:00:00.131072Z') AND (c06 < '2026-11-20T12:00:00.131328Z'))",
+            "Estimated Cardinality": "52428",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_flat/data/004.parquet, file://WORK/warehouse/bench/sorted_flat/data/006.parquet, file://WORK/warehouse/bench/sorted_flat/data/007.parquet, file://WORK/warehouse/bench/sorted_flat/data/005.parquet, file://WORK/warehouse/bench/sorted_flat/data/000.parquet, ..."
+          },
+          "intermediate_rows": 256,
+          "row_groups_scanned": 1,
+          "rows_scanned": 256,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "sorted.flat.full": {
+      "duckdb_io": {
+        "total_bytes_read": 2964117,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "kind",
+              "text_value",
+              "pos",
+              "long_value",
+              "token"
+            ],
+            "Estimated Cardinality": "262339",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_child/data/004.parquet, file://WORK/warehouse/bench/sorted_child/data/005.parquet, file://WORK/warehouse/bench/sorted_child/data/006.parquet, file://WORK/warehouse/bench/sorted_child/data/007.parquet, file://WORK/warehouse/bench/sorted_child/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262339,
+          "row_groups_scanned": 72,
+          "rows_scanned": 262339,
+          "total_row_groups_to_scan": 72,
+          "type": "TABLE_SCAN"
+        },
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "c00",
+              "c01",
+              "c02",
+              "c03",
+              "c04",
+              "c05",
+              "c06",
+              "c07",
+              "c08",
+              "c09",
+              "c10",
+              "c11",
+              "c12",
+              "c13",
+              "c14",
+              "c15",
+              "c16",
+              "c17",
+              "c18",
+              "c19",
+              "c20",
+              "c21",
+              "c22",
+              "c23",
+              "c24",
+              "c25",
+              "c26",
+              "c27",
+              "c28",
+              "c29",
+              "c30",
+              "c31",
+              "c32",
+              "c33",
+              "c34",
+              "c35",
+              "c36",
+              "c37",
+              "c38",
+              "c39",
+              "c40",
+              "c41",
+              "c42",
+              "c43",
+              "c44",
+              "c45",
+              "c46",
+              "c47",
+              "c48",
+              "c49",
+              "c50",
+              "c51",
+              "c52",
+              "c53",
+              "c54",
+              "c55"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/sorted_flat/data/004.parquet, file://WORK/warehouse/bench/sorted_flat/data/005.parquet, file://WORK/warehouse/bench/sorted_flat/data/006.parquet, file://WORK/warehouse/bench/sorted_flat/data/007.parquet, file://WORK/warehouse/bench/sorted_flat/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "shuffled.nested.project": {
+      "duckdb_io": {
+        "total_bytes_read": 2197699,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "event.value.ecspect.value.security_control.value.reported_risk_score.value.value",
+              "event.value.ecspect.value.security_control.value.reported_risk_score_decimal.value",
+              "event.value.ecspect.value.security_control.value.risk_details.value"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_nested/data/004.parquet, file://WORK/warehouse/bench/shuffled_nested/data/005.parquet, file://WORK/warehouse/bench/shuffled_nested/data/006.parquet, file://WORK/warehouse/bench/shuffled_nested/data/000.parquet, file://WORK/warehouse/bench/shuffled_nested/data/007.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "shuffled.nested.window": {
+      "duckdb_io": {
+        "total_bytes_read": 3783997,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "event.value.ecspect.value.security_control.value.reported_risk_score.value.value",
+              "event.value.ecspect.value.security_control.value.reported_risk_score_decimal.value",
+              "event.value.ecspect.value.security_control.value.risk_details.value"
+            ],
+            "Filters": "((@timestamp.value.text >= '2026-11-20T12:00:00.131072Z') AND (@timestamp.value.text < '2026-11-20T12:00:00.131328Z'))",
+            "Estimated Cardinality": "52428",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_nested/data/004.parquet, file://WORK/warehouse/bench/shuffled_nested/data/005.parquet, file://WORK/warehouse/bench/shuffled_nested/data/007.parquet, file://WORK/warehouse/bench/shuffled_nested/data/006.parquet, file://WORK/warehouse/bench/shuffled_nested/data/000.parquet, ..."
+          },
+          "intermediate_rows": 256,
+          "row_groups_scanned": 64,
+          "rows_scanned": 256,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "shuffled.nested.full": {
+      "duckdb_io": {
+        "total_bytes_read": 3803773,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "@timestamp",
+              "ecspect",
+              "entity",
+              "event"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_nested/data/005.parquet, file://WORK/warehouse/bench/shuffled_nested/data/004.parquet, file://WORK/warehouse/bench/shuffled_nested/data/006.parquet, file://WORK/warehouse/bench/shuffled_nested/data/007.parquet, file://WORK/warehouse/bench/shuffled_nested/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "shuffled.flat.project": {
+      "duckdb_io": {
+        "total_bytes_read": 1988793,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "c41",
+              "c44",
+              "c46"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_flat/data/004.parquet, file://WORK/warehouse/bench/shuffled_flat/data/005.parquet, file://WORK/warehouse/bench/shuffled_flat/data/007.parquet, file://WORK/warehouse/bench/shuffled_flat/data/006.parquet, file://WORK/warehouse/bench/shuffled_flat/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "shuffled.flat.window": {
+      "duckdb_io": {
+        "total_bytes_read": 3629362,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "c41",
+              "c44",
+              "c46"
+            ],
+            "Filters": "((c06 >= '2026-11-20T12:00:00.131072Z') AND (c06 < '2026-11-20T12:00:00.131328Z'))",
+            "Estimated Cardinality": "52428",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_flat/data/004.parquet, file://WORK/warehouse/bench/shuffled_flat/data/006.parquet, file://WORK/warehouse/bench/shuffled_flat/data/007.parquet, file://WORK/warehouse/bench/shuffled_flat/data/005.parquet, file://WORK/warehouse/bench/shuffled_flat/data/000.parquet, ..."
+          },
+          "intermediate_rows": 256,
+          "row_groups_scanned": 64,
+          "rows_scanned": 256,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    },
+    "shuffled.flat.full": {
+      "duckdb_io": {
+        "total_bytes_read": 5030590,
+        "total_bytes_written": 0
+      },
+      "table_scan": [
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "kind",
+              "text_value",
+              "pos",
+              "long_value",
+              "token"
+            ],
+            "Estimated Cardinality": "262339",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_child/data/004.parquet, file://WORK/warehouse/bench/shuffled_child/data/005.parquet, file://WORK/warehouse/bench/shuffled_child/data/006.parquet, file://WORK/warehouse/bench/shuffled_child/data/007.parquet, file://WORK/warehouse/bench/shuffled_child/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262339,
+          "row_groups_scanned": 72,
+          "rows_scanned": 262339,
+          "total_row_groups_to_scan": 72,
+          "type": "TABLE_SCAN"
+        },
+        {
+          "extra_info": {
+            "Function": "ICEBERG_SCAN",
+            "Projections": [
+              "bench_id",
+              "c00",
+              "c01",
+              "c02",
+              "c03",
+              "c04",
+              "c05",
+              "c06",
+              "c07",
+              "c08",
+              "c09",
+              "c10",
+              "c11",
+              "c12",
+              "c13",
+              "c14",
+              "c15",
+              "c16",
+              "c17",
+              "c18",
+              "c19",
+              "c20",
+              "c21",
+              "c22",
+              "c23",
+              "c24",
+              "c25",
+              "c26",
+              "c27",
+              "c28",
+              "c29",
+              "c30",
+              "c31",
+              "c32",
+              "c33",
+              "c34",
+              "c35",
+              "c36",
+              "c37",
+              "c38",
+              "c39",
+              "c40",
+              "c41",
+              "c42",
+              "c43",
+              "c44",
+              "c45",
+              "c46",
+              "c47",
+              "c48",
+              "c49",
+              "c50",
+              "c51",
+              "c52",
+              "c53",
+              "c54",
+              "c55"
+            ],
+            "Estimated Cardinality": "262144",
+            "Total Files Read": "8",
+            "Filename(s)": "file://WORK/warehouse/bench/shuffled_flat/data/004.parquet, file://WORK/warehouse/bench/shuffled_flat/data/005.parquet, file://WORK/warehouse/bench/shuffled_flat/data/006.parquet, file://WORK/warehouse/bench/shuffled_flat/data/007.parquet, file://WORK/warehouse/bench/shuffled_flat/data/000.parquet, ..."
+          },
+          "intermediate_rows": 262144,
+          "row_groups_scanned": 64,
+          "rows_scanned": 262144,
+          "total_row_groups_to_scan": 64,
+          "type": "TABLE_SCAN"
+        }
+      ]
+    }
+  },
+  "samples": [
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 412.056406,
+      "cpu_ms": 677.101571,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 360.554612,
+      "cpu_ms": 688.151983,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 146.647829,
+      "cpu_ms": 203.568463,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 101.186532,
+      "cpu_ms": 195.125114,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 102.298554,
+      "cpu_ms": 72.604718,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 37.774864,
+      "cpu_ms": 68.066795,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 54.584311,
+      "cpu_ms": 61.111705,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 29.653886,
+      "cpu_ms": 53.718025,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 56.116651,
+      "cpu_ms": 25.867311,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 14.521234,
+      "cpu_ms": 22.457668,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 80.372378,
+      "cpu_ms": 31.561539,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 20.13556,
+      "cpu_ms": 32.073175,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 104.20577,
+      "cpu_ms": 183.568408,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 99.448214,
+      "cpu_ms": 192.414762,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 401.158817,
+      "cpu_ms": 707.97377,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 359.713701,
+      "cpu_ms": 687.581226,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 78.472896,
+      "cpu_ms": 52.100235,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 20.790651,
+      "cpu_ms": 37.006166,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 65.010834,
+      "cpu_ms": 42.100319,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 0,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 20.25822,
+      "cpu_ms": 35.643291,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 77.477654,
+      "cpu_ms": 52.989596,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 23.169954,
+      "cpu_ms": 41.522277,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 109.89741,
+      "cpu_ms": 61.969105,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 0,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 25.846306,
+      "cpu_ms": 47.00665,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 39.217006,
+      "cpu_ms": 34.055666,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 16.182396,
+      "cpu_ms": 24.979929,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 50.714564,
+      "cpu_ms": 28.507172,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 13.363607,
+      "cpu_ms": 22.2236,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 91.406895,
+      "cpu_ms": 67.459537,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 33.455935,
+      "cpu_ms": 62.906962,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 116.289039,
+      "cpu_ms": 79.43509,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 38.8998,
+      "cpu_ms": 70.061496,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 108.677858,
+      "cpu_ms": 49.885892,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 21.448909,
+      "cpu_ms": 39.886979,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 82.310142,
+      "cpu_ms": 55.170497,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 27.657141,
+      "cpu_ms": 44.662592,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 135.83585,
+      "cpu_ms": 193.948048,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 100.663419,
+      "cpu_ms": 194.25644,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 389.762028,
+      "cpu_ms": 687.368664,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 455.524085,
+      "cpu_ms": 800.094054,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 91.027873,
+      "cpu_ms": 59.420942,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 33.959591,
+      "cpu_ms": 51.579581,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 123.205654,
+      "cpu_ms": 57.240201,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 1,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 25.497622,
+      "cpu_ms": 47.097196,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 458.944657,
+      "cpu_ms": 744.514564,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 362.338857,
+      "cpu_ms": 678.878024,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 144.967581,
+      "cpu_ms": 206.031358,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 1,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 92.316646,
+      "cpu_ms": 176.440806,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 426.0195,
+      "cpu_ms": 705.216017,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 367.221216,
+      "cpu_ms": 697.607167,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 125.193972,
+      "cpu_ms": 203.313196,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 104.169151,
+      "cpu_ms": 195.543093,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 84.304,
+      "cpu_ms": 88.440944,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 41.608002,
+      "cpu_ms": 74.54444,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 124.647204,
+      "cpu_ms": 85.372045,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 38.641414,
+      "cpu_ms": 63.37619,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 92.032541,
+      "cpu_ms": 62.798988,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 28.317713,
+      "cpu_ms": 50.774472,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 87.628721,
+      "cpu_ms": 50.18192,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 27.55502,
+      "cpu_ms": 43.332476,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 111.387313,
+      "cpu_ms": 202.824948,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 102.242387,
+      "cpu_ms": 196.250694,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 1182.035915,
+      "cpu_ms": 804.461532,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 381.439599,
+      "cpu_ms": 725.804422,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 65.644607,
+      "cpu_ms": 61.089864,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 24.311371,
+      "cpu_ms": 44.589416,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 72.069547,
+      "cpu_ms": 57.760216,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 2,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 31.453389,
+      "cpu_ms": 55.932866,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 39.99521,
+      "cpu_ms": 37.341634,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 20.203377,
+      "cpu_ms": 27.810589,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 44.021429,
+      "cpu_ms": 37.011059,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 2,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 22.124549,
+      "cpu_ms": 30.929222,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 399.478166,
+      "cpu_ms": 743.41149,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 353.909267,
+      "cpu_ms": 680.349976,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 145.648762,
+      "cpu_ms": 177.560849,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 90.112961,
+      "cpu_ms": 174.000906,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 93.629986,
+      "cpu_ms": 47.021395,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 20.658753,
+      "cpu_ms": 37.991205,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 77.381445,
+      "cpu_ms": 47.496897,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 19.161678,
+      "cpu_ms": 34.627679,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 64.627484,
+      "cpu_ms": 52.978439,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 24.845285,
+      "cpu_ms": 43.619014,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 61.517466,
+      "cpu_ms": 49.638987,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 21.303154,
+      "cpu_ms": 39.131012,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 31.225861,
+      "cpu_ms": 31.058778,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 16.71076,
+      "cpu_ms": 28.20385,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 51.581204,
+      "cpu_ms": 25.381278,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 3,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 13.21684,
+      "cpu_ms": 23.132093,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 125.613951,
+      "cpu_ms": 181.422857,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 89.914168,
+      "cpu_ms": 170.715817,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 400.192609,
+      "cpu_ms": 693.368988,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 374.819392,
+      "cpu_ms": 694.762754,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 70.839344,
+      "cpu_ms": 61.170185,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 30.246891,
+      "cpu_ms": 55.598473,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 67.046853,
+      "cpu_ms": 63.271461,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 3,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 35.679105,
+      "cpu_ms": 60.835841,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 121.93255,
+      "cpu_ms": 28.4801,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 13.626822,
+      "cpu_ms": 20.541754,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 53.190811,
+      "cpu_ms": 28.212713,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 21.293907,
+      "cpu_ms": 25.926462,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 357.345186,
+      "cpu_ms": 646.127796,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 339.530973,
+      "cpu_ms": 652.50355,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 113.873267,
+      "cpu_ms": 147.339036,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 79.728015,
+      "cpu_ms": 146.628249,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 52.777754,
+      "cpu_ms": 45.365473,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 23.352859,
+      "cpu_ms": 37.385086,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 66.596576,
+      "cpu_ms": 46.156153,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 22.658173,
+      "cpu_ms": 38.925225,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 119.567163,
+      "cpu_ms": 193.036135,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 105.842137,
+      "cpu_ms": 202.709527,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 377.470808,
+      "cpu_ms": 705.788603,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 409.599967,
+      "cpu_ms": 751.241734,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 51.514349,
+      "cpu_ms": 43.741673,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 23.819726,
+      "cpu_ms": 42.312558,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 53.748209,
+      "cpu_ms": 45.055323,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 4,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 18.263438,
+      "cpu_ms": 33.580773,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 109.308735,
+      "cpu_ms": 71.256875,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 31.720832,
+      "cpu_ms": 58.505518,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 113.927469,
+      "cpu_ms": 66.235412,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 4,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 34.839196,
+      "cpu_ms": 65.542663,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 53.482659,
+      "cpu_ms": 34.479469,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 14.467261,
+      "cpu_ms": 24.091901,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 36.571754,
+      "cpu_ms": 23.687744,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 11.837698,
+      "cpu_ms": 19.597474,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 95.274938,
+      "cpu_ms": 63.94971,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 29.138397,
+      "cpu_ms": 53.163581,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 68.327962,
+      "cpu_ms": 60.630072,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 29.156981,
+      "cpu_ms": 53.68183,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 57.369237,
+      "cpu_ms": 51.386743,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 25.446605,
+      "cpu_ms": 39.315149,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 57.149663,
+      "cpu_ms": 46.415252,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 25.359502,
+      "cpu_ms": 45.448425,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 133.541348,
+      "cpu_ms": 178.755566,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 97.186992,
+      "cpu_ms": 172.747503,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 483.888486,
+      "cpu_ms": 775.534996,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 5,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 384.066098,
+      "cpu_ms": 730.458951,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 575.25267,
+      "cpu_ms": 775.178198,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 347.412492,
+      "cpu_ms": 662.4489,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 124.805302,
+      "cpu_ms": 169.726823,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 83.18711,
+      "cpu_ms": 161.565171,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 44.80799,
+      "cpu_ms": 42.580385,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 21.443409,
+      "cpu_ms": 39.490959,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 63.68949,
+      "cpu_ms": 49.853948,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 5,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 23.377375,
+      "cpu_ms": 41.157468,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 42.826103,
+      "cpu_ms": 47.529571,
+      "filesystem_read_bytes": 1605632
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 21.780372,
+      "cpu_ms": 38.803024,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 114.531975,
+      "cpu_ms": 45.355288,
+      "filesystem_read_bytes": 1482752
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 23.254834,
+      "cpu_ms": 40.815312,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 54.799646,
+      "cpu_ms": 28.291617,
+      "filesystem_read_bytes": 598016
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 12.591314,
+      "cpu_ms": 20.745977,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 31.859302,
+      "cpu_ms": 27.431253,
+      "filesystem_read_bytes": 716800
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 44.965745,
+      "cpu_ms": 25.965506,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 99.493239,
+      "cpu_ms": 164.446765,
+      "filesystem_read_bytes": 2129920
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 92.895814,
+      "cpu_ms": 163.316308,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 414.46773,
+      "cpu_ms": 689.839104,
+      "filesystem_read_bytes": 2854912
+    },
+    {
+      "rep": 6,
+      "order": "sorted",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 345.511777,
+      "cpu_ms": 649.138985,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 113.547294,
+      "cpu_ms": 74.731499,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 34.141394,
+      "cpu_ms": 62.29244,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 92.182263,
+      "cpu_ms": 68.513589,
+      "filesystem_read_bytes": 3575808
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "window",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 28.621334,
+      "cpu_ms": 53.543192,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 61.592768,
+      "cpu_ms": 46.143308,
+      "filesystem_read_bytes": 2080768
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 21.787025,
+      "cpu_ms": 40.634931,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 86.008484,
+      "cpu_ms": 48.903605,
+      "filesystem_read_bytes": 2392064
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "project",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 22.756136,
+      "cpu_ms": 41.230045,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 371.523515,
+      "cpu_ms": 670.004497,
+      "filesystem_read_bytes": 4911104
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "flat",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 352.827212,
+      "cpu_ms": 659.102979,
+      "filesystem_read_bytes": 0
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "eviction-advised",
+      "eviction_supported": true,
+      "wall_ms": 147.145957,
+      "cpu_ms": 178.886947,
+      "filesystem_read_bytes": 3735552
+    },
+    {
+      "rep": 6,
+      "order": "shuffled",
+      "model": "nested",
+      "query": "full",
+      "cache": "warm",
+      "eviction_supported": true,
+      "wall_ms": 86.352241,
+      "cpu_ms": 164.813067,
+      "filesystem_read_bytes": 0
+    }
+  ],
+  "peak_rss_kib_process": 276092,
+  "medians_ms": {
+    "shuffled.flat.full.eviction-advised": 400.193,
+    "shuffled.flat.full.warm": 367.221,
+    "shuffled.nested.full.eviction-advised": 133.541,
+    "shuffled.nested.full.warm": 97.187,
+    "shuffled.nested.window.eviction-advised": 102.299,
+    "shuffled.nested.window.warm": 35.679,
+    "shuffled.flat.window.eviction-advised": 92.182,
+    "shuffled.flat.window.warm": 30.247,
+    "sorted.flat.window.eviction-advised": 51.581,
+    "sorted.flat.window.warm": 13.364,
+    "sorted.nested.window.eviction-advised": 44.021,
+    "sorted.nested.window.warm": 20.136,
+    "sorted.nested.full.eviction-advised": 119.567,
+    "sorted.nested.full.warm": 92.896,
+    "sorted.flat.full.eviction-advised": 414.468,
+    "sorted.flat.full.warm": 359.714,
+    "sorted.nested.project.eviction-advised": 77.381,
+    "sorted.nested.project.warm": 23.377,
+    "sorted.flat.project.eviction-advised": 87.629,
+    "sorted.flat.project.warm": 21.443,
+    "shuffled.flat.project.eviction-advised": 61.593,
+    "shuffled.flat.project.warm": 23.353,
+    "shuffled.nested.project.eviction-advised": 72.07,
+    "shuffled.nested.project.warm": 25.447
+  }
+}
