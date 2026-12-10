@@ -106,6 +106,25 @@ fn published_ids_reach_every_file_field_and_survive_table_reordering() -> Result
         reopened.read(&file, &registry)?,
         vec![RawDocument::parse(DOC)?.write_compact()?]
     );
+    #[cfg(target_os = "linux")]
+    {
+        use ecspect_sdk_core::parquet_native::clustering::{BatchOrder, ClusteringPolicy};
+        let files = codec.write_batch(
+            &f.0.join("bound-append"),
+            &registry,
+            "raw",
+            &[DOC, DOC],
+            BatchOrder::EventTime {
+                policy: ClusteringPolicy::new(1, None)?,
+                event_micros: &[7, 7],
+            },
+        )?;
+        assert_eq!(files.len(), 2);
+        let expected = vec![RawDocument::parse(DOC)?.write_compact()?];
+        for part in files {
+            assert_eq!(reopened.read(&part, &registry)?, expected);
+        }
+    }
     let reader = ParquetRecordBatchReaderBuilder::try_new(fs::File::open(&file)?)
         .map_err(|e| invalid(e.to_string()))?;
     let mut expected = BTreeMap::new();

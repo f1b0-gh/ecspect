@@ -4,6 +4,14 @@
 //! They do not establish an event-clock contract or replace writer statistics.
 //! Plan each source/tenant separately; late batches remain valid and may overlap
 //! older files. The host owns validation, atomic Iceberg publication and compaction.
+//!
+//! For files, pass [`BatchOrder::EventTime`] to
+//! [`ParquetDataset::write_batch`](super::ParquetDataset::write_batch). Supply
+//! one key for each input document in arrival order. For example,
+//! `ClusteringPolicy::new(1024, Some(3_600_000_000))` groups Unix microseconds
+//! by UTC hour and caps each part at 1024 rows. Use a new append directory for
+//! subsequent arrivals. [`BatchOrder::Arrival`] applies the requested row cap
+//! while preserving the original order.
 use std::{collections::TryReserveError, error::Error, fmt, ops::Range};
 
 #[derive(Debug)]
@@ -31,6 +39,15 @@ impl Error for ClusterError {
         }
     }
 }
+impl From<ClusterError> for ecspect_core::Error {
+    fn from(error: ClusterError) -> Self {
+        match error {
+            ClusterError::Allocation(cause) => Self::Io(std::io::Error::other(cause)),
+            other => Self::Invalid(other.to_string()),
+        }
+    }
+}
+
 impl From<TryReserveError> for ClusterError {
     fn from(e: TryReserveError) -> Self {
         Self::Allocation(e)
@@ -92,12 +109,47 @@ impl ClusteringPolicy {
         Ok(ClusterPlan { order, groups })
     }
 }
+/// Physical order for one append. Each host-supplied key belongs to the document
+/// at the same ordinal. Late arrivals use a new append directory.
+#[derive(Clone, Copy, Debug)]
+pub enum BatchOrder<'a> {
+    Arrival {
+        rows_per_file: usize,
+    },
+    EventTime {
+        policy: ClusteringPolicy,
+        event_micros: &'a [i64],
+    },
+}
+
 #[derive(Debug)]
 pub struct ClusterPlan {
     order: Vec<usize>,
     groups: Vec<Range<usize>>,
 }
 impl ClusterPlan {
+    pub(super) fn arrival(rows: usize, rows_per_file: usize) -> Result<Self, ClusterError> {
+        let policy = ClusteringPolicy::new(rows_per_file, None)?;
+        if rows > ClusteringPolicy::MAX_ROWS {
+            return Err(ClusterError::Rows);
+        }
+        let count = rows.div_ceil(policy.rows_per_file);
+        if count > ClusteringPolicy::MAX_FILES {
+            return Err(ClusterError::Files);
+        }
+        let mut order = Vec::new();
+        order.try_reserve_exact(rows)?;
+        order.extend(0..rows);
+        let mut groups = Vec::new();
+        groups.try_reserve_exact(count)?;
+        groups.extend(
+            (0..rows)
+                .step_by(rows_per_file)
+                .map(|start| start..rows.min(start + rows_per_file)),
+        );
+        Ok(Self { order, groups })
+    }
+
     /// Each slice identifies one file's rows in deterministic physical order.
     pub fn files(&self) -> impl ExactSizeIterator<Item = &[usize]> {
         self.groups.iter().map(|group| &self.order[group.clone()])

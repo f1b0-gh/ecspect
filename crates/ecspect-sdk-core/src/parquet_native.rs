@@ -15,7 +15,8 @@ pub mod rows;
 mod statistics;
 use self::{
     arrow_schema::{ArrowPlan, LAYOUT_REVISION},
-    local_files::LocalFiles,
+    clustering::{BatchOrder, ClusterPlan},
+    local_files::{BatchStage, LocalFiles},
     physical_rows::PhysicalRows,
     records::{BatchLimits, RecordCodec},
 };
@@ -37,7 +38,7 @@ use std::{
     collections::BTreeMap,
     fs::File,
     io::{Read, Seek, SeekFrom},
-    path::Path,
+    path::{Path, PathBuf},
     sync::Arc,
 };
 
@@ -145,14 +146,79 @@ impl<'a> ParquetDataset<'a> {
         selection: &str,
         documents: &[&[u8]],
     ) -> Result<(), Error> {
-        let prepared = self.records.prepare(selection, documents)?;
-        let batch = self
-            .physical_rows()?
-            .encode(prepared.cells(), arrow_values::Limits::default())?;
+        let batch = self.encode(selection, documents)?;
         let (files, name) = storage(path)?;
+        registry.publish(self.records.descriptor())?;
+        self.write_part(&files, &name, selection, &batch)
+    }
+
+    /// Install one nonempty append in an immutable host-owned local directory.
+    /// The caller supplies one stable destination per append and a single source/tenant.
+    /// Files become visible together via Linux no-replace rename. On an uncertain
+    /// result, repeat with the same destination, input, and writer version. Identical
+    /// files are confirmed and conflicting contents are refused. A descriptor can
+    /// survive a failed installation. A process killed before rename can leave a
+    /// private `.ecspect-parquet-batch-*` sibling for host cleanup after the writer
+    /// exits. Publish the returned paths to Iceberg in a separate host transaction.
+    pub fn write_batch(
+        &self,
+        directory: &Path,
+        registry: &DescriptorRegistry,
+        selection: &str,
+        documents: &[&[u8]],
+        order: BatchOrder<'_>,
+    ) -> Result<Vec<PathBuf>, Error> {
+        if documents.is_empty() {
+            return Err(invalid("empty native Parquet append"));
+        }
+        let plan = match order {
+            BatchOrder::Arrival { rows_per_file } => {
+                ClusterPlan::arrival(documents.len(), rows_per_file)?
+            }
+            BatchOrder::EventTime {
+                policy,
+                event_micros,
+            } => {
+                if documents.len() != event_micros.len() {
+                    return Err(invalid("clustering requires one event time per document"));
+                }
+                policy.plan(event_micros)?
+            }
+        };
+        let (parent, name) = storage(directory)?;
+        let stage = BatchStage::new(&parent, &name)?;
+        let mut parts = Vec::with_capacity(plan.files().len());
+        for (index, ordinals) in plan.files().enumerate() {
+            let docs = ordinals.iter().map(|&i| documents[i]).collect::<Vec<_>>();
+            let batch = self.encode(selection, &docs)?;
+            let part = format!("part-{index:04}.parquet");
+            self.write_part(stage.files(), &part, selection, &batch)?;
+            parts.push(part);
+        }
+        registry.publish(self.records.descriptor())?;
+        stage.install(&parts)?;
+        Ok(parts.into_iter().map(|part| directory.join(part)).collect())
+    }
+
+    fn encode(
+        &self,
+        selection: &str,
+        documents: &[&[u8]],
+    ) -> Result<arrow_array::RecordBatch, Error> {
+        let prepared = self.records.prepare(selection, documents)?;
+        self.physical_rows()?
+            .encode(prepared.cells(), arrow_values::Limits::default())
+    }
+
+    fn write_part(
+        &self,
+        files: &LocalFiles,
+        name: &str,
+        selection: &str,
+        batch: &arrow_array::RecordBatch,
+    ) -> Result<(), Error> {
         let descriptor = self.records.descriptor();
-        registry.publish(descriptor)?;
-        let properties = statistics::configure(WriterProperties::builder(), &batch)
+        let properties = statistics::configure(WriterProperties::builder(), batch)
             .set_compression(Compression::ZSTD(ZstdLevel::default()))
             .set_dictionary_enabled(false)
             .set_encoding(Encoding::PLAIN)
@@ -166,10 +232,10 @@ impl<'a> ParquetDataset<'a> {
         let options = ArrowWriterOptions::new()
             .with_properties(properties)
             .with_skip_arrow_metadata(true);
-        files.publish(&name, |file| {
+        files.publish(name, |file| {
             let mut writer = ArrowWriter::try_new_with_options(file, batch.schema(), options)
                 .map_err(parquet_error)?;
-            writer.write(&batch).map_err(parquet_error)?;
+            writer.write(batch).map_err(parquet_error)?;
             writer.close().map_err(parquet_error)?;
             Ok(())
         })?;

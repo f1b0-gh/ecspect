@@ -1,6 +1,8 @@
 //! Bounded files in a host-owned immutable namespace; this is not data admission.
 //! The host prevents outside directory/file replacement. Hard links and directory
 //! syncing are required. Any error after installation needs explicit reconciliation.
+mod batch;
+pub(super) use batch::BatchStage;
 use ecspect_core::Error;
 use std::{
     fs::{self, File},
