@@ -117,6 +117,41 @@ class IcebergWindowTests(unittest.TestCase):
                 self.assertEqual(reader.profile(*args),
                                  {"rows": len(wanted), "files_opened": files, "row_groups_scanned": files})
 
+    def test_prepared_windows_keep_their_own_bounds_and_snapshot(self):
+        before = WindowReader(self.db, self.metadata, self.second)
+        after = WindowReader(self.db, self.metadata, self.after_delete)
+        first = before.prepare(TIMES[0], TIMES[1])
+        second = before.prepare(TIMES[2], TIMES[3])
+        deleted = after.prepare(TIMES[0], TIMES[1])
+        self.assertEqual(second.to_arrow_table().to_pylist(), SECOND)
+        with first.to_arrow_reader() as stream:
+            self.assertEqual(stream.read_all().to_pylist(), FIRST[:1])
+        self.assertEqual(deleted.to_arrow_table().num_rows, 0)
+        self.assertEqual(first.to_arrow_table().to_pylist(), FIRST[:1])
+
+    def test_matched_events_hydrate_only_selected_lineage_on_the_pinned_snapshot(self):
+        import pyarrow.compute as pc
+
+        fields = {'stamp"quality': ("@timestamp", "quality"), "seq": ("sequence",)}
+        for sid in (self.first, self.second, self.after_delete):
+            reader = WindowReader(self.db, self.metadata, sid)
+            reference = self.reference(sid, TIMES[0], TIMES[3])
+            for cutoff in (2, 6, 9007199254740993):
+                with self.subTest(snapshot=sid, cutoff=cutoff):
+                    def select(batch):
+                        self.assertEqual(batch.schema.names, list(fields))
+                        return pc.greater(batch["seq"], cutoff)
+
+                    actual = reader.read_matched(TIMES[0], TIMES[3], fields, select)
+                    expected = reference.filter(pc.greater(reference["sequence"], cutoff))
+                    self.assertEqual(actual.schema, expected.schema)
+                    self.assertEqual(actual.sort_by("sequence").to_pylist(),
+                                     expected.sort_by("sequence").to_pylist())
+        with self.assertRaises(ValueError):
+            reader.read_matched(TIMES[0], TIMES[3], {"bad": ("@timestamp", "absent")}, select)
+        with self.assertRaises(ValueError):
+            reader.read_matched(TIMES[0], TIMES[3], fields, lambda _: pa.array([True, True, True, True, True]))
+
     def test_pruned_files_can_be_offline_during_binding_and_read(self):
         with ExitStack() as stack:
             for path, lo, hi, expected in [(self.files[1], 0, 1, FIRST[:1]), (self.files[0], 3, 4, [])]:

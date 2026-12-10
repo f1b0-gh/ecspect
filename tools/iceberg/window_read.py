@@ -47,6 +47,18 @@ def _projection(relation):
     return f'* REPLACE ({packed_stamp} AS "@timestamp")'
 
 
+def _column_path(schema, path):
+    if not isinstance(path, tuple) or not path or any(not isinstance(p, str) or not p for p in path):
+        raise ValueError("A field path must be a nonempty tuple of field names")
+    columns = dict(zip(schema.columns, schema.types, strict=True))
+    field = columns.get(path[0])
+    for name in path[1:]:
+        field = dict(field.children).get(name) if field is not None and field.id == "struct" else None
+    if field is None or field.id in {"struct", "list", "map", "union", "array"}:
+        raise ValueError(f"Unknown or non-scalar event field: {path!r}")
+    return "src." + ".".join(map(_identifier, path))
+
+
 class WindowReader:
     """Bind the full-event projection once for repeated windows on immutable metadata."""
 
@@ -59,16 +71,73 @@ class WindowReader:
         self._db = db
         self._pin = (location, snapshot_id)
         schema = db.sql(f"SELECT * FROM {SCAN} LIMIT 0", params=self._pin)
+        self._schema = schema
         self._query = f"SELECT {_projection(schema)} FROM {SCAN} AS src WHERE {TEXT} >= ? AND {TEXT} < ?"
+
+    def prepare(self, start, end):
+        """Bind a fixed window as a reusable DuckDB relation on the same connection."""
+        return self._db.sql(self._query, params=(*self._pin, start, end))
 
     def batches(self, start, end):
         """Stream the matching events in Arrow record batches."""
-        return self._db.sql(self._query, params=(*self._pin, start, end)).to_arrow_reader()
+        return self.prepare(start, end).to_arrow_reader()
 
     def read(self, start, end):
         """Return the matching rows as a PyArrow table in Iceberg column order."""
         with self.batches(start, end) as batches:
             return batches.read_all()
+
+    def read_matched(self, start, end, fields, evaluate):
+        """Call evaluate(projected_batch) and return complete events for its Boolean mask.
+
+        fields maps the evaluator's unique column aliases to tuples of literal Iceberg
+        field names. The caller supplies every field its evaluator needs, including
+        presence tags if the rule distinguishes an absent value from a null.
+        The input scan streams Arrow batches. Memory also grows with the matching IDs
+        and the returned full events, as for WindowReader.read().
+        """
+        if not fields or any(not isinstance(n, str) or not n for n in fields):
+            raise ValueError("Supply the evaluator's named event fields")
+        if len({n.casefold() for n in fields}) != len(fields):
+            raise ValueError("Evaluator field aliases must be distinct")
+        import pyarrow as pa
+        import pyarrow.compute as pc
+
+        db, pin, schema = self._db, self._pin, self._schema
+        if any(n.casefold() == "_row_id" for n in schema.columns):
+            raise ValueError("The data schema shadows Iceberg row lineage")
+        exprs = [f"{_column_path(schema, path)} AS {_identifier(name)}" for name, path in fields.items()]
+        interval = f'{TEXT} >= ? AND {TEXT} < ?'
+        params = [*pin, start, end]
+        prefix = f'FROM {SCAN} AS src WHERE {interval}'
+        projected = db.sql(f'SELECT src."_row_id", {", ".join(exprs)} {prefix}', params=params)
+        matches = []
+        with projected.to_arrow_reader() as batches:
+            for batch in batches:
+                ids = batch.column(0)
+                if not pa.types.is_int64(ids.type) or ids.null_count:
+                    raise ValueError("The selected snapshot requires assigned Iceberg v3 row IDs")
+                values = pa.RecordBatch.from_arrays(batch.columns[1:], names=list(fields))
+                mask = evaluate(values)
+                if not isinstance(mask, pa.BooleanArray) or len(mask) != len(batch):
+                    raise ValueError("The evaluator must return one Arrow Boolean per input row")
+                selected = pc.filter(ids, mask)
+                if len(selected):
+                    matches.append(selected)
+        if not matches:
+            return schema.to_arrow_table()
+        ids = pa.chunked_array(matches, type=pa.int64())
+        if pc.count_distinct(ids).as_py() != len(ids):
+            raise ValueError("Duplicate lineage in the selected Iceberg rows")
+        # Pass a typed BIGINT list as data. Both scans go through Iceberg on the
+        # caller's authorized connection and use the exact same version and interval.
+        sql = f'SELECT src."_row_id", {_projection(schema)} {prefix} AND src."_row_id" IN (SELECT unnest(?::BIGINT[]))'
+        result = db.sql(sql, params=[*params, ids.to_pylist()]).to_arrow_table()
+        actual = result.column(0)
+        if (len(actual) != len(ids) or pc.count_distinct(actual).as_py() != len(ids)
+                or not pc.all(pc.is_in(actual, value_set=ids)).as_py()):
+            raise ValueError("Hydrated occurrences differ from the selected snapshot rows")
+        return result.remove_column(0)
 
     def profile(self, start, end):
         """Execute the same projection and report the Iceberg scan operator's actual counts."""
