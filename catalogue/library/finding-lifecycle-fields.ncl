@@ -1,0 +1,1 @@
+{"fields"={"ecspect.target.finding.status"={"cardinality"="scalar"},"ecspect.target.finding.status_label"={"cardinality"="scalar"},"ecspect.target.finding.unmapped_status_code"={"cardinality"="scalar","allowed_values"=[0,99]}},"not_together"={"status"=["ecspect.target.finding.status","ecspect.target.finding.unmapped_status_code"]}}

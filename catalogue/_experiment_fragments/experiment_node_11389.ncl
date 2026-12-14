@@ -1,0 +1,1 @@
+{"source"={"root"="file","variant"="source_file","descend"=[{"field"="ecspect.user_sources",},{"field"="creator_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="file_creator",},"within"={"kind"="target_reference","field"="parent_ref",},}

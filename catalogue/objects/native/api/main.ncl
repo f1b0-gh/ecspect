@@ -1,0 +1,1 @@
+{"name"="ecs_api","instantiated_as"="api","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["event.action","service.target.id","service.target.name","service.target.version","error.code","error.message"],},"fields"=[],}

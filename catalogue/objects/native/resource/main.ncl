@@ -1,0 +1,1 @@
+{"name"="ecs_resource","instantiated_as"="resource","roles"=["target"],"state_graph"=true,"identity_fields"={"target"="entity.target.id",},"ecs_fields"={"target"=["entity.target.id","entity.target.name","cloud.target.account.id","cloud.target.region","entity.target.type","entity.target.sub_type"],},"fields"=[],}

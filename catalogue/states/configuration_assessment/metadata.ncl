@@ -1,0 +1,1 @@
+{"name"="configuration_assessment",deprecated=true,"event_kind"="state","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},},}

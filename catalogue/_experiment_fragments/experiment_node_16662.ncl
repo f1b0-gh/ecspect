@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"cardinality"="scalar","fields"={"entity"={"cardinality"="scalar","fields"={"id"={"cardinality"="array"}}}}} in
+{"id"={"cardinality"="scalar",},"type"={"cardinality"="array","required"=true,"min_items"=1,"allowed_values"=["session"],},"reference"={"cardinality"="scalar",},"relationships.owns"=ecspect_shared_0,"relationships.administers"=ecspect_shared_0,"relationships.depends_on"=ecspect_shared_0,"raw.uid_alt"={"raw_type"="keyword","cardinality"="scalar",},}

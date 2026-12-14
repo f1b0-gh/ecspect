@@ -1,0 +1,1 @@
+{"name"="discovery_network_interfaces_source_context","instantiated_as"="query","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.query.network_interface_refs","type"="keyword",}],}

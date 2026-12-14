@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"=(import "experiment_node_3807.ncl"),"not_together"=(import "experiment_node_3886.ncl"),"variant"={"field"="type_kind_binding","required"=false,"untagged"={"forbidden"=["type_event_kind_ref"],},"cases"={"native_event_kind"={"forbidden"=["type_event_kind_ref"],},},},}

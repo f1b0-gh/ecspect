@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "kernel_object_query_query_result_kernel_inventory.ncl") "records/kernel_object_query_source_roots" "generating_rule" "ocsf.kernel_object_query.query_info.generating_rule.kernel_inventory"

@@ -1,0 +1,1 @@
+{"name"="patch_timespan_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.patch_timespan.unmapped.type_code","type"="long",},{"path"="entity.target.ecspect.patch_timespan.unmapped.type_label","type"="wildcard","substring_searchable"=true,}],"within"=["patch_timespan_metadata"],}

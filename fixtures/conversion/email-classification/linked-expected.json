@@ -1,0 +1,264 @@
+{
+  "@timestamp": "2026-11-26T00:00:00Z",
+  "message": "raw retained",
+  "event": {
+    "kind": "event",
+    "category": [
+      "email"
+    ],
+    "action": "vendor.mail",
+    "dataset": "qualification.email_originating_ip",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "source_schema": {
+        "classification": {
+          "schema_class": "email_activity"
+        }
+      }
+    }
+  },
+  "ecspect": {
+    "class": "email",
+    "activity": "send",
+    "target": {
+      "email_source": {
+        "source_class": "message",
+        "message_uid_ref": "/email/message_id",
+        "direction_unmapped_code": 0,
+        "from_ref": "/email/from/address/0"
+      },
+      "email_classification_policy_link": [
+        {
+          "classification_ref": "/email/ecspect/classification/0",
+          "policy_ref": "/entity/target/0"
+        },
+        {
+          "classification_ref": "/email/ecspect/classification/1",
+          "policy_ref": "/entity/target/1"
+        }
+      ],
+      "classification_policy_group_link": [
+        {
+          "policy_ref": "/entity/target/0",
+          "group_ref": "/group/0"
+        },
+        {
+          "policy_ref": "/entity/target/1",
+          "group_ref": "/group/1"
+        }
+      ],
+      "email_discovery_rule_link": [
+        {
+          "discovery_ref": "/email/ecspect/classification/0/discoveries/0",
+          "rule_ref": "/rule/0"
+        },
+        {
+          "discovery_ref": "/email/ecspect/classification/0/discoveries/1",
+          "rule_ref": "/rule/1"
+        }
+      ]
+    }
+  },
+  "email": {
+    "message_id": "mail-1",
+    "from": {
+      "address": [
+        "sender@example.test"
+      ]
+    },
+    "ecspect": {
+      "classification": [
+        {
+          "data_category": "personal",
+          "data_category_label": "Personal",
+          "confidentiality": "secret",
+          "confidentiality_label": "Secret",
+          "job_status": "partial",
+          "job_status_label": "Partial",
+          "job_uid": "job-one",
+          "discoveries": [
+            {
+              "information_type": "token",
+              "value": "same"
+            },
+            {
+              "information_type": "token",
+              "value": "same"
+            }
+          ]
+        },
+        {
+          "unmapped": {
+            "data_category_code": 99,
+            "confidentiality_code": 0
+          },
+          "data_category_label": "Customer category",
+          "confidentiality_label": "Unknown"
+        },
+        {
+          "unmapped": {
+            "data_category_code": 99,
+            "confidentiality_code": 0
+          },
+          "data_category_label": "Customer category",
+          "confidentiality_label": "Unknown"
+        }
+      ],
+      "classification_sources": {
+        "single_ref": "/email/ecspect/classification/0",
+        "list_refs": [
+          "/email/ecspect/classification/1",
+          "/email/ecspect/classification/2"
+        ]
+      }
+    }
+  },
+  "related": {
+    "user": [
+      "not-an-email-role@example.test"
+    ],
+    "ip": [
+      "192.0.2.44",
+      "192.0.2.44",
+      "203.0.113.9"
+    ]
+  },
+  "entity": {
+    "target": [
+      {
+        "id": "policy-1",
+        "name": "policy name",
+        "sub_type": "DLP",
+        "raw": {
+          "uid_numeric": 9007199254740993
+        },
+        "ecspect": {
+          "context": {
+            "role": "classification_policy"
+          },
+          "policy": {
+            "description": "policy description",
+            "version": "v1",
+            "is_applied": false,
+            "data_json": "{\"amount\":9007199254740993,\"literal.key\":\"opaque\"}"
+          }
+        }
+      },
+      {
+        "id": "policy-1",
+        "name": "policy name",
+        "sub_type": "DLP",
+        "raw": {
+          "uid_numeric": 9007199254740993
+        },
+        "ecspect": {
+          "context": {
+            "role": "classification_policy"
+          },
+          "policy": {
+            "description": "policy description",
+            "version": "v1",
+            "is_applied": false,
+            "data_json": "{\"amount\":9007199254740993,\"literal.key\":\"opaque\"}"
+          }
+        }
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": [
+        "group-1",
+        "group-alt",
+        "-9223372036854775808"
+      ],
+      "name": "group name",
+      "domain": "EXAMPLE",
+      "ecspect": {
+        "context": {
+          "role": "policy_group"
+        },
+        "identity": {
+          "layout": "producer_alternate_numeric"
+        },
+        "group": {
+          "description": "group description",
+          "type": "access policy",
+          "privileges": [
+            "read",
+            "read",
+            "write"
+          ],
+          "privilege_layout": "reported"
+        }
+      }
+    },
+    {
+      "id": [
+        "group-1",
+        "group-alt",
+        "-9223372036854775808"
+      ],
+      "name": "group name",
+      "domain": "EXAMPLE",
+      "ecspect": {
+        "context": {
+          "role": "policy_group"
+        },
+        "identity": {
+          "layout": "producer_alternate_numeric"
+        },
+        "group": {
+          "description": "group description",
+          "type": "access policy",
+          "privileges": [
+            "read",
+            "read",
+            "write"
+          ],
+          "privilege_layout": "reported"
+        }
+      }
+    }
+  ],
+  "rule": [
+    {
+      "id": [
+        "rule-1",
+        "9223372036854775807"
+      ],
+      "name": "rule name",
+      "description": "rule description",
+      "category": "PII",
+      "version": "r1",
+      "ecspect": {
+        "analytic": {
+          "context": "generating_rule"
+        },
+        "definition": {
+          "type": "match",
+          "identity_layout": "producer_numeric"
+        }
+      }
+    },
+    {
+      "id": [
+        "rule-1",
+        "9223372036854775807"
+      ],
+      "name": "rule name",
+      "description": "rule description",
+      "category": "PII",
+      "version": "r1",
+      "ecspect": {
+        "analytic": {
+          "context": "generating_rule"
+        },
+        "definition": {
+          "type": "match",
+          "identity_layout": "producer_numeric"
+        }
+      }
+    }
+  ]
+}

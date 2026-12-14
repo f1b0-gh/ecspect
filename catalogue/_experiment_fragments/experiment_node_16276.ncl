@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.endpoint_observation","descend"=[{"field"="isp_parent_name_ref",}],},"target"={"root"="organization","variant"="associated_organization","descend"=[{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="isp_parent_organization_ref","depth"=0,"target_field"="name",},}

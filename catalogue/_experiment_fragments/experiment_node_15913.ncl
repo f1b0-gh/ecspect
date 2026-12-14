@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.email_source","descend"=[{"field"="domain_direction_ref",}],},"target"={"root"="email","value_type"="string","predicates"={"allowed_values"=["inbound","outbound","internal"],},"descend"=[{"field"="direction",}],"variant"={"untagged"=true,},},}

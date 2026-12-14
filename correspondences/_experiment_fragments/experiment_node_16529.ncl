@@ -1,0 +1,1 @@
+[{"metadata"={"message"="Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_key</code> and set <code>query_type_id</code> to <code>Registry Key</code>.","since"="1.5.0","superseded_by"=["evidence_info"],},"path"="classes.win/registry_key_query",}]

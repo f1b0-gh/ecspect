@@ -1,0 +1,1 @@
+{"arrays"=["ecspect.target.host_observation"],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1identity~1authentication.yml","definition"="schema/events/identity/authentication.yml","definition_deprecated"=false,"pointer"="/schema/fields/ecspect.target.host_observation/fields/native_scope",}

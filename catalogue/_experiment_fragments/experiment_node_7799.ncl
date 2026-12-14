@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="resource_container_name_as_resource_uid",},"target"={"root"="container","descend"=[{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="name",},}

@@ -1,0 +1,1 @@
+[{"field"="binding","equals"="native_user","any_of"=[["user_ref"]],},{"field"="binding","equals"="changed_user","any_of"=[["user_ref"]],},{"field"="binding","equals"="endpoint_user","any_of"=[["user_ref"]],},{"field"="binding","equals"="inventory_user","any_of"=[["user_ref"]],}]

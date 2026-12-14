@@ -1,0 +1,78 @@
+{
+  "format_version": 2,
+  "data_sha256_before_and_after": "044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d",
+  "data_bytes": 9620,
+  "rows": 5,
+  "physical_leaves": 47,
+  "writer_metadata": [
+    "ecspect.native.descriptor",
+    "ecspect.native.layout",
+    "ecspect.native.selection"
+  ],
+  "field": "@timestamp.value.text",
+  "field_id": 9,
+  "verified_lower": "2026-11-20T12:00:00Z",
+  "verified_upper": "2026-11-20T12:00:00Z",
+  "files_planned_at_timestamp": 1,
+  "files_planned_after_timestamp": 0,
+  "duckdb": "2.0.0",
+  "duckdb_matches_original": true,
+  "pyiceberg": "0.12.0",
+  "pyiceberg_row_differences": [
+    {
+      "path": [
+        0,
+        "event",
+        "value",
+        "sequence",
+        "items"
+      ],
+      "native": null,
+      "reader": []
+    },
+    {
+      "path": [
+        1,
+        "event",
+        "value",
+        "sequence",
+        "items"
+      ],
+      "native": null,
+      "reader": []
+    },
+    {
+      "path": [
+        2,
+        "event",
+        "value",
+        "sequence",
+        "items"
+      ],
+      "native": null,
+      "reader": []
+    },
+    {
+      "path": [
+        3,
+        "event",
+        "value",
+        "sequence",
+        "items"
+      ],
+      "native": null,
+      "reader": []
+    },
+    {
+      "path": [
+        4,
+        "event",
+        "value",
+        "sequence",
+        "items"
+      ],
+      "native": null,
+      "reader": []
+    }
+  ]
+}

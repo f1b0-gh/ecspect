@@ -1,0 +1,1 @@
+{"name"="affected_package_metadata","instantiated_as"="affected_package","roles"=["target"],"state_graph"=false,"fields"=[{"path"="package.ecspect.affected_package.fixed_in_version","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"name"="reported_detail_countermeasures_ocsf_fields","instantiated_as"="reported_detail_countermeasures","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.reported_detail_countermeasures.version","type"="keyword"}]}

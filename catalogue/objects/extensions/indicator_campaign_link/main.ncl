@@ -1,0 +1,1 @@
+{"name"="indicator_campaign_link","instantiated_as"="indicator_campaign_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.indicator_campaign_link.indicator_ref","type"="keyword",},{"path"="ecspect.target.indicator_campaign_link.campaign_ref","type"="keyword",}],}

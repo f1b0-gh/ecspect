@@ -1,0 +1,1 @@
+{"name"="file_publisher_link","instantiated_as"="file_publisher_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.file_publisher_link.file_ref","type"="keyword",},{"path"="ecspect.target.file_publisher_link.organization_ref","type"="keyword",}],}

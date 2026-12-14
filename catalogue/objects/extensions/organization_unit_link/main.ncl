@@ -1,0 +1,1 @@
+{"name"="organization_unit_link","instantiated_as"="organization_unit_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.organization_unit_link.organization_ref","type"="keyword",},{"path"="ecspect.target.organization_unit_link.unit_ref","type"="keyword",}],}

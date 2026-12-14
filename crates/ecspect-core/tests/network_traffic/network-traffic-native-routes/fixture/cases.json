@@ -1,0 +1,1320 @@
+[
+  {
+    "activity": 0,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 0,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "source_field": "activity_id",
+              "reason": "unknown_value"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "source_field": "activity_id",
+              "reason": "unknown_value"
+            }
+          ]
+        },
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 1,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 1,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_open"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_open",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 2,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 2,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_close"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_close",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 3,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 3,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_reset"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_reset",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 4,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 4,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_fail"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_fail",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 5,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 5,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_refuse"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "connection_refuse",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 6,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 6,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "traffic"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "traffic",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 7,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 7,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "listen"
+      },
+      "network": {
+        "protocol": "independently_observed_protocol"
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3,
+        "protocol": "independently_observed_protocol"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic",
+        "category": [
+          "network"
+        ]
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "class": "network",
+        "activity": "listen",
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  },
+  {
+    "activity": 99,
+    "source": {
+      "class_uid": 4001,
+      "activity_id": 99,
+      "src_endpoint": {
+        "ip": "192.0.2.10"
+      },
+      "dst_endpoint": {
+        "ip": "198.51.100.20"
+      },
+      "traffic": {
+        "bytes": 9007199254740994,
+        "bytes_out": 9007199254740993,
+        "bytes_in": 1,
+        "bytes_missed": 0,
+        "packets": 3,
+        "packets_out": 2,
+        "packets_in": 1,
+        "chunks": 3,
+        "chunks_out": 2,
+        "chunks_in": 1,
+        "start_time": 1000,
+        "start_time_dt": "1970-01-01T00:00:01Z",
+        "end_time": 2000,
+        "end_time_dt": "1970-01-01T00:00:02Z",
+        "timespan": {
+          "duration": 1,
+          "duration_secs": 2,
+          "duration_mins": 3,
+          "duration_hours": 4,
+          "duration_days": 5,
+          "duration_weeks": 6,
+          "duration_months": 7,
+          "duration_years": 9223372036854775808,
+          "start_time": 1000,
+          "start_time_dt": "1970-01-01T00:00:01Z",
+          "end_time": 2000,
+          "end_time_dt": "1970-01-01T00:00:02Z",
+          "type_id": 99,
+          "type": "compound reported span"
+        }
+      }
+    },
+    "context": {
+      "source": {
+        "ip": "192.0.2.10"
+      },
+      "destination": {
+        "ip": "198.51.100.20"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "kind": "event",
+        "dataset": "qualification.network_traffic"
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "source_field": "activity_id",
+              "reason": "unsupported"
+            }
+          ]
+        }
+      }
+    },
+    "expected": {
+      "source": {
+        "ip": "192.0.2.10",
+        "bytes": 9007199254740993,
+        "packets": 2
+      },
+      "destination": {
+        "ip": "198.51.100.20",
+        "bytes": 1,
+        "packets": 1
+      },
+      "network": {
+        "bytes": 9007199254740994,
+        "packets": 3
+      },
+      "observer": {
+        "name": "independent sensor"
+      },
+      "event": {
+        "sequence": 9007199254740993,
+        "ecspect": {
+          "traffic_observation": [
+            {
+              "bytes_ref": "/network/bytes",
+              "bytes_in_ref": "/destination/bytes",
+              "bytes_out_ref": "/source/bytes",
+              "packets_ref": "/network/packets",
+              "packets_in_ref": "/destination/packets",
+              "packets_out_ref": "/source/packets",
+              "bytes_missed": 0,
+              "chunks": 3,
+              "chunks_in": 1,
+              "chunks_out": 2,
+              "start_millis": 1000,
+              "start_millis_datetime": "1970-01-01T00:00:01Z",
+              "end_millis": 2000,
+              "end_millis_datetime": "1970-01-01T00:00:02Z",
+              "timespan": {
+                "duration_milliseconds": 1,
+                "duration_seconds": 2,
+                "duration_minutes": 3,
+                "duration_hours": 4,
+                "duration_days": 5,
+                "duration_weeks": 6,
+                "duration_months": 7,
+                "duration_years_decimal": "9223372036854775808",
+                "start_millis": 1000,
+                "start_millis_datetime": "1970-01-01T00:00:01Z",
+                "end_millis": 2000,
+                "end_millis_datetime": "1970-01-01T00:00:02Z",
+                "span_type_unmapped_code": 99,
+                "span_type_label": "compound reported span"
+              }
+            }
+          ]
+        },
+        "kind": "event",
+        "dataset": "qualification.network_traffic"
+      },
+      "@timestamp": "2026-11-27T10:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "source_field": "activity_id",
+              "reason": "unsupported"
+            }
+          ]
+        },
+        "target": {
+          "event": {
+            "traffic_ref": "/event/ecspect/traffic_observation/0"
+          }
+        }
+      }
+    }
+  }
+]

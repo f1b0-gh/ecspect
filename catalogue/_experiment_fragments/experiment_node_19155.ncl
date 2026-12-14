@@ -1,0 +1,1 @@
+{"container"={"cardinality"="scalar_or_array","fields"={"id"={},"name"={},"runtime"={},"labels"={"dictionary_values"="string",},"image"={"fields"={"id"={},"name"={},"tag"={},"hash.all"={},},},},},"orchestrator"=(import "experiment_node_3502.ncl"),"k8s.pod.uid"={"lexical"="uuid",},"ecspect.target.container_observation"=(import "experiment_node_17248.ncl"),}

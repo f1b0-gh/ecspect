@@ -1,0 +1,1 @@
+{"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="ecspect.indicator",},{"field"="script_ref",}],},"target"={"root"="entity.target","variant"="script","descend"=[{"field"="ecspect.script","variant"="matched_osint",}],},"within"={"kind"="target_ancestor_reference","field"="parent_ref","depth"=1,},}

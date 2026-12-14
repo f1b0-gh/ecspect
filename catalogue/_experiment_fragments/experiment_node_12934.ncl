@@ -1,0 +1,1 @@
+{"fields"={"id"={},"name"={"cardinality"="scalar",},"domain"={"cardinality"="scalar",},"ecspect.identity.layout"={"cardinality"="scalar",},"ecspect.group.description"={"cardinality"="scalar",},"ecspect.group.type"={"cardinality"="scalar",},},"any_of"=[["id"],["name"]],"cardinality"="scalar_or_array","variant"=(import "experiment_node_4187.ncl"),}

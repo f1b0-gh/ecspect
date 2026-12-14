@@ -1,0 +1,1 @@
+{"process_attributes"={"source"={"root"="process","descend"=[{"field"="ecspect.details.extended_attributes_json",}],},},"parent_process_attributes"={"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.details.extended_attributes_json",}],},},}

@@ -1,0 +1,1 @@
+{"source"={"root"="file","variant"={"cases"=["infected_file","source_file","related_file"],"untagged"=true,},"descend"=[{"field"="x509","variant"="digital_certificate",},{"field"="ecspect.association",},{"field"="primary_identity_ref",}],},"target"={"root"="entity","descend"=[{"field"="id",}],"value_type"="string",},}

@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.iam_role_observation","descend"=[{"field"="native","variant"="assigned_user_role",},{"field"="privilege_refs",}],},"target"=(import "experiment_node_12594.ncl"),"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=1,"target_field"="entity.attributes.permissions",},}

@@ -1,0 +1,1 @@
+{"name"="tunnel_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.tunnel.unmapped.routing_scope_code","type"="long",},{"path"="event.ecspect.tunnel.unmapped.routing_scope_label","type"="wildcard","substring_searchable"=true,}],"within"=["tunnel_metadata"],}

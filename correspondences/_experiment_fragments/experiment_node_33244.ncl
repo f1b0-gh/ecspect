@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[{"equals"="loaded_module","field"="dll.ecspect.context.role",}],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1identity~1authentication.yml","definition"="schema/events/identity/authentication.yml","definition_deprecated"=false,"pointer"="/schema/fields/dll/variant/cases/loaded_module/fields/name",}

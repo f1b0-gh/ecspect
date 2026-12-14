@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.identity.effective_group_ref",}],},"target"={"root"="process","descend"=[{"field"="parent",},{"field"="group",},{"field"="id",}],"value_type"="string","predicates"={"lexical"="integer_decimal",},},"within"={"kind"="source_ancestor","depth"=1,},}

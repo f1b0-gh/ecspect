@@ -1,0 +1,1 @@
+["objects.fingerprint.attributes.value","objects.fingerprint.attributes.algorithm_id","objects.fingerprint.attributes.algorithm","objects.fingerprint.attributes.encoding_id","objects.fingerprint.attributes.encoding","objects.fingerprint.attributes.serialization_id","objects.fingerprint.attributes.serialization"]

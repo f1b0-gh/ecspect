@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.identity_configuration","variant"="sso","descend"=[{"field"="native",},{"field"="scope_refs",}],},"target"={"root"="entity.target","variant"="sso_resource","descend"=[{"field"="attributes.permissions",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="target_ref","depth"=1,"target_field"="attributes.permissions",},}

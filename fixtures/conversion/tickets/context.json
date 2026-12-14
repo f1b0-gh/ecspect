@@ -1,0 +1,24 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "ecspect": {
+    "class": "finding",
+    "activity": "open"
+  },
+  "entity": {
+    "id": "independent-finding",
+    "sub_type": "detection_finding"
+  },
+  "event": {
+    "kind": "event",
+    "category": [
+      "intrusion_detection"
+    ],
+    "dataset": "qualification.tickets",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "finding_context": {
+        "source_family": "primary"
+      }
+    }
+  }
+}

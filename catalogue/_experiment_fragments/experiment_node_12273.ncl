@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="ecspect.user","variant"="native_user",},{"field"="email_ref",}],},"target"={"root"="user.email","value_type"="string","predicates"={"lexical"="ocsf_email",},},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=2,"target_field"="email",},}

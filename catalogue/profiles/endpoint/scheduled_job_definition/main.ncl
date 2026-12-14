@@ -1,0 +1,1 @@
+{"name"="scheduled_job_definition","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"entity.name"={"type"="keyword",},},{"entity.sub_type"={"type"="keyword",},}],},}

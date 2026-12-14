@@ -1,0 +1,1 @@
+{"event.ecspect.user_source_observation"={"cardinality"="array","fields"=(import "experiment_node_10059.ncl"),"variant"=(import "experiment_node_10071.ncl"),"not_together"=[["related_manager_ref","directory_manager_ref"]],},}

@@ -1,0 +1,1 @@
+{"source"={"root"="tls","descend"=[{"field"="ecspect.subject_names","variant"="client",},{"field"="entries",},{"field"="name_ref",}],},"target"={"root"="tls","descend"=[{"field"="client.x509",},{"field"="alternative_names",}],"value_type"="string",},"within"={"kind"="source_root",},}

@@ -1,0 +1,1 @@
+{"name"="file_confidentiality","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"file.path"={"type"="keyword",},"ecspect.target.file.confidentiality"={"type"="keyword",},},},}

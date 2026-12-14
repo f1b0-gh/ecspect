@@ -1,0 +1,1 @@
+({"classes"=["authentication","session","account_change","entitlement_change","managed_entity","group_change","credential_change","authorization"],"name"="event_result","requirements"={"domain"="identity","format_version"=1}}) & {schema=({"format_version"=1}) & {fields=(import "../../../library/event-result-fields.ncl") & {}}}

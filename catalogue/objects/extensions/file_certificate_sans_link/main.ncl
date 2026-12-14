@@ -1,0 +1,1 @@
+{"name"="file_certificate_sans_link","instantiated_as"="file_certificate_sans_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.file_certificate_sans_link.file_ref","type"="keyword",},{"path"="ecspect.target.file_certificate_sans_link.certificate_ref","type"="keyword",},{"path"="ecspect.target.file_certificate_sans_link.san_refs","type"="keyword",}],}

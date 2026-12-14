@@ -1,0 +1,1 @@
+{"name"="http_response","requirements"={"format_version"=1,"domain"="network","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"http.response.status_code"={"type"="long",},},},}

@@ -1,0 +1,700 @@
+{
+  "provenance": "Independent expected decisions from historical resource_graphs.rs; typed/native plan qualification, no exported schema input",
+  "objects": [
+    {
+      "name": "graph_fixture",
+      "instantiated_as": "graph",
+      "within": [],
+      "roles": [
+        "target"
+      ],
+      "fields": [
+        {
+          "path": "event.ecspect.graph.label",
+          "type": "keyword"
+        }
+      ]
+    },
+    {
+      "name": "graph_node_fixture",
+      "instantiated_as": "nodes",
+      "within": [
+        "graph_fixture"
+      ],
+      "roles": [
+        "target"
+      ],
+      "fields": [
+        {
+          "path": "event.ecspect.graph.nodes.key",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.graph.nodes.native_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.graph.nodes.native_uid_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.graph.nodes.label_ref",
+          "type": "keyword"
+        }
+      ]
+    },
+    {
+      "name": "graph_edge_fixture",
+      "instantiated_as": "edges",
+      "within": [
+        "graph_fixture"
+      ],
+      "roles": [
+        "target"
+      ],
+      "fields": [
+        {
+          "path": "event.ecspect.graph.edges.source_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.graph.edges.target_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.graph.edges.native_relation",
+          "type": "keyword"
+        },
+        {
+          "path": "event.ecspect.graph.edges.native_relation_ref",
+          "type": "keyword"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "format_version": 1,
+    "fields": {
+      "entity.target": {
+        "cardinality": "scalar_or_array",
+        "fields": {
+          "id": {
+            "cardinality": "native"
+          },
+          "name": {
+            "cardinality": "native"
+          },
+          "relationships.owns.entity.id": {
+            "cardinality": "array"
+          },
+          "relationships.administers.entity.id": {
+            "cardinality": "array"
+          },
+          "relationships.depends_on.entity.id": {
+            "cardinality": "array"
+          },
+          "relationships.supervises.entity.id": {
+            "cardinality": "array"
+          }
+        }
+      },
+      "event.ecspect.graph": {
+        "cardinality": "array",
+        "fields": {
+          "nodes": {
+            "cardinality": "array",
+            "required": true,
+            "fields": {
+              "key": {
+                "cardinality": "scalar"
+              },
+              "native_ref": {
+                "cardinality": "scalar"
+              },
+              "native_uid_ref": {
+                "cardinality": "scalar"
+              },
+              "label_ref": {
+                "cardinality": "scalar"
+              }
+            }
+          },
+          "edges": {
+            "cardinality": "array",
+            "fields": {
+              "source_ref": {
+                "cardinality": "scalar"
+              },
+              "target_ref": {
+                "cardinality": "scalar"
+              },
+              "native_relation": {
+                "cardinality": "scalar"
+              },
+              "native_relation_ref": {
+                "cardinality": "scalar"
+              }
+            }
+          }
+        }
+      }
+    },
+    "record_graphs": {
+      "resource": {
+        "owner": "event.ecspect.graph",
+        "nodes": "nodes",
+        "key": "key",
+        "edges": "edges",
+        "source": "source_ref",
+        "target": "target_ref",
+        "native": {
+          "owners": [
+            "entity.target"
+          ],
+          "node_reference": "native_ref",
+          "identity_reference": "native_uid_ref",
+          "label_reference": "label_ref",
+          "edge_kind": "native_relation",
+          "edge_reference": "native_relation_ref"
+        }
+      }
+    }
+  },
+  "accepted": [
+    {
+      "entity": {
+        "target": [
+          {
+            "id": "A",
+            "relationships": {
+              "depends_on": {
+                "entity": {
+                  "id": [
+                    "B",
+                    "B"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "B",
+            "relationships": {
+              "depends_on": {
+                "entity": {
+                  "id": [
+                    "A"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "B"
+          }
+        ]
+      },
+      "event": {
+        "ecspect": {
+          "graph": [
+            {
+              "nodes": [
+                {
+                  "key": "a",
+                  "native_ref": "/entity/target/0",
+                  "native_uid_ref": "/entity/target/0/id"
+                },
+                {
+                  "key": "b",
+                  "native_ref": "/entity/target/1",
+                  "native_uid_ref": "/entity/target/1/id"
+                }
+              ],
+              "edges": [
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/0",
+                  "target_ref": "/event/ecspect/graph/0/nodes/1",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/target/0/relationships/depends_on/entity/id/1"
+                },
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/1",
+                  "target_ref": "/event/ecspect/graph/0/nodes/0",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/target/1/relationships/depends_on/entity/id/0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": {
+        "ecspect": {
+          "graph": [
+            {
+              "nodes": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "entity": {
+        "target": [
+          {
+            "id": "A",
+            "relationships": {
+              "depends_on": {
+                "entity": {
+                  "id": [
+                    "B",
+                    "B"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "B",
+            "relationships": {
+              "depends_on": {
+                "entity": {
+                  "id": [
+                    "A"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "B"
+          }
+        ]
+      },
+      "event": {
+        "ecspect": {
+          "graph": [
+            {
+              "nodes": [
+                {
+                  "key": "a",
+                  "native_ref": "/entity/target/0",
+                  "native_uid_ref": "/entity/target/0/id"
+                },
+                {
+                  "key": "b",
+                  "native_ref": "/entity/target/1",
+                  "native_uid_ref": "/entity/target/1/id"
+                }
+              ],
+              "edges": [
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/0",
+                  "target_ref": "/event/ecspect/graph/0/nodes/1",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/target/0/relationships/depends_on/entity/id/1"
+                },
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/1",
+                  "target_ref": "/event/ecspect/graph/0/nodes/0",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/target/1/relationships/depends_on/entity/id/0"
+                },
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/0",
+                  "target_ref": "/event/ecspect/graph/0/nodes/1",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/target/0/relationships/depends_on/entity/id/1"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "event": {
+        "ecspect": {
+          "graph": [
+            {
+              "nodes": [
+                {
+                  "key": "a"
+                },
+                {
+                  "key": "b"
+                }
+              ],
+              "edges": [
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/0",
+                  "target_ref": "/event/ecspect/graph/0/nodes/1"
+                },
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/1",
+                  "target_ref": "/event/ecspect/graph/0/nodes/0"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "key": "a"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "nodes": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "rejected_mutations": [
+    {
+      "pointer": "/event/ecspect/graph/0/nodes/1/key",
+      "value": "a"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/edges/0/target_ref",
+      "value": "/event/ecspect/graph/0/nodes/9"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/nodes/1/native_ref",
+      "value": "/entity/target/2"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/nodes/1/native_uid_ref",
+      "value": "/entity/target/2/id"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/edges/0/native_relation_ref",
+      "value": "/entity/target/1/relationships/depends_on/entity/id/0"
+    },
+    {
+      "pointer": "/entity/target/0/relationships/depends_on/entity/id/1",
+      "value": "WRONG"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/edges/0/native_relation",
+      "value": "unknown"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/nodes/0/native_uid_ref",
+      "value": "/entity/target/0/relationships/depends_on/entity/id/0"
+    },
+    {
+      "pointer": "/event/ecspect/graph/0/edges/0/target_ref",
+      "value": "/event/ecspect/graph/0/nodes/01"
+    }
+  ],
+  "rejected": [
+    {
+      "event": {
+        "ecspect": {
+          "graph": [
+            {
+              "nodes": [
+                {
+                  "key": "a"
+                },
+                {
+                  "key": "b"
+                }
+              ],
+              "edges": [
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/0",
+                  "target_ref": "/event/ecspect/graph/1/nodes/0"
+                },
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/1",
+                  "target_ref": "/event/ecspect/graph/0/nodes/0"
+                }
+              ]
+            },
+            {
+              "nodes": [
+                {
+                  "key": "a"
+                }
+              ],
+              "edges": []
+            },
+            {
+              "nodes": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "primary": {
+    "schema": {
+      "format_version": 1,
+      "fields": {
+        "entity.target": {
+          "cardinality": "scalar_or_array",
+          "fields": {
+            "id": {
+              "cardinality": "native"
+            },
+            "name": {
+              "cardinality": "native"
+            },
+            "relationships.owns.entity.id": {
+              "cardinality": "array"
+            },
+            "relationships.administers.entity.id": {
+              "cardinality": "array"
+            },
+            "relationships.depends_on.entity.id": {
+              "cardinality": "array"
+            },
+            "relationships.supervises.entity.id": {
+              "cardinality": "array"
+            }
+          }
+        },
+        "event.ecspect.graph": {
+          "cardinality": "array",
+          "fields": {
+            "nodes": {
+              "cardinality": "array",
+              "required": true,
+              "fields": {
+                "key": {
+                  "cardinality": "scalar"
+                },
+                "native_ref": {
+                  "cardinality": "scalar"
+                },
+                "native_uid_ref": {
+                  "cardinality": "scalar"
+                },
+                "label_ref": {
+                  "cardinality": "scalar"
+                }
+              }
+            },
+            "edges": {
+              "cardinality": "array",
+              "fields": {
+                "source_ref": {
+                  "cardinality": "scalar"
+                },
+                "target_ref": {
+                  "cardinality": "scalar"
+                },
+                "native_relation": {
+                  "cardinality": "scalar"
+                },
+                "native_relation_ref": {
+                  "cardinality": "scalar"
+                }
+              }
+            }
+          }
+        },
+        "entity.id": {
+          "cardinality": "scalar"
+        },
+        "entity.name": {
+          "cardinality": "scalar"
+        },
+        "entity.relationships.owns": {
+          "cardinality": "scalar",
+          "fields": {
+            "entity": {
+              "cardinality": "scalar",
+              "fields": {
+                "id": {
+                  "cardinality": "array"
+                }
+              }
+            }
+          }
+        },
+        "entity.relationships.administers": {
+          "cardinality": "scalar",
+          "fields": {
+            "entity": {
+              "cardinality": "scalar",
+              "fields": {
+                "id": {
+                  "cardinality": "array"
+                }
+              }
+            }
+          }
+        },
+        "entity.relationships.depends_on": {
+          "cardinality": "scalar",
+          "fields": {
+            "entity": {
+              "cardinality": "scalar",
+              "fields": {
+                "id": {
+                  "cardinality": "array"
+                }
+              }
+            }
+          }
+        },
+        "entity.relationships.supervises": {
+          "cardinality": "scalar",
+          "fields": {
+            "entity": {
+              "cardinality": "scalar",
+              "fields": {
+                "id": {
+                  "cardinality": "array"
+                }
+              }
+            }
+          }
+        }
+      },
+      "record_graphs": {
+        "resource": {
+          "owner": "event.ecspect.graph",
+          "nodes": "nodes",
+          "key": "key",
+          "edges": "edges",
+          "source": "source_ref",
+          "target": "target_ref",
+          "native": {
+            "owners": [
+              "entity.target",
+              "entity"
+            ],
+            "node_reference": "native_ref",
+            "identity_reference": "native_uid_ref",
+            "label_reference": "label_ref",
+            "edge_kind": "native_relation",
+            "edge_reference": "native_relation_ref"
+          }
+        }
+      }
+    },
+    "event": {
+      "entity": {
+        "target": [
+          {
+            "id": "A",
+            "relationships": {
+              "depends_on": {
+                "entity": {
+                  "id": [
+                    "B",
+                    "B"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "B",
+            "relationships": {
+              "depends_on": {
+                "entity": {
+                  "id": [
+                    "P"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "id": "B"
+          }
+        ],
+        "id": "P",
+        "name": "Primary",
+        "relationships": {
+          "depends_on": {
+            "entity": {
+              "id": [
+                "B"
+              ]
+            }
+          }
+        }
+      },
+      "event": {
+        "ecspect": {
+          "graph": [
+            {
+              "nodes": [
+                {
+                  "key": "a",
+                  "native_ref": "/entity",
+                  "native_uid_ref": "/entity/id",
+                  "label_ref": "/entity/name"
+                },
+                {
+                  "key": "b",
+                  "native_ref": "/entity/target/1",
+                  "native_uid_ref": "/entity/target/1/id"
+                }
+              ],
+              "edges": [
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/0",
+                  "target_ref": "/event/ecspect/graph/0/nodes/1",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/relationships/depends_on/entity/id/0"
+                },
+                {
+                  "source_ref": "/event/ecspect/graph/0/nodes/1",
+                  "target_ref": "/event/ecspect/graph/0/nodes/0",
+                  "native_relation": "depends_on",
+                  "native_relation_ref": "/entity/target/1/relationships/depends_on/entity/id/0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "invalid_schema_mutations": [
+    {
+      "pointer": "/record_graphs/resource/key",
+      "value": "missing"
+    },
+    {
+      "pointer": "/record_graphs/resource/nodes",
+      "value": "edges"
+    },
+    {
+      "pointer": "/record_graphs/resource/source",
+      "value": "target_ref"
+    },
+    {
+      "pointer": "/record_graphs/resource/native/owners",
+      "value": [
+        "user"
+      ]
+    },
+    {
+      "pointer": "/record_graphs/resource/native/owners",
+      "value": [
+        "entity.target",
+        "entity.target"
+      ]
+    },
+    {
+      "pointer": "/record_graphs/resource/native/node_reference",
+      "value": "missing"
+    },
+    {
+      "pointer": "/fields/event.ecspect.graph/fields/nodes/cardinality",
+      "value": "scalar"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "1.9.0": {
+    "compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+    "scope_policy_sha256": "4844ff0786090a07ea23f82bd10b58b5e6b24ed6f439bcecae2426130d411961",
+    "excluded_deprecated_owners": {
+      "objects/unmanned_system_operating_area": {
+        "classes": [
+          "airborne_broadcast_activity",
+          "drone_flights_activity"
+        ],
+        "categories": [
+          "unmanned_systems"
+        ]
+      }
+    }
+  },
+  "1.10.0": {
+    "compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+    "scope_policy_sha256": "378572caafbd9b7899b7c6421609782ad6ddfaec5dab953e137b243c0936ffd8",
+    "excluded_deprecated_owners": {
+      "objects/unmanned_system_operating_area": {
+        "classes": [
+          "airborne_broadcast_activity",
+          "drone_flights_activity"
+        ],
+        "categories": [
+          "unmanned_systems"
+        ]
+      }
+    }
+  }
+}

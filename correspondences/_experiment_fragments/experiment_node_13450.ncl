@@ -1,0 +1,1 @@
+["schema/objects/native/clipboard.yml","schema/objects/native/event_log.yml","schema/objects/native/job.yml","schema/objects/native/kernel.yml","schema/objects/native/peripheral.yml","schema/objects/native/primary_ai_agent.yml","schema/objects/native/query.yml","schema/objects/native/scan.yml","schema/objects/native/script.yml","schema/objects/native/startup.yml"]

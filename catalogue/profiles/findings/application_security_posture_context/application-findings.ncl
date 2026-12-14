@@ -1,0 +1,1 @@
+{"fields"={"event.ecspect.finding_context.application_ref"={"cardinality"="scalar",},},"record_references"={"finding_source_application_ref"={"source"={"root"="event.ecspect.finding_context.application_ref",},"target"={"root"="entity.target","variant"="application","alternatives"=[{"root"="event.ecspect.application_observation",}],},},},}

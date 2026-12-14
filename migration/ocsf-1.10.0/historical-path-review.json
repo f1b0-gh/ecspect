@@ -1,0 +1,1035 @@
+{
+  "control": "1.9.0",
+  "candidate": "1.10.0",
+  "historical_mapping_rows": 74816,
+  "changed_rows": 137,
+  "carry_forward_unresolved": 34,
+  "interpretation": "All changed rows still resolve the source. These differences affect profile membership or inherited source paths. Prior semantic classifications carry forward only after event and target verification. The unresolved entries already had the same diagnostic under the control release.",
+  "resolution_changes": [
+    {
+      "property": "inherited_attributes",
+      "before": [
+        {
+          "canonical": "objects.endpoint.attributes.domain",
+          "via": [
+            "network_endpoint",
+            "endpoint"
+          ]
+        }
+      ],
+      "after": null,
+      "rows": [
+        {
+          "mapping_row_id": 1996,
+          "source_path": "network_endpoint.domain",
+          "target": "source.domain"
+        },
+        {
+          "mapping_row_id": 2002,
+          "source_path": "network_endpoint.domain",
+          "target": "destination.domain"
+        },
+        {
+          "mapping_row_id": 40931,
+          "source_path": "class:network_file_activity.load_balancer.dst_endpoint.domain",
+          "target": "ecspect.target.reported_load_balancer.dst_endpoint.domain"
+        },
+        {
+          "mapping_row_id": 40972,
+          "source_path": "class:network_file_activity.load_balancer.endpoint_connections.network_endpoint.domain",
+          "target": "ecspect.target.reported_load_balancer.endpoint_connections.network_endpoint.domain"
+        },
+        {
+          "mapping_row_id": 69961,
+          "source_path": "class:data_security_finding.file.download_info.src_endpoint.domain",
+          "target": "ecspect.target.reported_owner_file.download_info.src_endpoint.domain"
+        }
+      ]
+    },
+    {
+      "property": "inherited_attributes",
+      "before": [
+        {
+          "canonical": "objects.network_endpoint.attributes.domain",
+          "via": [
+            "network_proxy",
+            "network_endpoint"
+          ]
+        },
+        {
+          "canonical": "objects.endpoint.attributes.domain",
+          "via": [
+            "network_proxy",
+            "network_endpoint",
+            "endpoint"
+          ]
+        }
+      ],
+      "after": [
+        {
+          "canonical": "objects.network_endpoint.attributes.domain",
+          "via": [
+            "network_proxy",
+            "network_endpoint"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "mapping_row_id": 6454,
+          "source_path": "network_proxy.domain",
+          "target": "related.hosts"
+        },
+        {
+          "mapping_row_id": 6459,
+          "source_path": "network_proxy.domain",
+          "target": "related.ecspect.proxy.layout"
+        },
+        {
+          "mapping_row_id": 7386,
+          "source_path": "object:network_proxy.domain",
+          "target": "related.ecspect.proxy.host_observation_ref"
+        },
+        {
+          "mapping_row_id": 7387,
+          "source_path": "object:network_proxy.domain",
+          "target": "ecspect.target.host_observation.proxy_source_ref"
+        },
+        {
+          "mapping_row_id": 7388,
+          "source_path": "object:network_proxy.domain",
+          "target": "ecspect.target.host_observation.domain_ref"
+        },
+        {
+          "mapping_row_id": 7389,
+          "source_path": "object:network_proxy.domain",
+          "target": "host.domain"
+        },
+        {
+          "mapping_row_id": 7390,
+          "source_path": "object:network_proxy.domain",
+          "target": "host.target.domain"
+        },
+        {
+          "mapping_row_id": 7391,
+          "source_path": "object:network_proxy.domain",
+          "target": "related.ecspect.proxy.endpoint_observation_ref"
+        },
+        {
+          "mapping_row_id": 7392,
+          "source_path": "object:network_proxy.domain",
+          "target": "ecspect.target.endpoint_observation.proxy_source_ref"
+        },
+        {
+          "mapping_row_id": 7393,
+          "source_path": "object:network_proxy.domain",
+          "target": "ecspect.target.endpoint_observation.domain_ref"
+        },
+        {
+          "mapping_row_id": 7394,
+          "source_path": "object:network_proxy.domain",
+          "target": "source.domain"
+        },
+        {
+          "mapping_row_id": 7395,
+          "source_path": "object:network_proxy.domain",
+          "target": "destination.domain"
+        }
+      ]
+    },
+    {
+      "property": "inherited_attributes",
+      "before": [
+        {
+          "canonical": "objects.rule.attributes.desc",
+          "via": [
+            "firewall_rule",
+            "rule"
+          ]
+        }
+      ],
+      "after": null,
+      "rows": [
+        {
+          "mapping_row_id": 8483,
+          "source_path": "object:firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29167,
+          "source_path": "class:account_change.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29183,
+          "source_path": "class:admin_group_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29199,
+          "source_path": "class:config_state.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29215,
+          "source_path": "class:config_state.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29231,
+          "source_path": "class:email_file_activity.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29247,
+          "source_path": "class:email_url_activity.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29263,
+          "source_path": "class:file_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29279,
+          "source_path": "class:folder_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29295,
+          "source_path": "class:job_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29311,
+          "source_path": "class:kernel_object_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29327,
+          "source_path": "class:module_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29343,
+          "source_path": "class:network_connection_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29359,
+          "source_path": "class:network_file_activity.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29375,
+          "source_path": "class:networks_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29391,
+          "source_path": "class:peripheral_device_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29407,
+          "source_path": "class:process_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29423,
+          "source_path": "class:security_finding.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29439,
+          "source_path": "class:service_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29455,
+          "source_path": "class:session_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29471,
+          "source_path": "class:startup_item_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29487,
+          "source_path": "class:startup_item_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29503,
+          "source_path": "class:user_access.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29519,
+          "source_path": "class:user_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29535,
+          "source_path": "class:web_resource_access_activity.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29551,
+          "source_path": "class:win/prefetch_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29567,
+          "source_path": "class:win/registry_key_query.firewall_rule.desc",
+          "target": "rule.description"
+        },
+        {
+          "mapping_row_id": 29583,
+          "source_path": "class:win/registry_value_query.firewall_rule.desc",
+          "target": "rule.description"
+        }
+      ]
+    },
+    {
+      "property": "inherited_attributes",
+      "before": [
+        {
+          "canonical": "objects.rule.attributes.name",
+          "via": [
+            "firewall_rule",
+            "rule"
+          ]
+        }
+      ],
+      "after": null,
+      "rows": [
+        {
+          "mapping_row_id": 8487,
+          "source_path": "object:firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29166,
+          "source_path": "class:account_change.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29182,
+          "source_path": "class:admin_group_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29198,
+          "source_path": "class:config_state.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29214,
+          "source_path": "class:config_state.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29230,
+          "source_path": "class:email_file_activity.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29246,
+          "source_path": "class:email_url_activity.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29262,
+          "source_path": "class:file_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29278,
+          "source_path": "class:folder_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29294,
+          "source_path": "class:job_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29310,
+          "source_path": "class:kernel_object_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29326,
+          "source_path": "class:module_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29342,
+          "source_path": "class:network_connection_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29358,
+          "source_path": "class:network_file_activity.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29374,
+          "source_path": "class:networks_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29390,
+          "source_path": "class:peripheral_device_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29406,
+          "source_path": "class:process_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29422,
+          "source_path": "class:security_finding.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29438,
+          "source_path": "class:service_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29454,
+          "source_path": "class:session_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29470,
+          "source_path": "class:startup_item_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29486,
+          "source_path": "class:startup_item_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29502,
+          "source_path": "class:user_access.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29518,
+          "source_path": "class:user_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29534,
+          "source_path": "class:web_resource_access_activity.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29550,
+          "source_path": "class:win/prefetch_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29566,
+          "source_path": "class:win/registry_key_query.firewall_rule.name",
+          "target": "rule.name"
+        },
+        {
+          "mapping_row_id": 29582,
+          "source_path": "class:win/registry_value_query.firewall_rule.name",
+          "target": "rule.name"
+        }
+      ]
+    },
+    {
+      "property": "inherited_attributes",
+      "before": [
+        {
+          "canonical": "objects.rule.attributes.uid",
+          "via": [
+            "firewall_rule",
+            "rule"
+          ]
+        }
+      ],
+      "after": null,
+      "rows": [
+        {
+          "mapping_row_id": 8492,
+          "source_path": "object:firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29178,
+          "source_path": "class:account_change.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29194,
+          "source_path": "class:admin_group_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29210,
+          "source_path": "class:config_state.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29226,
+          "source_path": "class:config_state.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29242,
+          "source_path": "class:email_file_activity.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29258,
+          "source_path": "class:email_url_activity.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29274,
+          "source_path": "class:file_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29290,
+          "source_path": "class:folder_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29306,
+          "source_path": "class:job_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29322,
+          "source_path": "class:kernel_object_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29338,
+          "source_path": "class:module_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29354,
+          "source_path": "class:network_connection_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29370,
+          "source_path": "class:network_file_activity.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29386,
+          "source_path": "class:networks_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29402,
+          "source_path": "class:peripheral_device_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29418,
+          "source_path": "class:process_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29434,
+          "source_path": "class:security_finding.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29450,
+          "source_path": "class:service_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29466,
+          "source_path": "class:session_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29482,
+          "source_path": "class:startup_item_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29498,
+          "source_path": "class:startup_item_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29514,
+          "source_path": "class:user_access.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29530,
+          "source_path": "class:user_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29546,
+          "source_path": "class:web_resource_access_activity.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29562,
+          "source_path": "class:win/prefetch_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29578,
+          "source_path": "class:win/registry_key_query.firewall_rule.uid",
+          "target": "rule.id"
+        },
+        {
+          "mapping_row_id": 29594,
+          "source_path": "class:win/registry_value_query.firewall_rule.uid",
+          "target": "rule.id"
+        }
+      ]
+    },
+    {
+      "property": "profiles",
+      "before": [
+        "security_control"
+      ],
+      "after": [],
+      "rows": [
+        {
+          "mapping_row_id": 8646,
+          "source_path": "class:application_security_posture_finding.risk_details",
+          "target": "event.ecspect.security_control.risk_details"
+        },
+        {
+          "mapping_row_id": 8647,
+          "source_path": "class:application_security_posture_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 8648,
+          "source_path": "class:application_security_posture_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 8649,
+          "source_path": "class:application_security_posture_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 8650,
+          "source_path": "class:application_security_posture_finding.risk_score",
+          "target": "event.ecspect.security_control.risk_score_ref"
+        },
+        {
+          "mapping_row_id": 8651,
+          "source_path": "class:application_security_posture_finding.risk_score",
+          "target": "event.risk_score"
+        },
+        {
+          "mapping_row_id": 8760,
+          "source_path": "class:compliance_finding.risk_details",
+          "target": "event.ecspect.security_control.risk_details"
+        },
+        {
+          "mapping_row_id": 8761,
+          "source_path": "class:compliance_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 8762,
+          "source_path": "class:compliance_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 8763,
+          "source_path": "class:compliance_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 8764,
+          "source_path": "class:compliance_finding.risk_score",
+          "target": "event.ecspect.security_control.risk_score_ref"
+        },
+        {
+          "mapping_row_id": 8765,
+          "source_path": "class:compliance_finding.risk_score",
+          "target": "event.risk_score"
+        },
+        {
+          "mapping_row_id": 9183,
+          "source_path": "class:iam_analysis_finding.risk_details",
+          "target": "event.ecspect.security_control.risk_details"
+        },
+        {
+          "mapping_row_id": 9184,
+          "source_path": "class:iam_analysis_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 9185,
+          "source_path": "class:iam_analysis_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 9186,
+          "source_path": "class:iam_analysis_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 9187,
+          "source_path": "class:iam_analysis_finding.risk_score",
+          "target": "event.ecspect.security_control.risk_score_ref"
+        },
+        {
+          "mapping_row_id": 9188,
+          "source_path": "class:iam_analysis_finding.risk_score",
+          "target": "event.risk_score"
+        },
+        {
+          "mapping_row_id": 9957,
+          "source_path": "class:vulnerability_finding.risk_details",
+          "target": "event.ecspect.security_control.risk_details"
+        },
+        {
+          "mapping_row_id": 9958,
+          "source_path": "class:vulnerability_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 9959,
+          "source_path": "class:vulnerability_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 9960,
+          "source_path": "class:vulnerability_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 9961,
+          "source_path": "class:vulnerability_finding.risk_score",
+          "target": "event.ecspect.security_control.risk_score_ref"
+        },
+        {
+          "mapping_row_id": 9962,
+          "source_path": "class:vulnerability_finding.risk_score",
+          "target": "event.risk_score"
+        },
+        {
+          "mapping_row_id": 74342,
+          "source_path": "class:application_security_posture_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 74343,
+          "source_path": "class:application_security_posture_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 74344,
+          "source_path": "class:application_security_posture_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 74360,
+          "source_path": "class:compliance_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 74361,
+          "source_path": "class:compliance_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 74362,
+          "source_path": "class:compliance_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 74423,
+          "source_path": "class:iam_analysis_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 74424,
+          "source_path": "class:iam_analysis_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 74425,
+          "source_path": "class:iam_analysis_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        },
+        {
+          "mapping_row_id": 74543,
+          "source_path": "class:vulnerability_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_level"
+        },
+        {
+          "mapping_row_id": 74544,
+          "source_path": "class:vulnerability_finding.risk_level_id",
+          "target": "event.ecspect.security_control.risk_unmapped_code"
+        },
+        {
+          "mapping_row_id": 74545,
+          "source_path": "class:vulnerability_finding.risk_level",
+          "target": "event.ecspect.security_control.risk_level_label"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "mapping_row_id": 11855,
+      "path": "database",
+      "target": "entity.target.type",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8"
+    },
+    {
+      "mapping_row_id": 11856,
+      "path": "databucket",
+      "target": "entity.target.type",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8"
+    },
+    {
+      "mapping_row_id": 11858,
+      "path": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+      "target": "ecspect.actor.host.os_service_pack",
+      "diagnostic": "absent or ambiguous root",
+      "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0"
+    },
+    {
+      "mapping_row_id": 11859,
+      "path": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+      "target": "ecspect.actor.host.os_service_pack_version",
+      "diagnostic": "absent or ambiguous root",
+      "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0"
+    },
+    {
+      "mapping_row_id": 11860,
+      "path": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+      "target": "host.os.version",
+      "diagnostic": "absent or ambiguous root",
+      "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0"
+    },
+    {
+      "mapping_row_id": 11861,
+      "path": "kb_article at_least_one(uid, src_url)",
+      "target": "entity.target[].id",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1"
+    },
+    {
+      "mapping_row_id": 11862,
+      "path": "kb_article at_least_one(uid, src_url)",
+      "target": "entity.target[].reference",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1"
+    },
+    {
+      "mapping_row_id": 11863,
+      "path": "timespan at_least_one(duration, duration_days, duration_hours, duration_mins, duration_months, duration_secs, duration_weeks, duration_years, end_time, start_time)",
+      "target": "entity.target[].ecspect.patch_timespan",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/2"
+    },
+    {
+      "mapping_row_id": 11864,
+      "path": "database",
+      "target": "cloud.target.entity.type",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8"
+    },
+    {
+      "mapping_row_id": 11865,
+      "path": "databucket",
+      "target": "cloud.target.entity.type",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8"
+    },
+    {
+      "mapping_row_id": 11869,
+      "path": "table",
+      "target": "cloud.target.entity.sub_type",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9"
+    },
+    {
+      "mapping_row_id": 11870,
+      "path": "normalization evidence for source attributes without an admitted value",
+      "target": "ecspect.normalization.unmapped.field",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/0"
+    },
+    {
+      "mapping_row_id": 11871,
+      "path": "normalization evidence for source attributes without an admitted value",
+      "target": "ecspect.normalization.unmapped.reason",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/1"
+    },
+    {
+      "mapping_row_id": 11872,
+      "path": "normalization evidence for source attributes without an admitted value",
+      "target": "ecspect.normalization.unmapped.source_field",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/2"
+    },
+    {
+      "mapping_row_id": 11873,
+      "path": "normalization evidence for source attributes without an admitted value",
+      "target": "ecspect.normalization.unmapped.source_value",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/3"
+    },
+    {
+      "mapping_row_id": 11874,
+      "path": "normalization evidence for source attributes without an admitted value",
+      "target": "ecspect.normalization.unmapped.source_label",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/4"
+    },
+    {
+      "mapping_row_id": 11876,
+      "path": "ftp_activity",
+      "target": "network.protocol",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1"
+    },
+    {
+      "mapping_row_id": 11877,
+      "path": "ntp_activity",
+      "target": "network.protocol",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1"
+    },
+    {
+      "mapping_row_id": 11878,
+      "path": "rdp_activity",
+      "target": "network.protocol",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1"
+    },
+    {
+      "mapping_row_id": 11879,
+      "path": "ssh_activity",
+      "target": "network.protocol",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1"
+    },
+    {
+      "mapping_row_id": 11880,
+      "path": "smb_activity",
+      "target": "network.protocol",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1"
+    },
+    {
+      "mapping_row_id": 11881,
+      "path": "dhcp_activity",
+      "target": "network.protocol",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1"
+    },
+    {
+      "mapping_row_id": 11882,
+      "path": "check",
+      "target": "entity.target",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0"
+    },
+    {
+      "mapping_row_id": 11883,
+      "path": "assessment",
+      "target": "entity.target",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0"
+    },
+    {
+      "mapping_row_id": 11884,
+      "path": "resource_details",
+      "target": "entity.target",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0"
+    },
+    {
+      "mapping_row_id": 11885,
+      "path": "policy",
+      "target": "entity.target",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0"
+    },
+    {
+      "mapping_row_id": 11886,
+      "path": "kb_article",
+      "target": "entity.target",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0"
+    },
+    {
+      "mapping_row_id": 11887,
+      "path": "objects.malware",
+      "target": "threat.software.type",
+      "diagnostic": "invalid canonical path",
+      "group": "reference/ecs/ocsf-object-bindings-0.57.0.yml#/bindings/2"
+    },
+    {
+      "mapping_row_id": 11891,
+      "path": "process.uid/cpid/uid_numeric; process.parent_process identity",
+      "target": "process.entity_id or process.parent.entity_id, with local ecspect.identity.layout",
+      "diagnostic": "invalid path expression",
+      "group": "reference/ecs/ocsf-object-bindings-0.73.0.yml#/bindings/0"
+    },
+    {
+      "mapping_row_id": 11892,
+      "path": "user_query.user and user.ldap_person.manager",
+      "target": "native user occurrences tagged inventory_subject or directory_manager",
+      "diagnostic": "invalid path expression",
+      "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/0"
+    },
+    {
+      "mapping_row_id": 11893,
+      "path": "user.ldap_person.manager relation",
+      "target": "manager occurrence user.entity.relationships.supervises.user and owner ecspect.directory.manager_ref",
+      "diagnostic": "invalid path expression",
+      "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/1"
+    },
+    {
+      "mapping_row_id": 11894,
+      "path": "user.phone_number and user.forward_addr",
+      "target": "local user.ecspect.inventory.phone_number and forward_address",
+      "diagnostic": "invalid path expression",
+      "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/2"
+    },
+    {
+      "mapping_row_id": 11895,
+      "path": "previously selected user and ldap_person fields",
+      "target": "existing native fields and user.ecspect.directory metadata",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/3"
+    },
+    {
+      "mapping_row_id": 11896,
+      "path": "network_proxy",
+      "target": "related.ecspect.proxy.context",
+      "diagnostic": "not a field path",
+      "group": "reference/ecs/ocsf-object-bindings-0.81.0.yml#/extensions/0"
+    }
+  ]
+}

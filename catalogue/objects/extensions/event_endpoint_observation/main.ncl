@@ -1,0 +1,1 @@
+{"name"="event_endpoint_observation","instantiated_as"="event","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.event.src_endpoint_ref","type"="keyword",},{"path"="ecspect.target.event.dst_endpoint_ref","type"="keyword",},{"path"="ecspect.target.event.url_ref","type"="keyword",}],}

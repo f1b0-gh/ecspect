@@ -1,0 +1,1 @@
+{"source"={"root"="cloud.target","variant"="databucket","descend"=[{"field"="ecspect.resource",},{"field"="type_kind_ref",}],},"target"={"root"="cloud.target","variant"="databucket","descend"=[{"field"="entity",},{"field"="sub_type",}],"value_type"="string","predicates"={"allowed_values"=["S3","Azure Blob","GCP Bucket"],},},"within"={"kind"="source_root",},}

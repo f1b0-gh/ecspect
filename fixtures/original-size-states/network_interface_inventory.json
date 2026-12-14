@@ -1,0 +1,33 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "asset",
+    "action": "query",
+    "dataset": "qualification.state.context"
+  },
+  "ecspect": {
+    "target": {
+      "query": {
+        "result": "exists"
+      }
+    }
+  },
+  "entity": {
+    "target": [
+      {
+        "id": "observed-interface",
+        "name": "eth0",
+        "ecspect": {
+          "context": {
+            "role": "network_interface"
+          },
+          "network_interface": {
+            "source": {
+              "name_ref": "/entity/target/0/name"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

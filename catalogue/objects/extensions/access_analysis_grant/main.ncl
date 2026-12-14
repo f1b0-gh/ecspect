@@ -1,0 +1,1 @@
+{"name"="access_analysis_grant","instantiated_as"="grants","within"=["access_analysis_summary"],"roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.access_analysis.grants.binding","type"="keyword",},{"path"="event.ecspect.access_analysis.grants.owner_ref","type"="keyword",},{"path"="event.ecspect.access_analysis.grants.value_ref","type"="keyword",}],}

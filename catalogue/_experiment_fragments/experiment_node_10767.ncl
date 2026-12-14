@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","variant"={"cases"=["pipeline_installed_package","logger_installed_package","transformation_installed_package","cve_installed_package"],},"descend"=[{"field"="native_ref",}],},"target"={"root"="package",},}

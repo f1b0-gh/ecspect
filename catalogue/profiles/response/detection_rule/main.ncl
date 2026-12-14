@@ -1,0 +1,1 @@
+{"name"="detection_rule","requirements"={"format_version"=1,"domain"="response","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"rule.id"={"type"="keyword",},},{"rule.name"={"type"="keyword",},}],},}

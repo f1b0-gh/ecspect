@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"fields"={"project.id"={"required"=true,"cardinality"="array","keyword_tuple"=["string"]}}} in
+{"account"=ecspect_shared_0,"producer_account"={"fields"={"project.id"={"required"=true,"cardinality"="array","keyword_tuple"=["string","string"],},},},"account_numeric"={"fields"={"project.id"={"required"=true,"cardinality"="array","keyword_tuple"=["string","long_decimal"],},},},"producer_account_numeric"={"fields"={"project.id"={"required"=true,"cardinality"="array","keyword_tuple"=["string","string","long_decimal"],},},},"producer"=ecspect_shared_0,}

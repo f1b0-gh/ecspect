@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"certificate_chain_serials"={"cardinality"="array",},"server_ciphers"={"cardinality"="array",},"alert_code_decimal"={"cardinality"="scalar","lexical"="integer_decimal",},"handshake_duration_ms_decimal"={"cardinality"="scalar","lexical"="integer_decimal",},"key_length_decimal"={"cardinality"="scalar","lexical"="integer_decimal",},},}

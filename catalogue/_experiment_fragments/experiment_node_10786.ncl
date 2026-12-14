@@ -1,0 +1,1 @@
+{"ecspect.normalization.unmapped"=(import "experiment_node_3771.ncl"),"event.original"={},"@timestamp"={"cardinality"="scalar","required"=true,},"event.dataset"={"cardinality"="scalar","required"=true,"min_length"=1,},"event.id"={},"event.category"={},"event.type"={},"event.outcome"={"cardinality"="scalar",},"event.action"={},"event.start"={},"event.end"={},}

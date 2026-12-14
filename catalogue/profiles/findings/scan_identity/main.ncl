@@ -1,0 +1,1 @@
+{"name"="scan_identity","requirements"={"format_version"=2,"domain"="findings","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"entity.id"={"type"="keyword",},},{"entity.name"={"type"="keyword",},}],},}

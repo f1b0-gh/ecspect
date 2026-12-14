@@ -1,0 +1,1 @@
+{"name"="cloud_database_metadata","instantiated_as"="database","roles"=["target"],"state_graph"=false,"fields"=[{"path"="cloud.target.ecspect.database.embedding_model","type"="keyword",},{"path"="entity.target.ecspect.database.embedding_model","type"="keyword",}],}

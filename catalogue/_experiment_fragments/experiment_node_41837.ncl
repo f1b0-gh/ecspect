@@ -1,0 +1,1 @@
+{"fields"={"ecspect.component.category"={"cardinality"="scalar","allowed_values"=["application","operating_system"],},"name"={"cardinality"="scalar","required"=true,},"version"={"cardinality"="scalar","required"=true,},},"forbidden"=["ecspect.component.author","ecspect.component.related_component","ecspect.component.relationship"],}

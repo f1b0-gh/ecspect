@@ -1,0 +1,1 @@
+{"field"="ecspect.identity.name_layout","required"=false,"untagged"={"fields"={"name"={"cardinality"="scalar",},},},"cases"={"account"={"fields"={"name"={"required"=true,"cardinality"="array","keyword_tuple"=["string"],},},},"reported_account"={"fields"={"name"={"required"=true,"cardinality"="array","keyword_tuple"=["string","string"],},},},},}

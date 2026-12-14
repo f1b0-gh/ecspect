@@ -1,0 +1,1 @@
+{"name"="check_resource_link","instantiated_as"="check_resource_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.check_resource_link.check_ref","type"="keyword",},{"path"="ecspect.target.check_resource_link.resource_ref","type"="keyword",}],}

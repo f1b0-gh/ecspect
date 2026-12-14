@@ -1,0 +1,1 @@
+{"name"="network_translation_link","instantiated_as"="network_translation","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.network_translation.source_ref","type"="keyword",},{"path"="ecspect.target.network_translation.destination_ref","type"="keyword",}],}

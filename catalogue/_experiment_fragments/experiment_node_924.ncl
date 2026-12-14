@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="application","descend"=[{"field"="ecspect.application",},{"field"="product_ref",}],},"target"={"root"="observer.ecspect.product_source","variant"="application_product",},"within"={"kind"="target_reference","field"="parent_ref",},}

@@ -1,0 +1,188 @@
+{
+  "source_path": [
+    "osint"
+  ],
+  "source_object": "osint",
+  "target_owner": "threat.indicator",
+  "source_identity": "uid",
+  "target_identity": "id",
+  "linked_records": [
+    {
+      "source": "whois",
+      "source_record": "whois",
+      "target_collection": "entity.target",
+      "scope": [
+        "ecspect.context.role",
+        "whois"
+      ],
+      "binding": "ecspect.target.indicator_whois_link",
+      "owner_endpoint": "indicator_ref",
+      "target_endpoint": "whois_ref",
+      "fields": [
+        {
+          "source": "domain",
+          "target": "name"
+        },
+        {
+          "source": "isp",
+          "target": "ecspect.whois.isp"
+        },
+        {
+          "source": "name_servers",
+          "target": "ecspect.whois.name_servers",
+          "source_encoding": {
+            "kind": "text_array"
+          }
+        },
+        {
+          "source": "email_addr",
+          "target": "ecspect.whois.abuse_email"
+        },
+        {
+          "source": "phone_number",
+          "target": "ecspect.whois.abuse_phone"
+        },
+        {
+          "source": "isp_org",
+          "target": "ecspect.whois.isp_org"
+        },
+        {
+          "source": "registrar",
+          "target": "ecspect.whois.registrar"
+        },
+        {
+          "source": "status",
+          "target": "ecspect.whois.status"
+        },
+        {
+          "source": "subdomains",
+          "target": "ecspect.whois.subdomains",
+          "source_encoding": {
+            "kind": "text_array"
+          }
+        },
+        {
+          "source": "subnet",
+          "target": "ecspect.whois.subnet"
+        },
+        {
+          "source": "autonomous_system.name",
+          "target": "ecspect.whois.as.organization.name"
+        }
+      ],
+      "enumerations": [
+        {
+          "source": "dnssec_status_id",
+          "source_label": "dnssec_status",
+          "target": "ecspect.whois.dnssec_status",
+          "target_label": "ecspect.whois.dnssec_status_label",
+          "target_unmapped": "ecspect.whois.dnssec_status_unmapped_code",
+          "known_values": [
+            {
+              "source_id": 1,
+              "target_value": "signed"
+            },
+            {
+              "source_id": 2,
+              "target_value": "unsigned"
+            }
+          ],
+          "require_other_label": true
+        }
+      ],
+      "presence_constants": [
+        {
+          "source": "domain_contacts",
+          "target": "ecspect.whois.contacts_reported",
+          "value": true
+        }
+      ],
+      "linked_records": [
+        {
+          "source": "domain_contacts",
+          "source_record": "domain_contact",
+          "source_array": true,
+          "target_collection": "entity.target",
+          "scope": [
+            "ecspect.context.role",
+            "domain_contact"
+          ],
+          "binding": "ecspect.target.whois_contact_link",
+          "owner_endpoint": "whois_ref",
+          "target_endpoint": "contact_ref",
+          "fields": [
+            {
+              "source": "uid",
+              "target": "id"
+            },
+            {
+              "source": "name",
+              "target": "name"
+            },
+            {
+              "source": "email_addr",
+              "target": "ecspect.domain_contact.email"
+            },
+            {
+              "source": "phone_number",
+              "target": "ecspect.domain_contact.phone"
+            }
+          ],
+          "enumerations": [
+            {
+              "source": "type_id",
+              "source_label": "type",
+              "target": "sub_type",
+              "target_label": "ecspect.domain_contact.type_label",
+              "target_unmapped": "ecspect.domain_contact.unmapped_type_code",
+              "known_values": [
+                {
+                  "source_id": 1,
+                  "target_value": "registrant"
+                },
+                {
+                  "source_id": 2,
+                  "target_value": "administrative"
+                },
+                {
+                  "source_id": 3,
+                  "target_value": "technical"
+                },
+                {
+                  "source_id": 4,
+                  "target_value": "billing"
+                },
+                {
+                  "source_id": 5,
+                  "target_value": "abuse"
+                }
+              ],
+              "require_other_label": true
+            }
+          ]
+        }
+      ],
+      "timestamps": [
+        {
+          "source_field": "created_time",
+          "source_datetime_field": "created_time_dt",
+          "target_millis": "ecspect.whois.created_at",
+          "target_datetime": "ecspect.whois.created_at_datetime"
+        },
+        {
+          "source_field": "last_seen_time",
+          "source_datetime_field": "last_seen_time_dt",
+          "target_millis": "ecspect.whois.last_updated_or_seen_at",
+          "target_datetime": "ecspect.whois.last_updated_or_seen_at_datetime"
+        }
+      ],
+      "integers": [
+        {
+          "source": "autonomous_system.number",
+          "target": "ecspect.whois.as.number"
+        }
+      ]
+    }
+  ],
+  "target_identity_array": true
+}

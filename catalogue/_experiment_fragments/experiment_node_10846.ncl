@@ -1,0 +1,1 @@
+{"node.name"={},"id"={},"name"={"cardinality"="scalar",},"version"={"cardinality"="native","min_length"=0,},"entity.sub_type"={},"entity.relationships.depends_on.service.name"={},"entity.attributes.permissions"={"cardinality"="array",},"entity.relationships.depends_on.service.id"={"cardinality"="array",},}

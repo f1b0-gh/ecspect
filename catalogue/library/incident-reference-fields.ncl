@@ -1,0 +1,1 @@
+{"event.url"={"cardinality"="scalar"}}

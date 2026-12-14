@@ -1,0 +1,1 @@
+{"file_uri"={"fields"={"full"={"cardinality"="scalar","required"=true,},},"forbidden"=["ecspect.details"],},"file_url"=(import "experiment_node_5232.ncl"),"source_url"=(import "experiment_node_5232.ncl"),"observed_original_url"={"fields"={"original"={"cardinality"="scalar","required"=true,"min_length"=0,},},},}

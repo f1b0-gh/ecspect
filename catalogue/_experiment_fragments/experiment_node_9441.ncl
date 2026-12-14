@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.analytic_sensor","descend"=[{"field"="uid_numeric_ref",}],"variant"="target_entity",},"target"={"root"="entity.target","descend"=[{"field"="raw.uid_numeric",}],"variant"="sensor","value_type"="number",},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="raw.uid_numeric",},}

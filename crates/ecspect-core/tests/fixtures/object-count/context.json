@@ -1,0 +1,93 @@
+{
+  "@timestamp": "2026-11-21T12:00:00Z",
+  "ecspect": {
+    "class": "finding",
+    "activity": "open"
+  },
+  "event": {
+    "kind": "event",
+    "dataset": "qualification.count.objects",
+    "category": [
+      "intrusion_detection"
+    ],
+    "ecspect": {
+      "finding_context": {
+        "source_family": "primary"
+      },
+      "anomaly_analysis": [
+        {
+          "finding_ref": "/entity",
+          "analysis_targets": [
+            {
+              "binding": "related_user",
+              "name_ref": "/related/user/0"
+            }
+          ],
+          "anomalies": [
+            {
+              "parameter_label": "user_agent",
+              "observations": [
+                {
+                  "observed_value": "curl"
+                },
+                {
+                  "observed_value": "curl"
+                },
+                {
+                  "observed_value": "python"
+                }
+              ]
+            },
+            {
+              "parameter_label": "address",
+              "observations": [
+                {
+                  "observed_value": "192.0.2.1"
+                }
+              ]
+            }
+          ],
+          "baselines": [
+            {
+              "parameter_label": "user_agent",
+              "observations": [
+                {
+                  "observed_value": "curl"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "finding_ref": "/entity",
+          "analysis_targets": [
+            {
+              "binding": "related_user",
+              "name_ref": "/related/user/0"
+            }
+          ],
+          "anomalies": [
+            {
+              "parameter_label": "user_agent",
+              "observations": [
+                {
+                  "observed_value": "curl"
+                }
+              ]
+            }
+          ],
+          "baselines": []
+        }
+      ]
+    }
+  },
+  "entity": {
+    "id": "independent-finding",
+    "sub_type": "detection_finding"
+  },
+  "related": {
+    "user": [
+      "alice"
+    ]
+  }
+}

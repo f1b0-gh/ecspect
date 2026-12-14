@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"cardinality"="array","fields"={"process_ref"={"required"=true,"cardinality"="scalar"},"module_refs"={"required"=true,"cardinality"="array"}}} in
+{"process"=(import "experiment_node_18310.ncl"),"dll"=(import "experiment_node_8094.ncl"),"ecspect.target.process_loaded_modules_link"=ecspect_shared_0,"ecspect.target.parent_process_loaded_modules_link"=ecspect_shared_0,"event.ecspect.process_relationships.primary_ref"={"cardinality"="scalar",},}

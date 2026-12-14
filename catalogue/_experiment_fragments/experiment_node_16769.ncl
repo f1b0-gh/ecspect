@@ -1,0 +1,1 @@
+{"fields"={"identity_ref"={"cardinality"="scalar","required"=true,},"uid_ref"={"cardinality"="scalar",},"uuid_ref"={"cardinality"="scalar",},"uid_alt_ref"={"cardinality"="scalar",},},"any_of"=[["uid_ref"],["uuid_ref"],["uid_alt_ref"]],"forbidden"=["session_ref","credential_uid_ref"],}

@@ -1,0 +1,1 @@
+{"name"="reported_association_clipboard_ocsf_fields","instantiated_as"="reported_association_clipboard","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.reported_association_clipboard.name","type"="keyword"}]}

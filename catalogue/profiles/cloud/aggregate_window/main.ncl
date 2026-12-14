@@ -1,0 +1,1 @@
+{"classes"=["api_activity"],"name"="aggregate_window","requirements"={"domain"="cloud","format_version"=1},"schema"={"fields"={"event.start"={"cardinality"="scalar"},"event.end"={"cardinality"="scalar"},"event.duration"={"cardinality"="scalar"}},"format_version"=1}}

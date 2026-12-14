@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="parent_ref",}],"variant"={"cases"=["logger_observer_product","logger_collector_agent","logger_installed_package","logger_product_definition"],},},"target"={"root"="event.ecspect.collection_logger",},"within"={"kind"="target_reference","field"="product_ref",},}

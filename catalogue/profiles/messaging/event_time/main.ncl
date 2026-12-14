@@ -1,0 +1,1 @@
+({"classes"=["email"],"name"="event_time","requirements"={"domain"="messaging","format_version"=1},"schema"={"fields"={"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

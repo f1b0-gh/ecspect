@@ -1,0 +1,1 @@
+{"name"="email_message","requirements"={"format_version"=1,"domain"="messaging","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"email.message_id"={"type"="wildcard",},},"any_of"=[{"email.from.address"={"type"="keyword",},},{"email.sender.address"={"type"="keyword",},}],},}

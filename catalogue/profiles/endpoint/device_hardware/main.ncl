@@ -1,0 +1,1 @@
+{"name"="device_hardware","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"device.manufacturer"={"type"="keyword",},"device.model.name"={"type"="keyword",},"device.serial_number"={"type"="keyword",},},},}

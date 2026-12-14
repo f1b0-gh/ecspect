@@ -1,0 +1,1 @@
+{"name"="datastore_query","requirements"={"format_version"=1,"domain"="data","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"ecspect.target.query.statement"={"type"="wildcard",},},"any_of"=[{"entity.id"={"type"="keyword",},},{"entity.name"={"type"="keyword",},}],},}

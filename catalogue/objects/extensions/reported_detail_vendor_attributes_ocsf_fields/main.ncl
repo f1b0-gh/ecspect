@@ -1,0 +1,1 @@
+{"name"="reported_detail_vendor_attributes_ocsf_fields","instantiated_as"="reported_detail_vendor_attributes","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.reported_detail_vendor_attributes.severity","type"="keyword"},{"path"="ecspect.target.reported_detail_vendor_attributes.severity_id","type"="long"}]}

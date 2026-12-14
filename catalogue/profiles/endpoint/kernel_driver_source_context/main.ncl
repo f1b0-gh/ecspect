@@ -1,0 +1,1 @@
+{"name"="kernel_driver_source_context","classes"=["kernel"],"requirements"={"format_version"=1,"domain"="endpoint",},"schema"={"format_version"=1,"fields"={"file"=(import "../../../_experiment_fragments/experiment_node_40947.ncl"),},},}

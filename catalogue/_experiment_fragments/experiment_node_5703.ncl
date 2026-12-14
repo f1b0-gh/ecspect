@@ -1,0 +1,1 @@
+{"source"={"root"="threat.software","descend"=[{"field"="ecspect.malware","variant"="generating_rule",},{"field"="uid_rule_uid_ref",}],},"target"={"root"="rule","variant"="generating_rule","descend"=[{"field"="id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=1,"field"="uid_rule_ref","target_field"="id",},}

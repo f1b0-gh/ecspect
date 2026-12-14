@@ -1,0 +1,2 @@
+(let lifecycle = import "../../../library/finding-lifecycle-fields.ncl" in
+({"classes"=["finding","scan"],"name"="finding_lifecycle","requirements"={"domain"="findings","format_version"=1}}) & {schema=({"format_version"=1}) & {fields=({"entity.sub_type"={"cardinality"="scalar"}}) & lifecycle.fields,not_together=[lifecycle.not_together.status]}}) & {"schema"={"fields"={"event.ecspect.result.status_code"={"cardinality"="scalar"}}}}

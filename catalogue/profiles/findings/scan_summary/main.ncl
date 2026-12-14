@@ -1,0 +1,1 @@
+{"name"="scan_summary","classes"=["scan"],"requirements"={"format_version"=1,"domain"="findings"},"schema"={"format_version"=1,"fields"={"event.ecspect.scan_summary.command_uid"={"cardinality"="scalar"},"event.ecspect.scan_summary.items_scanned"={"cardinality"="scalar","minimum"=0}}}}

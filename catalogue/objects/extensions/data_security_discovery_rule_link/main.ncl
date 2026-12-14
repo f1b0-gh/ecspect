@@ -1,0 +1,1 @@
+{"name"="data_security_discovery_rule_link","instantiated_as"="data_security_discovery_rule_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.data_security_discovery_rule_link.discovery_ref","type"="keyword",},{"path"="ecspect.target.data_security_discovery_rule_link.rule_ref","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.details",},{"field"="certificate_ref",}],},"target"=(import "experiment_node_8121.ncl"),}

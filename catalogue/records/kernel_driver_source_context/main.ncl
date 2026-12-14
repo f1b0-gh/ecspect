@@ -1,0 +1,1 @@
+{"record"="kernel_driver_source_context","schema"={"format_version"=1,"fields"={"event.ecspect.source_schema.classification.schema_class"={"cardinality"="scalar","required"=true,"allowed_values"=["kernel_extension_activity"],},"file"=(import "../../_experiment_fragments/experiment_node_40947.ncl"),},},}

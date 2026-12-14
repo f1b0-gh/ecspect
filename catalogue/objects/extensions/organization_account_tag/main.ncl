@@ -1,0 +1,1 @@
+{"name"="organization_account_tag","instantiated_as"="tags","within"=["organization_account_metadata"],"roles"=["target"],"state_graph"=false,"fields"=[{"path"="organization.ecspect.account.tags.key","type"="keyword",},{"path"="organization.ecspect.account.tags.value","type"="keyword",},{"path"="organization.ecspect.account.tags.values","type"="keyword",}],}

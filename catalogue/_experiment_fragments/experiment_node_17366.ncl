@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.container_observation","variant"="orchestrator_resource","descend"=[{"field"="pod_uid_ref",}],},"target"={"root"="orchestrator","descend"=[{"field"="resource",},{"field"="id",}],"value_type"="string","predicates"={"lexical"="uuid",},},}

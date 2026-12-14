@@ -1,0 +1,1 @@
+{"root"="user.entity.display_name","value_type"="string","alternatives"=[{"root"="user.target","value_type"="string","descend"=[{"field"="entity.display_name",}],},{"root"="user.effective","value_type"="string","descend"=[{"field"="entity.display_name",}],}],}

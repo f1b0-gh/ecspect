@@ -1,0 +1,1 @@
+{"name"="email_from_mailboxes","instantiated_as"="from_mailboxes","roles"=["target"],"state_graph"=false,"fields"=[{"path"="email.ecspect.from_mailboxes.binding","type"="keyword","allowed_values"=["mailbox_display","from_address"],},{"path"="email.ecspect.from_mailboxes.values","type"="keyword",},{"path"="email.ecspect.from_mailboxes.value_refs","type"="keyword",}],}

@@ -1,0 +1,1 @@
+[{"root"="user.target","descend"=[{"field"="risk.calculated_score",}],"value_type"="number","predicates"={"numeric"="exact_float32_integer",},},{"root"="user.effective","descend"=[{"field"="risk.calculated_score",}],"value_type"="number","predicates"={"numeric"="exact_float32_integer",},}]

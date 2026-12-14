@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.host_observation","descend"=[{"field"="model_ref",}],},"target"={"root"="device","descend"=[{"field"="model.name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="device_ref","depth"=0,"target_field"="model.name",},}

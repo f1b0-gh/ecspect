@@ -1,0 +1,1 @@
+{"fields"={"product_uid"={"cardinality"="scalar","min_length"=0,},"definition_name"={"cardinality"="scalar","min_length"=0,},},"any_of"=[["product_uid"],["definition_name"]],"forbidden"=["native_ref","uid_ref","name_ref","version_ref","vendor_ref","cpe_ref","language_ref","classification_ref","classification_refs","product_path","product_url"],}

@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"root"="url","variant"={"untagged"=true,"cases"=["observed_original_url"]},"descend"=[{"field"="original"}],"value_type"="string"} in
+{"native_source_url_eb04c15bb71ccf27"={"source"={"root"="package","descend"=[{"field"="ecspect.component.license_url_ref",}],},"target"=ecspect_shared_0,},"native_source_url_e50b871e590edab1"={"source"={"root"="package","descend"=[{"field"="ecspect.component.package_manager_url_ref",}],},"target"=ecspect_shared_0,},}

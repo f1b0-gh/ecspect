@@ -1,0 +1,1 @@
+{"name"="service_target_identity","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"service.target.id"={"type"="keyword",},"service.target.name"={"type"="keyword",},},},}

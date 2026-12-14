@@ -1,0 +1,1 @@
+{"field"="binding","required"=true,"cases"={"target_role"={"forbidden"=["uid_numeric_decimal_ref"],},"principal_user"={"forbidden"=["uid_numeric_ref"],},"assigned_user_role"={"fields"={"name_ref"={"cardinality"="scalar","required"=true,},},"forbidden"=["uid_ref","uid_alt_ref","uid_numeric_ref","uid_numeric_decimal_ref"],},},}

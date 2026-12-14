@@ -1,0 +1,38 @@
+{
+    id = "source_attestation_occurrences",
+    meaning = "Preserve each source attestation and signature occurrence, with declared algorithms and exact reported fingerprint values. This represents source evidence and carries no signature verification result.",
+    records = {
+      attestation_evidence = {
+        fingerprint_algorithms = [
+          { source_id = 1, target_value = "md5" },
+          { source_id = 2, target_value = "sha1" },
+          { source_id = 3, target_value = "sha256" },
+          { source_id = 4, target_value = "sha512" },
+          { source_id = 5, target_value = "ssdeep" },
+          { source_id = 6, target_value = "tlsh" },
+          { source_id = 7, target_value = "quickxorhash" },
+          { source_id = 8, target_value = "sha224" },
+          { source_id = 9, target_value = "sha384" },
+          { source_id = 10, target_value = "sha512_224" },
+          { source_id = 11, target_value = "sha512_256" },
+          { source_id = 12, target_value = "sha3_224" },
+          { source_id = 13, target_value = "sha3_256" },
+          { source_id = 14, target_value = "sha3_384" },
+          { source_id = 15, target_value = "sha3_512" },
+          { source_id = 16, target_value = "xxh3_64" },
+          { source_id = 17, target_value = "xxh3_128" },
+          { source_id = 18, target_value = "imphash" },
+          { source_id = 19, target_value = "npf" },
+          { source_id = 20, target_value = "hassh" },
+        ],
+        signature_algorithms = [
+          { source_id = 1, target_value = "dsa" },
+          { source_id = 2, target_value = "rsa" },
+          { source_id = 3, target_value = "ecdsa" },
+          { source_id = 4, target_value = "authenticode" },
+          { source_id = 5, target_value = "code_signing" },
+          { source_id = 6, target_value = "app_package" },
+        ],
+      },
+    },
+  }

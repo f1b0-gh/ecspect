@@ -1,0 +1,1 @@
+{"fields"={"id"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"reference"={"cardinality"="scalar",},"raw.uid_alt"={"raw_type"="keyword","cardinality"="scalar",},},"forbidden"=(import "experiment_node_480.ncl"),}

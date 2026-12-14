@@ -1,0 +1,1 @@
+({"classes"=["api_activity"],"name"="event_result","requirements"={"domain"="cloud","format_version"=1}}) & {schema=({"format_version"=1}) & {fields=(import "../../../library/event-result-fields.ncl") & {}}}

@@ -1,0 +1,1 @@
+{"name"="package_remediation_link","instantiated_as"="package_remediation_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.package_remediation_link.package_ref","type"="keyword",},{"path"="ecspect.target.package_remediation_link.remediation_ref","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"user_ref"={"root"="user.effective",},"group_ref"={"root"="user.effective","descend"=[{"field"="group",}],"unique"=true,"within"="user_ref",},"permission_refs"={"root"="user.effective","descend"=[{"field"="entity.attributes.permissions",}],"value_type"="string","within"="user_ref",},}

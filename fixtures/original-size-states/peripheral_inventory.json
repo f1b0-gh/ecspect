@@ -1,0 +1,18 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "asset",
+    "action": "query",
+    "dataset": "qualification.state.context"
+  },
+  "ecspect": {
+    "target": {
+      "query": {
+        "result": "exists"
+      }
+    }
+  },
+  "entity": {
+    "name": "observed-peripheral"
+  }
+}

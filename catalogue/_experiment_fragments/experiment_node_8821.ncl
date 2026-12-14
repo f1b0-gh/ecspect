@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.iam_role_observation","descend"=[{"field"="native","variant"="target_role",},{"field"="name_ref",}],},"target"={"root"="entity.target","variant"="iam_role","descend"=[{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=1,"target_field"="name",},}

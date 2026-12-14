@@ -1,0 +1,1 @@
+{"name"="event_attestation","instantiated_as"="attestations","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.attestations.uid","type"="keyword",},{"path"="event.ecspect.attestations.authority_uid","type"="keyword",},{"path"="event.ecspect.attestations.chain_uid","type"="keyword",}],}

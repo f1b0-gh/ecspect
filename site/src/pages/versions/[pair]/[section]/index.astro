@@ -1,0 +1,20 @@
+---
+import Version from '../../../../layouts/Version.astro';
+import { receipt } from '../../../../../scripts/inputs.mjs';
+import { comparison, comparisons, sectionNames } from '../../../../../scripts/version-comparison.mjs';
+export function getStaticPaths() {
+  return comparisons().flatMap(({pair, bySection}) => bySection.map(section => ({ params: { pair, section: section.key }, props: { section } })));
+}
+const { section } = Astro.props;
+const prefix = `${import.meta.env.BASE_URL}versions/${Astro.params.pair}/`;
+const { from_version, to_version } = comparison(Astro.params.pair).manifest;
+---
+<Version title={sectionNames[section.key]} sourceUrl={`${prefix}data/manifest.json`} crumbs={[]}>
+  <p>OCSF {from_version} → {to_version} · {section.info.total} changes.</p>
+  {section.key === 'observables' && <p>This section covers observables in the upstream OCSF schema. {Object.hasOwn(receipt.files, 'observables.md') && <a href={`${import.meta.env.BASE_URL}observables/`}>Browse ECSpect SDK observable recipes</a>}</p>}
+  {section.groups.length > 0 && <><h2>Changed definitions</h2><ul class="groups">{section.groups.map(group => <li>
+    <a href={`${prefix}${section.key}/definitions/${group.id}/`}>{group.label}</a> ({group.changes.length})
+  </li>)}</ul></>}
+  {section.info.files.length > 0 && <><h2>JSON downloads</h2><ul>{section.info.files.map((file: string) =>
+    <li><a download href={`${prefix}data/${file}`}>{file}</a></li>)}</ul></>}
+</Version>

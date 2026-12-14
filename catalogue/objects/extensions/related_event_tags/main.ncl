@@ -1,0 +1,1 @@
+{"name"="related_event_tags","instantiated_as"="tags","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.related_event.tags.tag_name","type"="keyword",},{"path"="event.ecspect.related_event.tags.value","type"="keyword",},{"path"="event.ecspect.related_event.tags.values","type"="keyword",}],"within"=["related_event"],}

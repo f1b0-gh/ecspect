@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"cardinality"="scalar_or_array","fields"={"id"={"cardinality"="native"}}} in
+{"cardinality"="scalar_or_array","fields"={"entity_id"={"cardinality"="native",},"pid"={"cardinality"="scalar",},"start"={"date_pair"=true,},"vpid"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"command_line"={"cardinality"="scalar",},"executable"={"cardinality"="scalar",},"working_directory"={"cardinality"="scalar",},"user"=ecspect_shared_0,"group"=ecspect_shared_0,},}

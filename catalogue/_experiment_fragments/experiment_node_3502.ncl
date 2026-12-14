@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"={"type"={},"resource"={"cardinality"="scalar_or_array","fields"={"label"={"cardinality"="array",},"id"={},"name"={},},},"entity.relationships.administers.entity.id"={"cardinality"="array",},"cluster"={"cardinality"="scalar_or_array","fields"={"id"={},"name"={},},},},}

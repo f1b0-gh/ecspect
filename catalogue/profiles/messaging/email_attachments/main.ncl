@@ -1,0 +1,1 @@
+{"name"="email_attachments","requirements"={"format_version"=2,"domain"="messaging","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"email.attachments.file.name"={"type"="keyword",},},},}

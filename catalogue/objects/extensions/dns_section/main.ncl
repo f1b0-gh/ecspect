@@ -1,0 +1,1 @@
+{"name"="dns_section","instantiated_as"="dns_section","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.dns_section.side","type"="keyword","allowed_values"=["query","response"],},{"path"="ecspect.target.dns_section.record_refs","type"="keyword",},{"path"="ecspect.target.dns_section.tsig_ref","type"="keyword",}],}

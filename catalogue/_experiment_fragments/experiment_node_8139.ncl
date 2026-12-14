@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.digest",},{"field"="algorithm_ref",}],},"target"={"root"="process","descend"=[{"field"="code_signature","variant"="digital_signature",},{"field"="digest_algorithm",}],"value_type"="string",},"within"={"kind"="source_ancestor","depth"=1,},}

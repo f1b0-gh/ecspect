@@ -1,0 +1,1 @@
+{"root"="file","variant"={"cases"=["infected_file","source_file","related_file"],"untagged"=true,},"descend"=[{"field"="code_signature","variant"={"cases"=["digital_signature"],"untagged"=true,},},{"field"="team_id",}],"value_type"="string","alternatives"=(import "experiment_node_17134.ncl"),}

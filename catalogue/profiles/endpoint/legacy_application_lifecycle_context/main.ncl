@@ -1,0 +1,1 @@
+{"name"="legacy_application_lifecycle_context","classes"=["application"],"requirements"={"format_version"=1,"domain"="endpoint",},"schema"={"format_version"=1,"fields"={"event.ecspect.lifecycle_app"={"required"=true,"cardinality"="scalar","fields"={"product_ref"={"required"=true,"cardinality"="scalar",},},},},},}

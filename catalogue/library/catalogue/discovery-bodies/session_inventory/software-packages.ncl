@@ -1,0 +1,1 @@
+{"fields"={"package"={"cardinality"="scalar_or_array","fields"={"name"={"cardinality"="scalar",},"version"={"cardinality"="scalar",},"path"={"cardinality"="scalar",},"reference"={"cardinality"="scalar",},},},},}

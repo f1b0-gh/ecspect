@@ -1,0 +1,1 @@
+{"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="ecspect.details",},{"field"="product_ref",}],},"target"={"root"="observer.ecspect.product_source","variant"="matched_indicator_file_product",},"within"={"kind"="target_ancestor_reference","field"="parent_ref","depth"=2,},}

@@ -1,0 +1,199 @@
+{
+  "format": "ecspect.release-consumer-qualification.v1",
+  "date": "2026-12-06",
+  "environment": "isolated qualification",
+  "releases": {
+    "historical": {
+      "ocsf": "1.9.0",
+      "ecspect_git": "f396bab22c5414689788dae177a6a06076e7a522"
+    },
+    "candidate": {
+      "ocsf": "1.10.0",
+      "ecspect_git": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f"
+    },
+    "dependency_resolution_git": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f"
+  },
+  "selection_sequence": [
+    "historical",
+    "candidate",
+    "historical"
+  ],
+  "rollback": {
+    "historical_and_candidate_pipelinr_journals_complete": true,
+    "normalizr_cross_epoch_schema_refused": true,
+    "detectr_cross_epoch_slice_refused": true,
+    "detectr_candidate_cli_admission": "test-scoped release rebinding of the existing historical finding dataset"
+  },
+  "destinations": {
+    "elasticsearch": {
+      "version": "9.5.6",
+      "http_checks": 23,
+      "documents_per_index": 2,
+      "retry_create_http_status": 409,
+      "restored_alias_and_reopened_both_indices": true
+    },
+    "iceberg_v2": {
+      "historical_snapshot_row_counts": [
+        2,
+        4,
+        6
+      ],
+      "exact_snapshot_readers": [
+        "DuckDB Iceberg SQL",
+        "PyIceberg FileScanTask with direct PyArrow read"
+      ],
+      "matching_sdk_reopens_after_rollback": 2,
+      "recovery_writes_after_each_post_commit_exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "iceberg_v3": {
+      "snapshots": 2,
+      "rows_after_rollback": 18,
+      "duplicate_commits_on_rollback": 0,
+      "projection": "test-specific reversible Arrow physical projection"
+    },
+    "retained_reader_limitation": {
+      "reader": "PyIceberg 0.12.0 scan().to_arrow()",
+      "inactive_list_of_struct": "null reconstructed as empty list at @timestamp.items",
+      "snapshots_affected": 3
+    }
+  },
+  "observable_search": {
+    "registered_definition": "dns-record",
+    "source_events_per_release": 1,
+    "dns_answer_occurrences_per_release": 2,
+    "backend": "Antalya 26.6.8.20004.altinityantalya",
+    "active_bundle_queries": 12,
+    "explicit_epoch_queries": 24,
+    "stored_rows": [
+      2,
+      4,
+      4
+    ],
+    "matched_pair_queries_returning_one": 16,
+    "crossed_pair_queries_returning_zero": 18,
+    "prepublication_matched_queries_returning_zero": 2,
+    "foreign_descriptor_results_refused": 4,
+    "elasticsearch_source_rechecks": {
+      "alias_queries": 12,
+      "pit_pages": 36,
+      "candidate_hits_rechecked": 24,
+      "genuine_matches": 6,
+      "crossed_controls": 6,
+      "crossed_matches": 0
+    }
+  },
+  "cargo": {
+    "root_patch_required_for_new_direct_or_transitive_native_sdk_dependents": true,
+    "upstream_nickel_git": "b81ebe3346971a2cab6d8c618732e65a08776c44",
+    "imbl_sized_chunks_without_consumer_override": "0.1.3",
+    "imbl_sized_chunks_with_consumer_override": "0.2.0",
+    "qualified_adopters": {
+      "Normalizr": "existing equivalent vendored root patch and fixed lock",
+      "Pipelinr": "no linked Nickel or ECSpect crate",
+      "Detectr": "external CLI admits findings, with no linked Nickel or ECSpect crate",
+      "Ursus": "no linked Nickel or ECSpect crate"
+    },
+    "refreshed_against_final_immutable_workspace": true
+  },
+  "private_evidence_manifests_sha256": {
+    "final_consumer_qualification": "a275bf5f23296b5456dfe8f2d8cdb3416e4ada14b01915554fd71cbb0c20a10c",
+    "rehearsal_consumers_and_destinations": "0f152d5d3209eafa021b470d07977bcfb54de20edbe4ff9a169f11be133b290b",
+    "rehearsal_observable_history": "0bb86255f196270f57dafb3d944ad40bf6d61a94b9e7414f6929b187052fa81b",
+    "source_resolution_matrix": "fe2452b7d3ee75911167df9932e56373ee96edbc34f604ce90f9a1235f29bd61"
+  },
+  "consumer_counts_per_release": {
+    "normalizr": {
+      "jsonl": {
+        "records": 11,
+        "accepted": 9,
+        "rejected": 1,
+        "unsupported": 1
+      },
+      "parquet": {
+        "records": 11,
+        "accepted": 9,
+        "rejected": 1,
+        "unsupported": 1
+      }
+    },
+    "pipelinr": {
+      "post_recovery": "complete",
+      "confirmed_output_receipts": 2
+    },
+    "detectr": {
+      "accepted_projection_rows": 9,
+      "rule_matches": 4,
+      "negative_rule_matches": 0,
+      "cli_findings_accepted": 4,
+      "cli_findings_refused": 1
+    },
+    "ursus": {
+      "accepted_partitions": 1,
+      "wrong_generation_refused": true,
+      "unclosed_refused": true,
+      "early_publication_refused": true
+    }
+  },
+  "registered_epochs": {
+    "historical": {
+      "ocsf": "1.9.0",
+      "ecspect_git": "f396bab22c5414689788dae177a6a06076e7a522",
+      "dataset_source": "9f1eb58530173d532c4867edc1836a9e3e7b449fa6b0c6e60112c636c9becca4",
+      "descriptor": "aa8d2d827496dfa3903528cf8955e272078e775dfba5115b5f2e48d0e4f15a0e",
+      "registry": "dad1c14220b77b7f7d79e2296093fcaba063a8d743591420bfad64e5e3692569",
+      "preparation": "0865b4dd55da34d432c720a783f5fa21ee7499b38d262884f6612da391d71272"
+    },
+    "archived_rehearsal": {
+      "ocsf": "1.10.0",
+      "ecspect_git": "d83b5e968c82930e816a58dc2bddea1f7c10c275",
+      "dataset_source": "e31521c2dbfd20ae58d25254ad46f3157261a2f9b1ec69e92a220628ce8f4f59",
+      "descriptor": "59f986762f1728d8016db657987e563cd037a5f3f9581ab668e01c3c81310f3d",
+      "registry": "83cfcb3f4f3c392acf965616e1e7fbb314e03c1662f4d3b900f8378ede97aa30",
+      "preparation": "d692a83539a710e2de5fdb91c7b592baec9a40e9521e338bcef48ad6f4c59d25"
+    },
+    "final": {
+      "ocsf": "1.10.0",
+      "ecspect_git": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+      "dataset_source": "2008c3aa4a4deaf8a7a82bba12e9329441b6b12eb8ac917a02b4b3335df89dec",
+      "descriptor": "c019293ff0e653a4e9d38dfee9c02ea2015615a71d6def2b8e5ed6d0194ba854",
+      "registry": "ac35a60bb86bd1b0373b1c88d0c8ffc3e98547c712390dadf449f0dabca5c6fa",
+      "preparation": "0e48550ea23adbcfed58e13767e868ad9d92ad773d4a33249e2687419594ff86"
+    }
+  },
+  "admitted_consumers": {
+    "historical": {
+      "normalizr_binary": "900e142d1ffbd6a7c33961015626d32f179c0c6b49b5191c806647a8331d0e41",
+      "normalizr_schema": "3c37f493c6be269bad69686c15342aa67cd33c9fb42517a65f64cb6af2c9cb0b",
+      "cli_sha256": "b4c2381b95ed89a28e5bb0b03722069897a3f2efad4a035641c245e9abd46e9d",
+      "dataset_alert_fingerprint": "12532c8495309e3afc8e63e32d03b2b29e101e1b627406995b075d1893a5ad63"
+    },
+    "final": {
+      "normalizr_binary": "830ac6005cbb1ae951e4b88d58d5fbb97f966a47af703eae5c73aae34263c82e",
+      "normalizr_schema": "08d19d163b6523cd42944f12af26515eb8f328654c9b92e3f39a48fd8d7aae44",
+      "cli_sha256": "4fc50d4f13e4840712945e035468d56f882d3a9f781f84445fb49683777a1784",
+      "dataset_alert_fingerprint": "fc7c0bba84c23070debd8f47af0f8555b8fc2465ae2cd0237faea49fd71d06f0"
+    }
+  },
+  "final_linked_release_libraries_sha256": {
+    "sdk": "4647d27c97912035add5db42948a2601cae87a0d78cd9795d7812810fd541d4e",
+    "core": "4811182691d5b60868c0839526d3945a10d48956f6c4208aa30f6e34d787f33c"
+  },
+  "historical_recheck": {
+    "archived_dataset_epochs": 2,
+    "correct_descriptor_parquet_rows_per_epoch": 2,
+    "each_wrong_epoch_refused": true,
+    "exact_original_descriptor_registry_and_preparation_per_archive": true,
+    "archived_observation_ids_preserved": true,
+    "final_active_identity_matches_d83": {
+      "dataset_source": false,
+      "descriptor": false,
+      "registry": false,
+      "preparation": false
+    },
+    "active_final_qualified_separately": true
+  }
+}

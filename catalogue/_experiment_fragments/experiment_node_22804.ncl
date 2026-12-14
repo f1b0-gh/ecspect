@@ -1,0 +1,1 @@
+{"field"="ecspect.target.scan.identity_layout","required"=false,"untagged"={"fields"={"entity"={"fields"={"id"={"cardinality"="scalar","min_length"=1,},"name"={"cardinality"="scalar","min_length"=1,},},},},},"cases"={"reported"={"fields"={"entity"={"fields"={"id"={"cardinality"="scalar","min_length"=0,},"name"={"cardinality"="scalar","min_length"=0,},},},},},},}

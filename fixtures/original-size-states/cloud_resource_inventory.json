@@ -1,0 +1,14 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "asset",
+    "action": "log",
+    "dataset": "qualification.state.context"
+  },
+  "cloud": {
+    "provider": "independently-observed-provider",
+    "account": {
+      "id": "observed-account"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"arrays"=["event.ecspect.application_observation"],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1findings~1finding.yml","definition"="schema/events/findings/finding.yml","definition_deprecated"=false,"pointer"="/schema/fields/event.ecspect.application_observation/fields/type_ref",}

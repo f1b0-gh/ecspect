@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="ecspect.user","variant"="native_user",},{"field"="risk_label_ref",}],},"target"={"root"="user.risk.static_level","value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="risk.static_level",},}

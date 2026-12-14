@@ -1,0 +1,1 @@
+{"name"="ecs_registry","instantiated_as"="registry","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["registry.hive","registry.key","registry.path","registry.value","registry.data.type","registry.data.strings","registry.data.bytes"],},"fields"=[],}

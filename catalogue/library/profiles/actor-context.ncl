@@ -1,0 +1,1 @@
+{"format_version"=1,"fields"={"event.ecspect.actor_observation"={"cardinality"="array","required"=true,"min_items"=1,"fields"={"process_ref"={"cardinality"="scalar",},},},"ecspect.target.event.actor_observation_ref"={"cardinality"="scalar","required"=true,},},}

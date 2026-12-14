@@ -1,0 +1,1 @@
+{"ecspect.actor.host.is_compliant"=[["host"]],"ecspect.actor.host.is_personal"=[["host"]],"ecspect.actor.host.is_shared"=[["host"]],"ecspect.actor.host.is_trusted"=[["host"]],"ecspect.actor.host.is_backed_up"=[["host"]],"ecspect.actor.host.is_supervised"=[["host"]],"ecspect.actor.host.is_mobile_account_active"=[["host"]],}

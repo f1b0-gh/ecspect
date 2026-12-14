@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="script","descend"=[{"field"="ecspect.script",},{"field"="type_ref",}],},"target"={"root"="entity.target","variant"="script","descend"=[{"field"="sub_type",}],"value_type"="string",},"within"={"kind"="source_root",},}

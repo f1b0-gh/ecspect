@@ -1,0 +1,1 @@
+{"fields"=[{"allowed_values"=["source","destination","neither","both"],"path"="event.ecspect.network_observation.point","type"="keyword"},{"path"="event.ecspect.network_observation.point_label","type"="keyword"},{"path"="event.ecspect.network_observation.unmapped_point_code","type"="long"}],"instantiated_as"="network_observation","name"="network_observation","roles"=["target"]}

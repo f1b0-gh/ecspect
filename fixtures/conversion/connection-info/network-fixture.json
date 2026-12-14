@@ -1,0 +1,203 @@
+{
+  "status": "independent_all_session_members_example_pending_native_qualification",
+  "source": {
+    "class_uid": 4001,
+    "activity_id": 1,
+    "connection_info": {
+      "boundary_id": 99,
+      "boundary": "tenant-segment",
+      "community_uid": "1:independent-community-id",
+      "direction_id": 4,
+      "direction": "Local",
+      "flag_history": "ShAD",
+      "protocol_name": "tcp",
+      "protocol_num": 6,
+      "protocol_ver_id": 4,
+      "protocol_ver": "Internet Protocol version 4 (IPv4)",
+      "tcp_flags": 9223372036854775808,
+      "uid": "connection-A",
+      "session": {
+        "uid": "session-A",
+        "uid_alt": "session-alt-A",
+        "created_time": 1730000000123,
+        "is_mfa": false,
+        "is_remote": false,
+        "is_vpn": false,
+        "issuer": "independent-issuer",
+        "terminal": "pts/4",
+        "uuid": "a0f0b000-1111-4222-8333-000000000001",
+        "credential_uid": "credential-A",
+        "count": 3,
+        "expiration_reason": "timeout",
+        "expiration_time": 1730000600123,
+        "created_time_dt": "2024-10-27T03:33:20.123Z",
+        "expiration_time_dt": "2024-10-27T03:43:20.123Z"
+      }
+    },
+    "src_endpoint": {
+      "ip": "127.0.0.1",
+      "port": 49152
+    },
+    "dst_endpoint": {
+      "ip": "127.0.0.1",
+      "port": 22
+    }
+  },
+  "context": {
+    "@timestamp": "2026-11-27T12:00:00Z",
+    "ecspect": {
+      "class": "network",
+      "activity": "connection_open"
+    },
+    "event": {
+      "kind": "event",
+      "category": [
+        "network"
+      ],
+      "dataset": "qualification.connection"
+    },
+    "network": {
+      "protocol": "ssh"
+    },
+    "entity": {
+      "target": [
+        {
+          "id": "unrelated-session",
+          "type": [
+            "session"
+          ],
+          "ecspect": {
+            "context": {
+              "role": "session"
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "ip": "127.0.0.1",
+      "port": 49152
+    },
+    "destination": {
+      "ip": "127.0.0.1",
+      "port": 22
+    }
+  },
+  "expected": {
+    "@timestamp": "2026-11-27T12:00:00Z",
+    "ecspect": {
+      "class": "network",
+      "activity": "connection_open",
+      "target": {
+        "connection_observation": [
+          {
+            "network_ref": "/network",
+            "connection_owner_ref": "/entity/target/1",
+            "boundary_unmapped_code": 99,
+            "boundary_label": "tenant-segment",
+            "direction_local": true,
+            "direction_label": "Local",
+            "community_uid_ref": "/network/community_id",
+            "protocol_name_ref": "/network/transport",
+            "protocol_num_ref": "/network/iana_number",
+            "protocol_version_ref": "/network/type",
+            "protocol_version_label": "Internet Protocol version 4 (IPv4)",
+            "flag_history": "ShAD",
+            "tcp_flags_decimal": "9223372036854775808",
+            "uid_ref": "/entity/target/1/id",
+            "session": {
+              "binding": "target_session",
+              "session_ref": "/entity/target/2",
+              "uid_ref": "/entity/target/2/id/0",
+              "uid_alt_ref": "/entity/target/2/raw/uid_alt",
+              "created_time_millis": 1730000000123,
+              "mfa_used": false,
+              "is_remote": false,
+              "is_vpn": false,
+              "issuer": "independent-issuer",
+              "terminal": "pts/4",
+              "uuid_ref": "/entity/target/2/id/1",
+              "credential_uid_ref": "/entity/target/2/relationships/depends_on/entity/id/0",
+              "identical_count_decimal": "3",
+              "expiration_reason": "timeout",
+              "expiration_time_millis": 1730000600123,
+              "created_time_dt": "2024-10-27T03:33:20.123Z",
+              "expiration_time_dt": "2024-10-27T03:43:20.123Z"
+            }
+          }
+        ]
+      }
+    },
+    "event": {
+      "kind": "event",
+      "category": [
+        "network"
+      ],
+      "dataset": "qualification.connection"
+    },
+    "network": {
+      "protocol": "ssh",
+      "community_id": "1:independent-community-id",
+      "transport": "tcp",
+      "iana_number": "6",
+      "type": "ipv4"
+    },
+    "entity": {
+      "target": [
+        {
+          "id": "unrelated-session",
+          "type": [
+            "session"
+          ],
+          "ecspect": {
+            "context": {
+              "role": "session"
+            }
+          }
+        },
+        {
+          "id": "connection-A",
+          "ecspect": {
+            "context": {
+              "role": "connection"
+            }
+          }
+        },
+        {
+          "id": [
+            "session-A",
+            "a0f0b000-1111-4222-8333-000000000001"
+          ],
+          "type": [
+            "session"
+          ],
+          "raw": {
+            "uid_alt": "session-alt-A"
+          },
+          "ecspect": {
+            "context": {
+              "role": "session"
+            }
+          },
+          "relationships": {
+            "depends_on": {
+              "entity": {
+                "id": [
+                  "credential-A"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "ip": "127.0.0.1",
+      "port": 49152
+    },
+    "destination": {
+      "ip": "127.0.0.1",
+      "port": 22
+    }
+  }
+}

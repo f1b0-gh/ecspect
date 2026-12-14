@@ -1,0 +1,173 @@
+{
+  "selection": {
+    "kind": "event",
+    "definition": "events/findings/finding",
+    "activity": "open",
+    "profiles": []
+  },
+  "source": {
+    "class_uid": 2004,
+    "activity_id": 1,
+    "assignee_group": {
+      "uid": "group-1",
+      "uid_alt": "group-alt",
+      "uid_numeric": -9223372036854775808,
+      "name": "group name",
+      "domain": "EXAMPLE",
+      "desc": "group description",
+      "type": "access policy",
+      "privileges": [
+        "read",
+        "read",
+        "write"
+      ]
+    }
+  },
+  "context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "open",
+      "class": "finding"
+    },
+    "entity": {
+      "id": "independent-finding",
+      "sub_type": "detection_finding"
+    },
+    "event": {
+      "category": [
+        "intrusion_detection"
+      ],
+      "dataset": "qualification.original_size.event_rest",
+      "ecspect": {
+        "finding_context": {
+          "source_family": "primary"
+        }
+      },
+      "kind": "event"
+    },
+    "group": [
+      {
+        "id": "independent-existing-group",
+        "name": "Existing unrelated group"
+      }
+    ]
+  },
+  "expected": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "open",
+      "class": "finding"
+    },
+    "entity": {
+      "id": "independent-finding",
+      "sub_type": "detection_finding"
+    },
+    "event": {
+      "category": [
+        "intrusion_detection"
+      ],
+      "dataset": "qualification.original_size.event_rest",
+      "ecspect": {
+        "finding_context": {
+          "source_family": "primary",
+          "assignee_group_ref": "/group/1"
+        }
+      },
+      "kind": "event"
+    },
+    "group": [
+      {
+        "id": "independent-existing-group",
+        "name": "Existing unrelated group"
+      },
+      {
+        "id": [
+          "group-1",
+          "group-alt",
+          "-9223372036854775808"
+        ],
+        "name": "group name",
+        "domain": "EXAMPLE",
+        "ecspect": {
+          "context": {
+            "role": "assignee_group"
+          },
+          "identity": {
+            "layout": "producer_alternate_numeric"
+          },
+          "group": {
+            "description": "group description",
+            "type": "access policy",
+            "privileges": [
+              "read",
+              "read",
+              "write"
+            ],
+            "privilege_layout": "reported"
+          }
+        }
+      }
+    ]
+  },
+  "declaration": {
+    "source_path": [
+      "assignee_group"
+    ],
+    "source_object": "group",
+    "target_collection": "group",
+    "fields": [
+      {
+        "source": "name",
+        "target": "name"
+      },
+      {
+        "source": "domain",
+        "target": "domain"
+      },
+      {
+        "source": "desc",
+        "target": "ecspect.group.description"
+      },
+      {
+        "source": "type",
+        "target": "ecspect.group.type"
+      },
+      {
+        "source": "privileges",
+        "target": "ecspect.group.privileges",
+        "source_encoding": {
+          "kind": "text_array"
+        }
+      }
+    ],
+    "linked_records": [],
+    "identity": {
+      "kind": "tuple",
+      "target": "id",
+      "layout": "ecspect.identity.layout",
+      "alternate": "uid_alt",
+      "tags": {
+        "producer": "producer",
+        "alternate": "alternate",
+        "producer_alternate": "producer_alternate",
+        "producer_numeric": "producer_numeric",
+        "producer_alternate_numeric": "producer_alternate_numeric"
+      }
+    },
+    "scope": [
+      "ecspect.context.role",
+      "assignee_group"
+    ],
+    "presence_constants": [
+      {
+        "source": "privileges",
+        "target": "ecspect.group.privilege_layout",
+        "value": "reported"
+      }
+    ],
+    "root_reference": {
+      "binding": "finding_assignee_group",
+      "field": "event.ecspect.finding_context.assignee_group_ref"
+    }
+  }
+}

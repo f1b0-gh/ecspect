@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.container_observation","descend"=[{"field"="image",},{"field"="uid_numeric_ref",}],},"target"={"root"="container","descend"=[{"field"="image",},{"field"="id",}],"value_type"="string","predicates"={"lexical"="long_decimal",},},"within"={"kind"="source_reference","field"="native_ref",},}

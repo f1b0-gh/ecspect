@@ -1,0 +1,1 @@
+{"fields"={"network_prefix"={"cardinality"="scalar","required"=true,},"observable_type"={"cardinality"="scalar","allowed_values"=["subnet"],},},"forbidden"=["event_uid","name","native_ref","script_content","seen_mac","type_id","type_uid","unresolved_value","value","value_ref","seen_port","seen_country","advisory_record_uid","value_form","reported_value_text"],}

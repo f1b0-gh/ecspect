@@ -1,0 +1,14 @@
+[package]
+name = "ecspect-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+[lints]
+workspace = true
+[dependencies]
+ecspect-core = { path = "../ecspect-core", version = "0.2.0" }
+serde_json.workspace = true
+[[bin]]
+name = "ecspect"
+path = "src/main.rs"

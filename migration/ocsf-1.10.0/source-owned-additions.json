@@ -1,0 +1,1368 @@
+{
+  "versions": [
+    "1.9.0",
+    "1.10.0"
+  ],
+  "registrations_examined": 116,
+  "registrations_with_new_omissions": 99,
+  "source_members": [
+    "ai_agent.uuid",
+    "application.created_time",
+    "application.created_time_dt",
+    "application.criticality_id",
+    "application.first_seen_time",
+    "application.first_seen_time_dt",
+    "application.last_seen_time",
+    "application.last_seen_time_dt",
+    "application.modified_time",
+    "application.modified_time_dt",
+    "application.src_url",
+    "container.is_privileged",
+    "delegation.audience",
+    "delegation.expiration_time",
+    "delegation.expiration_time_dt",
+    "delegation.scopes",
+    "digital_signature.value",
+    "edge.labels",
+    "file.is_hidden",
+    "file.shannon_entropy",
+    "finding_info.query_info",
+    "finding_info.resolved_time",
+    "finding_info.resolved_time_dt",
+    "job.bytes_processed",
+    "job.bytes_written",
+    "job.progress_current",
+    "job.progress_total",
+    "job.progress_unit",
+    "job.progress_unit_id",
+    "job.queue_name",
+    "job.throughput",
+    "logger.log_facility",
+    "logger.log_facility_id",
+    "logger.received_time",
+    "logger.received_time_dt",
+    "metadata.log_facility",
+    "metadata.log_facility_id",
+    "metadata.received_time",
+    "metadata.received_time_dt",
+    "network_connection_info.icmp_code",
+    "network_connection_info.icmp_type",
+    "network_connection_info.icmp_uid",
+    "network_endpoint.wifi",
+    "network_interface.wifi",
+    "network_traffic.data_bytes",
+    "network_traffic.data_bytes_in",
+    "network_traffic.data_bytes_out",
+    "node.labels",
+    "process.call_stack",
+    "process.token_elevation_type",
+    "process.token_elevation_type_id",
+    "related_event.finding_info",
+    "related_event.raw_data",
+    "related_event.risk_details",
+    "related_event.risk_level",
+    "related_event.risk_level_id",
+    "related_event.risk_score",
+    "related_event.type_id",
+    "session.is_elevated",
+    "trait.desc"
+  ],
+  "decisions": [
+    {
+      "registration": "ocsf.account_change.native_reported_target_user",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.account_change.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.account_change.reported_message_context",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "edge.labels",
+        "node.labels"
+      ]
+    },
+    {
+      "registration": "ocsf.account_change.reported_observations",
+      "fields": [
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.account_change.reported_operation_context",
+      "fields": [
+        "ai_agent.uuid",
+        "delegation.audience",
+        "delegation.expiration_time",
+        "delegation.expiration_time_dt",
+        "delegation.scopes"
+      ]
+    },
+    {
+      "registration": "ocsf.account_change.reported_owned_objects",
+      "fields": [
+        "logger.log_facility",
+        "logger.log_facility_id",
+        "logger.received_time",
+        "logger.received_time_dt",
+        "metadata.log_facility",
+        "metadata.log_facility_id",
+        "metadata.received_time",
+        "metadata.received_time_dt",
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.admin_group_query.reported_actor_device.admin_group_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.api_activity.reported_source_associations",
+      "fields": [
+        "edge.labels",
+        "node.labels"
+      ]
+    },
+    {
+      "registration": "ocsf.api_activity.reported_source_records",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.application_lifecycle.reported_source_records",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url"
+      ]
+    },
+    {
+      "registration": "ocsf.application_security_posture_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.application_security_posture_finding.reported_source_associations",
+      "fields": [
+        "file.is_hidden",
+        "file.shannon_entropy"
+      ]
+    },
+    {
+      "registration": "ocsf.application_security_posture_finding.reported_source_records",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "finding_info.query_info",
+        "finding_info.resolved_time",
+        "finding_info.resolved_time_dt",
+        "related_event.finding_info",
+        "related_event.raw_data",
+        "related_event.risk_details",
+        "related_event.risk_level",
+        "related_event.risk_level_id",
+        "related_event.risk_score",
+        "related_event.type_id",
+        "trait.desc"
+      ]
+    },
+    {
+      "registration": "ocsf.authentication.reported_observations",
+      "fields": [
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.authentication.reported_source_records",
+      "fields": [
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.authorize_session.native_entitlement_subject_user",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.authorize_session.reported_identity_roles",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.authorize_session.reported_source_associations",
+      "fields": [
+        "edge.labels",
+        "node.labels",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.authorize_session.reported_source_records",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.clipboard_activity.reported_source_records",
+      "fields": [
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.cloud_resources_inventory_info.reported_observations.cloud_resource_inventory",
+      "fields": [
+        "container.is_privileged",
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.cloud_resources_inventory_info.reported_owned_objects.cloud_resource_inventory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.compliance_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.config_state.reported_actor_device.configuration_assessment",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.config_state.reported_actor_device.configuration_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.data_security_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.data_security_finding.reported_owned_objects",
+      "fields": [
+        "container.is_privileged",
+        "file.is_hidden",
+        "file.shannon_entropy",
+        "network_endpoint.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.detection_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.dhcp_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.dhcp_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.dhcp_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.dns_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.dns_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.dns_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.email_file_activity.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.email_url_activity.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.entity_management.reported_owned_objects",
+      "fields": [
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.evidence_info.reported_query_evidence",
+      "fields": [
+        "file.is_hidden",
+        "file.shannon_entropy",
+        "job.bytes_processed",
+        "job.bytes_written",
+        "job.progress_current",
+        "job.progress_total",
+        "job.progress_unit",
+        "job.progress_unit_id",
+        "job.queue_name",
+        "job.throughput",
+        "network_connection_info.icmp_code",
+        "network_connection_info.icmp_type",
+        "network_connection_info.icmp_uid",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.file_query.reported_actor_device.file_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.folder_query.reported_actor_device.folder_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.ftp_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ftp_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ftp_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.group_management.reported_identity_roles",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.http_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.http_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.http_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.iam_analysis_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.iam_analysis_finding.reported_identity_roles",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.iam_analysis_finding.reported_source_associations",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.iam_analysis_finding.reported_source_records",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url"
+      ]
+    },
+    {
+      "registration": "ocsf.incident_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.job_query.reported_actor_device.job_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.job_query.reported_source_associations.job_inventory",
+      "fields": [
+        "file.is_hidden",
+        "file.shannon_entropy",
+        "job.bytes_processed",
+        "job.bytes_written",
+        "job.progress_current",
+        "job.progress_total",
+        "job.progress_unit",
+        "job.progress_unit_id",
+        "job.queue_name",
+        "job.throughput"
+      ]
+    },
+    {
+      "registration": "ocsf.kernel_object_query.reported_actor_device.kernel_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.module_query.reported_actor_device.module_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.network_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.network_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.network_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.network_connection_query.reported_actor_device.connection_state",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.reported_actor_device",
+      "fields": [
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.reported_context",
+      "fields": [
+        "ai_agent.uuid",
+        "delegation.audience",
+        "delegation.expiration_time",
+        "delegation.expiration_time_dt",
+        "delegation.scopes"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.reported_load_balancer",
+      "fields": [
+        "network_endpoint.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.reported_message_context",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "edge.labels",
+        "node.labels"
+      ]
+    },
+    {
+      "registration": "ocsf.network_file_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.networks_query.reported_actor_device.network_interface_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.ntp_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ntp_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ntp_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.osint_inventory_info.reported_details",
+      "fields": [
+        "digital_signature.value",
+        "file.is_hidden",
+        "file.shannon_entropy"
+      ]
+    },
+    {
+      "registration": "ocsf.peripheral_device_query.reported_actor_device.peripheral_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.process_query.reported_actor_device.process_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.rdp_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.rdp_activity.native_reported_target_user",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.rdp_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.rdp_activity.reported_observations",
+      "fields": [
+        "container.is_privileged"
+      ]
+    },
+    {
+      "registration": "ocsf.rdp_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.role_management.reported_identity_roles",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.script_activity.reported_source_associations",
+      "fields": [
+        "file.is_hidden",
+        "file.shannon_entropy"
+      ]
+    },
+    {
+      "registration": "ocsf.security_finding.reported_context",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.security_finding.reported_source_records",
+      "fields": [
+        "related_event.finding_info",
+        "related_event.raw_data",
+        "related_event.risk_details",
+        "related_event.risk_level",
+        "related_event.risk_level_id",
+        "related_event.risk_score",
+        "related_event.type_id",
+        "trait.desc"
+      ]
+    },
+    {
+      "registration": "ocsf.service_query.reported_actor_device.service_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.session_query.reported_actor_device.session_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.smb_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.smb_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.smb_activity.reported_observations",
+      "fields": [
+        "container.is_privileged"
+      ]
+    },
+    {
+      "registration": "ocsf.smb_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ssh_activity.cumulative_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ssh_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.ssh_activity.traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.startup_item_query.reported_actor_device.startup_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.startup_item_query.reported_actor_device.startup_inventory_source",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.tunnel_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.tunnel_activity.reported_identity_roles",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.tunnel_activity.reported_source_records",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.user_access.native_entitlement_subject_user",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.user_access.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.user_access.reported_identity_roles",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.user_access.reported_message_context",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "edge.labels",
+        "node.labels"
+      ]
+    },
+    {
+      "registration": "ocsf.user_access.reported_operation_context",
+      "fields": [
+        "ai_agent.uuid",
+        "delegation.audience",
+        "delegation.expiration_time",
+        "delegation.expiration_time_dt",
+        "delegation.scopes"
+      ]
+    },
+    {
+      "registration": "ocsf.user_management.native_reported_target_user",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.user_management.reported_identity_roles",
+      "fields": [
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.user_management.reported_observations",
+      "fields": [
+        "network_interface.wifi"
+      ]
+    },
+    {
+      "registration": "ocsf.user_query.reported_actor_device.user_query_inventory",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.vulnerability_finding.assignee_directory",
+      "fields": []
+    },
+    {
+      "registration": "ocsf.web_resource_access_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.web_resource_access_activity.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.web_resource_access_activity.reported_message_context",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "edge.labels",
+        "node.labels"
+      ]
+    },
+    {
+      "registration": "ocsf.web_resource_access_activity.reported_operation_context",
+      "fields": [
+        "ai_agent.uuid",
+        "delegation.audience",
+        "delegation.expiration_time",
+        "delegation.expiration_time_dt",
+        "delegation.scopes"
+      ]
+    },
+    {
+      "registration": "ocsf.web_resources_activity.proxy_traffic",
+      "fields": [
+        "network_traffic.data_bytes",
+        "network_traffic.data_bytes_in",
+        "network_traffic.data_bytes_out"
+      ]
+    },
+    {
+      "registration": "ocsf.win/registry_key_query.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.win/registry_value_query.reported_actor_device",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    },
+    {
+      "registration": "ocsf.win/windows_service_activity.reported_state",
+      "fields": [
+        "digital_signature.value",
+        "file.is_hidden",
+        "file.shannon_entropy"
+      ]
+    },
+    {
+      "registration": "ocsf.win_prefetch_query.reported_actor_device.prefetch_evidence",
+      "fields": [
+        "application.created_time",
+        "application.created_time_dt",
+        "application.criticality_id",
+        "application.first_seen_time",
+        "application.first_seen_time_dt",
+        "application.last_seen_time",
+        "application.last_seen_time_dt",
+        "application.modified_time",
+        "application.modified_time_dt",
+        "application.src_url",
+        "network_interface.wifi",
+        "process.call_stack",
+        "process.token_elevation_type",
+        "process.token_elevation_type_id",
+        "session.is_elevated"
+      ]
+    }
+  ],
+  "disposition": "These new optional source members have no approved target in the listed source-owned records. The projection preserves its original input and reports each supplied omitted member with its source pointer. Converted fields keep their existing meanings. The geographic predicate handles physical_site separately.",
+  "registered_sample": [
+    {
+      "ids": [
+        "ocsf.network_activity.proxy_traffic",
+        "ocsf.network_activity.osint_malware",
+        "ocsf.network_activity.proxy_connection_info",
+        "ocsf.network_activity.reported_network_proxy"
+      ],
+      "raw_stdout_sha256": "11a03f53e303e7b717c015567ecb57aae3f4af186db72630f93a756fd889759f"
+    },
+    {
+      "ids": [
+        "ocsf.authentication.reported_source_records",
+        "ocsf.authentication.reported_observations",
+        "ocsf.authentication.reported_control_decisions",
+        "ocsf.authentication.reported_risk_assessment"
+      ],
+      "raw_stdout_sha256": "05c3789f55c84ccb30a249594510a98877111c6544a1dcdcd66650b53ce0c69a"
+    },
+    {
+      "ids": [
+        "ocsf.account_change.reported_message_context",
+        "ocsf.account_change.extensions_uid_pair",
+        "ocsf.account_change.reporting_product_uid_pair",
+        "ocsf.account_change.security_confidence"
+      ],
+      "raw_stdout_sha256": "0eb981ec851176755e746a6c0521a2bc9a3c6aac92e0693cd56ccd62a30de62c"
+    },
+    {
+      "ids": [
+        "ocsf.account_change.reported_actor_device",
+        "ocsf.account_change.reported_identity_roles",
+        "ocsf.account_change.reported_observations",
+        "ocsf.account_change.reported_owned_objects"
+      ],
+      "raw_stdout_sha256": "ba80752e486c7f6cb405a66ce2b5f88adf43fa8626630ea536550aca777c2600"
+    },
+    {
+      "ids": [
+        "ocsf.group_management.native_subgroup_relation",
+        "ocsf.group_management.native_privilege_targets",
+        "ocsf.group_management.native_http_request",
+        "ocsf.group_management.reported_identity_roles"
+      ],
+      "raw_stdout_sha256": "0fb2626da965ae279b16c0059e80869ef81662957a85030c68fb54e31efcd641"
+    }
+  ]
+}

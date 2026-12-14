@@ -1,0 +1,1 @@
+{"network.protocol"={"cardinality"="scalar"}}

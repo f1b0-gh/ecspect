@@ -1,0 +1,1 @@
+{"name"="compliance_parameter","instantiated_as"="parameters","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.compliance.parameters.name","type"="keyword",},{"path"="event.ecspect.compliance.parameters.value","type"="keyword",},{"path"="event.ecspect.compliance.parameters.values","type"="keyword",}],"within"=["compliance"],}

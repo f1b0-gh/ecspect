@@ -1,0 +1,1 @@
+{"name"="parent_process_loaded_modules_link","instantiated_as"="parent_process_loaded_modules_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.parent_process_loaded_modules_link.process_ref","type"="keyword",},{"path"="ecspect.target.parent_process_loaded_modules_link.module_refs","type"="keyword",}],}

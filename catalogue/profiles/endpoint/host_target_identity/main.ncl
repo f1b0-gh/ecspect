@@ -1,0 +1,1 @@
+{"name"="host_target_identity","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"host.target.id"={"type"="keyword",},},},}

@@ -1,0 +1,1 @@
+{"name"="email_metadata","instantiated_as"="email","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.email.thread_id","type"="keyword",},{"path"="ecspect.target.email.size","type"="long",},{"path"="ecspect.target.email.is_read","type"="boolean",}],}

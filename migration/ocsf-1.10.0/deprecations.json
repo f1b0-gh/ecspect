@@ -1,0 +1,6107 @@
+{
+  "format_version": 1,
+  "before_version": "1.9.0",
+  "after_version": "1.10.0",
+  "summary": {
+    "before": 191,
+    "after": 192,
+    "by_status": {
+      "added_occurrence": 1,
+      "retained": 191
+    }
+  },
+  "entries": [
+    {
+      "pointer": "/classes/account_change",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>user_management</code> class instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "user_management"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>user_management</code> class instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "user_management"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "user_management",
+          "pointer": "/classes/user_management"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "user_management",
+          "pointer": "/classes/user_management"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/account_change/attributes/policy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>policies</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "policies"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>policies</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "policies"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "policies",
+          "pointer": "/classes/account_change/attributes/policies"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "policies",
+          "pointer": "/classes/account_change/attributes/policies"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/account_change/attributes/user_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_user</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_user"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_user</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_user"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_user",
+          "pointer": "/dictionary/attributes/updated_user"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_user",
+          "pointer": "/dictionary/attributes/updated_user"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/admin_group_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/application_lifecycle/attributes/app",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>application</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>application</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "application",
+          "pointer": "/classes/application_lifecycle/attributes/application"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "application",
+          "pointer": "/classes/application_lifecycle/attributes/application"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/application_security_posture_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/application_security_posture_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/application_security_posture_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/application_security_posture_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/application_security_posture_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/application_security_posture_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/authorize_session/attributes/group",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>groups</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "groups"
+        ]
+      },
+      "after": {
+        "message": "Use <code>groups</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "groups"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "groups",
+          "pointer": "/classes/authorize_session/attributes/groups"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "groups",
+          "pointer": "/classes/authorize_session/attributes/groups"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/compliance_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/compliance_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/compliance_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/compliance_finding/attributes/resource",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>resources</code> attribute instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>resources</code> attribute instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/compliance_finding/attributes/resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/compliance_finding/attributes/resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/compliance_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/compliance_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/compliance_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/config_state",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>compliance_finding</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance_finding"
+        ]
+      },
+      "after": {
+        "message": "Use <code>compliance_finding</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance_finding"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance_finding",
+          "pointer": "/classes/compliance_finding"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance_finding",
+          "pointer": "/classes/compliance_finding"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/config_state/attributes/cis_benchmark_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/data_security_finding/attributes/activity_id/enum/4",
+      "kind": "enum",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>status_id</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "status_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>status_id</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "status_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "status_id",
+          "pointer": "/classes/data_security_finding/attributes/status_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "status_id",
+          "pointer": "/classes/data_security_finding/attributes/status_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/data_security_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/data_security_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/data_security_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/data_security_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/data_security_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/data_security_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/data_security_finding/attributes/type_uid/enum/200604",
+      "kind": "enum",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>status_id</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "status_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>status_id</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "status_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "status_id",
+          "pointer": "/classes/data_security_finding/attributes/status_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "status_id",
+          "pointer": "/classes/data_security_finding/attributes/status_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/detection_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/detection_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/detection_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/detection_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/detection_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/detection_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/dhcp_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/dhcp_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/dhcp_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/dns_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/dns_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/dns_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/dns_zone_transfer_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "added_occurrence",
+      "before": null,
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/dns_zone_transfer_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "prior_dictionary_pointer": "/dictionary/attributes/proxy"
+    },
+    {
+      "pointer": "/classes/email_activity/attributes/smtp_hello",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>command</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "command"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>command</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "command"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "command",
+          "pointer": "/classes/email_activity/attributes/command"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "command",
+          "pointer": "/classes/email_activity/attributes/command"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/email_file_activity",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>email_activity</code> class with the <code>email.files[]</code> array instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "email_activity"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>email_activity</code> class with the <code>email.files[]</code> array instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "email_activity"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "email_activity",
+          "pointer": "/classes/email_activity"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "email_activity",
+          "pointer": "/classes/email_activity"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/email_file_activity/attributes/email_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>email.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "email.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>email.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "email.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "email.uid",
+          "pointer": "/objects/email/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "email.uid",
+          "pointer": "/objects/email/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/email_url_activity",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>email_activity</code> class with the <code>email.urls[]</code> array instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "email_activity"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>email_activity</code> class with the <code>email.urls[]</code> array instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "email_activity"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "email_activity",
+          "pointer": "/classes/email_activity"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "email_activity",
+          "pointer": "/classes/email_activity"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/email_url_activity/attributes/email_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>email.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "email.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>email.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "email.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "email.uid",
+          "pointer": "/objects/email/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "email.uid",
+          "pointer": "/objects/email/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/entity_management/attributes/entity_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_entity</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_entity"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_entity</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_entity"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_entity",
+          "pointer": "/classes/entity_management/attributes/updated_entity"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_entity",
+          "pointer": "/classes/entity_management/attributes/updated_entity"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/file_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/folder_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/ftp_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/ftp_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/ftp_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/group_management/attributes/resource",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "User <code>resources</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "after": {
+        "message": "User <code>resources</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/group_management/attributes/resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/group_management/attributes/resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/group_management/attributes/user",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>users</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "users"
+        ]
+      },
+      "after": {
+        "message": "Use <code>users</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "users"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "users",
+          "pointer": "/classes/group_management/attributes/users"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "users",
+          "pointer": "/classes/group_management/attributes/users"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/http_activity/attributes/http_status",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>http_response.code</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "http_response.code"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>http_response.code</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "http_response.code"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "http_response.code",
+          "pointer": "/objects/http_response/attributes/code"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "http_response.code",
+          "pointer": "/objects/http_response/attributes/code"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/http_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/http_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/http_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/iam_analysis_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/iam_analysis_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/iam_analysis_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/iam_analysis_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/iam_analysis_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/iam_analysis_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/incident_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/incident_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/incident_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/incident_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/incident_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/incident_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/job_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/kernel_object_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/module_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/network_activity/attributes/is_src_dst_assignment_known",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>initiator_id</code> instead, which provides richer semantics for bi-flow and asymmetric flow scenarios.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "initiator_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>initiator_id</code> instead, which provides richer semantics for bi-flow and asymmetric flow scenarios.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "initiator_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "initiator_id",
+          "pointer": "/classes/network_activity/attributes/initiator_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "initiator_id",
+          "pointer": "/classes/network_activity/attributes/initiator_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/network_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/network_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/network_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/network_connection_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/network_file_activity",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the new <code>file_hosting</code> class in the Application category.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "file_hosting"
+        ]
+      },
+      "after": {
+        "message": "Use the new <code>file_hosting</code> class in the Application category.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "file_hosting"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "file_hosting",
+          "pointer": "/classes/file_hosting"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "file_hosting",
+          "pointer": "/classes/file_hosting"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/network_file_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/network_file_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/network_file_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/networks_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/ntp_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/ntp_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/ntp_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/peripheral_device_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/process_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/rdp_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/rdp_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/rdp_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/security_finding",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the new specific classes according to the use-case: <code>vulnerability_finding</code>, <code>compliance_finding</code>, <code>detection_finding</code>, <code>incident_finding</code>, <code>data_security_finding</code>.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "vulnerability_finding",
+          "compliance_finding",
+          "detection_finding",
+          "incident_finding",
+          "data_security_finding"
+        ]
+      },
+      "after": {
+        "message": "Use the new specific classes according to the use-case: <code>vulnerability_finding</code>, <code>compliance_finding</code>, <code>detection_finding</code>, <code>incident_finding</code>, <code>data_security_finding</code>.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "vulnerability_finding",
+          "compliance_finding",
+          "detection_finding",
+          "incident_finding",
+          "data_security_finding"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "vulnerability_finding",
+          "pointer": "/classes/vulnerability_finding"
+        },
+        {
+          "reference": "compliance_finding",
+          "pointer": "/classes/compliance_finding"
+        },
+        {
+          "reference": "detection_finding",
+          "pointer": "/classes/detection_finding"
+        },
+        {
+          "reference": "incident_finding",
+          "pointer": "/classes/incident_finding"
+        },
+        {
+          "reference": "data_security_finding",
+          "pointer": "/classes/data_security_finding"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "vulnerability_finding",
+          "pointer": "/classes/vulnerability_finding"
+        },
+        {
+          "reference": "compliance_finding",
+          "pointer": "/classes/compliance_finding"
+        },
+        {
+          "reference": "detection_finding",
+          "pointer": "/classes/detection_finding"
+        },
+        {
+          "reference": "incident_finding",
+          "pointer": "/classes/incident_finding"
+        },
+        {
+          "reference": "data_security_finding",
+          "pointer": "/classes/data_security_finding"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/security_finding/attributes/cis_csc",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>cis_control</code> object instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "cis_control"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>cis_control</code> object instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "cis_control"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cis_control",
+          "pointer": "/objects/cis_control"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cis_control",
+          "pointer": "/objects/cis_control"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/security_finding/attributes/evidence",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidences</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "evidences"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidences</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "evidences"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidences",
+          "pointer": "/dictionary/attributes/evidences"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidences",
+          "pointer": "/dictionary/attributes/evidences"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/service_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/session_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/smb_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/smb_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/smb_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/software_info/attributes/package",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>sbom</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "sbom"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>sbom</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "sbom"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "sbom",
+          "pointer": "/classes/software_info/attributes/sbom"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "sbom",
+          "pointer": "/classes/software_info/attributes/sbom"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/ssh_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/ssh_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/ssh_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/startup_item_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/tunnel_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/tunnel_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/tunnel_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/user_access",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>user_management</code> class instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "user_management"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>user_management</code> class instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "user_management"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "user_management",
+          "pointer": "/classes/user_management"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "user_management",
+          "pointer": "/classes/user_management"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/user_access/attributes/resource",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>resources</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>resources</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/user_access/attributes/resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/user_access/attributes/resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/user_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/vulnerability_finding/attributes/comment",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>notes</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "notes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/vulnerability_finding/attributes/notes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "notes",
+          "pointer": "/classes/vulnerability_finding/attributes/notes"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/vulnerability_finding/attributes/resource",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>resources</code> attribute instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>resources</code> attribute instead.",
+        "since": "1.3.0",
+        "superseded_by": [
+          "resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/vulnerability_finding/attributes/resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "resources",
+          "pointer": "/classes/vulnerability_finding/attributes/resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/vulnerability_finding/attributes/ticket",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tickets</code> instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "tickets"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/vulnerability_finding/attributes/tickets"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tickets",
+          "pointer": "/classes/vulnerability_finding/attributes/tickets"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/web_resource_access_activity",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>web_resources_activity</code> class with the <code>security_control</code> and/or <code>network_proxy</code> profile instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "web_resources_activity"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>web_resources_activity</code> class with the <code>security_control</code> and/or <code>network_proxy</code> profile instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "web_resources_activity"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "web_resources_activity",
+          "pointer": "/classes/web_resources_activity"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "web_resources_activity",
+          "pointer": "/classes/web_resources_activity"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/web_resource_access_activity/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/web_resource_access_activity/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/classes/web_resource_access_activity/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/web_resources_activity/attributes/web_resources_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_web_resources</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_web_resources"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_web_resources</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_web_resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_web_resources",
+          "pointer": "/classes/web_resources_activity/attributes/updated_web_resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_web_resources",
+          "pointer": "/classes/web_resources_activity/attributes/updated_web_resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/win~1prefetch_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.file</code> and set <code>query_type_id</code> to <code>Prefetch</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.file</code> and set <code>query_type_id</code> to <code>Prefetch</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/win~1registry_key_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_key</code> and set <code>query_type_id</code> to <code>Registry Key</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_key</code> and set <code>query_type_id</code> to <code>Registry Key</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/classes/win~1registry_value_query",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_value</code> and set <code>query_type_id</code> to <code>Registry Value</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_value</code> and set <code>query_type_id</code> to <code>Registry Value</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidence_info",
+          "pointer": "/classes/evidence_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/app",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>application</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>application</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "application",
+          "pointer": "/dictionary/attributes/application"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "application",
+          "pointer": "/dictionary/attributes/application"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cis_benchmark",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cis_benchmark_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cis_csc",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>cis_control</code> object instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "cis_control"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>cis_control</code> object instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "cis_control"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cis_control",
+          "pointer": "/objects/cis_control"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cis_control",
+          "pointer": "/objects/cis_control"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/compliance_references",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/compliance_standards",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/coordinates",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>lat</code> and <code>long</code> attributes instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "lat",
+          "long"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>lat</code> and <code>long</code> attributes instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "lat",
+          "long"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "lat",
+          "pointer": "/dictionary/attributes/lat"
+        },
+        {
+          "reference": "long",
+          "pointer": "/dictionary/attributes/long"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "lat",
+          "pointer": "/dictionary/attributes/lat"
+        },
+        {
+          "reference": "long",
+          "pointer": "/dictionary/attributes/long"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cpu_cores",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>cpu_info_list[*].cores</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cores"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>cpu_info_list[*].cores</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cores"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].cores",
+          "pointer": "/objects/cpu_info/attributes/cores"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].cores",
+          "pointer": "/objects/cpu_info/attributes/cores"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cpu_speed",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>cpu_info_list[*].speed_mhz</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].speed_mhz"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>cpu_info_list[*].speed_mhz</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].speed_mhz"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].speed_mhz",
+          "pointer": "/objects/cpu_info/attributes/speed_mhz"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].speed_mhz",
+          "pointer": "/objects/cpu_info/attributes/speed_mhz"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cpu_type",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>cpu_info_list[*].model</code> and <code>cpu_info_list[*].vendor_name</code> attributes instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].model",
+          "cpu_info_list[*].vendor_name"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>cpu_info_list[*].model</code> and <code>cpu_info_list[*].vendor_name</code> attributes instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].model",
+          "cpu_info_list[*].vendor_name"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].model",
+          "pointer": "/objects/cpu_info/attributes/model"
+        },
+        {
+          "reference": "cpu_info_list[*].vendor_name",
+          "pointer": "/objects/cpu_info/attributes/vendor_name"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].model",
+          "pointer": "/objects/cpu_info/attributes/model"
+        },
+        {
+          "reference": "cpu_info_list[*].vendor_name",
+          "pointer": "/objects/cpu_info/attributes/vendor_name"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/customer_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>tenant_uid</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tenant_uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>tenant_uid</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tenant_uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tenant_uid",
+          "pointer": "/dictionary/attributes/tenant_uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tenant_uid",
+          "pointer": "/dictionary/attributes/tenant_uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cwe_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>related_cwes[*].uid</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>related_cwes[*].uid</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "related_cwes[*].uid",
+          "pointer": "/objects/cwe/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "related_cwes[*].uid",
+          "pointer": "/objects/cwe/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/cwe_url",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>related_cwes[*].src_url</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].src_url"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>related_cwes[*].src_url</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].src_url"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "related_cwes[*].src_url",
+          "pointer": "/objects/cwe/attributes/src_url"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "related_cwes[*].src_url",
+          "pointer": "/objects/cwe/attributes/src_url"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/delivered_to",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>delivered_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "delivered_to_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>delivered_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "delivered_to_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "delivered_to_list",
+          "pointer": "/dictionary/attributes/delivered_to_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "delivered_to_list",
+          "pointer": "/dictionary/attributes/delivered_to_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/email_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>email.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "email.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>email.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "email.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "email.uid",
+          "pointer": "/objects/email/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "email.uid",
+          "pointer": "/objects/email/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/entity_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_entity</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_entity"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_entity</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_entity"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_entity",
+          "pointer": "/dictionary/attributes/updated_entity"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_entity",
+          "pointer": "/dictionary/attributes/updated_entity"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/evidence",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>evidences</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "evidences"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>evidences</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "evidences"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "evidences",
+          "pointer": "/dictionary/attributes/evidences"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "evidences",
+          "pointer": "/dictionary/attributes/evidences"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/extension",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>extensions</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "extensions"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>extensions</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "extensions"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "extensions",
+          "pointer": "/dictionary/attributes/extensions"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "extensions",
+          "pointer": "/dictionary/attributes/extensions"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/extension_list",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>tls_extension_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tls_extension_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>tls_extension_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tls_extension_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tls_extension_list",
+          "pointer": "/dictionary/attributes/tls_extension_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tls_extension_list",
+          "pointer": "/dictionary/attributes/tls_extension_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/fix_available",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>is_fix_available</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_fix_available"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>is_fix_available</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_fix_available"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "is_fix_available",
+          "pointer": "/dictionary/attributes/is_fix_available"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "is_fix_available",
+          "pointer": "/dictionary/attributes/is_fix_available"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/group_name",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>group.name</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "group.name"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>group.name</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "group.name"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "group.name",
+          "pointer": "/objects/group/attributes/name"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "group.name",
+          "pointer": "/objects/group/attributes/name"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/http_only",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>is_http_only</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_http_only"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>is_http_only</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_http_only"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "is_http_only",
+          "pointer": "/dictionary/attributes/is_http_only"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "is_http_only",
+          "pointer": "/dictionary/attributes/is_http_only"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/http_status",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>http_response.code</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "http_response.code"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>http_response.code</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "http_response.code"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "http_response.code",
+          "pointer": "/objects/http_response/attributes/code"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "http_response.code",
+          "pointer": "/objects/http_response/attributes/code"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/imei",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>imei_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "imei_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>imei_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "imei_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "imei_list",
+          "pointer": "/dictionary/attributes/imei_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "imei_list",
+          "pointer": "/dictionary/attributes/imei_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/is_src_dst_assignment_known",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>initiator_id</code> instead, which provides richer semantics for bi-flow and asymmetric flow scenarios.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "initiator_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>initiator_id</code> instead, which provides richer semantics for bi-flow and asymmetric flow scenarios.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "initiator_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "initiator_id",
+          "pointer": "/dictionary/attributes/initiator_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "initiator_id",
+          "pointer": "/dictionary/attributes/initiator_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/kb_articles",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>kb_article_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "kb_article_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>kb_article_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "kb_article_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "kb_article_list",
+          "pointer": "/dictionary/attributes/kb_article_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "kb_article_list",
+          "pointer": "/dictionary/attributes/kb_article_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/packages",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>affected_packages</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "affected_packages"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>affected_packages</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "affected_packages"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "affected_packages",
+          "pointer": "/dictionary/attributes/affected_packages"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "affected_packages",
+          "pointer": "/dictionary/attributes/affected_packages"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/product_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/project_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>account.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "account.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>account.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "account.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "account.uid",
+          "pointer": "/objects/account/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "account.uid",
+          "pointer": "/objects/account/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/proxy",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>proxy_endpoint</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "proxy_endpoint"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/dictionary/attributes/proxy_endpoint"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "proxy_endpoint",
+          "pointer": "/dictionary/attributes/proxy_endpoint"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/reply_to",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>reply_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "reply_to_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>reply_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "reply_to_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "reply_to_list",
+          "pointer": "/dictionary/attributes/reply_to_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "reply_to_list",
+          "pointer": "/dictionary/attributes/reply_to_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/resources_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_resources</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_resources"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_resources</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_resources",
+          "pointer": "/dictionary/attributes/updated_resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_resources",
+          "pointer": "/dictionary/attributes/updated_resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/secure",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>is_secure</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_secure"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>is_secure</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_secure"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "is_secure",
+          "pointer": "/dictionary/attributes/is_secure"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "is_secure",
+          "pointer": "/dictionary/attributes/is_secure"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/smtp_from",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>from</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "from"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>from</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "from"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "from",
+          "pointer": "/dictionary/attributes/from"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "from",
+          "pointer": "/dictionary/attributes/from"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/smtp_hello",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>command</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "command"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>command</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "command"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "command",
+          "pointer": "/dictionary/attributes/command"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "command",
+          "pointer": "/dictionary/attributes/command"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/smtp_to",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>to</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "to"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>to</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "to"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "to",
+          "pointer": "/dictionary/attributes/to"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "to",
+          "pointer": "/dictionary/attributes/to"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/tactics",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>tactic</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tactic"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>tactic</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tactic"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tactic",
+          "pointer": "/dictionary/attributes/tactic"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tactic",
+          "pointer": "/dictionary/attributes/tactic"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/tag",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>labels</code> or <code>tags</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "labels",
+          "tags"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>labels</code> or <code>tags</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "labels",
+          "tags"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "labels",
+          "pointer": "/dictionary/attributes/labels"
+        },
+        {
+          "reference": "tags",
+          "pointer": "/dictionary/attributes/tags"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "labels",
+          "pointer": "/dictionary/attributes/labels"
+        },
+        {
+          "reference": "tags",
+          "pointer": "/dictionary/attributes/tags"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/tid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "<code>tid</code> is deprecated in favor of <code>ptid</code>. <code>ptid</code> has type <code>long_t</code> which can accommodate the thread identifiers returned by all platforms (e.g. 64-bit on MacOS).",
+        "since": "1.6.0",
+        "superseded_by": [
+          "ptid"
+        ]
+      },
+      "after": {
+        "message": "<code>tid</code> is deprecated in favor of <code>ptid</code>. <code>ptid</code> has type <code>long_t</code> which can accommodate the thread identifiers returned by all platforms (e.g. 64-bit on MacOS).",
+        "since": "1.6.0",
+        "superseded_by": [
+          "ptid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "ptid",
+          "pointer": "/dictionary/attributes/ptid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "ptid",
+          "pointer": "/dictionary/attributes/ptid"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/user_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_user</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_user"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_user</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_user"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_user",
+          "pointer": "/dictionary/attributes/updated_user"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_user",
+          "pointer": "/dictionary/attributes/updated_user"
+        }
+      ]
+    },
+    {
+      "pointer": "/dictionary/attributes/web_resources_result",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>updated_web_resources</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_web_resources"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>updated_web_resources</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "updated_web_resources"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "updated_web_resources",
+          "pointer": "/dictionary/attributes/updated_web_resources"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "updated_web_resources",
+          "pointer": "/dictionary/attributes/updated_web_resources"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/account/attributes/type_id/enum/3",
+      "kind": "enum",
+      "status": "retained",
+      "before": {
+        "message": "Utilize <code>user.type_id</code> to represent this information.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "user.type_id"
+        ]
+      },
+      "after": {
+        "message": "Utilize <code>user.type_id</code> to represent this information.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "user.type_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "user.type_id",
+          "pointer": "/objects/user/attributes/type_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "user.type_id",
+          "pointer": "/objects/user/attributes/type_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/account/attributes/type_id/enum/4",
+      "kind": "enum",
+      "status": "retained",
+      "before": {
+        "message": "Utilize <code>user.type_id</code> to represent this information.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "user.type_id"
+        ]
+      },
+      "after": {
+        "message": "Utilize <code>user.type_id</code> to represent this information.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "user.type_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "user.type_id",
+          "pointer": "/objects/user/attributes/type_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "user.type_id",
+          "pointer": "/objects/user/attributes/type_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/actor/attributes/app_name",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>application.name</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application.name"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>application.name</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application.name"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "application.name",
+          "pointer": "/objects/application/attributes/name"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "application.name",
+          "pointer": "/objects/application/attributes/name"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/actor/attributes/app_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>application.uid</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>application.uid</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "application.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "application.uid",
+          "pointer": "/objects/application/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "application.uid",
+          "pointer": "/objects/application/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/actor/attributes/invoked_by",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>application</code> attribute instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "application"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>application</code> attribute instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "application"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "application",
+          "pointer": "/objects/actor/attributes/application"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "application",
+          "pointer": "/objects/actor/attributes/application"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/analytic/attributes/related_analytics",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Related Analytics has been decoupled from this object, instead use <code>finding_info.related_analytics</code>.",
+        "since": "1.0.0",
+        "superseded_by": [
+          "finding_info.related_analytics"
+        ]
+      },
+      "after": {
+        "message": "Related Analytics has been decoupled from this object, instead use <code>finding_info.related_analytics</code>.",
+        "since": "1.0.0",
+        "superseded_by": [
+          "finding_info.related_analytics"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "finding_info.related_analytics",
+          "pointer": "/objects/finding_info/attributes/related_analytics"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "finding_info.related_analytics",
+          "pointer": "/objects/finding_info/attributes/related_analytics"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/attack/attributes/tactics",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>tactic</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tactic"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>tactic</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tactic"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tactic",
+          "pointer": "/objects/attack/attributes/tactic"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tactic",
+          "pointer": "/objects/attack/attributes/tactic"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cis_benchmark",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cis_benchmark_result",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>compliance.checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance.checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "compliance.checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cis_csc",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>cis_control</code> object instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "cis_control"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>cis_control</code> object instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "cis_control"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cis_control",
+          "pointer": "/objects/cis_control"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cis_control",
+          "pointer": "/objects/cis_control"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cloud/attributes/project_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>account.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "account.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>account.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "account.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "account.uid",
+          "pointer": "/objects/account/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "account.uid",
+          "pointer": "/objects/account/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/compliance/attributes/compliance_references",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/compliance/attributes/compliance_standards",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "checks"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>checks</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "checks"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "checks",
+          "pointer": "/objects/compliance/attributes/checks"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/compliance/attributes/status_detail",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>status_details</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "status_details"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>status_details</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "status_details"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "status_details",
+          "pointer": "/objects/compliance/attributes/status_details"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "status_details",
+          "pointer": "/objects/compliance/attributes/status_details"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/container/attributes/tag",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>labels</code> or <code>tags</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "labels",
+          "tags"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>labels</code> or <code>tags</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "labels",
+          "tags"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "labels",
+          "pointer": "/objects/container/attributes/labels"
+        },
+        {
+          "reference": "tags",
+          "pointer": "/objects/container/attributes/tags"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "labels",
+          "pointer": "/objects/container/attributes/labels"
+        },
+        {
+          "reference": "tags",
+          "pointer": "/objects/container/attributes/tags"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cve/attributes/cwe",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>related_cwes</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "related_cwes"
+        ]
+      },
+      "after": {
+        "message": "Use <code>related_cwes</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "related_cwes"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "related_cwes",
+          "pointer": "/objects/cve/attributes/related_cwes"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "related_cwes",
+          "pointer": "/objects/cve/attributes/related_cwes"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cve/attributes/cwe_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>related_cwes[*].uid</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>related_cwes[*].uid</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "related_cwes[*].uid",
+          "pointer": "/objects/cwe/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "related_cwes[*].uid",
+          "pointer": "/objects/cwe/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/cve/attributes/cwe_url",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>related_cwes[*].src_url</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].src_url"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>related_cwes[*].src_url</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "related_cwes[*].src_url"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "related_cwes[*].src_url",
+          "pointer": "/objects/cwe/attributes/src_url"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "related_cwes[*].src_url",
+          "pointer": "/objects/cwe/attributes/src_url"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/database/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/database/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/database/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/databucket/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/databucket/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/databucket/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/databucket/attributes/group",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>groups</code> attribute instead.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "groups"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>groups</code> attribute instead.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "groups"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "groups",
+          "pointer": "/objects/databucket/attributes/groups"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "groups",
+          "pointer": "/objects/databucket/attributes/groups"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device/attributes/imei",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>imei_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "imei_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>imei_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "imei_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "imei_list",
+          "pointer": "/objects/device/attributes/imei_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "imei_list",
+          "pointer": "/objects/device/attributes/imei_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device_hw_info/attributes/cpu_architecture",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>cpu_info_list[*].cpu_architecture</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cpu_architecture"
+        ]
+      },
+      "after": {
+        "message": "Use <code>cpu_info_list[*].cpu_architecture</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cpu_architecture"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].cpu_architecture",
+          "pointer": "/objects/cpu_info/attributes/cpu_architecture"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].cpu_architecture",
+          "pointer": "/objects/cpu_info/attributes/cpu_architecture"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device_hw_info/attributes/cpu_architecture_id",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>cpu_info_list[*].cpu_architecture_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cpu_architecture_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>cpu_info_list[*].cpu_architecture_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cpu_architecture_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].cpu_architecture_id",
+          "pointer": "/objects/cpu_info/attributes/cpu_architecture_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].cpu_architecture_id",
+          "pointer": "/objects/cpu_info/attributes/cpu_architecture_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device_hw_info/attributes/cpu_bits",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>cpu_info_list[*].cpu_bits</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cpu_bits"
+        ]
+      },
+      "after": {
+        "message": "Use <code>cpu_info_list[*].cpu_bits</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cpu_bits"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].cpu_bits",
+          "pointer": "/objects/cpu_info/attributes/cpu_bits"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].cpu_bits",
+          "pointer": "/objects/cpu_info/attributes/cpu_bits"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device_hw_info/attributes/cpu_cores",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>cpu_info_list[*].cores</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cores"
+        ]
+      },
+      "after": {
+        "message": "Use <code>cpu_info_list[*].cores</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].cores"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].cores",
+          "pointer": "/objects/cpu_info/attributes/cores"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].cores",
+          "pointer": "/objects/cpu_info/attributes/cores"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device_hw_info/attributes/cpu_speed",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>cpu_info_list[*].speed_mhz</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].speed_mhz"
+        ]
+      },
+      "after": {
+        "message": "Use <code>cpu_info_list[*].speed_mhz</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].speed_mhz"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].speed_mhz",
+          "pointer": "/objects/cpu_info/attributes/speed_mhz"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].speed_mhz",
+          "pointer": "/objects/cpu_info/attributes/speed_mhz"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/device_hw_info/attributes/cpu_type",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>cpu_info_list[*].model</code> and <code>cpu_info_list[*].vendor_name</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].model",
+          "cpu_info_list[*].vendor_name"
+        ]
+      },
+      "after": {
+        "message": "Use <code>cpu_info_list[*].model</code> and <code>cpu_info_list[*].vendor_name</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "cpu_info_list[*].model",
+          "cpu_info_list[*].vendor_name"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "cpu_info_list[*].model",
+          "pointer": "/objects/cpu_info/attributes/model"
+        },
+        {
+          "reference": "cpu_info_list[*].vendor_name",
+          "pointer": "/objects/cpu_info/attributes/vendor_name"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "cpu_info_list[*].model",
+          "pointer": "/objects/cpu_info/attributes/model"
+        },
+        {
+          "reference": "cpu_info_list[*].vendor_name",
+          "pointer": "/objects/cpu_info/attributes/vendor_name"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/discovery_details/attributes/occurrence_details",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>occurrences</code> instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "occurrences"
+        ]
+      },
+      "after": {
+        "message": "Use <code>occurrences</code> instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "occurrences"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "occurrences",
+          "pointer": "/objects/discovery_details/attributes/occurrences"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "occurrences",
+          "pointer": "/objects/discovery_details/attributes/occurrences"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/dns_answer/attributes/flag_ids",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>dns_activity.flag_ids</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.flag_ids"
+        ]
+      },
+      "after": {
+        "message": "Use <code>dns_activity.flag_ids</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.flag_ids"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "dns_activity.flag_ids",
+          "pointer": "/classes/dns_activity/attributes/flag_ids"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "dns_activity.flag_ids",
+          "pointer": "/classes/dns_activity/attributes/flag_ids"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/dns_answer/attributes/flags",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>dns_activity.flags</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.flags"
+        ]
+      },
+      "after": {
+        "message": "Use <code>dns_activity.flags</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.flags"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "dns_activity.flags",
+          "pointer": "/classes/dns_activity/attributes/flags"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "dns_activity.flags",
+          "pointer": "/classes/dns_activity/attributes/flags"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/dns_answer/attributes/packet_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>dns_activity.transaction_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.transaction_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>dns_activity.transaction_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.transaction_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "dns_activity.transaction_id",
+          "pointer": "/classes/dns_activity/attributes/transaction_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "dns_activity.transaction_id",
+          "pointer": "/classes/dns_activity/attributes/transaction_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/dns_query/attributes/opcode",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>dns_activity.opcode</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.opcode"
+        ]
+      },
+      "after": {
+        "message": "Use <code>dns_activity.opcode</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.opcode"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "dns_activity.opcode",
+          "pointer": "/classes/dns_activity/attributes/opcode"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "dns_activity.opcode",
+          "pointer": "/classes/dns_activity/attributes/opcode"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/dns_query/attributes/opcode_id",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>dns_activity.opcode_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.opcode_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>dns_activity.opcode_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.opcode_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "dns_activity.opcode_id",
+          "pointer": "/classes/dns_activity/attributes/opcode_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "dns_activity.opcode_id",
+          "pointer": "/classes/dns_activity/attributes/opcode_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/dns_query/attributes/packet_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>dns_activity.transaction_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.transaction_id"
+        ]
+      },
+      "after": {
+        "message": "Use <code>dns_activity.transaction_id</code> instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "dns_activity.transaction_id"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "dns_activity.transaction_id",
+          "pointer": "/classes/dns_activity/attributes/transaction_id"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "dns_activity.transaction_id",
+          "pointer": "/classes/dns_activity/attributes/transaction_id"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/email/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/email/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/email/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/email/attributes/delivered_to",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>delivered_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "delivered_to_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>delivered_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "delivered_to_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "delivered_to_list",
+          "pointer": "/objects/email/attributes/delivered_to_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "delivered_to_list",
+          "pointer": "/objects/email/attributes/delivered_to_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/email/attributes/reply_to",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>reply_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "reply_to_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>reply_to_list</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "reply_to_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "reply_to_list",
+          "pointer": "/objects/email/attributes/reply_to_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "reply_to_list",
+          "pointer": "/objects/email/attributes/reply_to_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/email/attributes/smtp_from",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>from</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "from"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>from</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "from"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "from",
+          "pointer": "/objects/email/attributes/from"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "from",
+          "pointer": "/objects/email/attributes/from"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/email/attributes/smtp_to",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>to</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "to"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>to</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "to"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "to",
+          "pointer": "/objects/email/attributes/to"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "to",
+          "pointer": "/objects/email/attributes/to"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/file/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/file/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/file/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/file/attributes/signature",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>signatures</code> attribute.",
+        "since": "1.8.0",
+        "superseded_by": [
+          "signatures"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>signatures</code> attribute.",
+        "since": "1.8.0",
+        "superseded_by": [
+          "signatures"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "signatures",
+          "pointer": "/objects/file/attributes/signatures"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "signatures",
+          "pointer": "/objects/file/attributes/signatures"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/finding",
+      "kind": "definition",
+      "status": "retained",
+      "before": {
+        "message": "Use the new <code>finding_info</code> object.",
+        "since": "1.0.0",
+        "superseded_by": [
+          "finding_info"
+        ]
+      },
+      "after": {
+        "message": "Use the new <code>finding_info</code> object.",
+        "since": "1.0.0",
+        "superseded_by": [
+          "finding_info"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "finding_info",
+          "pointer": "/objects/finding_info"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "finding_info",
+          "pointer": "/objects/finding_info"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/finding/attributes/product_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/finding_info/attributes/product_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/http_cookie/attributes/http_only",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>is_http_only</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_http_only"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>is_http_only</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_http_only"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "is_http_only",
+          "pointer": "/objects/http_cookie/attributes/is_http_only"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "is_http_only",
+          "pointer": "/objects/http_cookie/attributes/is_http_only"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/http_cookie/attributes/secure",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>is_secure</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_secure"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>is_secure</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_secure"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "is_secure",
+          "pointer": "/objects/http_cookie/attributes/is_secure"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "is_secure",
+          "pointer": "/objects/http_cookie/attributes/is_secure"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/http_response/attributes/message",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Redundant with the <code>code</code> and <code>status</code> attributes, which together convey the HTTP status code and its reason phrase. Use <code>code</code> for the numeric value and <code>status</code> for the human-readable label.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "code",
+          "status"
+        ]
+      },
+      "after": {
+        "message": "Redundant with the <code>code</code> and <code>status</code> attributes, which together convey the HTTP status code and its reason phrase. Use <code>code</code> for the numeric value and <code>status</code> for the human-readable label.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "code",
+          "status"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "code",
+          "pointer": "/objects/http_response/attributes/code"
+        },
+        {
+          "reference": "status",
+          "pointer": "/objects/http_response/attributes/status"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "code",
+          "pointer": "/objects/http_response/attributes/code"
+        },
+        {
+          "reference": "status",
+          "pointer": "/objects/http_response/attributes/status"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/image/attributes/tag",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>labels</code> or <code>tags</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "labels",
+          "tags"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>labels</code> or <code>tags</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "labels",
+          "tags"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "labels",
+          "pointer": "/objects/image/attributes/labels"
+        },
+        {
+          "reference": "tags",
+          "pointer": "/objects/image/attributes/tags"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "labels",
+          "pointer": "/objects/image/attributes/labels"
+        },
+        {
+          "reference": "tags",
+          "pointer": "/objects/image/attributes/tags"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/job/attributes/cmd_line",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>job_action.cmd_line</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_action.cmd_line"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>job_action.cmd_line</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_action.cmd_line"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "job_action.cmd_line",
+          "pointer": "/objects/job_action/attributes/cmd_line"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "job_action.cmd_line",
+          "pointer": "/objects/job_action/attributes/cmd_line"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/job/attributes/last_run_time",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>job_trigger.last_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.last_run_time"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>job_trigger.last_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.last_run_time"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "job_trigger.last_run_time",
+          "pointer": "/objects/job_trigger/attributes/last_run_time"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "job_trigger.last_run_time",
+          "pointer": "/objects/job_trigger/attributes/last_run_time"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/job/attributes/last_run_time_dt",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>job_trigger.last_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.last_run_time"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>job_trigger.last_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.last_run_time"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "job_trigger.last_run_time",
+          "pointer": "/objects/job_trigger/attributes/last_run_time"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "job_trigger.last_run_time",
+          "pointer": "/objects/job_trigger/attributes/last_run_time"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/job/attributes/next_run_time",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>job_trigger.next_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.next_run_time"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>job_trigger.next_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.next_run_time"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "job_trigger.next_run_time",
+          "pointer": "/objects/job_trigger/attributes/next_run_time"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "job_trigger.next_run_time",
+          "pointer": "/objects/job_trigger/attributes/next_run_time"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/job/attributes/next_run_time_dt",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>job_trigger.next_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.next_run_time"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>job_trigger.next_run_time</code> attribute instead.",
+        "since": "1.9.0",
+        "superseded_by": [
+          "job_trigger.next_run_time"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "job_trigger.next_run_time",
+          "pointer": "/objects/job_trigger/attributes/next_run_time"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "job_trigger.next_run_time",
+          "pointer": "/objects/job_trigger/attributes/next_run_time"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/location/attributes/coordinates",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>lat</code> and <code>long</code> attributes instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "lat",
+          "long"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>lat</code> and <code>long</code> attributes instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "lat",
+          "long"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "lat",
+          "pointer": "/objects/location/attributes/lat"
+        },
+        {
+          "reference": "long",
+          "pointer": "/objects/location/attributes/long"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "lat",
+          "pointer": "/objects/location/attributes/lat"
+        },
+        {
+          "reference": "long",
+          "pointer": "/objects/location/attributes/long"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/location/attributes/isp",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>network_endpoint.isp</code> or <code>whois.isp</code> attribute according to your use-case.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "network_endpoint.isp",
+          "whois.isp"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>network_endpoint.isp</code> or <code>whois.isp</code> attribute according to your use-case.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "network_endpoint.isp",
+          "whois.isp"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "network_endpoint.isp",
+          "pointer": "/objects/network_endpoint/attributes/isp"
+        },
+        {
+          "reference": "whois.isp",
+          "pointer": "/objects/whois/attributes/isp"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "network_endpoint.isp",
+          "pointer": "/objects/network_endpoint/attributes/isp"
+        },
+        {
+          "reference": "whois.isp",
+          "pointer": "/objects/whois/attributes/isp"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/malware/attributes/path",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>files[*].path</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "files[*].path"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>files[*].path</code> attribute instead.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "files[*].path"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "files[*].path",
+          "pointer": "/objects/file/attributes/path"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "files[*].path",
+          "pointer": "/objects/file/attributes/path"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/metadata/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/metadata/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/metadata/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/metadata/attributes/extension",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>extensions</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "extensions"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>extensions</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "extensions"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "extensions",
+          "pointer": "/objects/metadata/attributes/extensions"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "extensions",
+          "pointer": "/objects/metadata/attributes/extensions"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/process/attributes/lineage",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>ancestry</code> attribute.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "ancestry"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>ancestry</code> attribute.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "ancestry"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "ancestry",
+          "pointer": "/objects/process/attributes/ancestry"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "ancestry",
+          "pointer": "/objects/process/attributes/ancestry"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/process/attributes/tid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "<code>tid</code> is deprecated in favor of <code>ptid</code>. <code>ptid</code> has type <code>long_t</code> which can accommodate the thread identifiers returned by all platforms (e.g. 64-bit on MacOS).",
+        "since": "1.6.0",
+        "superseded_by": [
+          "ptid"
+        ]
+      },
+      "after": {
+        "message": "<code>tid</code> is deprecated in favor of <code>ptid</code>. <code>ptid</code> has type <code>long_t</code> which can accommodate the thread identifiers returned by all platforms (e.g. 64-bit on MacOS).",
+        "since": "1.6.0",
+        "superseded_by": [
+          "ptid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "ptid",
+          "pointer": "/objects/process/attributes/ptid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "ptid",
+          "pointer": "/objects/process/attributes/ptid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/product/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/product/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/product/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/related_event/attributes/product_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>product.uid</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "product.uid"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "product.uid",
+          "pointer": "/objects/product/attributes/uid"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/remediation/attributes/kb_articles",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>kb_article_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "kb_article_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>kb_article_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "kb_article_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "kb_article_list",
+          "pointer": "/objects/remediation/attributes/kb_article_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "kb_article_list",
+          "pointer": "/objects/remediation/attributes/kb_article_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/resource_details/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/resource_details/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/resource_details/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/tls/attributes/extension_list",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>tls_extension_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tls_extension_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>tls_extension_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "tls_extension_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tls_extension_list",
+          "pointer": "/objects/tls/attributes/tls_extension_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tls_extension_list",
+          "pointer": "/objects/tls/attributes/tls_extension_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/tls/attributes/sans",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>tls.certificate.sans</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "tls.certificate.sans"
+        ]
+      },
+      "after": {
+        "message": "Use <code>tls.certificate.sans</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "tls.certificate.sans"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "tls.certificate.sans",
+          "pointer": "/objects/certificate/attributes/sans"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "tls.certificate.sans",
+          "pointer": "/objects/certificate/attributes/sans"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/unmanned_system_operating_area/attributes/coordinates",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>lat</code> and <code>long</code> attributes instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "lat",
+          "long"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>lat</code> and <code>long</code> attributes instead.",
+        "since": "1.2.0",
+        "superseded_by": [
+          "lat",
+          "long"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "lat",
+          "pointer": "/objects/unmanned_system_operating_area/attributes/lat"
+        },
+        {
+          "reference": "long",
+          "pointer": "/objects/unmanned_system_operating_area/attributes/long"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "lat",
+          "pointer": "/objects/unmanned_system_operating_area/attributes/lat"
+        },
+        {
+          "reference": "long",
+          "pointer": "/objects/unmanned_system_operating_area/attributes/long"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/unmanned_system_operating_area/attributes/isp",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>network_endpoint.isp</code> or <code>whois.isp</code> attribute according to your use-case.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "network_endpoint.isp",
+          "whois.isp"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>network_endpoint.isp</code> or <code>whois.isp</code> attribute according to your use-case.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "network_endpoint.isp",
+          "whois.isp"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "network_endpoint.isp",
+          "pointer": "/objects/network_endpoint/attributes/isp"
+        },
+        {
+          "reference": "whois.isp",
+          "pointer": "/objects/whois/attributes/isp"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "network_endpoint.isp",
+          "pointer": "/objects/network_endpoint/attributes/isp"
+        },
+        {
+          "reference": "whois.isp",
+          "pointer": "/objects/whois/attributes/isp"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/user/attributes/credential_uid",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>programmatic_credentials</code> instead.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "programmatic_credentials"
+        ]
+      },
+      "after": {
+        "message": "Use <code>programmatic_credentials</code> instead.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "programmatic_credentials"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "programmatic_credentials",
+          "pointer": "/objects/user/attributes/programmatic_credentials"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "programmatic_credentials",
+          "pointer": "/objects/user/attributes/programmatic_credentials"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/vulnerability/attributes/fix_available",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>is_fix_available</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_fix_available"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>is_fix_available</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "is_fix_available"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "is_fix_available",
+          "pointer": "/objects/vulnerability/attributes/is_fix_available"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "is_fix_available",
+          "pointer": "/objects/vulnerability/attributes/is_fix_available"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/vulnerability/attributes/kb_article_list",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>advisory</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "advisory"
+        ]
+      },
+      "after": {
+        "message": "Use <code>advisory</code> attribute instead.",
+        "since": "1.4.0",
+        "superseded_by": [
+          "advisory"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "advisory",
+          "pointer": "/objects/vulnerability/attributes/advisory"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "advisory",
+          "pointer": "/objects/vulnerability/attributes/advisory"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/vulnerability/attributes/kb_articles",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>kb_article_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "kb_article_list"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>kb_article_list</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "kb_article_list"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "kb_article_list",
+          "pointer": "/objects/vulnerability/attributes/kb_article_list"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "kb_article_list",
+          "pointer": "/objects/vulnerability/attributes/kb_article_list"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/vulnerability/attributes/packages",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the <code>affected_packages</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "affected_packages"
+        ]
+      },
+      "after": {
+        "message": "Use the <code>affected_packages</code> attribute instead.",
+        "since": "1.1.0",
+        "superseded_by": [
+          "affected_packages"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "affected_packages",
+          "pointer": "/objects/vulnerability/attributes/affected_packages"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "affected_packages",
+          "pointer": "/objects/vulnerability/attributes/affected_packages"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/web_resource/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/web_resource/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/web_resource/attributes/data_classifications"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/win~1reg_value/attributes/type_id/enum/9",
+      "kind": "enum",
+      "status": "retained",
+      "before": {
+        "message": "Use <code>REG_QWORD</code> instead.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "8"
+        ]
+      },
+      "after": {
+        "message": "Use <code>REG_QWORD</code> instead.",
+        "since": "1.6.0",
+        "superseded_by": [
+          "8"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "8",
+          "pointer": "/objects/win~1reg_value/attributes/type_id/enum/8"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "8",
+          "pointer": "/objects/win~1reg_value/attributes/type_id/enum/8"
+        }
+      ]
+    },
+    {
+      "pointer": "/objects/win~1win_resource/attributes/data_classification",
+      "kind": "attribute",
+      "status": "retained",
+      "before": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "after": {
+        "message": "Use the attribute <code>data_classifications</code> instead",
+        "since": "1.4.0",
+        "superseded_by": [
+          "data_classifications"
+        ]
+      },
+      "before_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/win~1win_resource/attributes/data_classifications"
+        }
+      ],
+      "after_successors": [
+        {
+          "reference": "data_classifications",
+          "pointer": "/objects/win~1win_resource/attributes/data_classifications"
+        }
+      ]
+    }
+  ]
+}

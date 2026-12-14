@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="network_interface","descend"=[{"field"="ecspect.network_interface.source.type_kind_ref",}],},"target"={"root"="entity.target","variant"="network_interface","descend"=[{"field"="sub_type",}],"value_type"="string","predicates"={"allowed_values"=["wired","wireless","mobile","tunnel"],},},"within"={"kind"="source_root",},}

@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.binary_observation",},{"field"="version_ref",}],},"target"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="pe.file_version",}],"value_type"="string",},"within"={"kind"="source_ancestor","depth"=1,},}

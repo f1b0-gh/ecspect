@@ -1,0 +1,1 @@
+{"network_proxy_http_request"={"source"={"root"="ecspect.target.network.proxy_http_request_ref",},"target"={"root"="ecspect.target.http_request_observation","variant"="proxy",},},"source_http_response_proxy_source"={"source"={"root"="ecspect.target.network.proxy_http_response_ref",},"target"={"root"="ecspect.target.http_response_observation","variant"="proxy",},},}

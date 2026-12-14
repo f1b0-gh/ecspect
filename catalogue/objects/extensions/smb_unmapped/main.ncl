@@ -1,0 +1,1 @@
+{"name"="smb_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.smb.unmapped.share_type_code","type"="long",},{"path"="event.ecspect.smb.unmapped.share_type_label","type"="wildcard","substring_searchable"=true,}],"within"=["smb_metadata"],}

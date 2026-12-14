@@ -1,0 +1,1 @@
+{"fields"={"entity.id"={},"entity.relationships.owns.entity.id"={"cardinality"="array",},"entity.relationships.administers.entity.id"={"cardinality"="array",},"entity.relationships.depends_on.entity.id"={"cardinality"="array",},"entity.relationships.supervises.entity.id"={"cardinality"="array",},"entity.name"={"cardinality"="native",},},}

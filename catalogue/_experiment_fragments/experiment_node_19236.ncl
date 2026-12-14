@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"privilege_layout"={"cardinality"="scalar","allowed_values"=["empty","native_user","native_target_user","native_effective_user","native_service","native_origin_service","native_target_service"],},},"forbidden"=["primary_subject_ref","type_ref"],}

@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "network_connection_query_query_result_connection_state.ncl") "records/network_connection_query_source_roots" "generating_rule" "ocsf.network_connection_query.query_info.generating_rule.connection_state"

@@ -1,0 +1,1 @@
+{"certificate_ref"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="x509","variant"="digital_certificate",}],"unique"=true,"predicates"={"forbidden_fields"=["ecspect.association.primary_identity_ref"],},},"identity_ref"={"root"="entity.target","variant"="certificate_identity",},}

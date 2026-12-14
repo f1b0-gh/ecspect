@@ -1,0 +1,552 @@
+[
+  {
+    "source_class": "tunnel_activity",
+    "activity": 1,
+    "source": {
+      "class_uid": 4014,
+      "activity_id": 1
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "connection_open",
+        "class": "network"
+      },
+      "event": {
+        "category": [
+          "network"
+        ],
+        "dataset": "qualification.original_size.network_cloud",
+        "kind": "event"
+      },
+      "network": {
+        "protocol": "ipsec"
+      },
+      "source": {
+        "ip": "192.0.2.20"
+      }
+    }
+  },
+  {
+    "source_class": "tunnel_activity",
+    "activity": 2,
+    "source": {
+      "class_uid": 4014,
+      "activity_id": 2
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "connection_close",
+        "class": "network"
+      },
+      "event": {
+        "category": [
+          "network"
+        ],
+        "dataset": "qualification.original_size.network_cloud",
+        "kind": "event"
+      },
+      "network": {
+        "protocol": "ipsec"
+      },
+      "source": {
+        "ip": "192.0.2.20"
+      }
+    }
+  },
+  {
+    "source_class": "tunnel_activity",
+    "activity": 3,
+    "source": {
+      "class_uid": 4014,
+      "activity_id": 3
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "connection_renew",
+        "class": "network"
+      },
+      "event": {
+        "category": [
+          "network"
+        ],
+        "dataset": "qualification.original_size.network_cloud",
+        "kind": "event"
+      },
+      "network": {
+        "protocol": "ipsec"
+      },
+      "source": {
+        "ip": "192.0.2.20"
+      }
+    }
+  },
+  {
+    "source_class": "tunnel_activity",
+    "activity": 0,
+    "source": {
+      "class_uid": 4014,
+      "activity_id": 0
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "reason": "unknown_value",
+              "source_field": "activity_id"
+            }
+          ]
+        }
+      },
+      "event": {
+        "dataset": "qualification.original_size.network_cloud",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "tunnel_activity",
+    "activity": 99,
+    "source": {
+      "class_uid": 4014,
+      "activity_id": 99
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "reason": "unsupported",
+              "source_field": "activity_id"
+            }
+          ]
+        }
+      },
+      "event": {
+        "dataset": "qualification.original_size.network_cloud",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 1,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 1
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "create",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 2,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 2
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "read",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 3,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 3
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "update",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 4,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 4
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "delete",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 5,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 5
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "search",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 6,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 6
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "import",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 7,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 7
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "export",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 8,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 8
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "share",
+        "class": "content"
+      },
+      "event": {
+        "category": [
+          "web"
+        ],
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      },
+      "url": {
+        "full": "https://example.test/observed-resource"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 0,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 0
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "reason": "unknown_value",
+              "source_field": "activity_id"
+            }
+          ]
+        }
+      },
+      "event": {
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resources_activity",
+    "activity": 99,
+    "source": {
+      "class_uid": 6001,
+      "activity_id": 99
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "reason": "unsupported",
+              "source_field": "activity_id"
+            }
+          ]
+        }
+      },
+      "event": {
+        "dataset": "qualification.original_size.event_rest",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resource_access_activity",
+    "activity": 1,
+    "source": {
+      "class_uid": 6004,
+      "activity_id": 1
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "access_grant",
+        "class": "authorization"
+      },
+      "entity": {
+        "target": [
+          {
+            "name": "independently-qualified-target"
+          }
+        ]
+      },
+      "event": {
+        "category": [
+          "iam"
+        ],
+        "dataset": "qualification.original_size.identity",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resource_access_activity",
+    "activity": 2,
+    "source": {
+      "class_uid": 6004,
+      "activity_id": 2
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "access_deny",
+        "class": "authorization"
+      },
+      "entity": {
+        "target": [
+          {
+            "name": "independently-qualified-target"
+          }
+        ]
+      },
+      "event": {
+        "category": [
+          "iam"
+        ],
+        "dataset": "qualification.original_size.identity",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resource_access_activity",
+    "activity": 3,
+    "source": {
+      "class_uid": 6004,
+      "activity_id": 3
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "access_revoke",
+        "class": "authorization"
+      },
+      "entity": {
+        "target": [
+          {
+            "name": "independently-qualified-target"
+          }
+        ]
+      },
+      "event": {
+        "category": [
+          "iam"
+        ],
+        "dataset": "qualification.original_size.identity",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resource_access_activity",
+    "activity": 4,
+    "source": {
+      "class_uid": 6004,
+      "activity_id": 4
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "activity": "access_error",
+        "class": "authorization"
+      },
+      "entity": {
+        "target": [
+          {
+            "name": "independently-qualified-target"
+          }
+        ]
+      },
+      "event": {
+        "category": [
+          "iam"
+        ],
+        "dataset": "qualification.original_size.identity",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resource_access_activity",
+    "activity": 0,
+    "source": {
+      "class_uid": 6004,
+      "activity_id": 0
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "reason": "unknown_value",
+              "source_field": "activity_id"
+            }
+          ]
+        }
+      },
+      "event": {
+        "dataset": "qualification.original_size.identity",
+        "kind": "event"
+      }
+    }
+  },
+  {
+    "source_class": "web_resource_access_activity",
+    "activity": 99,
+    "source": {
+      "class_uid": 6004,
+      "activity_id": 99
+    },
+    "context": {
+      "@timestamp": "2026-11-20T12:00:00Z",
+      "ecspect": {
+        "normalization": {
+          "unmapped": [
+            {
+              "reason": "unsupported",
+              "source_field": "activity_id"
+            }
+          ]
+        }
+      },
+      "event": {
+        "dataset": "qualification.original_size.identity",
+        "kind": "event"
+      }
+    }
+  }
+]

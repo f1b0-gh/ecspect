@@ -1,0 +1,1 @@
+{"name"="windows_process_integrity","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"process.entity_id"={"type"="keyword",},"ecspect.actor.process.integrity_level"={"type"="keyword",},},},}

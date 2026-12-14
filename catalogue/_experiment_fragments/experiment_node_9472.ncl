@@ -1,0 +1,1 @@
+{"tls_binding_connection_ref"={"source"={"root"="ecspect.target.tls_binding","descend"=[{"field"="connection_ref",}],},"target"={"root"="tls","variant"="event_connection",},},"tls_binding_proxy_ref"={"source"={"root"="ecspect.target.tls_binding","descend"=[{"field"="proxy_ref",}],},"target"={"root"="tls","variant"="proxy_connection",},},}

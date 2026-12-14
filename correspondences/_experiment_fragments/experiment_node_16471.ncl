@@ -1,0 +1,1 @@
+[{"metadata"={"message"="Use the <code>web_resources_activity</code> class with the <code>security_control</code> and/or <code>network_proxy</code> profile instead.","since"="1.1.0","superseded_by"=["web_resources_activity"],},"path"="classes.web_resource_access_activity",}]

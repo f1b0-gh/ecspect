@@ -1,0 +1,1 @@
+{"name"="affected_code_rule_link","instantiated_as"="affected_code_rule_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.affected_code_rule_link.file_ref","type"="keyword",},{"path"="ecspect.target.affected_code_rule_link.rule_ref","type"="keyword",}],}

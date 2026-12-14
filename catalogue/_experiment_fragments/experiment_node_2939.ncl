@@ -1,0 +1,1 @@
+{"root"="package","descend"=[{"field"="path",}],"value_type"="string","alternatives"=[{"root"="file","variant"={"cases"=["source_file","related_file","infected_file","observable_file"],"untagged"=true,},"descend"=[{"field"="path",}],"value_type"="string",}],}

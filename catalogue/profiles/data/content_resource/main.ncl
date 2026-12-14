@@ -1,0 +1,1 @@
+{"name"="content_resource","requirements"={"format_version"=1,"domain"="data","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"file.path"={"type"="keyword",},},{"url.full"={"type"="wildcard",},},{"entity.target.id"={"type"="keyword",},}],},}

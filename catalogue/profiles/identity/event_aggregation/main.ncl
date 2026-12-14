@@ -1,0 +1,1 @@
+({"name"="event_aggregation","classes"=["authentication","session","account_change","entitlement_change","managed_entity","group_change","credential_change","authorization"],"requirements"={"domain"="identity","format_version"=1}}) & {schema={format_version=1,fields=import "../../../library/event-aggregation-count-fields.ncl"}}

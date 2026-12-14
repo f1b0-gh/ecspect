@@ -1,0 +1,38 @@
+{
+  "anomalies": {
+    "source_sha256": "7cedbb622fc4ff76efa0bcf0bc339ac2fe628cf9370435dc30b1b3556441557f",
+    "context_sha256": "2b5f90276bf762e7ea59cb1b6dad90a68cd82b5e085175424c1d5e2e1f8137f0",
+    "pairs": [
+      {
+        "source": "/anomaly_analyses/0/anomalies/0/observations/0",
+        "target": "/event/ecspect/anomaly_analysis/0/anomalies/0/observations/1"
+      },
+      {
+        "source": "/anomaly_analyses/0/anomalies/0/observations/1",
+        "target": "/event/ecspect/anomaly_analysis/0/anomalies/0/observations/0"
+      },
+      {
+        "source": "/anomaly_analyses/0/anomalies/0/observations/2",
+        "target": "/event/ecspect/anomaly_analysis/0/anomalies/0/observations/2"
+      },
+      {
+        "source": "/anomaly_analyses/0/anomalies/1/observations/0",
+        "target": "/event/ecspect/anomaly_analysis/0/anomalies/1/observations/0"
+      },
+      {
+        "source": "/anomaly_analyses/1/anomalies/0/observations/0",
+        "target": "/event/ecspect/anomaly_analysis/1/anomalies/0/observations/0"
+      }
+    ]
+  },
+  "baselines": {
+    "source_sha256": "7cedbb622fc4ff76efa0bcf0bc339ac2fe628cf9370435dc30b1b3556441557f",
+    "context_sha256": "2b5f90276bf762e7ea59cb1b6dad90a68cd82b5e085175424c1d5e2e1f8137f0",
+    "pairs": [
+      {
+        "source": "/anomaly_analyses/0/baselines/0/observations/0",
+        "target": "/event/ecspect/anomaly_analysis/0/baselines/0/observations/0"
+      }
+    ]
+  }
+}

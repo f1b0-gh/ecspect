@@ -1,0 +1,1 @@
+{"fields"={"user.entity.display_name"={"required"=true,"cardinality"="array","keyword_tuple"=["string","string"],},"user.ecspect.account.identity_layout"={"required"=true,"allowed_values"=["display_name","uid_display_name","uid_numeric_display_name"],},},}

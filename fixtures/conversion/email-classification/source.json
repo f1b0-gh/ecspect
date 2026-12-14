@@ -1,0 +1,31 @@
+{
+  "class_uid": 4009,
+  "activity_id": 1,
+  "email": {
+    "message_uid": "mail-1",
+    "from": "sender@example.test",
+    "data_classification": {
+      "category_id": 1,
+      "category": "Personal",
+      "confidentiality_id": 3,
+      "confidentiality": "Secret",
+      "status_id": 2,
+      "status": "Partial",
+      "uid": "job-one"
+    },
+    "data_classifications": [
+      {
+        "category_id": 99,
+        "category": "Customer category",
+        "confidentiality_id": 0,
+        "confidentiality": "Unknown"
+      },
+      {
+        "category_id": 99,
+        "category": "Customer category",
+        "confidentiality_id": 0,
+        "confidentiality": "Unknown"
+      }
+    ]
+  }
+}

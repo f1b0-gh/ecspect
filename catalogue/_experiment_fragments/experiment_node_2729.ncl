@@ -1,0 +1,1 @@
+{"time_millis"={"cardinality"="scalar","minimum"=-9223372036854775808,"maximum"=9223372036854775807,},"time_dt"={"cardinality"="scalar","lexical"="ocsf_datetime",},"time_ref"={"cardinality"="scalar",},"time_dt_ref"={"cardinality"="scalar",},"time_role"={"cardinality"="scalar","required"=true,},}

@@ -1,0 +1,1 @@
+{"name"="ecs_target_credential","instantiated_as"="target_credential","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.target.id","entity.target.sub_type","entity.target.lifecycle.last_activity"],},"fields"=[],}

@@ -1,0 +1,1 @@
+{"name"="threat_actor_metadata","instantiated_as"="threat_actor","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.threat_actor.type_label","type"="keyword",},{"path"="entity.target.ecspect.threat_actor.unmapped_type_code","type"="long",}],}

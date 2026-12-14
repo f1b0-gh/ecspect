@@ -1,0 +1,1 @@
+{"body"={"cardinality"="array","fields"={"name"={"cardinality"="scalar","required"=true,"min_length"=0,},"value"={"cardinality"="scalar","min_length"=0,},"values"={"cardinality"="array",},},"any_of"=[["value"],["values"]],},}

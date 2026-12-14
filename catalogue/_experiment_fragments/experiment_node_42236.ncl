@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.actor_observation","descend"=[{"field"="app_uid_ref",}],},"target"={"root"="entity.target","variant"="application","descend"=[{"field"="id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="legacy_application_ref","target_field"="id",},}

@@ -1,0 +1,1 @@
+{"ecspect.target.user_group_permission_link"={"user_ref"={"root"="user",},"group_ref"={"root"="user","descend"=[{"field"="group",}],"unique"=true,"within"="user_ref",},"permission_refs"={"root"="user","descend"=[{"field"="entity.attributes.permissions",}],"value_type"="string","within"="user_ref",},},}

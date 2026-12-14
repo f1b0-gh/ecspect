@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="parent_ref",}],"variant"={"cases"=["transformation_observer_product","transformation_collector_agent","transformation_installed_package","transformation_product_definition"],},},"target"={"root"="event.ecspect.collection_transformation",},"within"={"kind"="target_reference","field"="product_ref",},}

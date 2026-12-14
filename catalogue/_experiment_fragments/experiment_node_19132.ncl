@@ -1,0 +1,1 @@
+{"root"="user.risk.static_level","value_type"="string","predicates"={"allowed_values"=["info","low","medium","high","critical"],},"alternatives"=[{"root"="user.target","descend"=[{"field"="risk.static_level",}],"value_type"="string","predicates"={"allowed_values"=["info","low","medium","high","critical"],},}],}

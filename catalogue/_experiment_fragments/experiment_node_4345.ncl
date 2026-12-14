@@ -1,0 +1,1 @@
+{"uid_numeric_ref"=[["uid_ref"]],"class_ref"=[["device_ref"]],"type_kind_ref"=[["device_ref"]],"type_label_ref"=[["device_ref"]],"model_ref"=[["device_ref"]],"serial_number_ref"=[["device_ref"]],"vendor_name_ref"=[["device_ref"]],"vendor_id_refs"=[["device_ref"]],}

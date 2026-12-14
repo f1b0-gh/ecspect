@@ -1,0 +1,1 @@
+{"name"="credential_change_context","instantiated_as"="credential_change","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.credential_change.subject","type"="keyword","allowed_values"=["user","role"],}],}

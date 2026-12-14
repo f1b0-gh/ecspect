@@ -1,0 +1,1 @@
+{"source"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="ecspect.indicator",},{"field"="signature_refs",}],},"target"={"root"="ecspect.target.indicator_signature",},"within"={"kind"="target_ancestor_reference","field"="parent_ref","depth"=1,},}

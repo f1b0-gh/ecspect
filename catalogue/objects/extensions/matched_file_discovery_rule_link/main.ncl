@@ -1,0 +1,1 @@
+{"name"="matched_file_discovery_rule_link","instantiated_as"="matched_file_discovery_rule_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.matched_file_discovery_rule_link.discovery_ref","type"="keyword",},{"path"="ecspect.target.matched_file_discovery_rule_link.rule_ref","type"="keyword",}],}

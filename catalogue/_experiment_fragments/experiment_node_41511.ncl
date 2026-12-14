@@ -1,0 +1,1 @@
+{"ecspect.indicator"={"cardinality"="scalar","fields"={"email_ref"={"cardinality"="scalar",},"risk_score"={"cardinality"="scalar",},"risk_score_decimal"={"cardinality"="scalar","lexical"="integer_decimal",},},"not_together"=[["risk_score","risk_score_decimal"]],},"ecspect.authentication"=(import "experiment_node_15108.ncl"),}

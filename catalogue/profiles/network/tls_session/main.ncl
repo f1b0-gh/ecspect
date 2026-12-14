@@ -1,0 +1,1 @@
+{"name"="tls_session","requirements"={"format_version"=1,"domain"="network","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"tls.version"={"type"="keyword",},"tls.version_protocol"={"type"="keyword",},"tls.cipher"={"type"="keyword",},},},}

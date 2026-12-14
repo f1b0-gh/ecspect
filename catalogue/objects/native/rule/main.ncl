@@ -1,0 +1,1 @@
+{"name"="ecs_rule","instantiated_as"="rule","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["rule.id","rule.name","rule.description","rule.category","rule.version","rule.ruleset"],},"fields"=[],}

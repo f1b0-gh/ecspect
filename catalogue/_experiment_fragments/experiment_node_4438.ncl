@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"provider"={"cardinality"="scalar",},"is_on_premises"={"cardinality"="scalar",},"isp_name"={"cardinality"="scalar",},"geodetic_altitude"={"cardinality"="scalar",},"pressure_altitude"={"cardinality"="scalar",},"geodetic_vertical_accuracy"={"cardinality"="scalar",},"horizontal_accuracy"={"cardinality"="scalar",},},}

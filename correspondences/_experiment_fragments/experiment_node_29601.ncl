@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[{"equals"="observed_original_url","field"="url.ecspect.context.role",}],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1states~1software_inventory.yml","definition"="schema/states/software_inventory.yml","definition_deprecated"=false,"pointer"="/schema/fields/url/variant/cases/observed_original_url/fields/original",}

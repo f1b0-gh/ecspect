@@ -1,0 +1,1 @@
+{"name"="file_access_check_context","instantiated_as"="file_access_check","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.file_access_check.result_json","type"="wildcard","substring_searchable"=true,}],}

@@ -1,0 +1,1 @@
+[["confidence","ecspect.indicator_source.confidence_unmapped_code"],["ecspect.indicator.severity","ecspect.indicator_source.severity_unmapped_code"],["ecspect.indicator.detection_pattern_type","ecspect.indicator_source.detection_pattern_unmapped_code"],["type","ecspect.indicator_source.type_unmapped_code"]]

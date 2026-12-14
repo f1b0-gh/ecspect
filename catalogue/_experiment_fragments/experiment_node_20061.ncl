@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="ecspect.indicator",},{"field"="creator_user_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="osint_creator",},"within"={"kind"="target_reference","field"="parent_ref",},}

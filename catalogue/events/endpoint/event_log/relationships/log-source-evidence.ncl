@@ -1,0 +1,1 @@
+{"any_of"={"log-source-evidence"=[["entity.name"],["file"],["ecspect.target.event_log.provider"],["ecspect.target.event_log.type"],["ecspect.target.event_log.unmapped_type_code"],["ecspect.target.event_log.type_label"]],},}

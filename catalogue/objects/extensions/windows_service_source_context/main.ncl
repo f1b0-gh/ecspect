@@ -1,0 +1,1 @@
+{"name"="windows_service_source_context","instantiated_as"="windows_service","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.windows_service.current_ref","type"="keyword",},{"path"="event.ecspect.windows_service.previous_ref","type"="keyword",},{"path"="event.ecspect.windows_service.intended_ref","type"="keyword",}],}

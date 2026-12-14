@@ -1,0 +1,212 @@
+{
+  "provenance": "Historical event_schemas::target_predicates_compile_bounded_routes_and_guards plus owner/uniqueness counterexamples",
+  "objects": [
+    {
+      "name": "fixture_link",
+      "instantiated_as": "fixture_link",
+      "roles": [
+        "target"
+      ],
+      "fields": [
+        {
+          "path": "ecspect.target.fixture_link.from",
+          "type": "keyword"
+        },
+        {
+          "path": "ecspect.target.fixture_link.to",
+          "type": "keyword"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "format_version": 1,
+    "fields": {
+      "dns": {
+        "cardinality": "array",
+        "fields": {
+          "id": {
+            "cardinality": "array"
+          },
+          "question.type": {
+            "cardinality": "scalar"
+          },
+          "answers": {
+            "cardinality": "array",
+            "fields": {
+              "data": {
+                "cardinality": "scalar",
+                "required": true
+              },
+              "type": {
+                "cardinality": "scalar"
+              }
+            }
+          }
+        }
+      },
+      "ecspect.target.fixture_link": {
+        "cardinality": "array",
+        "fields": {
+          "from": {
+            "cardinality": "scalar",
+            "required": true
+          },
+          "to": {
+            "cardinality": "scalar",
+            "required": true
+          }
+        }
+      }
+    },
+    "record_links": {
+      "ecspect.target.fixture_link": {
+        "from": {
+          "root": "dns",
+          "predicates": {
+            "forbidden_fields": [
+              "question.type"
+            ]
+          }
+        },
+        "to": {
+          "root": "dns",
+          "descend": [
+            {
+              "field": "id"
+            }
+          ],
+          "value_type": "string",
+          "within": "from",
+          "predicates": {
+            "allowed_values": [
+              "12"
+            ],
+            "lexical": "integer_decimal"
+          }
+        }
+      }
+    }
+  },
+  "event": {
+    "dns": [
+      {
+        "id": [
+          "12",
+          "12"
+        ],
+        "answers": [
+          {
+            "data": "address"
+          }
+        ]
+      },
+      {
+        "id": [
+          "12"
+        ]
+      }
+    ],
+    "ecspect": {
+      "target": {
+        "fixture_link": [
+          {
+            "from": "/dns/0",
+            "to": "/dns/0/id/0"
+          }
+        ]
+      }
+    }
+  },
+  "rejected_event_mutations": [
+    {
+      "pointer": "/dns/0/question",
+      "value": {
+        "type": "A"
+      }
+    },
+    {
+      "pointer": "/dns/0/id/0",
+      "value": "13"
+    },
+    {
+      "pointer": "/ecspect/target/fixture_link/0/to",
+      "value": "/dns/1/id/0"
+    },
+    {
+      "pointer": "/ecspect/target/fixture_link/0/to",
+      "value": "/dns/0/id/00"
+    },
+    {
+      "pointer": "/ecspect/target/fixture_link/0/from",
+      "value": "/dns/0/id"
+    },
+    {
+      "pointer": "/ecspect/target/fixture_link/0/to",
+      "value": "/dns/0/id/0\n"
+    },
+    {
+      "pointer": "/ecspect/target/fixture_link/0/to",
+      "value": null
+    },
+    {
+      "pointer": "/ecspect/target/fixture_link/0/to",
+      "value": [
+        "/dns/0/id/0"
+      ]
+    }
+  ],
+  "invalid_predicates": [
+    {},
+    {
+      "allowed_values": []
+    },
+    {
+      "allowed_values": [
+        "12",
+        "12"
+      ]
+    },
+    {
+      "forbidden_fields": [
+        "data"
+      ]
+    }
+  ],
+  "invalid_object_predicates": [
+    {
+      "forbidden_fields": []
+    },
+    {
+      "forbidden_fields": [
+        "question.type",
+        "question.type"
+      ]
+    },
+    {
+      "forbidden_fields": [
+        "question"
+      ]
+    },
+    {
+      "forbidden_fields": [
+        "missing"
+      ]
+    },
+    {
+      "forbidden_fields": [
+        "id"
+      ]
+    },
+    {
+      "forbidden_fields": [
+        "answers.type"
+      ]
+    },
+    {
+      "allowed_values": [
+        "A"
+      ]
+    }
+  ]
+}

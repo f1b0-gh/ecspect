@@ -1,0 +1,1 @@
+{"class"="clipboard","domain"="endpoint","compatible_event_category"=["process"],"activities"=[{"name"="read","description"="Lecture du presse-papiers, notamment lors d’un collage.",},{"name"="write","description"="Écriture dans le presse-papiers, notamment lors d’une copie ou d’une coupe.",},{"name"="clear","description"="Effacement du presse-papiers.",}],}

@@ -1,0 +1,1 @@
+["ecspect.bucket.is_public","ecspect.bucket.is_encrypted","ecspect.encryption","ecspect.resource.file_ref","ecspect.database.embedding_model","ecspect.resource.type_kind_ref","ecspect.resource.unmapped_type_code","ecspect.resource.description","ecspect.resource.size","ecspect.user_sources.bucket_owner_ref","ecspect.resource.cloud_ref"]

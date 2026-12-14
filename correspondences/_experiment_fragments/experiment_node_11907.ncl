@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1cloud~1api_activity.yml","definition"="schema/events/cloud/api_activity.yml","definition_deprecated"=false,"pointer"="/schema/fields/container",}

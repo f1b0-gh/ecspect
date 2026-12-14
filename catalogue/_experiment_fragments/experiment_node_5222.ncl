@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"={"resource_type"={"cardinality"="scalar",},"category_labels"={"cardinality"="array",},"categories"={"cardinality"="array","fields"={"kind"={"cardinality"="scalar",},"unmapped_code"={"cardinality"="scalar","allowed_values"=[0,99],},},"one_of"=[["kind"],["unmapped_code"]],},},}

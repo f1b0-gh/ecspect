@@ -1,0 +1,1 @@
+{"name"="finding_product_context","instantiated_as"="finding_product_context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.finding_product_context.primary_product_ref","type"="keyword",},{"path"="event.ecspect.finding_product_context.legacy_product_ref","type"="keyword",}],}

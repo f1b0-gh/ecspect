@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"required"=true,"cardinality"="scalar","fields"={"ip"={"cardinality"="scalar"},"domain"={"cardinality"="scalar","min_length"=1},"address"={"cardinality"="scalar","min_length"=1}},"any_of"=[["ip"],["domain"],["address"]]} in
+{"ecspect.target.network_proxy.source_ref"={"fields"={"source"=ecspect_shared_0,},},"ecspect.target.network_proxy.destination_ref"={"fields"={"destination"=ecspect_shared_0,},},}

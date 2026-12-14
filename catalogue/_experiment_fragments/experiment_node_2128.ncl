@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.api_service_context","variant"="target","descend"=[{"field"="name_ref",}],},"target"={"root"="service.target","descend"=[{"field"="name",}],"value_type"="string",},"within"={"kind"="source_reference","field"="native_ref",},}

@@ -1,0 +1,1 @@
+{"name"="authorization_decision","requirements"={"format_version"=1,"domain"="identity","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"ecspect.target.authorization.decision"={"type"="keyword",},},},}

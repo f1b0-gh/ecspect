@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"={"cases"=["resource","databucket","database"],},"descend"=[{"field"="ecspect.classification",},{"field"="job_url_ref",}],},"target"={"root"="url","variant"={"untagged"=true,"cases"=["observed_original_url"],},"descend"=[{"field"="original",}],"value_type"="string",},}

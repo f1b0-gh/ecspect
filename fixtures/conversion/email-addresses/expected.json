@@ -1,0 +1,101 @@
+{
+  "@timestamp": "2026-11-26T00:00:00Z",
+  "message": "raw retained",
+  "event": {
+    "kind": "event",
+    "category": [
+      "email"
+    ],
+    "action": "vendor.mail",
+    "dataset": "qualification.email_addresses",
+    "sequence": 9007199254740993,
+    "ecspect": {
+      "source_schema": {
+        "classification": {
+          "schema_class": "email_activity"
+        }
+      }
+    }
+  },
+  "ecspect": {
+    "class": "email",
+    "activity": "send",
+    "target": {
+      "email_source": {
+        "source_class": "message",
+        "message_uid_ref": "/email/message_id",
+        "direction_unmapped_code": 0,
+        "from_ref": "/email/from/address/0",
+        "from_list_refs": [
+          "/email/from/address/0",
+          "/email/from/address/1",
+          "/email/from/address/0"
+        ],
+        "to_refs": [
+          "/email/to/address/0",
+          "/email/to/address/1",
+          "/email/to/address/0"
+        ],
+        "cc_refs": [
+          "/email/cc/address/0"
+        ],
+        "bcc_refs": [],
+        "reply_to_ref": "/email/reply_to/address/0",
+        "reply_to_list_refs": [
+          "/email/reply_to/address/1",
+          "/email/reply_to/address/0"
+        ],
+        "sender_ref": "/email/sender/address",
+        "delivered_to_ref": "/email/to/address/2",
+        "delivered_to_list_refs": [
+          "/email/to/address/2",
+          "/email/to/address/1"
+        ],
+        "smtp_to_refs": [
+          "/email/to/address/3",
+          "/email/to/address/1",
+          "/email/to/address/3"
+        ]
+      }
+    }
+  },
+  "email": {
+    "message_id": "mail-1",
+    "from": {
+      "address": [
+        "from-one@example.test",
+        "from-two@example.test"
+      ]
+    },
+    "to": {
+      "address": [
+        "to-one@example.test",
+        "to-two@example.test",
+        "delivered@example.test",
+        "smtp@example.test"
+      ]
+    },
+    "cc": {
+      "address": [
+        "cc@example.test"
+      ]
+    },
+    "bcc": {
+      "address": []
+    },
+    "reply_to": {
+      "address": [
+        "reply-scalar@example.test",
+        "reply-list@example.test"
+      ]
+    },
+    "sender": {
+      "address": "sender@example.test"
+    }
+  },
+  "related": {
+    "user": [
+      "not-an-email-role@example.test"
+    ]
+  }
+}

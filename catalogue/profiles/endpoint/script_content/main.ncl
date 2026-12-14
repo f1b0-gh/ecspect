@@ -1,0 +1,1 @@
+{"name"="script_content","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"ecspect.target.script.content"={"type"="wildcard",},},"any_of"=[{"entity.sub_type"={"type"="keyword",},},{"ecspect.target.script.unmapped_type_code"={"type"="long","allowed_values"=[0,99],},}],},}

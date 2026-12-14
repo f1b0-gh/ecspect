@@ -1,0 +1,1 @@
+{"name"="file_uri_link","roles"=["target"],"state_graph"=false,"instantiated_as"="file_uri_link","fields"=[{"path"="ecspect.target.file_uri_link.file_ref","type"="keyword",},{"path"="ecspect.target.file_uri_link.url_ref","type"="keyword",}],}

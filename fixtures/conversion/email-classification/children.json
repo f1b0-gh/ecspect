@@ -1,0 +1,109 @@
+[
+  {
+    "source_collection": "discovery_details",
+    "source_record": "discovery_details",
+    "target_collection": "discoveries",
+    "fields": [
+      {
+        "source": "type",
+        "target": "information_type"
+      },
+      {
+        "source": "value",
+        "target": "value"
+      }
+    ],
+    "integers": [
+      {
+        "source": "count",
+        "target": "count",
+        "decimal": {
+          "target": "count_decimal",
+          "max_bytes": 32766
+        }
+      }
+    ],
+    "children": [
+      {
+        "source_collection": "occurrences",
+        "source_record": "occurrence_details",
+        "target_collection": "occurrences",
+        "fields": [
+          {
+            "source": "cell_name",
+            "target": "cell_name"
+          },
+          {
+            "source": "column_name",
+            "target": "column_name"
+          },
+          {
+            "source": "json_path",
+            "target": "json_path"
+          }
+        ],
+        "integers": [
+          {
+            "source": "column_number",
+            "target": "column_number",
+            "decimal": {
+              "target": "column_number_decimal",
+              "max_bytes": 32766
+            }
+          },
+          {
+            "source": "end_line",
+            "target": "end_line",
+            "decimal": {
+              "target": "end_line_decimal",
+              "max_bytes": 32766
+            }
+          },
+          {
+            "source": "page_number",
+            "target": "page_number",
+            "decimal": {
+              "target": "page_number_decimal",
+              "max_bytes": 32766
+            }
+          },
+          {
+            "source": "record_index_in_array",
+            "target": "record_index",
+            "decimal": {
+              "target": "record_index_decimal",
+              "max_bytes": 32766
+            }
+          },
+          {
+            "source": "row_number",
+            "target": "row_number",
+            "decimal": {
+              "target": "row_number_decimal",
+              "max_bytes": 32766
+            }
+          },
+          {
+            "source": "start_line",
+            "target": "start_line",
+            "decimal": {
+              "target": "start_line_decimal",
+              "max_bytes": 32766
+            }
+          }
+        ],
+        "source_singleton": {
+          "field": "occurrence_details",
+          "reference": {
+            "binding": "email_classification_source_occurrence_ref",
+            "field": "occurrence_ref"
+          }
+        },
+        "collection_reference": {
+          "binding": "email_classification_source_occurrence_refs",
+          "field": "occurrence_refs"
+        }
+      }
+    ]
+  }
+]

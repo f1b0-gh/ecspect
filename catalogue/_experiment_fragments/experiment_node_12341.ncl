@@ -1,0 +1,1 @@
+{"fields"={"user.id"={"required"=true,"cardinality"="array","keyword_tuple"=["string"],},"user.name"={},"user.ecspect.account.identity_layout"={},},"any_of"=[["user.name"],["user.ecspect.account.identity_layout"]],"forbidden"=["ecspect.target.application.hostname"],}

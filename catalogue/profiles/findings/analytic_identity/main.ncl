@@ -1,0 +1,1 @@
+{"name"="analytic_identity","requirements"={"format_version"=2,"domain"="findings","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"rule.id"={"type"="keyword",},},{"rule.name"={"type"="keyword",},}],},}

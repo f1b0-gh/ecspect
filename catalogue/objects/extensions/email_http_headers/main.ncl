@@ -1,0 +1,1 @@
+{"name"="email_http_headers","instantiated_as"="http_headers","roles"=["target"],"state_graph"=false,"fields"=[{"path"="email.ecspect.http_headers.name","type"="keyword",},{"path"="email.ecspect.http_headers.value","type"="keyword",}],}

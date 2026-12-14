@@ -1,0 +1,1 @@
+{"name"="load_balancer_metric","instantiated_as"="load_balancer_metric","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.load_balancer_metric.name","type"="keyword",},{"path"="ecspect.target.load_balancer_metric.value","type"="keyword",}],}

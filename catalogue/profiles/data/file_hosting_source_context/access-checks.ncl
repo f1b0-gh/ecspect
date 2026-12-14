@@ -1,0 +1,1 @@
+{"fields"={"event.ecspect.file_access_check"={"cardinality"="scalar","fields"={"result_json"={"cardinality"="scalar",},},},},"record_json_text"={"file_access_check_result"={"source"={"root"="event.ecspect.file_access_check","descend"=[{"field"="result_json",}],},},},}

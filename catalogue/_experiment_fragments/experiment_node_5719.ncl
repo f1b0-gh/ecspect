@@ -1,0 +1,1 @@
+{"source"={"root"="vulnerability","variant"="cve","descend"=[{"field"="ecspect.cve.product_ref",}],},"target"={"root"="event.ecspect.collection_product","variant"={"cases"=["cve_product_definition","cve_observer_product","cve_collector_agent","cve_installed_package"],},},"within"={"kind"="target_reference","field"="parent_ref",},}

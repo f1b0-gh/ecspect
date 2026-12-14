@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.host_observation","descend"=[{"field"="nic_vendor_ref",}],},"target"={"root"="organization","variant"="associated_organization","descend"=[{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="nic_organization_ref","depth"=0,"target_field"="name",},}

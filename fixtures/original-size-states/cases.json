@@ -1,0 +1,470 @@
+{
+  "cases": [
+    {
+      "id": "ocsf.admin_group_query.original_size.admin_group_inventory",
+      "file": "admin_group_query_original_size_admin_group_inventory.ncl",
+      "source_class": "admin_group_query",
+      "class_uid": 5009,
+      "definition": "states/admin_group_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.cloud_resources_inventory_info.original_size.cloud_resource_inventory",
+      "file": "cloud_resources_inventory_info_original_size_cloud_resource_inventory.ncl",
+      "source_class": "cloud_resources_inventory_info",
+      "class_uid": 5023,
+      "definition": "states/cloud_resource_inventory",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.config_state.original_size.configuration_assessment",
+      "file": "config_state_original_size_configuration_assessment.ncl",
+      "source_class": "config_state",
+      "class_uid": 5002,
+      "definition": "states/configuration_assessment",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": {
+        "message": "Use <code>compliance_finding</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance_finding"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.config_state.original_size.configuration_inventory",
+      "file": "config_state_original_size_configuration_inventory.ncl",
+      "source_class": "config_state",
+      "class_uid": 5002,
+      "definition": "states/configuration_inventory",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": {
+        "message": "Use <code>compliance_finding</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "compliance_finding"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.network_connection_query.original_size.connection_state",
+      "file": "network_connection_query_original_size_connection_state.ncl",
+      "source_class": "network_connection_query",
+      "class_uid": 5012,
+      "definition": "states/connection_state",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.device_config_state_change.original_size.device_security_state_change",
+      "file": "device_config_state_change_original_size_device_security_state_change.ncl",
+      "source_class": "device_config_state_change",
+      "class_uid": 5019,
+      "definition": "states/device_security_state_change",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.file_query.original_size.file_inventory",
+      "file": "file_query_original_size_file_inventory.ncl",
+      "source_class": "file_query",
+      "class_uid": 5007,
+      "definition": "states/file_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.folder_query.original_size.folder_inventory",
+      "file": "folder_query_original_size_folder_inventory.ncl",
+      "source_class": "folder_query",
+      "class_uid": 5008,
+      "definition": "states/folder_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.job_query.original_size.job_inventory",
+      "file": "job_query_original_size_job_inventory.ncl",
+      "source_class": "job_query",
+      "class_uid": 5010,
+      "definition": "states/job_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.kernel_object_query.original_size.kernel_inventory",
+      "file": "kernel_object_query_original_size_kernel_inventory.ncl",
+      "source_class": "kernel_object_query",
+      "class_uid": 5006,
+      "definition": "states/kernel_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.evidence_info.original_size.live_evidence",
+      "file": "evidence_info_original_size_live_evidence.ncl",
+      "source_class": "evidence_info",
+      "class_uid": 5040,
+      "definition": "states/live_evidence",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.evidence_info.original_size.live_evidence_source",
+      "file": "evidence_info_original_size_live_evidence_source.ncl",
+      "source_class": "evidence_info",
+      "class_uid": 5040,
+      "definition": "states/live_evidence_source",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.module_query.original_size.module_inventory",
+      "file": "module_query_original_size_module_inventory.ncl",
+      "source_class": "module_query",
+      "class_uid": 5011,
+      "definition": "states/module_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.networks_query.original_size.network_interface_inventory",
+      "file": "networks_query_original_size_network_interface_inventory.ncl",
+      "source_class": "networks_query",
+      "class_uid": 5013,
+      "definition": "states/network_interface_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.osint_inventory_info.original_size.osint_inventory",
+      "file": "osint_inventory_info_original_size_osint_inventory.ncl",
+      "source_class": "osint_inventory_info",
+      "class_uid": 5021,
+      "definition": "states/osint_inventory",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.patch_state.original_size.patch_installation_event",
+      "file": "patch_state_original_size_patch_installation_event.ncl",
+      "source_class": "patch_state",
+      "class_uid": 5004,
+      "definition": "states/patch_installation_event",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.patch_state.original_size.patch_installation_state",
+      "file": "patch_state_original_size_patch_installation_state.ncl",
+      "source_class": "patch_state",
+      "class_uid": 5004,
+      "definition": "states/patch_installation_state",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.peripheral_device_query.original_size.peripheral_inventory",
+      "file": "peripheral_device_query_original_size_peripheral_inventory.ncl",
+      "source_class": "peripheral_device_query",
+      "class_uid": 5014,
+      "definition": "states/peripheral_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.win_prefetch_query.original_size.prefetch_evidence",
+      "file": "win_prefetch_query_original_size_prefetch_evidence.ncl",
+      "source_class": "win/prefetch_query",
+      "class_uid": 205019,
+      "definition": "states/prefetch_evidence",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.file</code> and set <code>query_type_id</code> to <code>Prefetch</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.process_query.original_size.process_inventory",
+      "file": "process_query_original_size_process_inventory.ncl",
+      "source_class": "process_query",
+      "class_uid": 5015,
+      "definition": "states/process_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.win_registry_key_query.original_size.registry_key_inventory",
+      "file": "win_registry_key_query_original_size_registry_key_inventory.ncl",
+      "source_class": "win/registry_key_query",
+      "class_uid": 205004,
+      "definition": "states/registry_key_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_key</code> and set <code>query_type_id</code> to <code>Registry Key</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.win_registry_value_query.original_size.registry_value_inventory",
+      "file": "win_registry_value_query_original_size_registry_value_inventory.ncl",
+      "source_class": "win/registry_value_query",
+      "class_uid": 205005,
+      "definition": "states/registry_value_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.reg_value</code> and set <code>query_type_id</code> to <code>Registry Value</code>.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.service_query.original_size.service_inventory",
+      "file": "service_query_original_size_service_inventory.ncl",
+      "source_class": "service_query",
+      "class_uid": 5016,
+      "definition": "states/service_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.session_query.original_size.session_inventory",
+      "file": "session_query_original_size_session_inventory.ncl",
+      "source_class": "session_query",
+      "class_uid": 5017,
+      "definition": "states/session_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.software_info.original_size.software_inventory",
+      "file": "software_info_original_size_software_inventory.ncl",
+      "source_class": "software_info",
+      "class_uid": 5020,
+      "definition": "states/software_inventory",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.software_info.original_size.software_sbom_inventory",
+      "file": "software_info_original_size_software_sbom_inventory.ncl",
+      "source_class": "software_info",
+      "class_uid": 5020,
+      "definition": "states/software_sbom_inventory",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.startup_item_query.original_size.startup_inventory",
+      "file": "startup_item_query_original_size_startup_inventory.ncl",
+      "source_class": "startup_item_query",
+      "class_uid": 5022,
+      "definition": "states/startup_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.startup_item_query.original_size.startup_inventory_source",
+      "file": "startup_item_query_original_size_startup_inventory_source.ncl",
+      "source_class": "startup_item_query",
+      "class_uid": 5022,
+      "definition": "states/startup_inventory_source",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    },
+    {
+      "id": "ocsf.user_inventory.original_size.user_inventory",
+      "file": "user_inventory_original_size_user_inventory.ncl",
+      "source_class": "user_inventory",
+      "class_uid": 5003,
+      "definition": "states/user_inventory",
+      "known_actions": {
+        "1": "log",
+        "2": "collect"
+      },
+      "source_deprecation": null
+    },
+    {
+      "id": "ocsf.user_query.original_size.user_query_inventory",
+      "file": "user_query_original_size_user_query_inventory.ncl",
+      "source_class": "user_query",
+      "class_uid": 5018,
+      "definition": "states/user_query_inventory",
+      "known_actions": {
+        "1": "query"
+      },
+      "source_deprecation": {
+        "message": "Use the <code>evidence_info</code> class.",
+        "since": "1.5.0",
+        "superseded_by": [
+          "evidence_info"
+        ]
+      }
+    }
+  ],
+  "source_class_count": 25,
+  "scope_count": 30,
+  "source_activity_routes": 82,
+  "scoped_activity_routes": 100,
+  "reference_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+  "purpose": "Independent test oracles; qualification status belongs to campaign receipts"
+}

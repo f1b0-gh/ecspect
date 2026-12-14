@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.user_source_observation","variant"={"cases"=["device_owner","endpoint_owner","file_accessor","file_creator","file_modifier","file_owner","osint_creator","resource_owner","resource_user","bucket_owner","proxy_owner"],},"descend"=[{"field"="user","variant"="inventory_user",},{"field"="user_ref",}],},}

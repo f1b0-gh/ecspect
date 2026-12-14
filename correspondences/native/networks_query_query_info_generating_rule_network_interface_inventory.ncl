@@ -1,0 +1,1 @@
+(import "../library/query-info.ncl") (import "networks_query_query_result_network_interface_inventory.ncl") "records/networks_query_source_roots" "generating_rule" "ocsf.networks_query.query_info.generating_rule.network_interface_inventory"

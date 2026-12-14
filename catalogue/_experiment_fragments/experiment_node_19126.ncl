@@ -1,0 +1,1 @@
+{"root"="user.entity.sub_type","value_type"="string","predicates"={"allowed_values"=["user","admin","system","service"],},"alternatives"=[{"root"="user.target","descend"=[{"field"="entity.sub_type",}],"value_type"="string","predicates"={"allowed_values"=["user","admin","system","service"],},}],}

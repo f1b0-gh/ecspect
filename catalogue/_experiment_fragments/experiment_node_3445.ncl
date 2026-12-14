@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","variant"=(import "experiment_node_3436.ncl"),"descend"=[{"field"="installation_ref",}],},"target"={"root"="package","alternatives"=[{"root"="file","variant"={"cases"=["source_file","related_file","infected_file","observable_file"],"untagged"=true,},}],},}

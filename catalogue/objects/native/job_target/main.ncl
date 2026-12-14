@@ -1,0 +1,1 @@
+{"name"="ecs_target_job","instantiated_as"="target_job","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.target.id","entity.target.name","entity.target.sub_type"],},"fields"=[],}

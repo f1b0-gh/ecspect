@@ -1,0 +1,1 @@
+["type","sub_type","ecspect.policy","ecspect.classification","ecspect.resource","ecspect.check","ecspect.assessment","ecspect.kb_article","ecspect.patch_timespan","ecspect.ai_model","ecspect.classification_sources","ecspect.application","ecspect.network_interface.hostname","ecspect.network_interface.hostname_ref"]

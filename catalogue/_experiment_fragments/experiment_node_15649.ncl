@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.actor_observation","descend"=[{"field"="session","variant"={"untagged"=true,"cases"=["primary_session"],},},{"field"="credential_uid_ref",}],},"target"=(import "experiment_node_15648.ncl"),}

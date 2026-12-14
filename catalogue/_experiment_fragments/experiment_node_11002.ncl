@@ -1,0 +1,3 @@
+let ecspect_shared_0 = {"fields"={"embedded_name"={"required"=true,"cardinality"="scalar","min_length"=0}},"forbidden"=["internal_name_ref"]} in
+let ecspect_shared_1 = {"fields"={"reported_version"={"required"=true,"cardinality"="scalar","min_length"=0}},"forbidden"=["version_ref"]} in
+[{"field"="embedded_name_kind","required"=false,"cases"={"windows_internal_name"=ecspect_shared_0,"non_pe"=ecspect_shared_0,"unresolved"=ecspect_shared_0,},"untagged"={"forbidden"=["embedded_name"],},},{"field"="version_kind","required"=false,"cases"={"non_pe"=ecspect_shared_1,"unresolved"=ecspect_shared_1,},"untagged"={"forbidden"=["reported_version"],},}]

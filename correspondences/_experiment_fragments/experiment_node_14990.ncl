@@ -1,0 +1,1 @@
+["schema/objects/native/domain_contact.yml","schema/objects/native/job_target.yml","schema/objects/native/kb_article.yml","schema/objects/native/network_interface.yml","schema/objects/native/policy.yml","schema/objects/native/resource.yml","schema/objects/native/target_credential.yml","schema/objects/native/threat_actor.yml"]

@@ -1,0 +1,297 @@
+{
+  "format_version": 1,
+  "id": "ocsf.email_activity.classifications",
+  "source": {
+    "class": "email_activity",
+    "class_uid": 4009,
+    "nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "version": "1.9.0"
+  },
+  "routes": [
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        1
+      ],
+      "target": {
+        "activity": "send",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        2
+      ],
+      "target": {
+        "activity": "receive",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        3
+      ],
+      "target": {
+        "activity": "scan",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        4
+      ],
+      "target": {
+        "activity": "trace",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        5
+      ],
+      "target": {
+        "activity": "relay",
+        "definition": "events/messaging/email",
+        "kind": "event",
+        "profiles": [
+          "profiles/messaging/email_source_context"
+        ]
+      }
+    },
+    {
+      "context": [
+        {
+          "path": "ecspect.target.email_source.source_class",
+          "predicate": "text_equals",
+          "value": "message"
+        }
+      ],
+      "source_activities": [
+        0,
+        99
+      ],
+      "target": {
+        "definition": "records/email_activity_source_roots",
+        "kind": "record"
+      }
+    }
+  ],
+  "rules": [],
+  "anchored_record_groups": [
+    {
+      "id": "classifications",
+      "meaning": "Declared classification facts with exact numeric values, preserving singleton/list origins, original labels, classifier ownership and ordered details. Unconverted members remain explicit.",
+      "source_path": "email",
+      "source_object": "email",
+      "source_identity": "message_uid",
+      "anchor": "ecspect.target.email_source",
+      "identity_link": {
+        "binding": "email_source_message_uid_ref",
+        "reference": "message_uid_ref",
+        "owner": "email",
+        "field": "message_id"
+      },
+      "source_collection": "data_classifications",
+      "source_record": "data_classification",
+      "target_collection": "ecspect.classification",
+      "fields": [
+        {
+          "source": "uid",
+          "target": "job_uid"
+        },
+        {
+          "source": "classifier_details.name",
+          "target": "classifier_name"
+        },
+        {
+          "source": "classifier_details.type",
+          "target": "classifier_type"
+        },
+        {
+          "source": "classifier_details.uid",
+          "target": "classifier_uid"
+        },
+        {
+          "source": "status_details",
+          "target": "status_details",
+          "source_encoding": {
+            "kind": "text_array"
+          }
+        }
+      ],
+      "source_singleton": {
+        "field": "data_classification",
+        "reference": {
+          "binding": "email_classification_source_single_ref",
+          "field": "ecspect.classification_sources.single_ref"
+        }
+      },
+      "collection_reference": {
+        "binding": "email_classification_source_list_refs",
+        "field": "ecspect.classification_sources.list_refs"
+      },
+      "enumerations": [
+        {
+          "source_field": "category_id",
+          "source_label_field": "category",
+          "target_path": "email.ecspect.classification.data_category",
+          "target_label_path": "email.ecspect.classification.data_category_label",
+          "target_unmapped_path": "email.ecspect.classification.unmapped.data_category_code",
+          "target_object": "objects/extensions/data_classification",
+          "known_values": [
+            {
+              "source_id": 1,
+              "target_value": "personal"
+            },
+            {
+              "source_id": 2,
+              "target_value": "governmental"
+            },
+            {
+              "source_id": 3,
+              "target_value": "financial"
+            },
+            {
+              "source_id": 4,
+              "target_value": "business"
+            },
+            {
+              "source_id": 5,
+              "target_value": "military_law_enforcement"
+            },
+            {
+              "source_id": 6,
+              "target_value": "security"
+            }
+          ],
+          "require_other_label": true,
+          "meaning": "Exact pinned OCSF category vocabulary; no inferred value from a label alone."
+        },
+        {
+          "source_field": "confidentiality_id",
+          "source_label_field": "confidentiality",
+          "target_path": "email.ecspect.classification.confidentiality",
+          "target_label_path": "email.ecspect.classification.confidentiality_label",
+          "target_unmapped_path": "email.ecspect.classification.unmapped.confidentiality_code",
+          "target_object": "objects/extensions/data_classification",
+          "known_values": [
+            {
+              "source_id": 1,
+              "target_value": "not_confidential"
+            },
+            {
+              "source_id": 2,
+              "target_value": "confidential"
+            },
+            {
+              "source_id": 3,
+              "target_value": "secret"
+            },
+            {
+              "source_id": 4,
+              "target_value": "top_secret"
+            },
+            {
+              "source_id": 5,
+              "target_value": "private"
+            },
+            {
+              "source_id": 6,
+              "target_value": "restricted"
+            }
+          ],
+          "require_other_label": true,
+          "meaning": "Exact pinned OCSF confidentiality vocabulary; no inferred value from a label alone."
+        },
+        {
+          "source_field": "status_id",
+          "source_label_field": "status",
+          "target_path": "email.ecspect.classification.job_status",
+          "target_label_path": "email.ecspect.classification.job_status_label",
+          "target_unmapped_path": "email.ecspect.classification.unmapped.job_status_code",
+          "target_object": "objects/extensions/data_classification",
+          "known_values": [
+            {
+              "source_id": 1,
+              "target_value": "complete"
+            },
+            {
+              "source_id": 2,
+              "target_value": "partial"
+            },
+            {
+              "source_id": 3,
+              "target_value": "fail"
+            }
+          ],
+          "require_other_label": true,
+          "meaning": "Exact pinned OCSF status vocabulary; no inferred value from a label alone."
+        }
+      ],
+      "integers": [
+        {
+          "source": "size",
+          "target": "classified_size"
+        },
+        {
+          "source": "total",
+          "target": "entity_count",
+          "decimal": {
+            "target": "entity_count_decimal",
+            "max_bytes": 32766
+          }
+        }
+      ]
+    }
+  ]
+}

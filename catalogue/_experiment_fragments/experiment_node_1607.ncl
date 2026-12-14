@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.actor_observation","descend"=[{"field"="idp","variant"="origin_service",},{"field"="uid_ref",}],},"target"={"root"="service.origin","descend"=[{"field"="id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=1,"field"="service_ref","target_field"="id",},}

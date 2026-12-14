@@ -1,0 +1,1 @@
+{"source"={"root"="process","descend"=[{"field"="parent",},{"field"="code_signature","variant"="digital_signature",},{"field"="ecspect.details",},{"field"="developer_ref",}],},"target"={"root"="entity.target","variant"="signature_developer","alternatives"=[{"root"="organization","variant"="signature_developer",}],},}

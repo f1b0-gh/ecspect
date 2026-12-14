@@ -1,0 +1,110 @@
+{
+  "selection": {
+    "kind": "event",
+    "definition": "events/identity/authorization",
+    "activity": "access_grant",
+    "profiles": ["profiles/identity/event_aggregation"]
+  },
+  "source": {
+    "class_uid": 6004,
+    "activity_id": 1,
+    "http_request": {"uid": "separately-reported", "http_method": "GET"},
+    "http_response": {
+      "code": 200,
+      "body_length": 19,
+      "length": 68,
+      "content_type": "text/plain; charset=utf-8",
+      "http_headers": [
+        {"name": "Example", "value": "first"},
+        {"name": "Example", "value": "second"}
+      ],
+      "latency": 12,
+      "status": "OK",
+      "message": "200 OK"
+    },
+    "proxy_http_response": {
+      "code": 200,
+      "body_length": 31,
+      "length": 83,
+      "http_headers": [{"name": "Example", "value": "proxy"}]
+    }
+  },
+  "context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {"activity": "access_grant", "class": "authorization"},
+    "entity": {"target": [{"name": "independently-qualified-target"}]},
+    "event": {"category": ["iam"], "dataset": "qualification.original_size.identity", "kind": "event"},
+    "http": [{"request": {"id": "retained-request", "method": "POST"}}]
+  },
+  "expected": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "access_grant",
+      "class": "authorization",
+      "target": {
+        "http": {"response_observation_ref": "/ecspect/target/http_response_observation/0"},
+        "network": {"proxy_http_response_ref": "/ecspect/target/http_response_observation/1"},
+        "http_response_observation": [
+          {
+            "context": "event",
+            "native_ref": "/http/1",
+            "response_ref": "/http/1/response",
+            "code_ref": "/http/1/response/status_code",
+            "body_length_ref": "/http/1/response/body/bytes",
+            "length_ref": "/http/1/response/bytes",
+            "content_type_ref": "/ecspect/target/http_response_source_header/0",
+            "header_refs": [
+              "/ecspect/target/http_response_source_header/1",
+              "/ecspect/target/http_response_source_header/2"
+            ],
+            "latency_millis": 12,
+            "status_label": "OK",
+            "status_line": "200 OK"
+          },
+          {
+            "context": "proxy",
+            "native_ref": "/http/2",
+            "response_ref": "/http/2/response",
+            "code_ref": "/http/2/response/status_code",
+            "body_length_ref": "/http/2/response/body/bytes",
+            "length_ref": "/http/2/response/bytes",
+            "header_refs": ["/ecspect/target/http_response_source_header/3"]
+          }
+        ],
+        "http_response_source_header": [
+          {
+            "context": "content_type",
+            "name": "Content-Type",
+            "value": "text/plain; charset=utf-8",
+            "owner_ref": "/ecspect/target/http_response_observation/0"
+          },
+          {
+            "context": "http_header",
+            "name": "Example",
+            "value": "first",
+            "owner_ref": "/ecspect/target/http_response_observation/0"
+          },
+          {
+            "context": "http_header",
+            "name": "Example",
+            "value": "second",
+            "owner_ref": "/ecspect/target/http_response_observation/0"
+          },
+          {
+            "context": "http_header",
+            "name": "Example",
+            "value": "proxy",
+            "owner_ref": "/ecspect/target/http_response_observation/1"
+          }
+        ]
+      }
+    },
+    "entity": {"target": [{"name": "independently-qualified-target"}]},
+    "event": {"category": ["iam"], "dataset": "qualification.original_size.identity", "kind": "event"},
+    "http": [
+      {"request": {"id": "retained-request", "method": "POST"}},
+      {"response": {"status_code": 200, "body": {"bytes": 19}, "bytes": 68}},
+      {"response": {"status_code": 200, "body": {"bytes": 31}, "bytes": 83}}
+    ]
+  }
+}

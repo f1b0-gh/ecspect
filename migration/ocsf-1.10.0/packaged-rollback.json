@@ -1,0 +1,77 @@
+{
+  "scope": "Packaged ECSpect CLI and catalogue switch for the process_access canary",
+  "control": {
+    "source_commit": "f396bab22c5414689788dae177a6a06076e7a522",
+    "cli_sha256": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+    "catalogue_archive_sha256": "ad80e451835211bfabd65d49f53674316cb6330fb567609bb1747bd14c0762bd",
+    "runtime_files": 8181,
+    "selection": "process_access"
+  },
+  "candidate": {
+    "source_commit": "d83b5e968c82930e816a58dc2bddea1f7c10c275",
+    "cli_sha256": "277cf3a715faa08581acb9321031a154947f9d1a7addb341a53e32e5f50d64a5",
+    "catalogue_archive_sha256": "5b02aea275527bfc1a0a5b8e9b214c1c92dc53465fdefbcd722f4d77b25fa199",
+    "runtime_files": 8185,
+    "selection": "process_access"
+  },
+  "environments": [
+    "private Ursus lab",
+    "local extracted packages"
+  ],
+  "identical_environments": true,
+  "receipt": {
+    "status": "passed",
+    "steps": {
+      "before": {
+        "exit_code": 1,
+        "accepted": 1,
+        "refused": 2,
+        "release": {
+          "evaluated_sha256": "6904de9511c5268e4ad2b343ad929a6f9cf852dcb93dca2c8303687dc7ef9da9",
+          "id": "release",
+          "module": "release/main.ncl"
+        },
+        "configuration": {
+          "evaluated_sha256": "00ea975923c4a08d3a81fc920c949c28eef4878ee40efe75bc6063357fc5c966",
+          "id": "datasets/pipeline/sysmon_process_access",
+          "module": "datasets/pipeline/sysmon_process_access.ncl"
+        },
+        "stdout_sha256": "551cc6e0ca7cd43fca568c77b89e0e431b0bc35352e3dda27267b9501e3ae66d"
+      },
+      "candidate": {
+        "exit_code": 1,
+        "accepted": 1,
+        "refused": 2,
+        "release": {
+          "evaluated_sha256": "119533a1bbe2151dc0d5def64a29ed02a1b82f8180af744b8a5b448c745b8c96",
+          "id": "release/ocsf_1_10_0",
+          "module": "release/ocsf_1_10_0.ncl"
+        },
+        "configuration": {
+          "evaluated_sha256": "2565db60ad10bae4c00a9c1b09303f703e533c35918eb44596d46e7fbf85bb35",
+          "id": "datasets/ocsf_1_10_0/pipeline/sysmon_process_access",
+          "module": "datasets/ocsf_1_10_0/pipeline/sysmon_process_access.ncl"
+        },
+        "stdout_sha256": "6820be0fd6bbab4b400f15c6a1f1068b8f0968d787c239ce8c9839e3d695671f"
+      },
+      "restored": {
+        "exit_code": 1,
+        "accepted": 1,
+        "refused": 2,
+        "release": {
+          "evaluated_sha256": "6904de9511c5268e4ad2b343ad929a6f9cf852dcb93dca2c8303687dc7ef9da9",
+          "id": "release",
+          "module": "release/main.ncl"
+        },
+        "configuration": {
+          "evaluated_sha256": "00ea975923c4a08d3a81fc920c949c28eef4878ee40efe75bc6063357fc5c966",
+          "id": "datasets/pipeline/sysmon_process_access",
+          "module": "datasets/pipeline/sysmon_process_access.ncl"
+        },
+        "stdout_sha256": "551cc6e0ca7cd43fca568c77b89e0e431b0bc35352e3dda27267b9501e3ae66d"
+      }
+    },
+    "events_sha256": "dce470d82be7a34ae5df3d3a561526750a963c46561eddfaab95e56ee945cfe8",
+    "expectations_sha256": "c9c9d3103fe36b374ce4a3a8892cdbca491805cb36ae09183d19888822fc6f1d"
+  }
+}

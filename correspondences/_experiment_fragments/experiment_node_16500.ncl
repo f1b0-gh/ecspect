@@ -1,0 +1,1 @@
+[{"metadata"={"message"="Use the <code>evidence_info</code> class instead. Populate <code>query_evidence.file</code> and set <code>query_type_id</code> to <code>Prefetch</code>.","since"="1.5.0","superseded_by"=["evidence_info"],},"path"="classes.win/prefetch_query",}]

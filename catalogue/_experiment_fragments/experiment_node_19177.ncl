@@ -1,0 +1,3 @@
+let ecspect_shared_0 = {"cardinality"="array","fields"={"name"={"flattened_value"="string","required"=true,"cardinality"="scalar","min_length"=0}}} in
+let ecspect_shared_1 = {"fields"={"name"={"flattened_value"="string","cardinality"="scalar","required"=true,"min_length"=0}}} in
+{"ecspect.context.role"={"cardinality"="scalar",},"pe.imports"=ecspect_shared_1,"elf.imports"=ecspect_shared_1,"macho.imports"=ecspect_shared_1,"pe.original_file_name"={"cardinality"="scalar","min_length"=0,},"pe.file_version"={"cardinality"="scalar","min_length"=0,},"ecspect.binary_observation"=(import "experiment_node_11008.ncl"),"pe.go_imports"=ecspect_shared_0,"elf.go_imports"=ecspect_shared_0,"macho.go_imports"=ecspect_shared_0,}

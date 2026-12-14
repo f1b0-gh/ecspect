@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="ecspect.indicator",},{"field"="email_ref",}],},"target"={"root"="email","variant"="source_email","descend"=[{"field"="ecspect.source","variant"="osint",}],},"within"={"kind"="target_reference","field"="parent_ref",},}

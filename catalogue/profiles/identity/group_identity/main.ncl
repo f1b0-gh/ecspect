@@ -1,0 +1,1 @@
+{"name"="group_identity","requirements"={"format_version"=1,"domain"="identity","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},},"any_of"=[{"group.id"={"type"="keyword",},},{"group.name"={"type"="keyword",},}],},}

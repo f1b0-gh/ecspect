@@ -1,0 +1,1 @@
+{"source"={"root"="cloud.target","variant"="databucket","descend"=[{"field"="ecspect.resource",},{"field"="hostname_ref",}],},"target"={"root"="related","variant"={"untagged"=true,},"descend"=[{"field"="hosts",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=1,"field"="address_ref","target_field"="hosts",},}

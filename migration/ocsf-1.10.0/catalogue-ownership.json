@@ -1,0 +1,46 @@
+{
+  "entries": 1382,
+  "module_sha256": "01c0f8de9ba109912d3c12a19d1735bfa624f806a203b24963ee8b896994e6a8",
+  "added_owners": [
+    "objects/extensions/physical_site",
+    "records/physical_site"
+  ],
+  "added_shared_modules": [
+    "library/original-syslog-facility.ncl",
+    "library/process-container-privilege.ncl",
+    "library/reported-finding-risk-score.ncl"
+  ],
+  "failed_collector_source": "3dd586f1f62e225336c2c7f3e93e4a45ca89c72e",
+  "raw_registrations_prepared": {
+    "1.9.0": 2588,
+    "1.10.0": 2606
+  },
+  "tests": {
+    "before": {
+      "manifest_sha256": "842449dff0cad43740b2b1e023b1ca219dc07268d9ba4f9c01e411f576a92c7d",
+      "tests": {
+        "correspondence_ownership": {
+          "exit": 101,
+          "log_sha256": "02e39b5cce6ea39b69b06cedcab79d2fe11f28d9d1cc04caed19eb1e5c4af043"
+        },
+        "maintained_correspondence_ownership": {
+          "exit": 101,
+          "log_sha256": "4bd4a47011c8ad3afe9f5c677aaba4842bad1949dffdd72ee3a17faee45ef517"
+        }
+      }
+    },
+    "after": {
+      "manifest_sha256": "01c0f8de9ba109912d3c12a19d1735bfa624f806a203b24963ee8b896994e6a8",
+      "tests": {
+        "correspondence_ownership": {
+          "exit": 0,
+          "log_sha256": "0d1d8283169315fc3c07283ac80fc77e5887970f879bfd0c6dd75adf681da817"
+        },
+        "maintained_correspondence_ownership": {
+          "exit": 0,
+          "log_sha256": "a8bacaa9ac5f747a0c5d060b1dac83190c78f3cbb834f7933077395173e5f705"
+        }
+      }
+    }
+  }
+}

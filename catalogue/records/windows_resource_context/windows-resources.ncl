@@ -1,0 +1,1 @@
+{"fields"={"event.ecspect.windows_resource"=(import "../../_experiment_fragments/experiment_node_42505.ncl"),},"record_references"={"windows_source_resource"={"source"={"root"="event.ecspect.windows_resource","descend"=[{"field"="resource_ref",}],},"target"={"root"="entity.target","variant"="windows_resource",},},},}

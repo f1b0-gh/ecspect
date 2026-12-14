@@ -1,0 +1,1 @@
+{"forbidden"=["uid_ref","vendor_ref","cpe_ref","language_ref","classification_ref","classification_refs","definition_name","definition_version","product_path","product_url","installation_ref"],"fields"={"native_ref"={"cardinality"="scalar","required"=true,},},}

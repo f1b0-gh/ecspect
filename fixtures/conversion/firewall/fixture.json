@@ -1,0 +1,110 @@
+{
+  "source": {
+    "class_uid": 3005,
+    "activity_id": 1,
+    "user": {
+      "name": "independently-qualified-grantee"
+    },
+    "firewall_rule": {
+      "uid": "fw-1",
+      "uid_numeric": 9007199254740993,
+      "name": "Request firewall rule",
+      "category": "request-validation",
+      "condition": "SQL_INJECTION",
+      "desc": "Source firewall rule description",
+      "duration": 123,
+      "match_details": [
+        "10",
+        "and",
+        "10"
+      ],
+      "match_location": "HEADER",
+      "rate_limit": 9223372036854775808,
+      "sensitivity": "HIGH",
+      "type": "rate-based",
+      "version": "1.1"
+    }
+  },
+  "context": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "grant",
+      "class": "entitlement_change"
+    },
+    "event": {
+      "category": [
+        "iam"
+      ],
+      "dataset": "qualification.original_size.identity",
+      "kind": "event"
+    },
+    "rule": {
+      "name": "independently-qualified-policy"
+    },
+    "user": {
+      "target": {
+        "name": "independently-qualified-grantee"
+      }
+    }
+  },
+  "expected": {
+    "@timestamp": "2026-11-20T12:00:00Z",
+    "ecspect": {
+      "activity": "grant",
+      "class": "entitlement_change"
+    },
+    "event": {
+      "category": [
+        "iam"
+      ],
+      "dataset": "qualification.original_size.identity",
+      "kind": "event",
+      "ecspect": {
+        "security_control": {
+          "firewall_rule_ref": "/rule/1"
+        }
+      }
+    },
+    "rule": [
+      {
+        "name": "independently-qualified-policy"
+      },
+      {
+        "id": [
+          "fw-1",
+          "9007199254740993"
+        ],
+        "name": "Request firewall rule",
+        "category": "request-validation",
+        "description": "Source firewall rule description",
+        "version": "1.1",
+        "ecspect": {
+          "analytic": {
+            "context": "generating_rule"
+          },
+          "definition": {
+            "identity_layout": "producer_numeric",
+            "type": "rate-based"
+          },
+          "firewall": {
+            "condition": "SQL_INJECTION",
+            "duration_ms": 123,
+            "match_details": [
+              "10",
+              "and",
+              "10"
+            ],
+            "match_location": "HEADER",
+            "rate_limit_decimal": "9223372036854775808",
+            "sensitivity": "HIGH"
+          }
+        }
+      }
+    ],
+    "user": {
+      "target": {
+        "name": "independently-qualified-grantee"
+      }
+    }
+  }
+}

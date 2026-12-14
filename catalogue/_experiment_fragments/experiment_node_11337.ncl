@@ -1,0 +1,1 @@
+{"source"={"root"="file","descend"=[{"field"="ecspect.binary_observation","variant"="elf_go",},{"field"="imported_symbol_refs",}],},"target"={"root"="file","descend"=[{"field"="elf.go_imports",},{"field"="name",}],"value_type"="string",},"within"={"kind"="source_root",},}

@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1records~1source_classification_context.yml","definition"="schema/records/source_classification_context.yml","definition_deprecated"=false,"pointer"="/schema/fields/event.ecspect.source_schema.classification/fields/type_name_present",}

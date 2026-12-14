@@ -1,0 +1,1 @@
+{"name"="tls_connection_binding","instantiated_as"="tls_binding","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.tls_binding.connection_ref","type"="keyword",},{"path"="ecspect.target.tls_binding.proxy_ref","type"="keyword",}],}

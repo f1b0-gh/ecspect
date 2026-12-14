@@ -1,0 +1,1 @@
+({"classes"=["finding","scan"],"name"="event_time","requirements"={"domain"="findings","format_version"=1},"schema"={"fields"={"entity.sub_type"={"cardinality"="scalar"},"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

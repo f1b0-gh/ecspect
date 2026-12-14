@@ -1,0 +1,1 @@
+{"event.ecspect.network_observation.point"={"cardinality"="scalar","allowed_values"=["source","destination","neither","both"]},"event.ecspect.network_observation.point_label"={"cardinality"="scalar"},"event.ecspect.network_observation.unmapped_point_code"={"cardinality"="scalar","allowed_values"=[0,99]}}

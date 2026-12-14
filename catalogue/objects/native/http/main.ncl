@@ -1,0 +1,1 @@
+{"name"="ecs_http","instantiated_as"="http","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["http.request.method","http.request.id","http.request.referrer","http.request.body.bytes","http.request.body.content","http.request.bytes","http.response.body.bytes","http.response.bytes","http.response.status_code","http.version"],},"fields"=[],}

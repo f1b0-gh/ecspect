@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_reporter","descend"=[{"field"="uid_numeric_ref",}],"variant"="observed_host",},"target"={"root"="related","variant"={"untagged"=true,},"descend"=[{"field"="hosts",}],"value_type"="string","predicates"={"lexical"="long_decimal",},},}

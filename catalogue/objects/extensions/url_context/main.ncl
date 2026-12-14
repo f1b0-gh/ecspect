@@ -1,0 +1,1 @@
+{"name"="url_context","roles"=["target"],"state_graph"=false,"instantiated_as"="context","fields"=[{"path"="url.ecspect.context.role","type"="keyword","allowed_values"=["file_uri","file_url","source_url","http_request_args","observed_original_url"],}],}

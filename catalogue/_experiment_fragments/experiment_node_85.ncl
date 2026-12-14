@@ -1,0 +1,1 @@
+{"field"="data_category","required"=false,"untagged"={"forbidden"=["job_url"],},"cases"={"personal"={"forbidden"=["job_url"],},"governmental"={"forbidden"=["job_url"],},"financial"={"forbidden"=["job_url"],},"business"={"forbidden"=["job_url"],},"military_law_enforcement"={"forbidden"=["job_url"],},"security"={"forbidden"=["job_url"],},},}

@@ -1,0 +1,1 @@
+{"discovery_ref"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="ecspect.classification",},{"field"="discoveries",}],"unique"=true,},"rule_ref"={"root"="rule","variant"={"cases"=["generating_rule"],"untagged"=true,},},}

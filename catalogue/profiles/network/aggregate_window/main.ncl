@@ -1,0 +1,1 @@
+{"classes"=["dns","http","network"],"name"="aggregate_window","requirements"={"domain"="network","format_version"=1},"schema"={"fields"={"event.action"={"cardinality"="scalar"},"network.protocol"={"cardinality"="scalar"},"event.start"={"cardinality"="scalar"},"event.end"={"cardinality"="scalar"},"event.duration"={"cardinality"="scalar"}},"format_version"=1}}

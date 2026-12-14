@@ -1,0 +1,1 @@
+{"fields"={"entity.id"={},"entity.relationships.owns.entity.id"={},"entity.relationships.administers.entity.id"={},"entity.relationships.depends_on.entity.id"={},"entity.relationships.supervises.entity.id"={},},}

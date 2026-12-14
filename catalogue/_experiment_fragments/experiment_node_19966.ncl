@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.binary_observation","variant"="elf_go",},{"field"="imported_symbol_refs",}],},"target"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="elf.go_imports",},{"field"="name",}],"value_type"="string",},"within"={"kind"="source_ancestor","depth"=1,},}

@@ -1,0 +1,23 @@
+---
+import Version from '../../../../../layouts/Version.astro';
+import { comparison, comparisons, sectionNames, operationNames, kindNames } from '../../../../../../scripts/version-comparison.mjs';
+export function getStaticPaths() {
+  return comparisons().flatMap(({pair, bySection}) => bySection.flatMap(section => section.groups.flatMap(group => group.changes.map(change => ({
+    params: { pair, section: section.key, id: change.id },
+    props: { change, key: section.key, groupLabel: group.label, groupId: group.id },
+  })))));
+}
+const { change, key, groupLabel, groupId } = Astro.props;
+const prefix = `${import.meta.env.BASE_URL}versions/${Astro.params.pair}/`;
+const section = `${prefix}${key}/`;
+const { from_version, to_version } = comparison(Astro.params.pair).manifest;
+const versions = [{ field: 'before', version: from_version }, { field: 'after', version: to_version }] as const;
+---
+<Version title={change.path} sourceUrl={`${prefix}data/${change.file}`}
+  crumbs={[{ title: sectionNames[key], href: section }, { title: groupLabel, href: `${section}definitions/${groupId}/` }]}>
+  <p>{operationNames[change.op]} · {kindNames[change.kind]}</p>
+  <div class="values">{versions.map(({ field, version }) =>
+    <section><h2>OCSF {version}</h2>
+      {Object.hasOwn(change, field) ? <pre tabindex="0"><code>{JSON.stringify(change[field], null, 2)}</code></pre> : <p>Absent from this version.</p>}
+    </section>)}</div>
+</Version>

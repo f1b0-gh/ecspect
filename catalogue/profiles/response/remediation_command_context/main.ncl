@@ -1,0 +1,1 @@
+{"name"="remediation_command_context","classes"=["remediation"],"requirements"={"format_version"=1,"domain"="response",},"schema"={"format_version"=1,"fields"={"event.ecspect.remediation_command.uid"={"cardinality"="scalar","required"=true,},},},}

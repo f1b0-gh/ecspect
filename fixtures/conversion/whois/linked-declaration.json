@@ -1,0 +1,41 @@
+{
+  "source_path": [
+    "osint"
+  ],
+  "source_object": "osint",
+  "target_owner": "threat.indicator",
+  "source_identity": "uid",
+  "target_identity": "id",
+  "linked_records": [
+    {
+      "source": "whois",
+      "source_record": "whois",
+      "target_collection": "entity.target",
+      "scope": [
+        "ecspect.context.role",
+        "whois"
+      ],
+      "binding": "ecspect.target.indicator_whois_link",
+      "owner_endpoint": "indicator_ref",
+      "target_endpoint": "whois_ref",
+      "fields": [
+        {
+          "source": "domain",
+          "target": "name"
+        },
+        {
+          "source": "isp",
+          "target": "ecspect.whois.isp"
+        },
+        {
+          "source": "name_servers",
+          "target": "ecspect.whois.name_servers",
+          "source_encoding": {
+            "kind": "text_array"
+          }
+        }
+      ]
+    }
+  ],
+  "target_identity_array": true
+}

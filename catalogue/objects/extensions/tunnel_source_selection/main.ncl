@@ -1,0 +1,1 @@
+{"name"="tunnel_source_selection","instantiated_as"="event","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.event.network_context","type"="keyword","allowed_values"=["tunnel"],}],}

@@ -1,0 +1,1470 @@
+{
+  "version": "1.9.0",
+  "open_target_authorities": {
+    "cloud.target.entity.sub_type": {
+      "authority": "ecs_field",
+      "definition_sha256": "453d817b681406b1c45c72c017b922b530b2e4748a30d23e0915ec2e2df8999c",
+      "module": "catalogue/objects/native/cloud_resource/main.ncl",
+      "type": "keyword"
+    },
+    "cloud.target.entity.type": {
+      "authority": "ecs_field",
+      "definition_sha256": "bb2d6cca3f34fe734c40c4dfb8847bc82be0867b62dfa8e1624acc7754dbad12",
+      "module": "catalogue/objects/native/cloud_resource/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.assessment_policy_link.policy_ref": {
+      "authority": "nickel_object",
+      "definition_sha256": "c93e5f304321ed585219676c5050b3dea380853ba9880d8b028119098f2a7e24",
+      "module": "catalogue/objects/extensions/assessment_policy_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.check_resource_link.resource_ref": {
+      "authority": "nickel_object",
+      "definition_sha256": "fcafa4936c8e1f38d8427eade0ae28d18fabbef3633e95fe96a0cf81e794f22a",
+      "module": "catalogue/objects/extensions/check_resource_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.compliance_assessment_link.assessment_refs": {
+      "authority": "nickel_object",
+      "definition_sha256": "6e6f0902e6f6b2588ae6d5eb4e94ecaff2e5d3d50554d34135bbf8490b671d9b",
+      "module": "catalogue/objects/extensions/compliance_assessment_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.compliance_check_link.check_refs": {
+      "authority": "nickel_object",
+      "definition_sha256": "48da30fc6b2e024a410b5b672707e448246802db9766127132578a33f9800a2a",
+      "module": "catalogue/objects/extensions/compliance_check_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.compliance_reference_link.article_refs": {
+      "authority": "nickel_object",
+      "definition_sha256": "754a8914f9ba6f5626b6604adba412ab4102567cba1547393b310a800531c571",
+      "module": "catalogue/objects/extensions/compliance_reference_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.compliance_standard_link.article_refs": {
+      "authority": "nickel_object",
+      "definition_sha256": "7c239953986cab8670a748005af1f179b6b0aadddedcca7a26790a3371a86c0f",
+      "module": "catalogue/objects/extensions/compliance_standard_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.indicator_file_entity_link.entity_ref": {
+      "authority": "nickel_object",
+      "definition_sha256": "8ed177b36aa08a9dc813dcf01177f7b4c4a8a68b6646765bf713eebd5010df02",
+      "module": "catalogue/objects/extensions/indicator_file_entity_link/main.ncl",
+      "type": "keyword"
+    },
+    "ecspect.target.indicator_file_entity_link.file_ref": {
+      "authority": "nickel_object",
+      "definition_sha256": "4de7162bf2f6d71e6f42b1da4bd44a43eeeb9b1d87ec95a4d5397f4588ab0ba3",
+      "module": "catalogue/objects/extensions/indicator_file_entity_link/main.ncl",
+      "type": "keyword"
+    },
+    "entity.target": {
+      "authority": "native_audit_container",
+      "type": "object"
+    },
+    "entity.target.ecspect.patch_timespan.duration_ms": {
+      "authority": "nickel_object",
+      "definition_sha256": "b941f4489dac077e5e0a29a0473616797d16daccbf4807af7607ea7c4eb0d037",
+      "module": "catalogue/objects/extensions/patch_timespan_metadata/main.ncl",
+      "type": "long"
+    },
+    "entity.target.ecspect.patch_timespan.end_at": {
+      "authority": "nickel_object",
+      "definition_sha256": "62a7e6664fc2a096489d4f73747bf7d9b7f5939fec2dd00dd961d18ac74a6e5e",
+      "module": "catalogue/objects/extensions/patch_timespan_metadata/main.ncl",
+      "type": "date"
+    },
+    "entity.target.ecspect.patch_timespan.start_at": {
+      "authority": "nickel_object",
+      "definition_sha256": "5bca34862c3d9fe5d7304c4b7a8af7413e86151fbc610dd405058525dc806d7b",
+      "module": "catalogue/objects/extensions/patch_timespan_metadata/main.ncl",
+      "type": "date"
+    },
+    "entity.target.type": {
+      "authority": "ecs_field",
+      "definition_sha256": "bb2d6cca3f34fe734c40c4dfb8847bc82be0867b62dfa8e1624acc7754dbad12",
+      "module": "catalogue/objects/native/resource/main.ncl",
+      "type": "keyword"
+    },
+    "user": {
+      "authority": "native_audit_container",
+      "type": "object"
+    },
+    "user.ecspect.directory.cost_center": {
+      "authority": "nickel_object",
+      "definition_sha256": "0faea2ba68a0848fa7b834cd9bb00549fe5959ec8871992aa98b0b64cff97568",
+      "module": "catalogue/objects/extensions/user_directory_metadata/main.ncl",
+      "type": "keyword"
+    },
+    "user.ecspect.directory.manager_ref": {
+      "authority": "nickel_object",
+      "definition_sha256": "8f97cae1b6c90c2042d66325b23506754e0014f63d0b9ac9312124ebe9186bf9",
+      "module": "catalogue/objects/extensions/user_directory_metadata/main.ncl",
+      "type": "keyword"
+    },
+    "user.ecspect.inventory.context": {
+      "authority": "nickel_object",
+      "definition_sha256": "7819d88a2809ffc51a2ea417fa54d5d478a37d31fc7e054f0788dbdf8f2cbf27",
+      "module": "catalogue/objects/extensions/user_inventory_metadata/main.ncl",
+      "type": "keyword"
+    },
+    "user.ecspect.inventory.forward_address": {
+      "authority": "nickel_object",
+      "definition_sha256": "97811eb0d2eedd41ce0582573a84953e3600dbf9e8c063be8288e8e6c79e10ea",
+      "module": "catalogue/objects/extensions/user_inventory_metadata/main.ncl",
+      "type": "keyword"
+    },
+    "user.ecspect.inventory.phone_number": {
+      "authority": "nickel_object",
+      "definition_sha256": "2fd921e0263239ba6c5548613fa2256547e3d3c21427db782eb9ac25d368ddf1",
+      "module": "catalogue/objects/extensions/user_inventory_metadata/main.ncl",
+      "type": "keyword"
+    },
+    "user.entity.relationships.supervises.user.domain": {
+      "authority": "ecs_field",
+      "definition_sha256": "90032adee67fd11a6fd334499402780c8e96fb065ade2d06071884b81c7920b7",
+      "module": "catalogue/objects/native/inventory_user/main.ncl",
+      "type": "keyword"
+    },
+    "user.entity.relationships.supervises.user.email": {
+      "authority": "ecs_field",
+      "definition_sha256": "90032adee67fd11a6fd334499402780c8e96fb065ade2d06071884b81c7920b7",
+      "module": "catalogue/objects/native/inventory_user/main.ncl",
+      "type": "keyword"
+    },
+    "user.entity.relationships.supervises.user.id": {
+      "authority": "ecs_field",
+      "definition_sha256": "90032adee67fd11a6fd334499402780c8e96fb065ade2d06071884b81c7920b7",
+      "module": "catalogue/objects/native/inventory_user/main.ncl",
+      "type": "keyword"
+    },
+    "user.entity.relationships.supervises.user.name": {
+      "authority": "ecs_field",
+      "definition_sha256": "90032adee67fd11a6fd334499402780c8e96fb065ade2d06071884b81c7920b7",
+      "module": "catalogue/objects/native/inventory_user/main.ncl",
+      "type": "keyword"
+    }
+  },
+  "policy_sha256": "b611bbeac6aef4225374e077fbf154b710609674b219443241b0afb3207560aa",
+  "baseline": {
+    "archive_sha256": "6acec3c351bce798e605867edce3103a13b50ccc89eddd7f0f9fb6169ddff130",
+    "source_commit": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+    "catalogue_sha256": "9139f0772551e55cbf8d72d3b718d0504e69e12ab718f3ed55428ca88729ce54",
+    "reference_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "historical_groups": 22,
+    "decisions": [
+      {
+        "id": 11855,
+        "source": "database",
+        "target": "entity.target.type",
+        "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 61671,
+            "source": "class:cloud_resources_inventory_info.database",
+            "canonical": "classes.cloud_resources_inventory_info.attributes.database",
+            "target": "ecspect.target.reported_detail_database",
+            "target_type": "object",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_source_details.cloud_resource_inventory",
+            "rule_sha256": "ca14ba57d81e354f6e61d6e79a652656c120632143bd937175b91459e1fc2e51"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:cloud_resources_inventory_info.database",
+            "target_paths": [
+              "entity.target.type"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11856,
+        "source": "databucket",
+        "target": "entity.target.type",
+        "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 39870,
+            "source": "class:cloud_resources_inventory_info.databucket",
+            "canonical": "classes.cloud_resources_inventory_info.attributes.databucket",
+            "target": "entity.target",
+            "target_type": "object",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_databucket",
+            "rule_sha256": "88a4e916e2e559475b5f607bd389950a0a59544ca8af5fc2c4a6fe6e0d825116"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:cloud_resources_inventory_info.databucket",
+            "target_paths": [
+              "entity.target.type"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11857,
+        "source": "resource_details.type",
+        "target": "entity.target.type",
+        "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 62948,
+            "source": "class:api_activity.resources.type",
+            "canonical": "objects.resource_details.attributes.type",
+            "target": "ecspect.target.reported_record_resources.type",
+            "target_type": "keyword",
+            "declaration": "ocsf.api_activity.reported_source_records",
+            "rule_sha256": "35cdeb2a76717c181f434d9637a435c77403955eb49e0198e15b0710c25a5321"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11858,
+        "source": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+        "target": "ecspect.actor.host.os_service_pack",
+        "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 73798,
+            "source": "class:patch_state.device.os.sp_name",
+            "canonical": "objects.os.attributes.sp_name",
+            "target": "ecspect.target.host_observation.os.service_pack",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_event",
+            "rule_sha256": "9012f9eb3b2cf47df9492093334b6e33e4dbddb36fb054fbf61cfa32ae92ac52"
+          },
+          {
+            "mapping_row_id": 73814,
+            "source": "class:patch_state.device.os.sp_name",
+            "canonical": "objects.os.attributes.sp_name",
+            "target": "ecspect.target.host_observation.os.service_pack",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_state",
+            "rule_sha256": "84bbbe63e15135241b47921c79f304a800d30d8e5eaeba2cd408d7a085ea2b1a"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11859,
+        "source": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+        "target": "ecspect.actor.host.os_service_pack_version",
+        "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 73799,
+            "source": "class:patch_state.device.os.sp_ver",
+            "canonical": "objects.os.attributes.sp_ver",
+            "target": "ecspect.target.host_observation.os.service_pack_version",
+            "target_type": "long",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_event",
+            "rule_sha256": "9012f9eb3b2cf47df9492093334b6e33e4dbddb36fb054fbf61cfa32ae92ac52"
+          },
+          {
+            "mapping_row_id": 73800,
+            "source": "class:patch_state.device.os.sp_ver",
+            "canonical": "objects.os.attributes.sp_ver",
+            "target": "ecspect.target.host_observation.os.service_pack_version_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_event",
+            "rule_sha256": "9012f9eb3b2cf47df9492093334b6e33e4dbddb36fb054fbf61cfa32ae92ac52"
+          },
+          {
+            "mapping_row_id": 73815,
+            "source": "class:patch_state.device.os.sp_ver",
+            "canonical": "objects.os.attributes.sp_ver",
+            "target": "ecspect.target.host_observation.os.service_pack_version",
+            "target_type": "long",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_state",
+            "rule_sha256": "84bbbe63e15135241b47921c79f304a800d30d8e5eaeba2cd408d7a085ea2b1a"
+          },
+          {
+            "mapping_row_id": 73816,
+            "source": "class:patch_state.device.os.sp_ver",
+            "canonical": "objects.os.attributes.sp_ver",
+            "target": "ecspect.target.host_observation.os.service_pack_version_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_state",
+            "rule_sha256": "84bbbe63e15135241b47921c79f304a800d30d8e5eaeba2cd408d7a085ea2b1a"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11860,
+        "source": "patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)",
+        "target": "host.os.version",
+        "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 73787,
+            "source": "class:patch_state.device.os.version",
+            "canonical": "objects.os.attributes.version",
+            "target": "host.os.version",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_event",
+            "rule_sha256": "9012f9eb3b2cf47df9492093334b6e33e4dbddb36fb054fbf61cfa32ae92ac52"
+          },
+          {
+            "mapping_row_id": 73790,
+            "source": "class:patch_state.device.os.version",
+            "canonical": "objects.os.attributes.version",
+            "target": "host.target.os.version",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_event",
+            "rule_sha256": "9012f9eb3b2cf47df9492093334b6e33e4dbddb36fb054fbf61cfa32ae92ac52"
+          },
+          {
+            "mapping_row_id": 73793,
+            "source": "class:patch_state.device.os.version",
+            "canonical": "objects.os.attributes.version",
+            "target": "ecspect.target.host_observation.os.version_ref",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_event",
+            "rule_sha256": "9012f9eb3b2cf47df9492093334b6e33e4dbddb36fb054fbf61cfa32ae92ac52"
+          },
+          {
+            "mapping_row_id": 73803,
+            "source": "class:patch_state.device.os.version",
+            "canonical": "objects.os.attributes.version",
+            "target": "host.os.version",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_state",
+            "rule_sha256": "84bbbe63e15135241b47921c79f304a800d30d8e5eaeba2cd408d7a085ea2b1a"
+          },
+          {
+            "mapping_row_id": 73806,
+            "source": "class:patch_state.device.os.version",
+            "canonical": "objects.os.attributes.version",
+            "target": "host.target.os.version",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_state",
+            "rule_sha256": "84bbbe63e15135241b47921c79f304a800d30d8e5eaeba2cd408d7a085ea2b1a"
+          },
+          {
+            "mapping_row_id": 73809,
+            "source": "class:patch_state.device.os.version",
+            "canonical": "objects.os.attributes.version",
+            "target": "ecspect.target.host_observation.os.version_ref",
+            "target_type": "keyword",
+            "declaration": "ocsf.patch_state.observed_device_os.patch_installation_state",
+            "rule_sha256": "84bbbe63e15135241b47921c79f304a800d30d8e5eaeba2cd408d7a085ea2b1a"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11861,
+        "source": "kb_article at_least_one(uid, src_url)",
+        "target": "entity.target[].id",
+        "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 35856,
+            "source": "class:compliance_finding.remediation.kb_article_list.uid",
+            "canonical": "objects.kb_article.attributes.uid",
+            "target": "entity.target.id",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11862,
+        "source": "kb_article at_least_one(uid, src_url)",
+        "target": "entity.target[].reference",
+        "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 35857,
+            "source": "class:compliance_finding.remediation.kb_article_list.src_url",
+            "canonical": "objects.kb_article.attributes.src_url",
+            "target": "entity.target.reference",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11863,
+        "source": "timespan at_least_one(duration, duration_days, duration_hours, duration_mins, duration_months, duration_secs, duration_weeks, duration_years, end_time, start_time)",
+        "target": "entity.target[].ecspect.patch_timespan",
+        "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/2",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 35873,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration",
+            "canonical": "objects.timespan.attributes.duration",
+            "target": "entity.target.ecspect.patch_timespan.duration_ms",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35874,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_days",
+            "canonical": "objects.timespan.attributes.duration_days",
+            "target": "entity.target.ecspect.patch_timespan.duration_days",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35875,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_days",
+            "canonical": "objects.timespan.attributes.duration_days",
+            "target": "entity.target.ecspect.patch_timespan.duration_days_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35876,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_hours",
+            "canonical": "objects.timespan.attributes.duration_hours",
+            "target": "entity.target.ecspect.patch_timespan.duration_hours",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35877,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_hours",
+            "canonical": "objects.timespan.attributes.duration_hours",
+            "target": "entity.target.ecspect.patch_timespan.duration_hours_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35878,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_mins",
+            "canonical": "objects.timespan.attributes.duration_mins",
+            "target": "entity.target.ecspect.patch_timespan.duration_mins",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35879,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_mins",
+            "canonical": "objects.timespan.attributes.duration_mins",
+            "target": "entity.target.ecspect.patch_timespan.duration_mins_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35880,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_months",
+            "canonical": "objects.timespan.attributes.duration_months",
+            "target": "entity.target.ecspect.patch_timespan.duration_months",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35881,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_months",
+            "canonical": "objects.timespan.attributes.duration_months",
+            "target": "entity.target.ecspect.patch_timespan.duration_months_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35882,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_secs",
+            "canonical": "objects.timespan.attributes.duration_secs",
+            "target": "entity.target.ecspect.patch_timespan.duration_secs",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35883,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_secs",
+            "canonical": "objects.timespan.attributes.duration_secs",
+            "target": "entity.target.ecspect.patch_timespan.duration_secs_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35884,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_weeks",
+            "canonical": "objects.timespan.attributes.duration_weeks",
+            "target": "entity.target.ecspect.patch_timespan.duration_weeks",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35885,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_weeks",
+            "canonical": "objects.timespan.attributes.duration_weeks",
+            "target": "entity.target.ecspect.patch_timespan.duration_weeks_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35886,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_years",
+            "canonical": "objects.timespan.attributes.duration_years",
+            "target": "entity.target.ecspect.patch_timespan.duration_years",
+            "target_type": "long",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35887,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.duration_years",
+            "canonical": "objects.timespan.attributes.duration_years",
+            "target": "entity.target.ecspect.patch_timespan.duration_years_decimal",
+            "target_type": "keyword",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35894,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.start_time",
+            "canonical": "objects.timespan.attributes.start_time",
+            "target": "entity.target.ecspect.patch_timespan.start_at",
+            "target_type": "date",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          },
+          {
+            "mapping_row_id": 35896,
+            "source": "class:compliance_finding.remediation.kb_article_list.avg_timespan.end_time",
+            "canonical": "objects.timespan.attributes.end_time",
+            "target": "entity.target.ecspect.patch_timespan.end_at",
+            "target_type": "date",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:patch_state.kb_article_list.avg_timespan",
+            "target_paths": [
+              "entity.target.ecspect.patch_timespan.duration_ms",
+              "entity.target.ecspect.patch_timespan.start_at",
+              "entity.target.ecspect.patch_timespan.end_at"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11864,
+        "source": "database",
+        "target": "cloud.target.entity.type",
+        "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 61671,
+            "source": "class:cloud_resources_inventory_info.database",
+            "canonical": "classes.cloud_resources_inventory_info.attributes.database",
+            "target": "ecspect.target.reported_detail_database",
+            "target_type": "object",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_source_details.cloud_resource_inventory",
+            "rule_sha256": "ca14ba57d81e354f6e61d6e79a652656c120632143bd937175b91459e1fc2e51"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:cloud_resources_inventory_info.database",
+            "target_paths": [
+              "cloud.target.entity.type"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11865,
+        "source": "databucket",
+        "target": "cloud.target.entity.type",
+        "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 39870,
+            "source": "class:cloud_resources_inventory_info.databucket",
+            "canonical": "classes.cloud_resources_inventory_info.attributes.databucket",
+            "target": "entity.target",
+            "target_type": "object",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_databucket",
+            "rule_sha256": "88a4e916e2e559475b5f607bd389950a0a59544ca8af5fc2c4a6fe6e0d825116"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:cloud_resources_inventory_info.databucket",
+            "target_paths": [
+              "cloud.target.entity.type"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11866,
+        "source": "resource_details.type",
+        "target": "cloud.target.entity.sub_type",
+        "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 36704,
+            "source": "class:cloud_resources_inventory_info.resources",
+            "canonical": "classes.cloud_resources_inventory_info.attributes.resources",
+            "target": "entity.target",
+            "target_type": "object",
+            "declaration": "ocsf.cloud_resources_inventory_info.native_reported_resources",
+            "rule_sha256": "d7e541bf1439c550f65ad577de14d40a74a4a89018ecef754e70b2083b97c80d"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:cloud_resources_inventory_info.resources.type",
+            "target_paths": [
+              "cloud.target.entity.sub_type"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11867,
+        "source": "database.type_id",
+        "target": "cloud.target.entity.sub_type",
+        "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 61673,
+            "source": "class:cloud_resources_inventory_info.database.type_id",
+            "canonical": "objects.database.attributes.type_id",
+            "target": "ecspect.target.reported_detail_database.type_id",
+            "target_type": "long",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_source_details.cloud_resource_inventory",
+            "rule_sha256": "ca14ba57d81e354f6e61d6e79a652656c120632143bd937175b91459e1fc2e51"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11868,
+        "source": "databucket.type_id",
+        "target": "cloud.target.entity.sub_type",
+        "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 39871,
+            "source": "class:cloud_resources_inventory_info.databucket.type_id",
+            "canonical": "objects.databucket.attributes.type_id",
+            "target": "entity.target.sub_type",
+            "target_type": "keyword",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_databucket",
+            "rule_sha256": "88a4e916e2e559475b5f607bd389950a0a59544ca8af5fc2c4a6fe6e0d825116"
+          },
+          {
+            "mapping_row_id": 39872,
+            "source": "class:cloud_resources_inventory_info.databucket.type_id",
+            "canonical": "objects.databucket.attributes.type_id",
+            "target": "entity.target.ecspect.resource.unmapped_type_code",
+            "target_type": "long",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_databucket",
+            "rule_sha256": "88a4e916e2e559475b5f607bd389950a0a59544ca8af5fc2c4a6fe6e0d825116"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11869,
+        "source": "table",
+        "target": "cloud.target.entity.sub_type",
+        "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 64936,
+            "source": "class:cloud_resources_inventory_info.table",
+            "canonical": "classes.cloud_resources_inventory_info.attributes.table",
+            "target": "ecspect.target.reported_record_table",
+            "target_type": "object",
+            "declaration": "ocsf.cloud_resources_inventory_info.reported_source_records.cloud_resource_inventory",
+            "rule_sha256": "d1b19bd2ac4dcb60444c657f0b32ff42c81eedfd7a0ce9c7cdde32eaf9cf565c"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11870,
+        "source": "normalization evidence for source attributes without an admitted value",
+        "target": "ecspect.normalization.unmapped.field",
+        "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/0",
+        "disposition": "accepted_historical_only",
+        "native": [],
+        "open_branches": []
+      },
+      {
+        "id": 11871,
+        "source": "normalization evidence for source attributes without an admitted value",
+        "target": "ecspect.normalization.unmapped.reason",
+        "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/1",
+        "disposition": "accepted_historical_only",
+        "native": [],
+        "open_branches": []
+      },
+      {
+        "id": 11872,
+        "source": "normalization evidence for source attributes without an admitted value",
+        "target": "ecspect.normalization.unmapped.source_field",
+        "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/2",
+        "disposition": "accepted_historical_only",
+        "native": [],
+        "open_branches": []
+      },
+      {
+        "id": 11873,
+        "source": "normalization evidence for source attributes without an admitted value",
+        "target": "ecspect.normalization.unmapped.source_value",
+        "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/3",
+        "disposition": "accepted_historical_only",
+        "native": [],
+        "open_branches": []
+      },
+      {
+        "id": 11874,
+        "source": "normalization evidence for source attributes without an admitted value",
+        "target": "ecspect.normalization.unmapped.source_label",
+        "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/4",
+        "disposition": "accepted_historical_only",
+        "native": [],
+        "open_branches": []
+      },
+      {
+        "id": 11875,
+        "source": "policy.data",
+        "target": "entity.target.raw.data",
+        "group": "reference/ecs/ocsf-object-bindings-0.30.0.yml#/bindings/3",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 29044,
+            "source": "class:user_query.policy.data",
+            "canonical": "objects.policy.attributes.data",
+            "target": "rule.ecspect.definition.data_json",
+            "target_type": "keyword",
+            "declaration": "ocsf.user_query.policy.user_query_inventory",
+            "rule_sha256": "fd20395ba110f5001396d0bcad6907db7695aec1435f20e357522f45de675294"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11876,
+        "source": "ftp_activity",
+        "target": "network.protocol",
+        "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 17971,
+            "source": "class:ftp_activity.app_protocol_name",
+            "canonical": "classes.ftp_activity.attributes.app_protocol_name",
+            "target": "network.protocol",
+            "target_type": "keyword",
+            "declaration": "ocsf.ftp_activity.network_protocol",
+            "rule_sha256": "e7a7fb31da21b1a234baaeb5ad9c51213940f60cbc89df143667c49086756d9c"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11877,
+        "source": "ntp_activity",
+        "target": "network.protocol",
+        "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 17974,
+            "source": "class:ntp_activity.app_protocol_name",
+            "canonical": "classes.ntp_activity.attributes.app_protocol_name",
+            "target": "network.protocol",
+            "target_type": "keyword",
+            "declaration": "ocsf.ntp_activity.network_protocol",
+            "rule_sha256": "360f138bb6f540065cdbb6bff23e4d2e763de705ec1b5d158fdfb8655dfd9bbc"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11878,
+        "source": "rdp_activity",
+        "target": "network.protocol",
+        "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 17975,
+            "source": "class:rdp_activity.app_protocol_name",
+            "canonical": "classes.rdp_activity.attributes.app_protocol_name",
+            "target": "network.protocol",
+            "target_type": "keyword",
+            "declaration": "ocsf.rdp_activity.network_protocol",
+            "rule_sha256": "d11176869050d17b6d8a592768948293d8d1c9d3da80fc219c81cad1ed2af8ad"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11879,
+        "source": "ssh_activity",
+        "target": "network.protocol",
+        "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 17977,
+            "source": "class:ssh_activity.app_protocol_name",
+            "canonical": "classes.ssh_activity.attributes.app_protocol_name",
+            "target": "network.protocol",
+            "target_type": "keyword",
+            "declaration": "ocsf.ssh_activity.network_protocol",
+            "rule_sha256": "455ee027f27f6cf0a5e5e3f44297c59aa30ee8ac0a02df666ba27d8cb2b749e1"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11880,
+        "source": "smb_activity",
+        "target": "network.protocol",
+        "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 17976,
+            "source": "class:smb_activity.app_protocol_name",
+            "canonical": "classes.smb_activity.attributes.app_protocol_name",
+            "target": "network.protocol",
+            "target_type": "keyword",
+            "declaration": "ocsf.smb_activity.network_protocol",
+            "rule_sha256": "370a0ad6a09c8186a1680578399d255bac207838ba3501b9b4a56d56fb111aae"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11881,
+        "source": "dhcp_activity",
+        "target": "network.protocol",
+        "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 17969,
+            "source": "class:dhcp_activity.app_protocol_name",
+            "canonical": "classes.dhcp_activity.attributes.app_protocol_name",
+            "target": "network.protocol",
+            "target_type": "keyword",
+            "declaration": "ocsf.dhcp_activity.network_protocol",
+            "rule_sha256": "ae31d8051cac88567b0ced12c3526d929989564e3d1576a6e843e2c29696de7c"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11882,
+        "source": "check",
+        "target": "entity.target",
+        "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+        "disposition": "missing_binding",
+        "native": [],
+        "open_branches": [
+          {
+            "source": "class:compliance_finding.compliance.checks",
+            "target_paths": [
+              "entity.target",
+              "ecspect.target.compliance_check_link.check_refs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11883,
+        "source": "assessment",
+        "target": "entity.target",
+        "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+        "disposition": "missing_binding",
+        "native": [],
+        "open_branches": [
+          {
+            "source": "class:compliance_finding.compliance.assessments",
+            "target_paths": [
+              "entity.target",
+              "ecspect.target.compliance_assessment_link.assessment_refs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11884,
+        "source": "resource_details",
+        "target": "entity.target",
+        "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 36709,
+            "source": "class:compliance_finding.resource",
+            "canonical": "classes.compliance_finding.attributes.resource",
+            "target": "entity.target",
+            "target_type": "object",
+            "declaration": "ocsf.compliance_finding.native_reported_resources",
+            "rule_sha256": "73aed1acd5214e3f897b57584444147ff3c4019160758e937980f31a863f5a8e"
+          },
+          {
+            "mapping_row_id": 36715,
+            "source": "class:compliance_finding.resources",
+            "canonical": "classes.compliance_finding.attributes.resources",
+            "target": "entity.target",
+            "target_type": "object",
+            "declaration": "ocsf.compliance_finding.native_reported_resources",
+            "rule_sha256": "73aed1acd5214e3f897b57584444147ff3c4019160758e937980f31a863f5a8e"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:compliance_finding.compliance.checks.resource",
+            "target_paths": [
+              "entity.target",
+              "ecspect.target.check_resource_link.resource_ref"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11885,
+        "source": "policy",
+        "target": "entity.target",
+        "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+        "disposition": "missing_binding",
+        "native": [],
+        "open_branches": [
+          {
+            "source": "class:compliance_finding.compliance.assessments.policy",
+            "target_paths": [
+              "entity.target",
+              "ecspect.target.assessment_policy_link.policy_ref"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11886,
+        "source": "kb_article",
+        "target": "entity.target",
+        "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 35854,
+            "source": "class:compliance_finding.remediation.kb_article_list",
+            "canonical": "objects.remediation.attributes.kb_article_list",
+            "target": "entity.target",
+            "target_type": "object",
+            "declaration": "ocsf.compliance_finding.remediation_recommendation",
+            "rule_sha256": "46c08c7b46b812dea3a499e354ff5de5b8215607413b070b43dd7fd858df0e80"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:compliance_finding.compliance.compliance_references",
+            "target_paths": [
+              "entity.target",
+              "ecspect.target.compliance_reference_link.article_refs"
+            ]
+          },
+          {
+            "source": "class:compliance_finding.compliance.compliance_standards",
+            "target_paths": [
+              "entity.target",
+              "ecspect.target.compliance_standard_link.article_refs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11887,
+        "source": "objects.malware",
+        "target": "threat.software.type",
+        "group": "reference/ecs/ocsf-object-bindings-0.57.0.yml#/bindings/2",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 32574,
+            "source": "class:account_change.malware",
+            "canonical": "classes.account_change.attributes.malware",
+            "target": "threat.software",
+            "target_type": "object",
+            "declaration": "ocsf.account_change.malware",
+            "rule_sha256": "a6100cc92b351a9cb6386efa6426a304b082b97ce888698f0c9e4941e78e62c7"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11888,
+        "source": "osint.file.uid",
+        "target": "entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)",
+        "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 42718,
+            "source": "class:osint_inventory_info.osint.file.uid",
+            "canonical": "objects.file.attributes.uid",
+            "target": "ecspect.target.reported_osint.file.uid",
+            "target_type": "keyword",
+            "declaration": "ocsf.osint_inventory_info.reported_details",
+            "rule_sha256": "8ecea3328d6e5cda7cc31af3928743263d0d173ff6cbcf06011c9841332aa699"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11889,
+        "source": "osint.file.uid_numeric",
+        "target": "entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)",
+        "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 42692,
+            "source": "class:osint_inventory_info.osint.file.uid_numeric",
+            "canonical": "objects.file.attributes.uid_numeric",
+            "target": "ecspect.target.reported_osint.file.uid_numeric",
+            "target_type": "long",
+            "declaration": "ocsf.osint_inventory_info.reported_details",
+            "rule_sha256": "8ecea3328d6e5cda7cc31af3928743263d0d173ff6cbcf06011c9841332aa699"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11890,
+        "source": "osint.file.xattributes",
+        "target": "entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)",
+        "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+        "disposition": "missing_binding",
+        "native": [],
+        "open_branches": [
+          {
+            "source": "class:osint_inventory_info.osint.file.xattributes",
+            "target_paths": [
+              "ecspect.target.indicator_file_entity_link.file_ref",
+              "ecspect.target.indicator_file_entity_link.entity_ref"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11891,
+        "source": "process.uid/cpid/uid_numeric; process.parent_process identity",
+        "target": "process.entity_id or process.parent.entity_id, with local ecspect.identity.layout",
+        "group": "reference/ecs/ocsf-object-bindings-0.73.0.yml#/bindings/0",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 38807,
+            "source": "class:process_activity.process.uid",
+            "canonical": "objects.process.attributes.uid",
+            "target": "process.entity_id",
+            "target_type": "keyword",
+            "declaration": "ocsf.process_activity.reported_process_identity",
+            "rule_sha256": "4764eafd2c5da7a6f50309b37ed7f5871b806b1a8285944af6a187e7dd22dd28"
+          },
+          {
+            "mapping_row_id": 38808,
+            "source": "class:process_activity.process.cpid",
+            "canonical": "objects.process.attributes.cpid",
+            "target": "process.entity_id",
+            "target_type": "keyword",
+            "declaration": "ocsf.process_activity.reported_process_identity",
+            "rule_sha256": "4764eafd2c5da7a6f50309b37ed7f5871b806b1a8285944af6a187e7dd22dd28"
+          },
+          {
+            "mapping_row_id": 38809,
+            "source": "class:process_activity.process.uid_numeric",
+            "canonical": "objects.process.attributes.uid_numeric",
+            "target": "process.entity_id",
+            "target_type": "keyword",
+            "declaration": "ocsf.process_activity.reported_process_identity",
+            "rule_sha256": "4764eafd2c5da7a6f50309b37ed7f5871b806b1a8285944af6a187e7dd22dd28"
+          },
+          {
+            "mapping_row_id": 38824,
+            "source": "class:process_activity.process.parent_process.uid",
+            "canonical": "objects.process.attributes.uid",
+            "target": "process.parent.entity_id",
+            "target_type": "keyword",
+            "declaration": "ocsf.process_activity.reported_process_identity",
+            "rule_sha256": "4764eafd2c5da7a6f50309b37ed7f5871b806b1a8285944af6a187e7dd22dd28"
+          },
+          {
+            "mapping_row_id": 38825,
+            "source": "class:process_activity.process.parent_process.cpid",
+            "canonical": "objects.process.attributes.cpid",
+            "target": "process.parent.entity_id",
+            "target_type": "keyword",
+            "declaration": "ocsf.process_activity.reported_process_identity",
+            "rule_sha256": "4764eafd2c5da7a6f50309b37ed7f5871b806b1a8285944af6a187e7dd22dd28"
+          },
+          {
+            "mapping_row_id": 38826,
+            "source": "class:process_activity.process.parent_process.uid_numeric",
+            "canonical": "objects.process.attributes.uid_numeric",
+            "target": "process.parent.entity_id",
+            "target_type": "keyword",
+            "declaration": "ocsf.process_activity.reported_process_identity",
+            "rule_sha256": "4764eafd2c5da7a6f50309b37ed7f5871b806b1a8285944af6a187e7dd22dd28"
+          }
+        ],
+        "open_branches": []
+      },
+      {
+        "id": 11892,
+        "source": "user_query.user and user.ldap_person.manager",
+        "target": "native user occurrences tagged inventory_subject or directory_manager",
+        "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/0",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 39214,
+            "source": "class:user_query.user",
+            "canonical": "classes.user_query.attributes.user",
+            "target": "user",
+            "target_type": "object",
+            "declaration": "ocsf.user_query.required_inventory_user",
+            "rule_sha256": "e1d3f10dbff7173ea9be2ad24159ad98642faee6c6f1e17678c33f7084cce2b9"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:user_query.user.ldap_person.manager",
+            "target_paths": [
+              "user",
+              "user.ecspect.inventory.context"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11893,
+        "source": "user.ldap_person.manager relation",
+        "target": "manager occurrence user.entity.relationships.supervises.user and owner ecspect.directory.manager_ref",
+        "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/1",
+        "disposition": "missing_binding",
+        "native": [],
+        "open_branches": [
+          {
+            "source": "class:user_query.user.ldap_person.manager",
+            "target_paths": [
+              "user.ecspect.directory.manager_ref",
+              "user.entity.relationships.supervises.user.id",
+              "user.entity.relationships.supervises.user.name",
+              "user.entity.relationships.supervises.user.domain",
+              "user.entity.relationships.supervises.user.email"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11894,
+        "source": "user.phone_number and user.forward_addr",
+        "target": "local user.ecspect.inventory.phone_number and forward_address",
+        "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/2",
+        "disposition": "missing_binding",
+        "native": [],
+        "open_branches": [
+          {
+            "source": "class:user_query.user.phone_number",
+            "target_paths": [
+              "user.ecspect.inventory.phone_number"
+            ]
+          },
+          {
+            "source": "class:user_query.user.forward_addr",
+            "target_paths": [
+              "user.ecspect.inventory.forward_address"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11895,
+        "source": "previously selected user and ldap_person fields",
+        "target": "existing native fields and user.ecspect.directory metadata",
+        "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/3",
+        "disposition": "missing_binding",
+        "native": [
+          {
+            "mapping_row_id": 39217,
+            "source": "class:user_query.user.uid",
+            "canonical": "objects.user.attributes.uid",
+            "target": "user.id",
+            "target_type": "keyword",
+            "declaration": "ocsf.user_query.required_inventory_user",
+            "rule_sha256": "e1d3f10dbff7173ea9be2ad24159ad98642faee6c6f1e17678c33f7084cce2b9"
+          },
+          {
+            "mapping_row_id": 39219,
+            "source": "class:user_query.user.name",
+            "canonical": "objects.user.attributes.name",
+            "target": "user.name",
+            "target_type": "keyword",
+            "declaration": "ocsf.user_query.required_inventory_user",
+            "rule_sha256": "e1d3f10dbff7173ea9be2ad24159ad98642faee6c6f1e17678c33f7084cce2b9"
+          }
+        ],
+        "open_branches": [
+          {
+            "source": "class:user_query.user.ldap_person.cost_center",
+            "target_paths": [
+              "user.ecspect.directory.cost_center"
+            ]
+          }
+        ]
+      },
+      {
+        "id": 11896,
+        "source": "network_proxy",
+        "target": "related.ecspect.proxy.context",
+        "group": "reference/ecs/ocsf-object-bindings-0.81.0.yml#/extensions/0",
+        "disposition": "mapped",
+        "native": [
+          {
+            "mapping_row_id": 39407,
+            "source": "class:network_activity.proxy",
+            "canonical": "classes.network_activity.attributes.proxy",
+            "target": "related",
+            "target_type": "object",
+            "declaration": "ocsf.network_activity.reported_network_proxy",
+            "rule_sha256": "05bd28621b8a9cc4eb1f6be57ac796536de0655d6d0e5aab5370d7c56c5459db"
+          }
+        ],
+        "open_branches": []
+      }
+    ],
+    "counts": {
+      "accepted_historical_only": 5,
+      "mapped": 21,
+      "missing_binding": 16
+    },
+    "native_structural_sha256": "d10c31a2e1fc843ec03e0dc636d8b5c29a289c1dafaa6775f9a391ac056e6830"
+  },
+  "candidate": {
+    "archive_sha256": "9f016accb325cf127b0ad681e3f9a450257b657300db4a75e7d6c5104e0d1d43",
+    "source_commit": "9cf38196ffbdad5c16266f31499387954047e9f4",
+    "catalogue_sha256": "3ad7b3fc09dc614b90f63e16088ba6acd648a0520e58d9730e58c0bba01c4ce0",
+    "reference_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "historical_groups": 22,
+    "counts": {
+      "accepted_historical_only": 5,
+      "mapped": 21,
+      "missing_binding": 16
+    },
+    "native_structural_sha256": "d10c31a2e1fc843ec03e0dc636d8b5c29a289c1dafaa6775f9a391ac056e6830",
+    "native_row_ids_by_historical_id": {
+      "11855": [
+        61671
+      ],
+      "11856": [
+        39870
+      ],
+      "11857": [
+        62948
+      ],
+      "11858": [
+        73798,
+        73814
+      ],
+      "11859": [
+        73799,
+        73800,
+        73815,
+        73816
+      ],
+      "11860": [
+        73787,
+        73790,
+        73793,
+        73803,
+        73806,
+        73809
+      ],
+      "11861": [
+        35856
+      ],
+      "11862": [
+        35857
+      ],
+      "11863": [
+        35873,
+        35874,
+        35875,
+        35876,
+        35877,
+        35878,
+        35879,
+        35880,
+        35881,
+        35882,
+        35883,
+        35884,
+        35885,
+        35886,
+        35887,
+        35894,
+        35896
+      ],
+      "11864": [
+        61671
+      ],
+      "11865": [
+        39870
+      ],
+      "11866": [
+        36704
+      ],
+      "11867": [
+        61673
+      ],
+      "11868": [
+        39871,
+        39872
+      ],
+      "11869": [
+        64936
+      ],
+      "11870": [],
+      "11871": [],
+      "11872": [],
+      "11873": [],
+      "11874": [],
+      "11875": [
+        29044
+      ],
+      "11876": [
+        17971
+      ],
+      "11877": [
+        17974
+      ],
+      "11878": [
+        17975
+      ],
+      "11879": [
+        17977
+      ],
+      "11880": [
+        17976
+      ],
+      "11881": [
+        17969
+      ],
+      "11882": [],
+      "11883": [],
+      "11884": [
+        36709,
+        36715
+      ],
+      "11885": [],
+      "11886": [
+        35854
+      ],
+      "11887": [
+        32574
+      ],
+      "11888": [
+        42718
+      ],
+      "11889": [
+        42692
+      ],
+      "11890": [],
+      "11891": [
+        38807,
+        38808,
+        38809,
+        38824,
+        38825,
+        38826
+      ],
+      "11892": [
+        39214
+      ],
+      "11893": [],
+      "11894": [],
+      "11895": [
+        39217,
+        39219
+      ],
+      "11896": [
+        39407
+      ]
+    }
+  },
+  "evaluated_policy_sha256": "5486c759acd25c0e6a8bf5528c4f52371e95c9a68606b615f1d2b35ccf2e5aa3",
+  "qualification": {
+    "positive_references": 64,
+    "distinct_native_rows": 62,
+    "open_branches_with_positive_native_evidence": 10,
+    "historical_rows": 42,
+    "open_target_definitions": 25,
+    "mutation_tests": 6,
+    "antislop": {
+      "version": "1.0.0",
+      "tool_sha256": "72e721842d89a5ba46b9eb9efa36b39502a6c03a4b2a67e44d68773382547423",
+      "policy_sha256": "8603e18317b54a51c0bb407956967065bc121ee33170d2a8a0b6856e4908c849",
+      "sources": {
+        "verify.py": "d802b097faa39e92e3a61b6bffd4161ca08d33ff5bd6429ee6b26dbdb67ecbad",
+        "test_verify.py": "c7940a73a5f62c5035e902149fba078e2cc01337dc07398eb0b74ce65f185c4f"
+      },
+      "raw": 0,
+      "actionable": 0
+    },
+    "evidence_sha256": {
+      "1.9.0.json": "fea837cf8487a844c8ad8b700e428f95fa7ef1c7bb7e683ae0ff86307f0377bc",
+      "1.9.0.csv": "d3a48b8b033d9efa77bde44a6ebf3a4859bb0765a138490afec8a0b45c9586e1",
+      "groups.json": "543142f2c70f0a4cca4fc0846adc25d9d997c5ee585e461da0541cc38425f479",
+      "open-targets.ncl": "1dd36995b8f7e49aace6c574d645e7d12a27f14f01fe6705863ac68e5d464784",
+      "verify.py": "d802b097faa39e92e3a61b6bffd4161ca08d33ff5bd6429ee6b26dbdb67ecbad",
+      "test_verify.py": "c7940a73a5f62c5035e902149fba078e2cc01337dc07398eb0b74ce65f185c4f"
+    }
+  }
+}

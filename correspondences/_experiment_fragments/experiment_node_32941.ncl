@@ -1,0 +1,1 @@
+[{"metadata"={"message"="<code>tid</code> is deprecated in favor of <code>ptid</code>. <code>ptid</code> has type <code>long_t</code> which can accommodate the thread identifiers returned by all platforms (e.g. 64-bit on MacOS).","since"="1.6.0","superseded_by"=["ptid"],},"path"="objects.process.attributes.tid",}]

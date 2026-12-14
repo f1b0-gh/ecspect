@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="native_ref",}],"variant"="serial_number_threat_enrichments_indicator_file_x509",},"target"={"root"="threat.enrichments","descend"=[{"field"="indicator",},{"field"="file",},{"field"="x509",}],},}

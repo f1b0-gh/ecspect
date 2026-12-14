@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.malware_scan","variant"="target_scan","descend"=[{"field"="uid_numeric_ref",}],},"target"={"root"="entity.target","variant"="security_control_scan","descend"=[{"field"="raw.uid_numeric",}],"value_type"="number",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="raw.uid_numeric",},}

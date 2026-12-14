@@ -1,0 +1,1 @@
+{"classification_ref"={"root"="entity.target","unique"=true,"variant"={"cases"=["resource","databucket","database"],},"descend"=[{"field"="ecspect.classification",}],},"policy_ref"={"root"="entity.target","variant"="classification_policy","alternatives"=[{"root"="rule","variant"="generating_policy",}],},}

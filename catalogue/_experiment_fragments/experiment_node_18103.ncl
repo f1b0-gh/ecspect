@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.actor_observation","descend"=[{"field"="authorizations",},{"field"="policy_ref",}],},"target"={"root"="entity.target","variant"={"cases"=["classification_policy","assessment_policy"],},"alternatives"=[{"root"="rule","variant"="generating_policy",}],},}

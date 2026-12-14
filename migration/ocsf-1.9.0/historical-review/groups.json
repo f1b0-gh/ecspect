@@ -1,0 +1,222 @@
+{
+  "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8": {
+    "group": "reference/ecs/ocsf-object-bindings-0.13.0.yml#/bindings/8",
+    "audit": "reference/ecs/ocsf-object-bindings-0.13.0.yml",
+    "pointer": "/bindings/8",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"condition\":\"Qualified high-level native classification: database or bucket where appropriate. Native closed values stay unchanged. A table has no native table value; never label it database merely to fit the enum. Arbitrary provider type text belongs in sub_type only when qualified.\",\"object\":\"ecs_resource\",\"path\":\"entity.target.type\",\"role\":\"target\",\"source\":[\"database\",\"databucket\",\"resource_details.type\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0": {
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/0",
+    "audit": "reference/ecs/ocsf-object-bindings-0.19.0.yml",
+    "pointer": "/constraints/0",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"semantics\":\"At least one, not exactly one; zero service-pack version counts as present. Require host.os.name because source os.name is required whenever os is present.\",\"source\":\"patch_state at_least_one(device.os.sp_name, device.os.sp_ver, device.os.version)\",\"target\":[\"ecspect.actor.host.os_service_pack\",\"ecspect.actor.host.os_service_pack_version\",\"host.os.version\"]}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1": {
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/1",
+    "audit": "reference/ecs/ocsf-object-bindings-0.19.0.yml",
+    "pointer": "/constraints/1",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"semantics\":\"Local to every optional KB item; title alone is insufficient. The collection and installation state remain optional/recommended.\",\"source\":\"kb_article at_least_one(uid, src_url)\",\"target\":[\"entity.target[].id\",\"entity.target[].reference\"]}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/2": {
+    "group": "reference/ecs/ocsf-object-bindings-0.19.0.yml#/constraints/2",
+    "audit": "reference/ecs/ocsf-object-bindings-0.19.0.yml",
+    "pointer": "/constraints/2",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"semantics\":\"If present, at least one duration component or interval endpoint in this item; duration_type alone is insufficient. Time Interval endpoint recommendations are not promoted to an unconditional requirement.\",\"source\":\"timespan at_least_one(duration, duration_days, duration_hours, duration_mins, duration_months, duration_secs, duration_weeks, duration_years, end_time, start_time)\",\"target\":\"entity.target[].ecspect.patch_timespan\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8": {
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/8",
+    "audit": "reference/ecs/ocsf-object-bindings-0.20.0.yml",
+    "pointer": "/bindings/8",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"condition\":\"Native field of the same discovered cloud item. Resource identity/name and specific type stay together with independently qualified provider/account/region. Source context does not establish graph identity stability.\",\"object\":\"ecs_cloud_resource\",\"path\":\"cloud.target.entity.type\",\"role\":\"target\",\"source\":[\"database\",\"databucket\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9": {
+    "group": "reference/ecs/ocsf-object-bindings-0.20.0.yml#/bindings/9",
+    "audit": "reference/ecs/ocsf-object-bindings-0.20.0.yml",
+    "pointer": "/bindings/9",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"condition\":\"Native field of the same discovered cloud item. Resource identity/name and specific type stay together with independently qualified provider/account/region. Source context does not establish graph identity stability.\",\"object\":\"ecs_cloud_resource\",\"path\":\"cloud.target.entity.sub_type\",\"role\":\"target\",\"source\":[\"resource_details.type\",\"database.type_id\",\"databucket.type_id\",\"table\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/0": {
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/0",
+    "audit": "reference/ecs/ocsf-object-bindings-0.26.0.yml",
+    "pointer": "/extensions/0",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"path\":\"ecspect.normalization.unmapped.field\",\"reason\":\"Intended normalized field of a normalization gap, not the value or identity of the observed event.\",\"source\":[\"normalization evidence for source attributes without an admitted value\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/1": {
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/1",
+    "audit": "reference/ecs/ocsf-object-bindings-0.26.0.yml",
+    "pointer": "/extensions/1",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"path\":\"ecspect.normalization.unmapped.reason\",\"reason\":\"Closed reason for a normalization gap, distinct from event.reason and event.outcome.\",\"source\":[\"normalization evidence for source attributes without an admitted value\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/2": {
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/2",
+    "audit": "reference/ecs/ocsf-object-bindings-0.26.0.yml",
+    "pointer": "/extensions/2",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"path\":\"ecspect.normalization.unmapped.source_field\",\"reason\":\"Address of source evidence for a normalization gap; optional item indexing keeps source context descriptive.\",\"source\":[\"normalization evidence for source attributes without an admitted value\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/3": {
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/3",
+    "audit": "reference/ecs/ocsf-object-bindings-0.26.0.yml",
+    "pointer": "/extensions/3",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"path\":\"ecspect.normalization.unmapped.source_value\",\"reason\":\"Textual source value associated with this gap, distinct from the complete original event.\",\"source\":[\"normalization evidence for source attributes without an admitted value\"],\"type\":\"wildcard\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/4": {
+    "group": "reference/ecs/ocsf-object-bindings-0.26.0.yml#/extensions/4",
+    "audit": "reference/ecs/ocsf-object-bindings-0.26.0.yml",
+    "pointer": "/extensions/4",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"path\":\"ecspect.normalization.unmapped.source_label\",\"reason\":\"Source caption/vendor label associated with this gap; not a normalized enum fallback.\",\"source\":[\"normalization evidence for source attributes without an admitted value\"],\"type\":\"wildcard\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.30.0.yml#/bindings/3": {
+    "group": "reference/ecs/ocsf-object-bindings-0.30.0.yml#/bindings/3",
+    "audit": "reference/ecs/ocsf-object-bindings-0.30.0.yml",
+    "pointer": "/bindings/3",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"qualification\":\"Original JSON wrapped in native raw object; preservation only, not typed policy normalization.\",\"source\":[\"policy.data\"],\"target\":\"entity.target.raw.data\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1": {
+    "group": "reference/ecs/ocsf-object-bindings-0.36.0.yml#/native_reuse/1",
+    "audit": "reference/ecs/ocsf-object-bindings-0.36.0.yml",
+    "pointer": "/native_reuse/1",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"condition\":\"Application-layer protocol identity normalized to lowercase. No automatic derivation from metadata presence. Tunnel protocol requires OSI-layer qualification.\",\"path\":\"network.protocol\",\"source\":[\"ftp_activity\",\"ntp_activity\",\"rdp_activity\",\"ssh_activity\",\"smb_activity\",\"dhcp_activity\"]}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0": {
+    "group": "reference/ecs/ocsf-object-bindings-0.42.0.yml#/native_reuse/0",
+    "audit": "reference/ecs/ocsf-object-bindings-0.42.0.yml",
+    "pointer": "/native_reuse/0",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"condition\":\"Existing reviewed native identity/name/sub_type/reference/raw fields stay in each selected subject occurrence. Context roles preserve subject semantics; they do not express privileges.\",\"path\":\"entity.target\",\"source\":[\"check\",\"assessment\",\"resource_details\",\"policy\",\"kb_article\"]}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.57.0.yml#/bindings/2": {
+    "group": "reference/ecs/ocsf-object-bindings-0.57.0.yml#/bindings/2",
+    "audit": "reference/ecs/ocsf-object-bindings-0.57.0.yml",
+    "pointer": "/bindings/2",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"condition\":\"The source object describes known malicious software, qualifying native type Malware. This is distinct from malware subtype/classification and requires no MITRE software ID.\",\"object\":\"ecs_malware\",\"path\":\"threat.software.type\",\"role\":\"target\",\"source\":[\"objects.malware\"],\"type\":\"keyword\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2": {
+    "group": "reference/ecs/ocsf-object-bindings-0.68.0.yml#/indicator_file_links/2",
+    "audit": "reference/ecs/ocsf-object-bindings-0.68.0.yml",
+    "pointer": "/indicator_file_links/2",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"object\":\"indicator_file_entity_link\",\"owner\":\"threat.indicator[].file\",\"source\":[\"osint.file.uid\",\"osint.file.uid_numeric\",\"osint.file.xattributes\"],\"target\":\"entity.target context file_entity; native id and preserved raw facts, not file.uid(owner UID)\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.73.0.yml#/bindings/0": {
+    "group": "reference/ecs/ocsf-object-bindings-0.73.0.yml#/bindings/0",
+    "audit": "reference/ecs/ocsf-object-bindings-0.73.0.yml",
+    "pointer": "/bindings/0",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"qualification\":\"Each slot identifies the same process; the parent is the actual immediate parent, not necessarily actor.process. Preserve the source pid/uid/cpid alternative. Numeric UID supplements UID.\",\"source\":\"process.uid/cpid/uid_numeric; process.parent_process identity\",\"target\":\"process.entity_id or process.parent.entity_id, with local ecspect.identity.layout\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/0": {
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/0",
+    "audit": "reference/ecs/ocsf-object-bindings-0.75.0.yml",
+    "pointer": "/qualified_relationships/0",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"qualification\":\"Observed directory identities in event.kind asset; does not broaden activity actor/target/effective roles. Each selected node supplies ID or name.\",\"source\":\"user_query.user and user.ldap_person.manager\",\"target\":\"native user occurrences tagged inventory_subject or directory_manager\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/1": {
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/1",
+    "audit": "reference/ecs/ocsf-object-bindings-0.75.0.yml",
+    "pointer": "/qualified_relationships/1",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"qualification\":\"Native supervision is manager-to-subordinate; source nesting points subordinate-to-manager. Forestv3 checks exact inverse id/name/domain/email arrays against the owning occurrence, with no deduplication or inferred reports.\",\"source\":\"user.ldap_person.manager relation\",\"target\":\"manager occurrence user.entity.relationships.supervises.user and owner ecspect.directory.manager_ref\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/2": {
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/2",
+    "audit": "reference/ecs/ocsf-object-bindings-0.75.0.yml",
+    "pointer": "/qualified_relationships/2",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"qualification\":\"Phone and forwarding destination remain local non-native facts; do not treat a forwarding destination as the user's own native email address.\",\"source\":\"user.phone_number and user.forward_addr\",\"target\":\"local user.ecspect.inventory.phone_number and forward_address\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/3": {
+    "group": "reference/ecs/ocsf-object-bindings-0.75.0.yml#/qualified_relationships/3",
+    "audit": "reference/ecs/ocsf-object-bindings-0.75.0.yml",
+    "pointer": "/qualified_relationships/3",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"qualification\":\"Preserve their established native qualifications; metadata absence/empty lists and per-occurrence associations remain distinct.\",\"source\":\"previously selected user and ldap_person fields\",\"target\":\"existing native fields and user.ecspect.directory metadata\"}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  },
+  "reference/ecs/ocsf-object-bindings-0.81.0.yml#/extensions/0": {
+    "group": "reference/ecs/ocsf-object-bindings-0.81.0.yml#/extensions/0",
+    "audit": "reference/ecs/ocsf-object-bindings-0.81.0.yml",
+    "pointer": "/extensions/0",
+    "legacy_pin_status": "verified",
+    "declaration_json": "{\"path\":\"related.ecspect.proxy.context\",\"reason\":\"Selects a proxy address occurrence without inventing a primary endpoint role.\",\"source\":[\"network_proxy\"]}",
+    "ancestor_context": "consult full audit in correspondences/audits.ncl",
+    "delivery_in_scope": "true",
+    "scope_status": "retained"
+  }
+}

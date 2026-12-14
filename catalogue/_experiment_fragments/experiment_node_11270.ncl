@@ -1,0 +1,1 @@
+{"cardinality"="scalar_or_array","fields"=(import "experiment_node_11012.ncl"),"variant"=(import "experiment_node_11266.ncl"),"presence"={"untagged"=true,"max_occurrences"=1,"cases"=["source_file"],},"dependent_any_of"={"ecspect.kind"=[["ecspect.context.role"]],"ecspect.details.reported_data_bytes"=[["ecspect.context.role"]],},}

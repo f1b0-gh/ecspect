@@ -1,0 +1,1 @@
+{"name"="cloud_resource_tag","instantiated_as"="tags","roles"=["target"],"state_graph"=false,"fields"=[{"path"="cloud.target.ecspect.resource.tags.key","type"="keyword",},{"path"="cloud.target.ecspect.resource.tags.value","type"="keyword",},{"path"="cloud.target.ecspect.resource.tags.values","type"="keyword",}],"within"=["cloud_resource_metadata"],}

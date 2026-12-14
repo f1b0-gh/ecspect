@@ -1,0 +1,1 @@
+{"ecspect.classification"=[["name"]],"ecspect.attribute_observation.reported"=[["attributes"]],"ecspect.download"=[["ecspect.download.reported","origin_url"],["ecspect.download.reported","ecspect.download.kind"],["ecspect.download.reported","ecspect.download.unmapped_code"],["ecspect.download.reported","ecspect.download.source_endpoint_ref"]],}

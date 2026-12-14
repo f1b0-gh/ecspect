@@ -1,0 +1,1 @@
+["desired_uid","desired_name","desired_alternate_uid","desired_numeric_uid","desired_domain","desired_type","description","desired_privileges","current_uid_ref","current_alternate_uid_ref","current_numeric_uid_ref","current_name_ref","current_domain_ref","current_privileges_ref"]

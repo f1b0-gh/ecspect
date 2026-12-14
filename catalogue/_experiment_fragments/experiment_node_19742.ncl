@@ -1,0 +1,1 @@
+{"cardinality"="array","fields"={"phase"={"cardinality"="scalar",},"phase_label"={"cardinality"="scalar","min_length"=0,},"unmapped_phase_code"={"cardinality"="scalar","allowed_values"=[0,99],},},"any_of"=[["phase"],["unmapped_phase_code"]],"not_together"=[["phase","unmapped_phase_code"]],}

@@ -1,0 +1,1 @@
+{"name"="registry_metadata","requirements"={"format_version"=1,"domain"="endpoint","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"registry.hive"={"type"="keyword",},"registry.key"={"type"="keyword",},"ecspect.target.registry.modified_at"={"type"="date",},"ecspect.target.registry.is_system"={"type"="boolean",},},},}

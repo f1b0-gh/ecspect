@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.classification",},{"field"="job_url_ref",}],},"target"={"root"="url","variant"={"untagged"=true,"cases"=["observed_original_url"],},"descend"=[{"field"="original",}],"value_type"="string",},}

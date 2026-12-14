@@ -1,0 +1,36 @@
+---
+import Version from '../../layouts/Version.astro';
+import { deprecations, deprecationRoot } from '../../../scripts/deprecations.mjs';
+import { comparison, comparisons, sectionNames } from '../../../scripts/version-comparison.mjs';
+import { receipt } from '../../../scripts/inputs.mjs';
+const { manifest, pair, bySection, files } = comparison(Astro.props.pair);
+interface Props { pair?: string }
+const base = import.meta.env.BASE_URL;
+const prefix = `${base}versions/${pair}/`;
+const active = receipt.summary?.ocsf_version;
+const totals = [
+  ...(['add', 'remove', 'replace'] as const).map(key => bySection.reduce((sum, section) => sum + section.info.ops[key], 0)),
+  ...(['schema', 'editorial'] as const).map(key => bySection.reduce((sum, section) => sum + section.info.kinds[key], 0)),
+];
+---
+<Version title="OCSF versions" sourceUrl={`${prefix}data/manifest.json`}>
+  {active && <p>The active catalogue documents OCSF <strong>{active}</strong>.</p>}
+  <h2><a href={prefix}>OCSF {manifest.from_version} → {manifest.to_version}</a></h2>
+  <p>{manifest.total} changes in the compiled OCSF sources. Schema changes affect definitions and constraints. Editorial changes affect how those definitions are described.</p>
+  <table><thead><tr><th>Section</th><th>Additions</th><th>Removals</th><th>Replacements</th><th>Schema</th><th>Editorial</th></tr></thead>
+    <tbody>{bySection.map(({ key, info }) => <tr><th><a href={`${prefix}${key}/`}>{sectionNames[key]}</a></th>
+      <td>{info.ops.add}</td><td>{info.ops.remove}</td><td>{info.ops.replace}</td><td>{info.kinds.schema}</td><td>{info.kinds.editorial}</td></tr>)}</tbody>
+    <tfoot><tr><th>Total</th>{totals.map(value => <td>{value}</td>)}</tr></tfoot>
+  </table>
+  {comparisons().length > 1 && <><h2>Published comparisons</h2><ul>{comparisons().map(report =>
+    <li><a href={`${base}versions/${report.pair}/`}>Compare OCSF {report.manifest.from_version} → {report.manifest.to_version}</a></li>)}</ul></>}
+  <h2>Deprecations by release</h2>
+  <ul>{deprecations().releases.map(release => <li><a href={deprecationRoot(base, release.version)}>OCSF {release.version} deprecations</a> ({release.active.length})</li>)}</ul>
+  <h2>Comparison sources</h2>
+  <dl>{[[manifest.from_version, manifest.before_sha256], [manifest.to_version, manifest.after_sha256]].map(([version, hash]) =>
+    <><dt>OCSF {version} · compiled schema SHA-256</dt><dd><code>{hash}</code></dd></>)}</dl>
+  <p><a download href={`${prefix}data/manifest.json`}>Download the JSON manifest</a></p>
+  <p><a download href={`${prefix}deprecations.json`}>Download the deprecation report for this comparison</a></p>
+  {files.has('mapping-review.json') &&
+    <p><a download href={`${prefix}data/mapping-review.json`}>Download the OCSF {manifest.to_version} mapping decisions</a> for reviewed attributes and historical rows, including their targets, exceptions and evidence.</p>}
+</Version>

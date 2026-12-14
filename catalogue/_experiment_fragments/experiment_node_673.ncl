@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="network_interface","descend"=[{"field"="ecspect.network_interface.source.uid_ref",}],},"target"={"root"="entity.target","variant"="network_interface","descend"=[{"field"="id",}],"value_type"="string",},"within"={"kind"="source_root",},}

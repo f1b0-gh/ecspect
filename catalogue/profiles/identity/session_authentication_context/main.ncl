@@ -1,0 +1,1 @@
+{"name"="session_authentication_context","requirements"={"format_version"=1,"domain"="identity","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"ecspect.target.session.mfa_used"={"type"="boolean",},},"any_of"=[{"user.target.id"={"type"="keyword",},},{"user.target.name"={"type"="keyword",},}],},}

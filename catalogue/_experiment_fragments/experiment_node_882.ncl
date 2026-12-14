@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="resource","descend"=[{"field"="ecspect.user_sources.resource_user_ref",}],},"target"={"root"="event.ecspect.user_source_observation","variant"="resource_user",},"within"={"kind"="target_reference","field"="parent_ref",},}

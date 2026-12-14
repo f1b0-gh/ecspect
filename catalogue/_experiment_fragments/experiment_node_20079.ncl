@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="ecspect.indicator",},{"field"="script_ref",}],},"target"={"root"="entity.target","variant"="script","descend"=[{"field"="ecspect.script","variant"="osint",}],},"within"={"kind"="target_reference","field"="parent_ref",},}

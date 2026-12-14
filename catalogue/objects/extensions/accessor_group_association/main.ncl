@@ -1,0 +1,1 @@
+{"name"="accessor_group_association","instantiated_as"="groups","within"=["access_analysis_summary","access_analysis_accessor"],"roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.access_analysis.accessors.groups.group_ref","type"="keyword",},{"path"="event.ecspect.access_analysis.accessors.groups.privilege_refs","type"="keyword",}],}

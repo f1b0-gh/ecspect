@@ -1,0 +1,47 @@
+name: Prepare the locked Rust workspace
+description: Install the pinned toolchain and generate native inputs on a fresh runner.
+inputs:
+  verify-source:
+    description: Run independent source, format and population checks before the profile build.
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: Set up scratch and logs
+      shell: bash
+      run: |
+        mkdir -p "$RUNNER_TEMP/ecspect-tests" "$RUNNER_TEMP/ecspect-logs"
+        {
+          echo "CARGO_TARGET_DIR=$RUNNER_TEMP/ecspect-target"
+          echo "ECSPECT_TEST_RUN=$RUNNER_TEMP/ecspect-tests"
+          echo "ECSPECT_SCRATCH_ROOT=$RUNNER_TEMP/ecspect-tests"
+          echo "CI_LOG_DIR=$RUNNER_TEMP/ecspect-logs"
+          echo "TMPDIR=$RUNNER_TEMP/ecspect-tests"
+        } >> "$GITHUB_ENV"
+    - name: Install pinned components and fetch dependencies
+      shell: bash
+      run: |
+        toolchain=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
+        rustup toolchain install "$toolchain" --profile minimal --component rustfmt --component clippy
+        rustc --version --verbose | tee "$CI_LOG_DIR/toolchain.log"
+        cargo --version | tee -a "$CI_LOG_DIR/toolchain.log"
+        cargo fetch --locked 2>&1 | tee "$CI_LOG_DIR/fetch.log"
+    - name: Check source independence, formatting and gate contracts
+      if: inputs.verify-source == 'true'
+      shell: bash
+      run: |
+        cargo metadata --locked --offline --all-features --format-version 1 > "$CI_LOG_DIR/metadata.json"
+        python3 -B .github/scripts/check_independence.py --root . --metadata "$CI_LOG_DIR/metadata.json" | tee "$CI_LOG_DIR/independence.json"
+        python3 -B -m unittest discover -s .github/scripts -p test_independence.py -v
+        PYTHONPATH=.github/scripts python3 -B -m unittest test_exports_workspace_gate test_rustdoc_workspace_population -v
+        python3 -B .github/scripts/workspace_tests.py format --metadata "$CI_LOG_DIR/metadata.json"
+    - name: Build all features and generate native fixtures
+      shell: bash
+      run: |
+        profile=()
+        if [[ "$CI_PROFILE" == release ]]; then profile=(--release); fi
+        cargo build --workspace --locked --offline --all-features "${profile[@]}" 2>&1 | tee "$CI_LOG_DIR/build.log"
+        python3 -B .github/scripts/native_test_inputs.py --root . \
+          --binary "$CARGO_TARGET_DIR/$CI_PROFILE/ecspect" \
+          --output "$ECSPECT_TEST_RUN/native-test-inputs" \
+          --github-env "$GITHUB_ENV" | tee "$CI_LOG_DIR/native-test-inputs.json"

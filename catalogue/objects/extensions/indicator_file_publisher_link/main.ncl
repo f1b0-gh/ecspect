@@ -1,0 +1,1 @@
+{"name"="indicator_file_publisher_link","instantiated_as"="indicator_file_publisher_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.indicator_file_publisher_link.file_ref","type"="keyword",},{"path"="ecspect.target.indicator_file_publisher_link.organization_ref","type"="keyword",}],}

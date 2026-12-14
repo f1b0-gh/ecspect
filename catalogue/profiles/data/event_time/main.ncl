@@ -1,0 +1,1 @@
+({"classes"=["content","datastore"],"name"="event_time","requirements"={"domain"="data","format_version"=1},"schema"={"fields"={"event.action"={"cardinality"="scalar"},"network.protocol"={"cardinality"="scalar"},"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

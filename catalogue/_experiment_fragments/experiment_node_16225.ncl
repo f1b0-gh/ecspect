@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.endpoint_observation","descend"=[{"field"="host_domain_identity_ref",}],},"target"={"root"="ecspect.target.host_observation","descend"=[{"field"="domain_ref",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference_fields","field"="host_observation_ref","depth"=0,"target_fields"=["domain_ref"],},}

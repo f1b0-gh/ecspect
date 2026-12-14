@@ -1,0 +1,19 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "enrichment",
+    "action": "log",
+    "dataset": "qualification.state.context"
+  },
+  "threat": {
+    "indicator": [
+      {
+        "name": "https://indicator.example/path",
+        "type": "url",
+        "url": {
+          "full": "https://indicator.example/path"
+        }
+      }
+    ]
+  }
+}

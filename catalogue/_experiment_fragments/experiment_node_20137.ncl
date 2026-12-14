@@ -1,0 +1,1 @@
+{"source"={"root"="threat.indicator","descend"=[{"field"="file",},{"field"="ecspect.details",},{"field"="product_definition_ref",}],},"target"={"root"="event.ecspect.collection_product","variant"="indicator_file_product_definition",},"within"={"kind"="target_ancestor_reference","field"="parent_ref","depth"=1,},}

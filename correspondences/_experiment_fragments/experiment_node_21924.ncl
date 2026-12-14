@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1identity~1entitlement_change.yml","definition"="schema/events/identity/entitlement_change.yml","definition_deprecated"=false,"pointer"="/schema/fields/ecspect.target.http.response_observation_ref",}

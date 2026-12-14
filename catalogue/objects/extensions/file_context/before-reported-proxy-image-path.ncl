@@ -1,0 +1,1 @@
+{"name"="file_context","instantiated_as"="context","roles"=["target"],"state_graph"=false,"fields"=[{"path"="file.ecspect.context.role","type"="keyword","allowed_values"=["malware_path","infected_file","file_fingerprint","certificate_fingerprint","source_file","related_file","observable_file"],}],}

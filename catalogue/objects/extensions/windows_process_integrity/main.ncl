@@ -1,0 +1,1 @@
+{"name"="windows_process_integrity","instantiated_as"="process","roles"=["actor"],"state_graph"=false,"fields"=[{"path"="ecspect.actor.process.integrity_level","type"="keyword","allowed_values"=["untrusted","low","medium","high","system","protected"],"substring_searchable"=false,}],}

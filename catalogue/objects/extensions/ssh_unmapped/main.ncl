@@ -1,0 +1,1 @@
+{"name"="ssh_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.ssh.unmapped.authentication_type_code","type"="long",},{"path"="event.ecspect.ssh.unmapped.authentication_type_label","type"="wildcard","substring_searchable"=true,}],"within"=["ssh_metadata"],}

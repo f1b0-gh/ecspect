@@ -1,0 +1,1 @@
+{"name"="cloud_resource_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="cloud.target.ecspect.resource.unmapped.criticality_code","type"="long",},{"path"="cloud.target.ecspect.resource.unmapped.event_role_code","type"="long",}],"within"=["cloud_resource_metadata"],}

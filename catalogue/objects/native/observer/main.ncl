@@ -1,0 +1,1 @@
+{"name"="ecs_observer","instantiated_as"="observer","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["observer.product","observer.vendor","observer.version","observer.name","observer.serial_number"],},"fields"=[],}

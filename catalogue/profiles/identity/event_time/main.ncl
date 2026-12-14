@@ -1,0 +1,1 @@
+({"classes"=["authentication","session","account_change","entitlement_change","managed_entity","group_change","credential_change","authorization"],"name"="event_time","requirements"={"domain"="identity","format_version"=1},"schema"={"fields"={"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

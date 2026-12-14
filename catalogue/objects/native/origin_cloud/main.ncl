@@ -1,0 +1,1 @@
+{"name"="ecs_origin_cloud","instantiated_as"="origin_cloud","roles"=["actor"],"state_graph"=false,"ecs_fields"={"actor"=["cloud.origin.provider","cloud.origin.account.id","cloud.origin.account.name","cloud.origin.project.id","cloud.origin.region","cloud.origin.availability_zone","cloud.origin.instance.id","cloud.origin.project.name"],},"fields"=[],}

@@ -1,0 +1,1 @@
+{"fields"={"registry"={"required"=true,"fields"={"path"={"cardinality"="scalar","required"=true,},"key"={"cardinality"="scalar",},"hive"={"cardinality"="scalar",},"value"={},},},"ecspect.target.registry.modified_at"={"cardinality"="scalar",},"ecspect.target.registry.is_system"={"cardinality"="scalar",},"ecspect.target.registry.security_descriptor"={"cardinality"="scalar",},},}

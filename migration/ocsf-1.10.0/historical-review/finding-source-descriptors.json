@@ -1,0 +1,204 @@
+{
+  "reference_sha256": {
+    "1.9.0": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee",
+    "1.10.0": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697"
+  },
+  "canonicals": {
+    "classes.application_security_posture_finding.attributes.risk_details": {
+      "1.9.0": "a1757b3272252a995b173683aba3a4126822a7d9badad66210f5c9aff2d11d9b",
+      "1.10.0": "1975e7c53467e9b1817be641c688d4f0122d84cd8a3aee1f3e44997090f05203"
+    },
+    "classes.application_security_posture_finding.attributes.risk_level": {
+      "1.9.0": "34e5c4d2a27a31db11d41f1ec004d15046c3da9a28677cb6fa18dc81066b6906",
+      "1.10.0": "4aff9c1e8d2cbb80b0664d6180de7a51450ffe34bd8aabc7fcaced8fb3ef0525"
+    },
+    "classes.application_security_posture_finding.attributes.risk_level_id": {
+      "1.9.0": "b75572db81ef7704d58de426b77895907588a8a60488c092a747504c5845142c",
+      "1.10.0": "d663ba1e9e8e8f87b44ede7ce0afe30060cd2ed468d6d72f70a0305f70c14d84"
+    },
+    "classes.application_security_posture_finding.attributes.risk_score": {
+      "1.9.0": "b0c69f4f20459e336aa3ecfa8f3511cd72628893014404de9b53f3012142e87f",
+      "1.10.0": "98958cd4b64a7648f17253b3f7e1a068d6fa2fa0f70709d4e61dc2b54423214e"
+    },
+    "classes.compliance_finding.attributes.risk_details": {
+      "1.9.0": "a1757b3272252a995b173683aba3a4126822a7d9badad66210f5c9aff2d11d9b",
+      "1.10.0": "1975e7c53467e9b1817be641c688d4f0122d84cd8a3aee1f3e44997090f05203"
+    },
+    "classes.compliance_finding.attributes.risk_level": {
+      "1.9.0": "34e5c4d2a27a31db11d41f1ec004d15046c3da9a28677cb6fa18dc81066b6906",
+      "1.10.0": "4aff9c1e8d2cbb80b0664d6180de7a51450ffe34bd8aabc7fcaced8fb3ef0525"
+    },
+    "classes.compliance_finding.attributes.risk_level_id": {
+      "1.9.0": "b75572db81ef7704d58de426b77895907588a8a60488c092a747504c5845142c",
+      "1.10.0": "d663ba1e9e8e8f87b44ede7ce0afe30060cd2ed468d6d72f70a0305f70c14d84"
+    },
+    "classes.compliance_finding.attributes.risk_score": {
+      "1.9.0": "b0c69f4f20459e336aa3ecfa8f3511cd72628893014404de9b53f3012142e87f",
+      "1.10.0": "98958cd4b64a7648f17253b3f7e1a068d6fa2fa0f70709d4e61dc2b54423214e"
+    },
+    "classes.iam_analysis_finding.attributes.risk_details": {
+      "1.9.0": "a1757b3272252a995b173683aba3a4126822a7d9badad66210f5c9aff2d11d9b",
+      "1.10.0": "1975e7c53467e9b1817be641c688d4f0122d84cd8a3aee1f3e44997090f05203"
+    },
+    "classes.iam_analysis_finding.attributes.risk_level": {
+      "1.9.0": "34e5c4d2a27a31db11d41f1ec004d15046c3da9a28677cb6fa18dc81066b6906",
+      "1.10.0": "4aff9c1e8d2cbb80b0664d6180de7a51450ffe34bd8aabc7fcaced8fb3ef0525"
+    },
+    "classes.iam_analysis_finding.attributes.risk_level_id": {
+      "1.9.0": "b75572db81ef7704d58de426b77895907588a8a60488c092a747504c5845142c",
+      "1.10.0": "d663ba1e9e8e8f87b44ede7ce0afe30060cd2ed468d6d72f70a0305f70c14d84"
+    },
+    "classes.iam_analysis_finding.attributes.risk_score": {
+      "1.9.0": "b0c69f4f20459e336aa3ecfa8f3511cd72628893014404de9b53f3012142e87f",
+      "1.10.0": "98958cd4b64a7648f17253b3f7e1a068d6fa2fa0f70709d4e61dc2b54423214e"
+    },
+    "classes.vulnerability_finding.attributes.risk_details": {
+      "1.9.0": "a1757b3272252a995b173683aba3a4126822a7d9badad66210f5c9aff2d11d9b",
+      "1.10.0": "1975e7c53467e9b1817be641c688d4f0122d84cd8a3aee1f3e44997090f05203"
+    },
+    "classes.vulnerability_finding.attributes.risk_level": {
+      "1.9.0": "34e5c4d2a27a31db11d41f1ec004d15046c3da9a28677cb6fa18dc81066b6906",
+      "1.10.0": "4aff9c1e8d2cbb80b0664d6180de7a51450ffe34bd8aabc7fcaced8fb3ef0525"
+    },
+    "classes.vulnerability_finding.attributes.risk_level_id": {
+      "1.9.0": "b75572db81ef7704d58de426b77895907588a8a60488c092a747504c5845142c",
+      "1.10.0": "d663ba1e9e8e8f87b44ede7ce0afe30060cd2ed468d6d72f70a0305f70c14d84"
+    },
+    "classes.vulnerability_finding.attributes.risk_score": {
+      "1.9.0": "b0c69f4f20459e336aa3ecfa8f3511cd72628893014404de9b53f3012142e87f",
+      "1.10.0": "98958cd4b64a7648f17253b3f7e1a068d6fa2fa0f70709d4e61dc2b54423214e"
+    }
+  },
+  "descriptors": {
+    "a1757b3272252a995b173683aba3a4126822a7d9badad66210f5c9aff2d11d9b": {
+      "caption": "Risk Details",
+      "description": "Describes the risk associated with the finding.",
+      "group": "context",
+      "profiles": [
+        "security_control"
+      ],
+      "requirement": "optional",
+      "type": "string_t",
+      "type_name": "String"
+    },
+    "1975e7c53467e9b1817be641c688d4f0122d84cd8a3aee1f3e44997090f05203": {
+      "caption": "Risk Details",
+      "description": "Describes the risk associated with the finding.",
+      "group": "context",
+      "profiles": null,
+      "requirement": "optional",
+      "type": "string_t",
+      "type_name": "String"
+    },
+    "34e5c4d2a27a31db11d41f1ec004d15046c3da9a28677cb6fa18dc81066b6906": {
+      "caption": "Risk Level",
+      "description": "The risk level, normalized to the caption of the risk_level_id value.",
+      "group": "context",
+      "profiles": [
+        "security_control"
+      ],
+      "requirement": "optional",
+      "type": "string_t",
+      "type_name": "String"
+    },
+    "4aff9c1e8d2cbb80b0664d6180de7a51450ffe34bd8aabc7fcaced8fb3ef0525": {
+      "caption": "Risk Level",
+      "description": "The risk level, normalized to the caption of the risk_level_id value.",
+      "group": "context",
+      "profiles": null,
+      "requirement": "optional",
+      "type": "string_t",
+      "type_name": "String"
+    },
+    "b75572db81ef7704d58de426b77895907588a8a60488c092a747504c5845142c": {
+      "caption": "Risk Level ID",
+      "description": "The normalized risk level id.",
+      "enum": {
+        "0": {
+          "caption": "Info"
+        },
+        "1": {
+          "caption": "Low"
+        },
+        "2": {
+          "caption": "Medium"
+        },
+        "3": {
+          "caption": "High"
+        },
+        "4": {
+          "caption": "Critical"
+        },
+        "99": {
+          "caption": "Other",
+          "description": "The risk level is not mapped. See the <code>risk_level</code> attribute, which contains a data source specific value."
+        }
+      },
+      "group": "context",
+      "profiles": [
+        "security_control"
+      ],
+      "requirement": "optional",
+      "sibling": "risk_level",
+      "suppress_checks": [
+        "enum_convention"
+      ],
+      "type": "integer_t",
+      "type_name": "Integer"
+    },
+    "d663ba1e9e8e8f87b44ede7ce0afe30060cd2ed468d6d72f70a0305f70c14d84": {
+      "caption": "Risk Level ID",
+      "description": "The normalized risk level id.",
+      "enum": {
+        "0": {
+          "caption": "Info"
+        },
+        "1": {
+          "caption": "Low"
+        },
+        "2": {
+          "caption": "Medium"
+        },
+        "3": {
+          "caption": "High"
+        },
+        "4": {
+          "caption": "Critical"
+        },
+        "99": {
+          "caption": "Other",
+          "description": "The risk level is not mapped. See the <code>risk_level</code> attribute, which contains a data source specific value."
+        }
+      },
+      "group": "context",
+      "profiles": null,
+      "requirement": "optional",
+      "sibling": "risk_level",
+      "suppress_checks": [
+        "enum_convention"
+      ],
+      "type": "integer_t",
+      "type_name": "Integer"
+    },
+    "b0c69f4f20459e336aa3ecfa8f3511cd72628893014404de9b53f3012142e87f": {
+      "caption": "Risk Score",
+      "description": "The risk score as reported by the event source.",
+      "group": "context",
+      "profiles": [
+        "security_control"
+      ],
+      "requirement": "optional",
+      "type": "integer_t",
+      "type_name": "Integer"
+    },
+    "98958cd4b64a7648f17253b3f7e1a068d6fa2fa0f70709d4e61dc2b54423214e": {
+      "caption": "Risk Score",
+      "description": "The risk score as reported by the event source.",
+      "group": "context",
+      "profiles": null,
+      "requirement": "optional",
+      "type": "integer_t",
+      "type_name": "Integer"
+    }
+  }
+}

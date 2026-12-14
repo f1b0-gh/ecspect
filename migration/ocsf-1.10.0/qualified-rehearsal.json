@@ -1,0 +1,403 @@
+{
+  "qualified_native_commit": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+  "qualified_website_commit": "60195fe2ff45f037961a7a8296dd6429fa808dfd",
+  "environment": "private staging",
+  "production_deployment": false,
+  "packaged_cli_rollback": {
+    "campaign": "native-12276e4c",
+    "package_pins": {
+      "before-cli": "759055f9111d562684da2b7b99d5c8fb04b8adec845ae89780c6b5848e041c83",
+      "after-cli": "4fc50d4f13e4840712945e035468d56f882d3a9f781f84445fb49683777a1784",
+      "before.txz": "ad80e451835211bfabd65d49f53674316cb6330fb567609bb1747bd14c0762bd",
+      "after.txz": "8e2285df37a147435436a1806c77722952dd3ec3ad7793beff8588d03c49ba9b"
+    },
+    "receipt": {
+      "status": "passed",
+      "steps": {
+        "before": {
+          "exit_code": 1,
+          "accepted": 1,
+          "refused": 2,
+          "release": {
+            "evaluated_sha256": "6904de9511c5268e4ad2b343ad929a6f9cf852dcb93dca2c8303687dc7ef9da9",
+            "id": "release",
+            "module": "release/main.ncl"
+          },
+          "configuration": {
+            "evaluated_sha256": "00ea975923c4a08d3a81fc920c949c28eef4878ee40efe75bc6063357fc5c966",
+            "id": "datasets/pipeline/sysmon_process_access",
+            "module": "datasets/pipeline/sysmon_process_access.ncl"
+          },
+          "stdout_sha256": "551cc6e0ca7cd43fca568c77b89e0e431b0bc35352e3dda27267b9501e3ae66d"
+        },
+        "candidate": {
+          "exit_code": 1,
+          "accepted": 1,
+          "refused": 2,
+          "release": {
+            "evaluated_sha256": "119533a1bbe2151dc0d5def64a29ed02a1b82f8180af744b8a5b448c745b8c96",
+            "id": "release/ocsf_1_10_0",
+            "module": "release/ocsf_1_10_0.ncl"
+          },
+          "configuration": {
+            "evaluated_sha256": "2565db60ad10bae4c00a9c1b09303f703e533c35918eb44596d46e7fbf85bb35",
+            "id": "datasets/ocsf_1_10_0/pipeline/sysmon_process_access",
+            "module": "datasets/ocsf_1_10_0/pipeline/sysmon_process_access.ncl"
+          },
+          "stdout_sha256": "9c262e43ff2c53d00f46363f3873775bc36312575d48e1d1d3f828ff508d1d80"
+        },
+        "restored": {
+          "exit_code": 1,
+          "accepted": 1,
+          "refused": 2,
+          "release": {
+            "evaluated_sha256": "6904de9511c5268e4ad2b343ad929a6f9cf852dcb93dca2c8303687dc7ef9da9",
+            "id": "release",
+            "module": "release/main.ncl"
+          },
+          "configuration": {
+            "evaluated_sha256": "00ea975923c4a08d3a81fc920c949c28eef4878ee40efe75bc6063357fc5c966",
+            "id": "datasets/pipeline/sysmon_process_access",
+            "module": "datasets/pipeline/sysmon_process_access.ncl"
+          },
+          "stdout_sha256": "551cc6e0ca7cd43fca568c77b89e0e431b0bc35352e3dda27267b9501e3ae66d"
+        }
+      },
+      "events_sha256": "dce470d82be7a34ae5df3d3a561526750a963c46561eddfaab95e56ee945cfe8",
+      "expectations_sha256": "c9c9d3103fe36b374ce4a3a8892cdbca491805cb36ae09183d19888822fc6f1d"
+    }
+  },
+  "runtime_package": {
+    "campaign": "native-12276e4c",
+    "source_archive_sha256": "40c474d956990ae61701019dc80324b9bb93497bef025d900138002adbd31f0d",
+    "archive_sha256": "8e2285df37a147435436a1806c77722952dd3ec3ad7793beff8588d03c49ba9b",
+    "bytes": 703176,
+    "entries": 8185,
+    "runtime_contents_sha256": "d7b9563a6f515ff378ba170e04cdb608dabbd583fed5c564b7e89b22945bd887"
+  },
+  "website": {
+    "1.9.0": {
+      "normalized_html_tree_sha256": "6436fb6974bd8d32b7e9ceaadebd4f2712a281789a77945da10164b6b13a9afc",
+      "observable_categories": {
+        "recipes": 268,
+        "simple": 196,
+        "composite": 64,
+        "algorithm_specializations": 8,
+        "ocsf_types": 52
+      },
+      "prefixes": {
+        "/": {
+          "html_pages": 101431,
+          "files": 212486,
+          "links": 1365510,
+          "archive_sha256": "05d590c30ecc2d31396a0055cfd9712393ea71f9a8a610a97d15e317f626d100",
+          "tree_sha256": "b208979aa8617b8a238d69d71d789e24e240c42dd0cd5775f4ed287682711a17",
+          "qualification_sha256": "80d7bbc6b40db8e2ee63a302b2e1d5913c53619d23c6b64a095102bf0fb68134",
+          "archive_bytes": 263897823,
+          "browser_results": {
+            "workstation": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 304,
+                  "route": "objects/occurrence_details/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 891.3,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 17.9,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 23215,
+              "raw_measurement_sha256": "c684cf6607152fed5e58c83d770d78909f00b806df3ef6d2790d24c75dbba5a1"
+            },
+            "dedicated_vpc": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 88,
+                  "route": "/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 791.4,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 8.4,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 23215,
+              "raw_measurement_sha256": "8089445a3d3b5edb3aa40f1a36a85d4939f154c4f44a7bceaa2bb8b5a90518af"
+            }
+          },
+          "ten_largest_browser": {
+            "worst_p75": {
+              "lcp_ms": 92,
+              "response_end_ms": 954,
+              "dom_ready_ms": 1057.300000000745,
+              "complete_ms": 1058.800000000745
+            },
+            "largest_bytes": 1133316,
+            "largest_route": "objects/occurrence_details/index.html",
+            "sha256": "9268dfb4aae1efab2db2b8e0a9bc38728f2f9b1d4222ad58f11232420e79c2e3"
+          }
+        },
+        "/ecspect/": {
+          "html_pages": 101431,
+          "files": 212486,
+          "links": 1365510,
+          "archive_sha256": "bbacea3f3138381d8c78b68d68d4f2b8446454364005b5a982cc78aad6e476cd",
+          "tree_sha256": "0e1e22843cc0ef4992f2bb6e516e22dc435525e5a632a9b126c86c31e87d644b",
+          "qualification_sha256": "80c83540b63b2fab9c4eff82a232c9c0943279c921dff569ba37c30517d796ea",
+          "archive_bytes": 264845723,
+          "browser_results": {
+            "workstation": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 248,
+                  "route": "observables/geo-location/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 853.6,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 15,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 25519,
+              "raw_measurement_sha256": "d88f52a7de253dd0c8cb00e56df1a9d17ddb40c266f92d70df156dc32f7492d5"
+            },
+            "dedicated_vpc": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 88,
+                  "route": "/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 784.1,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 8.6,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 25519,
+              "raw_measurement_sha256": "0340878c5fa6a4391fa59460b9f2293fa084641b3e1d02dbbe67d88af48473db"
+            }
+          },
+          "ten_largest_browser": {
+            "worst_p75": {
+              "lcp_ms": 92,
+              "response_end_ms": 984.5,
+              "dom_ready_ms": 1154.2000000011176,
+              "complete_ms": 1155.7000000011176
+            },
+            "largest_bytes": 1170116,
+            "largest_route": "objects/occurrence_details/index.html",
+            "sha256": "3014604a4fdc554beb6d888c1845bcee436603232410b9ac712ad19080022560"
+          }
+        }
+      }
+    },
+    "1.10.0": {
+      "normalized_html_tree_sha256": "37ad8d4b33a3ad30b088408bb9ff075d6147587eeb4cec0bc684580f163fad83",
+      "observable_categories": {
+        "recipes": 268,
+        "simple": 196,
+        "composite": 64,
+        "algorithm_specializations": 8,
+        "ocsf_types": 52
+      },
+      "prefixes": {
+        "/": {
+          "html_pages": 101439,
+          "files": 212502,
+          "links": 1365507,
+          "archive_sha256": "5955eea20e544f1a7215e73475317b8ab8348f0ad1df8cf16c5cb782c6be4802",
+          "tree_sha256": "c9f2d944bf550cfbbc29b39b0ff1d04f319dc3835f18c1b554c5a04560942c1c",
+          "qualification_sha256": "54eb830ae5372516940488faa82df15c0331a03453c78682f5a905a0a5d9266c",
+          "archive_bytes": 266220605,
+          "browser_results": {
+            "workstation": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 200,
+                  "route": "correspondences/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 862.7,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 16.1,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 23709,
+              "raw_measurement_sha256": "ad68b8961c5449158ca4f8f34921a844a5beea13975170f0e3e769c44b513c86"
+            },
+            "dedicated_vpc": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 92,
+                  "route": "/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 789.2,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 9.1,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 23709,
+              "raw_measurement_sha256": "12b58269d32b40a1ab334e7f3bb274a62d129db1bcc48fa7c907cc92510b4bbb"
+            }
+          },
+          "ten_largest_browser": {
+            "worst_p75": {
+              "lcp_ms": 92,
+              "response_end_ms": 963.5999999996275,
+              "dom_ready_ms": 1145,
+              "complete_ms": 1146.699999999255
+            },
+            "largest_bytes": 1133317,
+            "largest_route": "objects/occurrence_details/index.html",
+            "sha256": "c0ae477db3d3f666fd12e9fd45158ee1ca84299755d48e26cda4978fd3986b0f"
+          }
+        },
+        "/ecspect/": {
+          "html_pages": 101439,
+          "files": 212502,
+          "links": 1365507,
+          "archive_sha256": "a95d731159df8e1a96c92d488e8a6e63249ac59c94b6ec8f5c00692ae3fa39bd",
+          "tree_sha256": "2bc3ab7170999882ed1bb6727c0e147ece753d9abe1472cf1d9802e5d92163e0",
+          "qualification_sha256": "f835a48131d49c7e3ec5f4da4d845f2ead14483ef47213a4c111277fc50f4b32",
+          "archive_bytes": 267345790,
+          "browser_results": {
+            "workstation": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 272,
+                  "route": "/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 948,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 19.9,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 26077,
+              "raw_measurement_sha256": "90e9c54283ebd72a5797ed3598d17294195c3b4819a8e3534f5f850644760cf4"
+            },
+            "dedicated_vpc": {
+              "browser": "156.0.8078.47",
+              "conditions": "Fresh foreground Chromium desktop context per route/trial. HTTP loopback with CDP 10 Mbit/s down/up and 40 ms latency. No CPU emulation. Search duration from input dispatch until ready results.",
+              "runs_per_route": 5,
+              "routes": 13,
+              "worst_route_p75": {
+                "lcp_ms": {
+                  "ms": 92,
+                  "route": "correspondences/",
+                  "budget_ms": 2500
+                },
+                "first_search_ms": {
+                  "ms": 748,
+                  "route": "correspondences/",
+                  "budget_ms": 2000
+                },
+                "repeat_search_ms": {
+                  "ms": 8.8,
+                  "route": "correspondences/",
+                  "budget_ms": 200
+                }
+              },
+              "initial_index_or_data_requests": 0,
+              "home_initial_transfer_bytes": 26077,
+              "raw_measurement_sha256": "e45d1ca5eb2e0c1a954f464c7325f0d8c8183bb481ff84b84e894dca40032479"
+            }
+          },
+          "ten_largest_browser": {
+            "worst_p75": {
+              "lcp_ms": 88,
+              "response_end_ms": 987.6999999992549,
+              "dom_ready_ms": 1171.300000000745,
+              "complete_ms": 1172.800000000745
+            },
+            "largest_bytes": 1170117,
+            "largest_route": "objects/occurrence_details/index.html",
+            "sha256": "7a99109fb6804aa4220ec05ec8f889e6da5c066ec925c62e10ccb9a827883c55"
+          }
+        }
+      }
+    }
+  },
+  "website_evidence_archive_sha256": "49f371cea29e75c601727bc9fd80cf9cf20aa224da97cb13788059ba934870a7",
+  "native_receipt_sha256": "0ee1d387f9c8c148e22dfe4e2e95d45c8fa4383e2351c3b5dfbcd392a338066f",
+  "consumer_receipt_sha256": "2da971bbc80c589b7efeffc1af771ed3280c200562ce1bba385f8bfdc59e1ddf"
+}

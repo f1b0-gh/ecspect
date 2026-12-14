@@ -1,0 +1,1 @@
+{"fields"={"threat.enrichments"={"cardinality"="array","fields"={"indicator"={"cardinality"="scalar","fields"={"ecspect.authentication"=(import "../../../_experiment_fragments/experiment_node_15108.ncl"),},},},},},}

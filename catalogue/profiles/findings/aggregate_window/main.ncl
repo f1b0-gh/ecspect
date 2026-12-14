@@ -1,0 +1,1 @@
+{"classes"=["finding"],"name"="aggregate_window","requirements"={"domain"="findings","format_version"=1},"schema"={"fields"={"entity.sub_type"={"cardinality"="scalar"},"event.start"={"cardinality"="scalar"},"event.end"={"cardinality"="scalar"},"event.duration"={"cardinality"="scalar"}},"format_version"=1}}

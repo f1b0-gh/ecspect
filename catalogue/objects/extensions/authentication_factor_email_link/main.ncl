@@ -1,0 +1,1 @@
+{"name"="authentication_factor_email_link","instantiated_as"="authentication_factor_email_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.authentication_factor_email_link.factor_ref","type"="keyword",},{"path"="ecspect.target.authentication_factor_email_link.email_ref","type"="keyword",}],}

@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"=(import "experiment_node_211.ncl"),"not_together"=[["content_untruncated_size","content_untruncated_size_decimal"]],"one_of"=[["type_ref"],["unmapped_type_code"]],"dependent_values"=[{"field"="unmapped_type_code","equals"=99,"any_of"=[["type_label"]],}],"variant"={"field"="context","required"=true,"cases"={"osint"={},"matched_osint"={},},},}

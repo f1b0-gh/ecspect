@@ -1,0 +1,1 @@
+({"name"="network_protocol","classes"=["network","dns","http"],"requirements"={"format_version"=1,"domain"="network"}}) & {schema={format_version=1,fields=import "../../../library/network-protocol-fields.ncl"}}

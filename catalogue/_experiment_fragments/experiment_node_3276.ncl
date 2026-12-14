@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_reporter","variant"="service","descend"=[{"field"="name_ref",}],},"target"={"root"="service.name","value_type"="string",},"within"={"kind"="source_ancestor_reference_fields","field"="native_ref","depth"=0,"target_fields"=["name"],},}

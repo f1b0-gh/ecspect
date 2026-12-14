@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","descend"=[{"field"="parent_ref",}],"variant"={"cases"=["pipeline_observer_product","pipeline_collector_agent","pipeline_installed_package","pipeline_product_definition"],},},"target"={"root"="event.ecspect.collection_pipeline",},"within"={"kind"="target_reference","field"="product_ref",},}

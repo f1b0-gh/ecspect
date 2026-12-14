@@ -1,0 +1,1 @@
+{"source"={"root"="vulnerability","variant"="cve","descend"=[{"field"="score",},{"field"="ecspect.cvss",},{"field"="src_url_ref",}],},"target"={"root"="url","variant"={"untagged"=true,"cases"=["observed_original_url"],},"descend"=[{"field"="original",}],"value_type"="string",},}

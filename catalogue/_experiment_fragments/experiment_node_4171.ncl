@@ -1,0 +1,1 @@
+{"cardinality"="scalar","fields"=(import "experiment_node_4147.ncl"),"variant"=(import "experiment_node_4163.ncl"),"dependent_any_of"={"type_ref"=[["primary_subject_ref"]],"primary_subject_ref"=[["privilege_refs"],["type_ref"]],},"not_together"=[["type","type_ref"]],"forbidden"=["intended_user_ref"],}

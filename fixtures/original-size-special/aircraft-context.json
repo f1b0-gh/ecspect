@@ -1,0 +1,26 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "event",
+    "dataset": "qualification.original_size.special",
+    "ecspect": {
+      "aviation": {
+        "aircraft": {"name_ref": "/entity/name"},
+        "operator_ref": "/event/ecspect/user_source_observation/0",
+        "destination_endpoint_ref": "/ecspect/target/endpoint_observation/0"
+      },
+      "user_source_observation": [{
+        "context": "aircraft_operator",
+        "parent_ref": "/event/ecspect/aviation",
+        "user": {"binding": "native_user", "user_ref": "/user", "name_ref": "/user/name"}
+      }]
+    }
+  },
+  "user": {"name": "observed-operator"},
+  "entity": {"name": "observed-aircraft"},
+  "destination": {"domain": "receiver.example.test"},
+  "ecspect": {"target": {"endpoint_observation": [{
+    "source_kind": "network_endpoint", "native_scope": "destination",
+    "native_ref": "/destination", "domain_ref": "/destination/domain"
+  }]}}
+}

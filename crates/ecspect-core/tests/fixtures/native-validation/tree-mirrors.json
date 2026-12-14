@@ -1,0 +1,160 @@
+{
+  "provenance": "Historical event_schemas.rs process lineage mirror contracts, with explicit negative ownership and projection cases",
+  "objects": [
+    {
+      "name": "tree_fixture",
+      "instantiated_as": "tree_fixture",
+      "roles": [
+        "target"
+      ],
+      "fields": [
+        {
+          "path": "process.ecspect.tree_fixture.context",
+          "type": "keyword"
+        },
+        {
+          "path": "process.ecspect.tree_fixture.parent_ref",
+          "type": "keyword"
+        },
+        {
+          "path": "process.ecspect.tree_fixture.ancestors",
+          "type": "keyword"
+        },
+        {
+          "path": "user.ecspect.tree_fixture.context",
+          "type": "keyword"
+        },
+        {
+          "path": "user.ecspect.tree_fixture.manager_ref",
+          "type": "keyword"
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "format_version": 1,
+    "fields": {
+      "trace.id": {
+        "cardinality": "scalar"
+      },
+      "process": {
+        "cardinality": "array",
+        "fields": {
+          "pid": {
+            "cardinality": "scalar"
+          },
+          "name": {
+            "cardinality": "scalar"
+          },
+          "entity_id": {
+            "cardinality": "scalar"
+          },
+          "parent": {
+            "fields": {
+              "pid": {
+                "cardinality": "scalar"
+              },
+              "name": {
+                "cardinality": "scalar"
+              },
+              "entity_id": {
+                "cardinality": "scalar"
+              }
+            }
+          },
+          "ecspect.tree_fixture.context": {
+            "cardinality": "scalar"
+          },
+          "ecspect.tree_fixture.parent_ref": {
+            "cardinality": "scalar"
+          },
+          "ecspect.tree_fixture.ancestors": {
+            "cardinality": "array"
+          }
+        },
+        "variant": {
+          "field": "ecspect.tree_fixture.context",
+          "cases": {
+            "subject": {},
+            "parent": {}
+          }
+        }
+      }
+    },
+    "record_trees": {
+      "lineage": {
+        "nodes": {
+          "root": "process",
+          "variant": {
+            "cases": [
+              "subject",
+              "parent"
+            ]
+          }
+        },
+        "roots": [
+          "trace.id"
+        ],
+        "children": {
+          "ecspect.tree_fixture.parent_ref": {
+            "variant": "parent",
+            "mirror": {
+              "field": "parent",
+              "fields": [
+                "pid",
+                "name",
+                "entity_id"
+              ]
+            }
+          },
+          "ecspect.tree_fixture.ancestors": {
+            "variant": "parent",
+            "mirror": {
+              "field": "parent",
+              "fields": [
+                "pid",
+                "name",
+                "entity_id"
+              ],
+              "first": true,
+              "unless": "ecspect.tree_fixture.parent_ref"
+            }
+          }
+        }
+      }
+    }
+  },
+  "event": {
+    "trace": {
+      "id": "/process/0"
+    },
+    "process": [
+      {
+        "pid": 7,
+        "name": "child",
+        "entity_id": "c",
+        "parent": {
+          "pid": 42,
+          "name": "parent",
+          "entity_id": "p"
+        },
+        "ecspect": {
+          "tree_fixture": {
+            "context": "subject",
+            "parent_ref": "/process/1"
+          }
+        }
+      },
+      {
+        "pid": 42,
+        "name": "parent",
+        "entity_id": "p",
+        "ecspect": {
+          "tree_fixture": {
+            "context": "parent"
+          }
+        }
+      }
+    ]
+  }
+}

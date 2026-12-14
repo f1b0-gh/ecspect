@@ -1,0 +1,1 @@
+{"name"="authorization_web_request","requirements"={"format_version"=1,"domain"="identity","fields"={"@timestamp"={"type"="date",},"event.dataset"={"type"="keyword",},"http.request.method"={"type"="keyword",},},},}

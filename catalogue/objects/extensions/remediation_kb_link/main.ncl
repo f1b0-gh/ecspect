@@ -1,0 +1,1 @@
+{"name"="remediation_kb_link","instantiated_as"="remediation_kb_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.remediation_kb_link.remediation_ref","type"="keyword",},{"path"="ecspect.target.remediation_kb_link.article_refs","type"="keyword",}],}

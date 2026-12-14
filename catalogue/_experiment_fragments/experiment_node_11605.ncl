@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.http_request_observation","descend"=[{"field"="length_ref",}],},"target"={"root"="http","descend"=[{"field"="request",},{"field"="bytes",}],"value_type"="number",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="request.bytes",},}

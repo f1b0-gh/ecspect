@@ -1,0 +1,1 @@
+[{"field"="binding","equals"="native_user","any_of"=[["user_ref"]],},{"field"="binding","equals"="process_effective_user","any_of"=[["user_ref"]],},{"field"="binding","equals"="process_real_user","any_of"=[["user_ref"]],},{"field"="binding","equals"="process_saved_user","any_of"=[["user_ref"]],}]

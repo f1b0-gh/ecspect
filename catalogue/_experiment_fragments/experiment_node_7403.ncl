@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.observable_observation","descend"=[{"field"="value_ref",}],"variant"="resource_orchestrator_resource_uid",},"target"={"root"="orchestrator","descend"=[{"field"="resource",},{"field"="id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","depth"=0,"field"="native_ref","target_field"="id",},}

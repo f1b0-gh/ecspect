@@ -1,0 +1,1 @@
+{"fields"={"entity.raw.evidence"={"cardinality"="scalar","raw_type"="json",},"entity.raw.supporting_data"={"cardinality"="scalar","raw_type"="json",},"entity"={"required"=true,"fields"={"id"={"cardinality"="scalar","required"=true,},"display_name"={"cardinality"="scalar","required"=true,},"reference"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},},},},}

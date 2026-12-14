@@ -1,0 +1,1 @@
+{"name"="ecs_iam_role","instantiated_as"="iam_role","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.target.id","entity.target.name","entity.attributes.permissions","entity.target.attributes.permissions"],},"fields"=[],}

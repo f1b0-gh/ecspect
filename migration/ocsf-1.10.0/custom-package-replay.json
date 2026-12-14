@@ -1,0 +1,98 @@
+{
+  "runtime_fix_commit": "79d76b965f235459c0a4e9fb256a7703332aee13",
+  "original_1_9_rehearsal": "../ocsf-1.9.0/package-profile-ownership.json",
+  "versioned_package_trial": {
+    "source_commit_before_patch": "fc9e24965988149e8fe573b2d9634a749d0f9a66",
+    "source_archive_sha256": "64d9751b37ea60f8c3543bddf4dfdd67faf072e4c03f0c0b18247535ee6bb94c",
+    "patch_sha256": "ce980900d47fbbbea4314b4d468c28aa2173cb3769cae4ec032323e3c9be40a4",
+    "changed_paths_sha256": {
+      "crates/ecspect-core/src/packages/admission.rs": "583e6e5f49513c10655a82feee029de0d94e0e31e722e4db37cbfc5ea17acf4b",
+      "crates/ecspect-core/tests/packages/composition.rs": "a282aeb882f209580c6ccadb1a587f16f2cc2425a011aa7ce3e60a1937036722"
+    },
+    "test_probe_sha256": "26ebe1f21472c38482caa90623f20449e137e96cbdc4b331499a151d4958fb63",
+    "cargo_archive_sha256": "06ff872b937aae572ffd33d8fd8e5c9bbe9cf09e8232ba189b287fe2b5a4634d",
+    "offline_supplement_sha256": "8bcb9438689935fc5ffbeeb84e88804a00cc65f7292d265d23e4964a8efd5a51",
+    "locked_registry_packages": 326,
+    "locked_nickel_git_commit": "b81ebe3346971a2cab6d8c618732e65a08776c44",
+    "tests": {
+      "composition_scopes_retained_profile_names_by_domain": "d6968d627e0774b926f974509e5d223f8e8628a79d8426f300a4afb167d2416e",
+      "composition_reserves_package_profile_names_across_domains": "fb7500e8e1139cab3bd2d94721e5c2a4e640b871af1fa1f08c94aa96654f6651",
+      "composition_rejects_object_and_profile_name_collisions_with_distinct_ids": "c982ac6ac99880ef01d3f55006f04ff43fde6f80006c34808b6784824cdbf3f7",
+      "whole_catalogue_ocsf_1_10_composition_replay_and_dataset": "77a4e9930876da8012cf92d5aeebbfa4cca9431c98aa70b41c41af3b9498d02f"
+    },
+    "versioned_result": {
+      "acquisition_removed_before_replay": true,
+      "composed_payload_bytes": 52213543,
+      "composition_fingerprint": "d4152a6dc8bb622d0ddf2266dd340ac5f2840e8e12846337dd0de6ce88cf1474",
+      "crossed_pin_refused": "definition package demo/manifest.ncl: invalid package identity, compatibility, inventory or ownership declarations",
+      "dataset_seconds": 93.695244793,
+      "event_validation_without_sources": true,
+      "maintained_nickel_bytes": 52023773,
+      "maintained_nickel_files": 13972,
+      "ocsf_version": "1.10.0",
+      "package_release": "release/ocsf_1_10_0",
+      "preparation_seconds": 29.241252855,
+      "replay_seconds": 35.376595334,
+      "scope": "single shared-host observation; composition preparation, not event throughput",
+      "verification_seconds": 37.197607064
+    }
+  },
+  "maintained_regressions": {
+    "ordinary": {
+      "passed": 78,
+      "ignored": 2,
+      "suites": 1
+    },
+    "releases": {
+      "1.9.0": {
+        "acquisition_removed_before_replay": true,
+        "composed_payload_bytes": 52267739,
+        "composition_fingerprint": "2d92f18e7f42b468a9efac180fe05a4a0c92fc53175af80b94700467d77b37ca",
+        "crossed_pin_refused": "definition package wrong/manifest.ncl: invalid package identity, compatibility, inventory or ownership declarations",
+        "dataset_seconds": 100.407503897,
+        "event_validation_without_sources": true,
+        "maintained_nickel_bytes": 52023773,
+        "maintained_nickel_files": 13972,
+        "ocsf_version": "1.9.0",
+        "package_release": "release",
+        "preparation_seconds": 29.706570278,
+        "replay_seconds": 35.118202651,
+        "scope": "single shared-host observation; composition preparation, not event throughput",
+        "verification_seconds": 36.840477522
+      },
+      "1.10.0": {
+        "acquisition_removed_before_replay": true,
+        "composed_payload_bytes": 52213543,
+        "composition_fingerprint": "d4152a6dc8bb622d0ddf2266dd340ac5f2840e8e12846337dd0de6ce88cf1474",
+        "crossed_pin_refused": "definition package wrong/manifest.ncl: invalid package identity, compatibility, inventory or ownership declarations",
+        "dataset_seconds": 95.064666378,
+        "event_validation_without_sources": true,
+        "maintained_nickel_bytes": 52023773,
+        "maintained_nickel_files": 13972,
+        "ocsf_version": "1.10.0",
+        "package_release": "release/ocsf_1_10_0",
+        "preparation_seconds": 33.708555636,
+        "replay_seconds": 34.354610813,
+        "scope": "single shared-host observation; composition preparation, not event throughput",
+        "verification_seconds": 34.499308934
+      }
+    },
+    "log_sha256": {
+      "1.10.0.log": "f9df58cf2c5733b29ab9fbf2ca7e487718d9305002fdc6b8858c66202bb69716",
+      "format.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "cli.log": "e538ce906544081414a2c2fde7c85cc96eb385b879d0a17ffb77dd637929f727",
+      "clippy.log": "ffbdfd331ae49511645a59361c18e579b88038866ac414c4841aa27c00b25f32",
+      "listing.log": "248efddf4352e78b6a2fd8b647714e08327f7e37e55a39e05777a2258a26b3b2",
+      "fixtures.log": "7150cc8556384a445b513ba37aaee074b295ddb8c59aa36df12a612afc514ed1",
+      "1.9.0.log": "5211ac1364b9a137f1a0a2cd8b717c5a8d24719b9a2ab62107066b5257ff6267",
+      "ordinary.log": "81934d2610782bc7a9fcee47f83483c3a165c335f6166f5810c30e97b9ff6400"
+    },
+    "catalogue_source_commit": "fc9e24965988149e8fe573b2d9634a749d0f9a66",
+    "runtime_patch_sha256": "ce980900d47fbbbea4314b4d468c28aa2173cb3769cae4ec032323e3c9be40a4",
+    "test_files_sha256": {
+      "crates/ecspect-core/tests/packages/support.rs": "c75f492ab50d0caf31e971a3e2ec300e3e7a9b9145d91e725ac8e96e189762d3",
+      "crates/ecspect-core/tests/packages/full_catalogue.rs": "d6d7c5cad678221e70fc10a04ab3ec93f1e686a42de0645b4fbe57fc378ce00f"
+    },
+    "archive_sha256": "ff2af80c54291b129731d32a8cd9164d5453aa706551967ca459a12d43d4296c"
+  }
+}

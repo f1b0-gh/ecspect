@@ -1,0 +1,1 @@
+{"name"="kb_article_unmapped","instantiated_as"="unmapped","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.kb_article.unmapped.install_state_code","type"="long",},{"path"="entity.target.ecspect.kb_article.unmapped.install_state_label","type"="wildcard","substring_searchable"=true,}],"within"=["kb_article_metadata"],}

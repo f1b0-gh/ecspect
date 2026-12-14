@@ -1,0 +1,1 @@
+{"name"="related_event_current_context","instantiated_as"="current","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.related_event_context.current.record_refs","type"="keyword",}],"within"=["related_event_context"],}

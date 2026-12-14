@@ -1,0 +1,1 @@
+{"source"={"root"="file","variant"={"cases"=["infected_file","source_file","related_file"],"untagged"=true,},"descend"=[{"field"="ecspect.details",},{"field"="product_ref",}],},"target"={"root"="observer.ecspect.product_source","variant"="file_product",},"within"={"kind"="target_reference","field"="parent_ref",},}

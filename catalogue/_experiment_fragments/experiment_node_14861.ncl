@@ -1,0 +1,1 @@
+{"fields"={"native.binding"={"cardinality"="scalar","allowed_values"=["managed_target"],},},"forbidden"=["native.desired_uid","native.desired_uid_alt","native.desired_uid_numeric","native.desired_name","native.desired_privileges","native.state_mode","native.current_role_name_ref"],}

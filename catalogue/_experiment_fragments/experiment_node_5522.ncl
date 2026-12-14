@@ -1,0 +1,1 @@
+{"group_schema_json"={"source"={"root"="event.ecspect.identity_configuration","variant"="scim","descend"=[{"field"="group_schema_json",}],},},"user_schema_json"={"source"={"root"="event.ecspect.identity_configuration","variant"="scim","descend"=[{"field"="user_schema_json",}],},},}

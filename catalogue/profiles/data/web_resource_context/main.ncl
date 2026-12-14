@@ -1,0 +1,1 @@
+{"name"="web_resource_context","classes"=["content"],"requirements"={"format_version"=1,"domain"="data",},"schema"={"format_version"=1,fields={"event.ecspect.web_resources"={required=true,cardinality="scalar",fields={layout={cardinality="scalar",required=true,allowed_values=["reported"],},original_refs={cardinality="array",required=true,},},},},},}

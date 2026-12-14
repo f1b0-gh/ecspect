@@ -1,0 +1,1 @@
+{"fields"={"description"={"cardinality"="scalar",},"created_at"={"cardinality"="scalar",},"modified_at"={"cardinality"="scalar",},"size"={"cardinality"="scalar","minimum"=0,},"version"={"cardinality"="scalar",},"namespace"={"cardinality"="scalar",},"labels"={"cardinality"="array",},},}

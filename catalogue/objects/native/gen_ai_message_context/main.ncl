@@ -1,0 +1,1 @@
+{"name"="ecs_gen_ai_message_context","instantiated_as"="ai_message_context","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["gen_ai.input.messages","gen_ai.output.messages","gen_ai.usage.input_tokens","gen_ai.usage.output_tokens"],},"fields"=[],}

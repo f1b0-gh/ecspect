@@ -1,0 +1,672 @@
+{
+  "input_parquet_sha256": "044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d",
+  "source_git": "565868230f9646ea7d37272c03451bdc5b19bfb4",
+  "source_path": "migration/ocsf-1.10.0/historical-review/finding-3dd586f1.parquet",
+  "rows": 262144,
+  "files_per_parent_table": 8,
+  "row_group_max": 4096,
+  "zstd_level": 3,
+  "root_structs": [
+    "@timestamp",
+    "ecspect",
+    "entity",
+    "event"
+  ],
+  "leaves": 47,
+  "tables": {
+    "sorted_nested": {
+      "rows": 262144,
+      "data_bytes": 2067866,
+      "snapshot_ids": [
+        3416196538823348477,
+        22865466709443489
+      ],
+      "metadata_sha256": "6fc88a08a57fee657ca48eb88b2ed8618f07e9bff379bb931dca0e82800b4b53",
+      "data_files": [
+        {
+          "name": "000.parquet",
+          "sha256": "daef3fa26f1d330e0dfe3424265d2803ee187d3e0708db1351db50888ac3c4be"
+        },
+        {
+          "name": "001.parquet",
+          "sha256": "0213d3e7786a6996c78cdb5c3ee9f1d63807696d9976c560c60165d5b573b448"
+        },
+        {
+          "name": "002.parquet",
+          "sha256": "2e1a453412d6e9ffc68c7b2a00be1e4de2e33a3a91a02413277638715cc55f72"
+        },
+        {
+          "name": "003.parquet",
+          "sha256": "55dd1c6bb5e8cc45587536070fa78f0d913d719b658e653ee271b5d8f2c0e24d"
+        },
+        {
+          "name": "004.parquet",
+          "sha256": "443792b64648981eea046c238bd8f876f021cf0f755e463a07cf42170dc80b76"
+        },
+        {
+          "name": "005.parquet",
+          "sha256": "5de1a60e63ed1d73160e391402761def4aa8ed4d2277904c064c27401ee2098d"
+        },
+        {
+          "name": "006.parquet",
+          "sha256": "89f4c97cf47ff76ee35949b09391f8fc379df1ac4f4a3518aa9d966fd2c69a9b"
+        },
+        {
+          "name": "007.parquet",
+          "sha256": "c8ae6b9456315bc3fa7147e2e087b677401bec688e76f34c01c236ab4ea3fb51"
+        }
+      ]
+    },
+    "sorted_flat": {
+      "rows": 262144,
+      "data_bytes": 1984381,
+      "snapshot_ids": [
+        6533309227427970103,
+        2202325775519569627
+      ],
+      "metadata_sha256": "017927d4acd854ce0c669bf55ed62eb41ea6723229092fa7da0b926f4e1c22b1",
+      "data_files": [
+        {
+          "name": "000.parquet",
+          "sha256": "fc51256d517663d7a0f6f05c8295c1f98bdfb6313bec8340dbeeaa2f357bd8e4"
+        },
+        {
+          "name": "001.parquet",
+          "sha256": "05b76a3a5cae09aa83843231d33e8ba56c6ad77713bd91ffb37efeb0735e9085"
+        },
+        {
+          "name": "002.parquet",
+          "sha256": "24eaa007310630dc3f4b5f6fe904d437c032df3b816d687a20aff36b9d92c1a9"
+        },
+        {
+          "name": "003.parquet",
+          "sha256": "845026800498730b04319918c0ddc84740b8e1b377241de16b7bae732323adbf"
+        },
+        {
+          "name": "004.parquet",
+          "sha256": "046f50e0e6c212477f0fc8b1c0fcfd412f672e2cd8b024b6641ce50f37892c42"
+        },
+        {
+          "name": "005.parquet",
+          "sha256": "2b08d3c71a4f68346b1666521d0778c72bc6bad50807fea10fbec02100061147"
+        },
+        {
+          "name": "006.parquet",
+          "sha256": "45968aff352b4e2c08103d70807d758e6c8e353aab119a1e76bbe9b5ade2eebc"
+        },
+        {
+          "name": "007.parquet",
+          "sha256": "7367ac62e8c4cd30448b06696a19017491e3d821daa3dcc9d987de3bb412c7d4"
+        }
+      ]
+    },
+    "sorted_child": {
+      "rows": 262339,
+      "data_bytes": 768848,
+      "snapshot_ids": [
+        8805228172624414297,
+        7655843484345159172
+      ],
+      "metadata_sha256": "a65ef8f66d98a7acc3677d6ac72f4afc47ddecd7ac5bb784096698bcc3d75883",
+      "data_files": [
+        {
+          "name": "000.parquet",
+          "sha256": "08b23b3ab1d5c5a6d2d06ea73afb2b8219c277dbbce0b56601e39c07dc769852"
+        },
+        {
+          "name": "001.parquet",
+          "sha256": "4235501f1b6a88dd6962302acbfd93233ec9cbfbc15c219493a3c854d1c6ce0a"
+        },
+        {
+          "name": "002.parquet",
+          "sha256": "fc6a2012b71837e7ea8c33daeb910da7f0e259ea834b7c3b4f72e228e837caf4"
+        },
+        {
+          "name": "003.parquet",
+          "sha256": "a6452e241068654c064f305b433020d568916bc0aecdb2fb4419e3be2d1c5a47"
+        },
+        {
+          "name": "004.parquet",
+          "sha256": "e28dec35f1123735537d2c4ad56948fbff16363da8ee0267c9d5b518c0f6f64b"
+        },
+        {
+          "name": "005.parquet",
+          "sha256": "d42485d256ac1cbe03f41b40d92dfb0a4822a031309241ac31ab89a9b50a8e4b"
+        },
+        {
+          "name": "006.parquet",
+          "sha256": "e74cd96d8dda3674b21f9cff978b7bc119c0f28130386c226ebadafddd21ccdc"
+        },
+        {
+          "name": "007.parquet",
+          "sha256": "237f5f872aeca9f6c7dc77fec73d5db5dcb4ac90880e824aa4716671b398243d"
+        }
+      ]
+    },
+    "shuffled_nested": {
+      "rows": 262144,
+      "data_bytes": 3672797,
+      "snapshot_ids": [
+        442192451860186846,
+        5720301186416243200
+      ],
+      "metadata_sha256": "8f0837ca1b1085a6d9a568fd979cab86237b13f4669a1f8099a046c692d6ed11",
+      "data_files": [
+        {
+          "name": "000.parquet",
+          "sha256": "69b90df7feb63c9cba6f5096e0d2893584353899c491f69b783c20d13ba6a916"
+        },
+        {
+          "name": "001.parquet",
+          "sha256": "09c029256cbf44447a412eefe71d1aa64846bb2665b87ec290e7246d44e4d858"
+        },
+        {
+          "name": "002.parquet",
+          "sha256": "ab89745818f320b8026f864feebfcf2bc3388eec66b09caef76bdc99c30f1efd"
+        },
+        {
+          "name": "003.parquet",
+          "sha256": "ecf9beed26d456b9a333706eddca5b37e2188897b9a14c7c70d51f9bc8191886"
+        },
+        {
+          "name": "004.parquet",
+          "sha256": "f3e179fbd7fbc53469c2bbfa83bc39701b96f57bee56ea1dfeb34a871d997104"
+        },
+        {
+          "name": "005.parquet",
+          "sha256": "8b02703c3d43687a3657deb6d0d0dd0d5d033e01f736b252283108e5d6a388de"
+        },
+        {
+          "name": "006.parquet",
+          "sha256": "3d285dcc95cd10a8edd7fd6c7905d19a99007af305f2252d5fd4daa6e3f97484"
+        },
+        {
+          "name": "007.parquet",
+          "sha256": "86aa3a13f813161432525a809bd70dfc006362995ab3dcda77b452339287e721"
+        }
+      ]
+    },
+    "shuffled_flat": {
+      "rows": 262144,
+      "data_bytes": 3526546,
+      "snapshot_ids": [
+        357950484216691037,
+        1101569658991627563
+      ],
+      "metadata_sha256": "f742fbf1b032570e66d48ef5f5b7d8ca4f5fbc8d7e17ec7e911fb75c02e3aec1",
+      "data_files": [
+        {
+          "name": "000.parquet",
+          "sha256": "6cf19071f87c21542d10cd204a4d847537cb1fed23d9370be2133c9260faaa2d"
+        },
+        {
+          "name": "001.parquet",
+          "sha256": "0811ce23c73fe777f2e83c566a5cd3d8414d2c9223f73b7195c7971b714c631f"
+        },
+        {
+          "name": "002.parquet",
+          "sha256": "1c53994cf4052d549fbdea31e2f1672bbd40021e83008a6ac5f4c22958c9b170"
+        },
+        {
+          "name": "003.parquet",
+          "sha256": "f0ed561fed731fccf52bb479af0128178213a646e2018c5f453edd1ec0881bbd"
+        },
+        {
+          "name": "004.parquet",
+          "sha256": "a6ee5a34c6695e2dcf6d91c93145041f5466a44cb43523a5d734729bb0caac5f"
+        },
+        {
+          "name": "005.parquet",
+          "sha256": "44d5a6901991bb44469e1452125fb22b3e35205cc68ac9201536a436c5eb5ef3"
+        },
+        {
+          "name": "006.parquet",
+          "sha256": "45bea2e2e9ddf3ab16e4bc024f3c3675d3d8d1dd108c2f2fae3a0ff414c7b968"
+        },
+        {
+          "name": "007.parquet",
+          "sha256": "6f47267d19fea908972c258ddb7eb8d5da909e4234d9dcd37a92c2abf6b59c04"
+        }
+      ]
+    },
+    "shuffled_child": {
+      "rows": 262339,
+      "data_bytes": 1293601,
+      "snapshot_ids": [
+        7363215112390946461,
+        2430317932540837643
+      ],
+      "metadata_sha256": "bf2cb9329dfb4b8082c0226ffb7f648aedd15dda82bc2a99fc7738bc3262f246",
+      "data_files": [
+        {
+          "name": "000.parquet",
+          "sha256": "d85caccc3b399b609943d24e091dfcad60966b15fb32742e03563b67a3d0de85"
+        },
+        {
+          "name": "001.parquet",
+          "sha256": "0fbcb71d4a0b78164b14cf936d49bec87340116e1f615cacb72ba238c7e01488"
+        },
+        {
+          "name": "002.parquet",
+          "sha256": "268170f99e38a6cac8bcccc9f0ed40b654a6d9cffcb00eb1a1ba81ea330e3e35"
+        },
+        {
+          "name": "003.parquet",
+          "sha256": "ec038871cb116055732f1842b518cc782d4a5d8d9c61ee5c07d1af3a6de71f72"
+        },
+        {
+          "name": "004.parquet",
+          "sha256": "2e974579ac937082e9ef01322cf15d641f01005d95998469f2a15cd4a78b1c5b"
+        },
+        {
+          "name": "005.parquet",
+          "sha256": "698f54e00b29be3b1f0ec6f24e85da7d8c9453cb4fb94ab0cde7fa892e1d002a"
+        },
+        {
+          "name": "006.parquet",
+          "sha256": "913414f40fff1df230ba11f87b484d8a54eb6beccb368423fe7edf1217049c95"
+        },
+        {
+          "name": "007.parquet",
+          "sha256": "aeab3cb363a7824375ed0a9f711c05c9f04ef76078619544b556f746f770ba99"
+        }
+      ]
+    }
+  },
+  "field_mapping": {
+    "@timestamp": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "@timestamp.state": {
+      "leaf": "c00"
+    },
+    "@timestamp.value": {
+      "struct": "c01",
+      "fields": [
+        "kind",
+        "epoch",
+        "text"
+      ]
+    },
+    "@timestamp.value.kind": {
+      "leaf": "c02"
+    },
+    "@timestamp.value.epoch": {
+      "struct": "c03",
+      "fields": [
+        "value",
+        "token"
+      ]
+    },
+    "@timestamp.value.epoch.value": {
+      "leaf": "c04"
+    },
+    "@timestamp.value.epoch.token": {
+      "leaf": "c05"
+    },
+    "@timestamp.value.text": {
+      "leaf": "c06"
+    },
+    "ecspect": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "ecspect.state": {
+      "leaf": "c07"
+    },
+    "ecspect.value": {
+      "struct": "c08",
+      "fields": [
+        "activity",
+        "class"
+      ]
+    },
+    "ecspect.value.activity": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "ecspect.value.activity.state": {
+      "leaf": "c09"
+    },
+    "ecspect.value.activity.value": {
+      "leaf": "c10"
+    },
+    "ecspect.value.class": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "ecspect.value.class.state": {
+      "leaf": "c11"
+    },
+    "ecspect.value.class.value": {
+      "leaf": "c12"
+    },
+    "entity": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "entity.state": {
+      "leaf": "c13"
+    },
+    "entity.value": {
+      "struct": "c14",
+      "fields": [
+        "display_name",
+        "id",
+        "sub_type"
+      ]
+    },
+    "entity.value.display_name": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "entity.value.display_name.state": {
+      "leaf": "c15"
+    },
+    "entity.value.display_name.value": {
+      "leaf": "c16"
+    },
+    "entity.value.id": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "entity.value.id.state": {
+      "leaf": "c17"
+    },
+    "entity.value.id.value": {
+      "leaf": "c18"
+    },
+    "entity.value.sub_type": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value",
+        "items"
+      ]
+    },
+    "entity.value.sub_type.state": {
+      "leaf": "c19"
+    },
+    "entity.value.sub_type.value": {
+      "leaf": "c20"
+    },
+    "entity.value.sub_type.items": {
+      "list": 0,
+      "length": "c21",
+      "numeric": false
+    },
+    "event": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.state": {
+      "leaf": "c22"
+    },
+    "event.value": {
+      "struct": "c23",
+      "fields": [
+        "action",
+        "category",
+        "dataset",
+        "ecspect",
+        "kind",
+        "outcome",
+        "sequence"
+      ]
+    },
+    "event.value.action": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value",
+        "items"
+      ]
+    },
+    "event.value.action.state": {
+      "leaf": "c24"
+    },
+    "event.value.action.value": {
+      "leaf": "c25"
+    },
+    "event.value.action.items": {
+      "list": 1,
+      "length": "c26",
+      "numeric": false
+    },
+    "event.value.category": {
+      "struct": null,
+      "fields": [
+        "state",
+        "items"
+      ]
+    },
+    "event.value.category.state": {
+      "leaf": "c27"
+    },
+    "event.value.category.items": {
+      "list": 2,
+      "length": "c28",
+      "numeric": false
+    },
+    "event.value.dataset": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.dataset.state": {
+      "leaf": "c29"
+    },
+    "event.value.dataset.value": {
+      "leaf": "c30"
+    },
+    "event.value.ecspect": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.state": {
+      "leaf": "c31"
+    },
+    "event.value.ecspect.value": {
+      "struct": "c32",
+      "fields": [
+        "finding_context",
+        "security_control"
+      ]
+    },
+    "event.value.ecspect.value.finding_context": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.value.finding_context.state": {
+      "leaf": "c33"
+    },
+    "event.value.ecspect.value.finding_context.value": {
+      "struct": "c34",
+      "fields": [
+        "source_family"
+      ]
+    },
+    "event.value.ecspect.value.finding_context.value.source_family": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.value.finding_context.value.source_family.state": {
+      "leaf": "c35"
+    },
+    "event.value.ecspect.value.finding_context.value.source_family.value": {
+      "leaf": "c36"
+    },
+    "event.value.ecspect.value.security_control": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.value.security_control.state": {
+      "leaf": "c37"
+    },
+    "event.value.ecspect.value.security_control.value": {
+      "struct": "c38",
+      "fields": [
+        "reported_risk_score",
+        "reported_risk_score_decimal",
+        "risk_details"
+      ]
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score.state": {
+      "leaf": "c39"
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score.value": {
+      "struct": "c40",
+      "fields": [
+        "value",
+        "token"
+      ]
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score.value.value": {
+      "leaf": "c41"
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score.value.token": {
+      "leaf": "c42"
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score_decimal": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score_decimal.state": {
+      "leaf": "c43"
+    },
+    "event.value.ecspect.value.security_control.value.reported_risk_score_decimal.value": {
+      "leaf": "c44"
+    },
+    "event.value.ecspect.value.security_control.value.risk_details": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.ecspect.value.security_control.value.risk_details.state": {
+      "leaf": "c45"
+    },
+    "event.value.ecspect.value.security_control.value.risk_details.value": {
+      "leaf": "c46"
+    },
+    "event.value.kind": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.kind.state": {
+      "leaf": "c47"
+    },
+    "event.value.kind.value": {
+      "leaf": "c48"
+    },
+    "event.value.outcome": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value"
+      ]
+    },
+    "event.value.outcome.state": {
+      "leaf": "c49"
+    },
+    "event.value.outcome.value": {
+      "leaf": "c50"
+    },
+    "event.value.sequence": {
+      "struct": null,
+      "fields": [
+        "state",
+        "value",
+        "items"
+      ]
+    },
+    "event.value.sequence.state": {
+      "leaf": "c51"
+    },
+    "event.value.sequence.value": {
+      "struct": "c52",
+      "fields": [
+        "value",
+        "token"
+      ]
+    },
+    "event.value.sequence.value.value": {
+      "leaf": "c53"
+    },
+    "event.value.sequence.value.token": {
+      "leaf": "c54"
+    },
+    "event.value.sequence.items": {
+      "list": 3,
+      "length": "c55",
+      "numeric": true
+    }
+  },
+  "lists": [
+    "entity.value.sub_type.items",
+    "event.value.action.items",
+    "event.value.category.items",
+    "event.value.sequence.items"
+  ],
+  "arrow": "24.0.0",
+  "pyiceberg": "0.12.0",
+  "duckdb": "2.0.0",
+  "extensions_sha256": {
+    "iceberg.duckdb_extension": "b93676e544e5c6843915fb3392e3b3c35859c065fa6ace7a26cb46ca4394e56d",
+    "avro.duckdb_extension": "3f37797ca9a4ef3b5a07e65278c653fe0a32f7edea1498c801022fed49afedc7"
+  },
+  "test_only_inputs": "Five synthetic native prototype documents; UTC timestamp text and bench_id vary on every row; two physical null/list/occurrence control variants at i%4093 in [0,1]."
+}

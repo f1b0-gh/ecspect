@@ -1,0 +1,1 @@
+["schema/objects/native/credential.yml","schema/objects/native/group.yml","schema/objects/native/job.yml","schema/objects/native/kernel.yml","schema/objects/native/module.yml","schema/objects/native/sbom.yml","schema/objects/native/script.yml","schema/objects/native/startup.yml"]

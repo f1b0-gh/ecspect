@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.endpoint_observation","descend"=[{"field"="hostname_ref",}],},"target"={"root"="source","descend"=[{"field"="domain",}],"value_type"="string","alternatives"=[{"root"="destination","descend"=[{"field"="domain",}],"value_type"="string",}],},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="domain",},}

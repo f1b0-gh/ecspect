@@ -1,0 +1,1 @@
+{"fields"={"permission_owner_ref"={"cardinality"="scalar","required"=true,},"privilege_refs"={"cardinality"="array","required"=true,},"primary_subject_ref"={"cardinality"="scalar",},"type_ref"={"cardinality"="scalar",},},"dependent_any_of"={"primary_subject_ref"=[["type_ref"]],},}

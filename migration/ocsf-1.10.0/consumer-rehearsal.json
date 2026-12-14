@@ -1,0 +1,145 @@
+{
+  "format": "ecspect.release-consumer-rehearsal.v1",
+  "date": "2026-12-06",
+  "environment": "isolated qualification",
+  "releases": {
+    "historical": {
+      "ocsf": "1.9.0",
+      "ecspect_git": "f396bab22c5414689788dae177a6a06076e7a522"
+    },
+    "candidate": {
+      "ocsf": "1.10.0",
+      "ecspect_git": "d83b5e968c82930e816a58dc2bddea1f7c10c275"
+    },
+    "dependency_resolution_git": "2fdb206ce2303d99d3270d02826ea4ea200363b1"
+  },
+  "selection_sequence": [
+    "historical",
+    "candidate",
+    "historical"
+  ],
+  "rollback": {
+    "historical_and_candidate_pipelinr_journals_complete": true,
+    "normalizr_cross_epoch_schema_refused": true,
+    "detectr_cross_epoch_slice_refused": true,
+    "detectr_candidate_cli_admission": "test-scoped release rebinding of the existing historical finding dataset"
+  },
+  "destinations": {
+    "elasticsearch": {
+      "version": "9.5.6",
+      "http_checks": 23,
+      "documents_per_index": 2,
+      "retry_create_http_status": 409,
+      "restored_alias_and_reopened_both_indices": true
+    },
+    "iceberg_v2": {
+      "historical_snapshot_row_counts": [
+        2,
+        4,
+        6
+      ],
+      "exact_snapshot_readers": [
+        "DuckDB Iceberg SQL",
+        "PyIceberg FileScanTask with direct PyArrow read"
+      ],
+      "matching_sdk_reopens_after_rollback": 2,
+      "recovery_writes_after_each_post_commit_exit": [
+        0,
+        0,
+        0
+      ]
+    },
+    "iceberg_v3": {
+      "snapshots": 2,
+      "rows_after_rollback": 18,
+      "duplicate_commits_on_rollback": 0,
+      "projection": "test-specific reversible Arrow physical projection"
+    },
+    "retained_reader_limitation": {
+      "reader": "PyIceberg 0.12.0 scan().to_arrow()",
+      "inactive_list_of_struct": "null reconstructed as empty list at @timestamp.items",
+      "snapshots_affected": 3
+    }
+  },
+  "observable_search": {
+    "registered_definition": "dns-record",
+    "source_events_per_release": 1,
+    "dns_answer_occurrences_per_release": 2,
+    "backend": "Antalya 26.6.8.20004.altinityantalya",
+    "active_bundle_queries": 12,
+    "explicit_epoch_queries": 24,
+    "stored_rows": [
+      2,
+      4,
+      4
+    ],
+    "matched_pair_queries_returning_one": 16,
+    "crossed_pair_queries_returning_zero": 18,
+    "prepublication_matched_queries_returning_zero": 2,
+    "foreign_descriptor_results_refused": 4,
+    "elasticsearch_source_rechecks": {
+      "alias_queries": 12,
+      "pit_pages": 36,
+      "candidate_hits_rechecked": 24,
+      "genuine_matches": 6,
+      "crossed_controls": 6,
+      "crossed_matches": 0
+    },
+    "raw_elasticsearch": {
+      "ordinary_term_queries": 32,
+      "crossed_dotted_field_queries_with_false_positive": 16,
+      "nested_queries_refused": 8,
+      "mapping": "object"
+    }
+  },
+  "cargo": {
+    "root_patch_required_for_new_direct_or_transitive_native_sdk_dependents": true,
+    "upstream_nickel_git": "b81ebe3346971a2cab6d8c618732e65a08776c44",
+    "imbl_sized_chunks_without_consumer_override": "0.1.3",
+    "imbl_sized_chunks_with_consumer_override": "0.2.0",
+    "qualified_adopters": {
+      "Normalizr": "existing equivalent vendored root patch and fixed lock",
+      "Pipelinr": "no linked Nickel or ECSpect crate",
+      "Detectr": "external CLI admits findings, with no linked Nickel or ECSpect crate",
+      "Ursus": "no linked Nickel or ECSpect crate"
+    }
+  },
+  "private_evidence_manifests_sha256": {
+    "consumers_and_destinations": "0f152d5d3209eafa021b470d07977bcfb54de20edbe4ff9a169f11be133b290b",
+    "observable_history": "0bb86255f196270f57dafb3d944ad40bf6d61a94b9e7414f6929b187052fa81b",
+    "consumer_cargo_resolution": "fe2452b7d3ee75911167df9932e56373ee96edbc34f604ce90f9a1235f29bd61"
+  },
+  "consumer_counts_per_release": {
+    "normalizr": {
+      "jsonl": {
+        "records": 11,
+        "accepted": 9,
+        "rejected": 1,
+        "unsupported": 1
+      },
+      "parquet": {
+        "records": 11,
+        "accepted": 9,
+        "rejected": 1,
+        "unsupported": 1
+      }
+    },
+    "pipelinr": {
+      "post_recovery": "complete",
+      "confirmed_output_receipts": 2
+    },
+    "detectr": {
+      "accepted_projection_rows": 9,
+      "rule_matches": 4,
+      "negative_rule_matches": 0,
+      "cli_findings_accepted": 4,
+      "cli_findings_refused": 1
+    },
+    "ursus": {
+      "accepted_partitions": 1,
+      "wrong_generation_refused": true,
+      "unclosed_refused": true,
+      "early_publication_refused": true
+    }
+  }
+}

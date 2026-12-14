@@ -1,0 +1,1 @@
+{"name"="ecs_matched_indicator","instantiated_as"="matched_indicator","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["threat.enrichments.indicator.name","threat.enrichments.indicator.type","threat.enrichments.indicator.confidence","threat.enrichments.indicator.reference"],},"fields"=[],}

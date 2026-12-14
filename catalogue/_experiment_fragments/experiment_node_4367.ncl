@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.peripheral_observation","descend"=[{"field"="uid_numeric_ref",}],"variant"="target",},"target"={"root"="entity.target","variant"="peripheral","descend"=[{"field"="raw.uid_numeric",}],"value_type"="number",},"within"={"kind"="source_ancestor_reference","field"="native_ref","depth"=0,"target_field"="raw.uid_numeric",},}

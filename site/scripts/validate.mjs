@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { loadSite } from '@astrokjs/okf/site';
+import { knowledgeRoot, receipt } from './inputs.mjs';
+const site = await loadSite({root: knowledgeRoot, base: process.env.ECSPECT_SITE_BASE || '/'});
+assert.deepEqual(site.bundle.errors, [], 'invalid OKF bundle');
+assert.deepEqual(site.bundle.warnings, [], 'unresolved OKF references');
+assert.equal(site.documents.length, receipt.pages, 'page count disagrees with native receipt');
+assert.equal(new Set(site.documents.map(d => d.url)).size, site.documents.length, 'duplicate route');
+assert.ok(site.documents.every(d => d.title && d.sourceUrl), 'missing title/source');
+console.log(JSON.stringify({documents: site.documents.length, source: receipt.source_sha256, errors: 0, warnings: 0}));

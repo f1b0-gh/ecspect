@@ -1,0 +1,1 @@
+["unknown","ldap_account","windows_account","aws_iam_user","aws_iam_role","gcp_account","entra_id_account","macos_account","apple_account","linux_account","aws_account","gcp_project","oci_compartment","azure_subscription","salesforce_account","google_workspace","servicenow_instance","m365_tenant","email_account","active_directory_account","other"]

@@ -1,0 +1,152 @@
+{
+  "ocsf_version": "1.9.0",
+  "deployment_base": "/ecspect/",
+  "native_source_commit": "12276e4c3ba20dab9fe6f2188ae31ea0d8baa87f",
+  "before_website_commit": "1f10e8e197623f9d0c48f2257eb25f3382a92677",
+  "plain_website_commit": "3f0c389dd39201b6d39244c556286ada01a4f8cb",
+  "selection": "Three largest HTML documents in the complete historical 1.9 subpath build, ranked by uncompressed bytes.",
+  "before_build": {
+    "pages": 120336,
+    "total_raw_bytes": 2083704817,
+    "sum_individual_gzip_bytes": 434014883,
+    "gzip_level": 6,
+    "thresholds": {
+      "102400": {
+        "raw": 641,
+        "gzip": 0
+      },
+      "262144": {
+        "raw": 133,
+        "gzip": 0
+      },
+      "524288": {
+        "raw": 0,
+        "gzip": 0
+      },
+      "1048576": {
+        "raw": 0,
+        "gzip": 0
+      }
+    }
+  },
+  "full_size_inventory_sha256": "5d4df5cb65df2f80cdc654682d7a7e8a51e69b4c9dd6f8788e0b0111bd296be7",
+  "rendering_comparison": "Render each native Markdown row with the plain evidence renderer and insert its article in the corresponding captured page. Compare complete DOM text and ordered links, validate exact fenced evidence against the native source, then count elements and measure file sizes.",
+  "compression": "Node gzip level 6 applied to each complete HTML file. The result is a file size estimate for a server using gzip.",
+  "rows": [
+    {
+      "id": 28214,
+      "relative": "correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214/index.html",
+      "native_sha256": "e7bf26ab4da3a0e9db8249a891ae1f790fbd3f09d7383260ad51de01ccb7c100",
+      "headers_and_content_equal": true,
+      "anchors": [
+        "#content",
+        "/ecspect/",
+        "/ecspect/catalogue/",
+        "/ecspect/versions/1.9.0/dictionary/",
+        "/ecspect/targets/",
+        "/ecspect/observables/",
+        "/ecspect/versions/",
+        "/ecspect/okf/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28214.md",
+        "/ecspect/correspondences/",
+        "/ecspect/targets/page/469/#entry-23426",
+        "/ecspect/classes/http_activity/"
+      ],
+      "evidence_utf8_sha256": [
+        "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+        "f067a8d04f5d361467e235fd95aa1f55875081c6f323e7f1082efb5288c5a596"
+      ],
+      "old": {
+        "raw": 307463,
+        "gzip_level_6": 9125,
+        "sha256": "fb0a8aa510b09d715b6faf28db64ab5418c73c98e9ac937fa3e566dce83519db",
+        "elements": 8302
+      },
+      "plain": {
+        "raw": 146234,
+        "gzip_level_6": 6969,
+        "sha256": "10e1bfe7ec09a49124d37ec33fa03bc38f9f12bbebf20981e2ad511be462cd82",
+        "elements": 44
+      }
+    },
+    {
+      "id": 28242,
+      "relative": "correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28242/index.html",
+      "native_sha256": "deeed106a6f3d59801b90480f4c3099740c29e4a0d09821e1a8800407840eaf2",
+      "headers_and_content_equal": true,
+      "anchors": [
+        "#content",
+        "/ecspect/",
+        "/ecspect/catalogue/",
+        "/ecspect/versions/1.9.0/dictionary/",
+        "/ecspect/targets/",
+        "/ecspect/observables/",
+        "/ecspect/versions/",
+        "/ecspect/okf/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28242.md",
+        "/ecspect/correspondences/",
+        "/ecspect/targets/page/11/#entry-542",
+        "/ecspect/objects/network_connection_info/"
+      ],
+      "evidence_utf8_sha256": [
+        "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+        "b9ebf146c61c5231080d4230efb77c8f0f199d14ed25a4865d1551900e29ee94"
+      ],
+      "old": {
+        "raw": 297524,
+        "gzip_level_6": 9348,
+        "sha256": "97e14d5b00db0ec2ad3cfc6535d39a567f7f410eb7a0400844e8ef75cbc4d780",
+        "elements": 8034
+      },
+      "plain": {
+        "raw": 141521,
+        "gzip_level_6": 7221,
+        "sha256": "bd037b54f12a0e4e99ddb9909e2772bd2c3a1c2c81ced2271b8ac7fde9664ef9",
+        "elements": 44
+      }
+    },
+    {
+      "id": 28241,
+      "relative": "correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28241/index.html",
+      "native_sha256": "3e1469e14c10b9efcda29eeb28e2a696da2a033811e5ab38915710f726569272",
+      "headers_and_content_equal": true,
+      "anchors": [
+        "#content",
+        "/ecspect/",
+        "/ecspect/catalogue/",
+        "/ecspect/versions/1.9.0/dictionary/",
+        "/ecspect/targets/",
+        "/ecspect/observables/",
+        "/ecspect/versions/",
+        "/ecspect/okf/correspondences/5dfcf290c487b951e96106a4ef821b4b883f47153efa0706fc241e48221ebddd/rows/28241.md",
+        "/ecspect/correspondences/",
+        "/ecspect/targets/page/502/#entry-25092",
+        "/ecspect/objects/network_connection_info/"
+      ],
+      "evidence_utf8_sha256": [
+        "fcda7cb45d04ac5f1f2f74aee875ffa1e647bae277d9ab4b919d645e7050465c",
+        "ec3301aeb326f5987c3b3e25947e56b2fcc42fa5c0c3f650d021184cfe93858c"
+      ],
+      "old": {
+        "raw": 296975,
+        "gzip_level_6": 9279,
+        "sha256": "db325d13be1e1653d8b98e94c64911fb9930360b880a3da930c1d1bc6f2c7b04",
+        "elements": 8030
+      },
+      "plain": {
+        "raw": 141050,
+        "gzip_level_6": 7152,
+        "sha256": "d7ad0b087be2cbbc19ee2fe092b320efd6f4a3fa37edc35f1e19928868dbee95",
+        "elements": 44
+      }
+    }
+  ],
+  "fixture_build": {
+    "site_tests": 53,
+    "astro_check": {
+      "files": 70,
+      "errors": 0,
+      "warnings": 0,
+      "hints": 0
+    },
+    "static_pages": 2361
+  }
+}

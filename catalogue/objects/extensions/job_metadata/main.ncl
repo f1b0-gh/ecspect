@@ -1,0 +1,2 @@
+let base = import "main.before-reported-job-subject.ncl" in
+(std.record.remove "fields" base) & {fields = base.fields @ [{"path"="ecspect.target.job.reported.name","type"="keyword"},{"path"="ecspect.target.job.reported.uid","type"="keyword"},{"path"="ecspect.target.job.reported.mechanism","type"="keyword"},{"path"="ecspect.target.job.reported.mechanism_label","type"="keyword"},{"path"="ecspect.target.job.reported.unmapped_mechanism_code","type"="long"}]}

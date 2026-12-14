@@ -1,0 +1,1 @@
+{"name"="cve_metadata","instantiated_as"="cve","roles"=["target"],"state_graph"=false,"fields"=[{"path"="vulnerability.ecspect.cve.vulnerability_type","type"="keyword",},{"path"="vulnerability.ecspect.cve.product_ref","type"="keyword",}],}

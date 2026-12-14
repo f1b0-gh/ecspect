@@ -1,0 +1,1 @@
+{"name"="whois_contact_link","instantiated_as"="whois_contact_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.whois_contact_link.whois_ref","type"="keyword",},{"path"="ecspect.target.whois_contact_link.contact_ref","type"="keyword",}],}

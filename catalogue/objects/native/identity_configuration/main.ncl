@@ -1,0 +1,1 @@
+{"name"="ecs_identity_configuration","instantiated_as"="resource","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["entity.target.id","entity.target.name","entity.target.reference","entity.target.raw","entity.target.attributes.permissions"],},"fields"=[],}

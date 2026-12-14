@@ -1,0 +1,1 @@
+{"name"="primary_finding_tag","instantiated_as"="tags","roles"=["target"],"state_graph"=false,"fields"=[{"path"="event.ecspect.finding_tags.tags.key","type"="keyword",},{"path"="event.ecspect.finding_tags.tags.value","type"="keyword",},{"path"="event.ecspect.finding_tags.tags.values","type"="keyword",}],"within"=["finding_tags"],}

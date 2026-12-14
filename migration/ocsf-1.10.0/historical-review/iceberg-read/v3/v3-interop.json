@@ -1,0 +1,156 @@
+{
+  "fixture": {
+    "sha256_before_and_after": "044926c18fd6efeb04e7cb14a7a0d354e74eced4f96a2c35dde647381678ba9d",
+    "bytes": 9620,
+    "physical_columns": 47,
+    "physical_field_ids": false,
+    "native_rows": 5,
+    "native_metadata_keys": [
+      "ecspect.native.descriptor",
+      "ecspect.native.layout",
+      "ecspect.native.selection"
+    ]
+  },
+  "versions": {
+    "duckdb": "2.0.0",
+    "pyarrow": "24.0.0",
+    "pyiceberg": "0.12.0",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+    "ursus_release": "ursus-page-v0.1.0",
+    "ursus_publisher_sha256": "d2e1457fe2c5208cbd9009060bbd19c367cb7382f14c735f0d81d454ab4d7f42",
+    "maven_sha256": {
+      "iceberg-spark-runtime-3.5_2.12-1.12.0.jar": "8dd8c90e54ed1a20f2461309d047a255ee56382eb7c0a46162b27a4936fd86dc",
+      "hadoop-client-api-3.4.2.jar": "607c0299f4df33013bd0a0f37c8cf255c635bbaddd247b8fec68c210cc17d19f",
+      "hadoop-client-runtime-3.4.2.jar": "18d071c7f72f8a946677b398a57af9c7afa2dd41a81023c310f99373fec200b3",
+      "slf4j-api-2.0.17.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+      "commons-logging-1.3.5.jar": "6d7a744e4027649fbb50895df9497d109f98c766a637062fe8d2eabbb3140ba4"
+    }
+  },
+  "ursus_same_sql_catalog_separate_tables": {
+    "nested": {
+      "writer_target_rc": 1,
+      "prepare_rc": 1,
+      "writer_target_error": "Error: Publication(Invalid(\"missing or incompatible Polars field name mapping\"))",
+      "prepare_error": "Error: Publication(Invalid(\"expected a flat Parquet schema\"))",
+      "default_name_mapping": false,
+      "timestamp_field_id": 9,
+      "pyiceberg_add_files_error": "ValueError: Cannot write manifest for table version: 3",
+      "format_version": 3,
+      "snapshot": null,
+      "next_row_id": 0
+    },
+    "flat": {
+      "writer_target_rc": 0,
+      "prepare_rc": 0,
+      "first_row_id": 0,
+      "added_rows": 5,
+      "format_version": 3,
+      "snapshot": 7678947681660278056,
+      "next_row_id": 5,
+      "duckdb_exact_rows": 5
+    }
+  },
+  "apache_independent_nested": {
+    "catalog": "Apache HadoopTables on a local filesystem",
+    "format_version": 3,
+    "snapshots": [
+      {
+        "id": 6046502414175592820,
+        "first_row_id": 0,
+        "added_rows": 5
+      },
+      {
+        "id": 6233247842989614759,
+        "first_row_id": 5,
+        "added_rows": 5
+      }
+    ],
+    "next_row_id": 10,
+    "avro_format_version_verified": 3,
+    "distinct_manifest_lists": 2,
+    "distinct_manifests": 2,
+    "metric_property": "write.metadata.metrics.column.@timestamp.value.text=full",
+    "metric_field_id": 9,
+    "bounds_from_reader_and_manifest": [
+      {
+        "file": "native",
+        "lower": "2026-11-20T12:00:00Z",
+        "upper": "2026-11-20T12:00:00Z",
+        "record_count": 5
+      },
+      {
+        "file": "shifted_control",
+        "lower": "2026-11-20T12:00:01Z",
+        "upper": "2026-11-20T12:00:01Z",
+        "record_count": 5
+      }
+    ],
+    "duckdb_first_snapshot_all_values_equal": 5,
+    "duckdb_latest_snapshot_all_values_equal": 10,
+    "windows": [
+      {
+        "start": "2026-11-20T12:00:00Z",
+        "end_exclusive": "2026-11-20T12:00:01Z",
+        "pyiceberg_planned_files": 1,
+        "sequence_leaf": {
+          "rows": 5,
+          "files_opened": 1,
+          "row_groups_scanned": 1
+        },
+        "all_columns": {
+          "rows": 5,
+          "files_opened": 2,
+          "row_groups_scanned": 1
+        }
+      },
+      {
+        "start": "2026-11-20T12:00:01Z",
+        "end_exclusive": "2026-11-20T12:00:02Z",
+        "pyiceberg_planned_files": 1,
+        "sequence_leaf": {
+          "rows": 5,
+          "files_opened": 1,
+          "row_groups_scanned": 1
+        },
+        "all_columns": {
+          "rows": 5,
+          "files_opened": 2,
+          "row_groups_scanned": 1
+        }
+      },
+      {
+        "start": "2026-11-20T12:00:02Z",
+        "end_exclusive": "2026-11-20T12:00:03Z",
+        "pyiceberg_planned_files": 0,
+        "sequence_leaf": {
+          "rows": 0,
+          "files_opened": 0,
+          "row_groups_scanned": 0
+        },
+        "all_columns": {
+          "rows": 0,
+          "files_opened": 2,
+          "row_groups_scanned": 0
+        }
+      },
+      {
+        "start": "2026-11-20T12:00:00Z",
+        "end_exclusive": "2026-11-20T12:00:02Z",
+        "pyiceberg_planned_files": 2,
+        "sequence_leaf": {
+          "rows": 10,
+          "files_opened": 2,
+          "row_groups_scanned": 2
+        },
+        "all_columns": {
+          "rows": 10,
+          "files_opened": 2,
+          "row_groups_scanned": 2
+        }
+      }
+    ],
+    "pyiceberg_first_snapshot_row_differences": {
+      "event.value.sequence.items: null became []": 5
+    }
+  }
+}

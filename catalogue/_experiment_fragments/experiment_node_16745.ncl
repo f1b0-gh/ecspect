@@ -1,0 +1,1 @@
+{"source.nat"={"fields"={"source"={"fields"={"ip"={"cardinality"="scalar",},"domain"={"min_items"=1,},"address"={"cardinality"="scalar",},"ecspect.identity.observation_ref"={"cardinality"="scalar",},},"any_of"=[["ip"],["domain"],["address"],["ecspect.identity.observation_ref"]],},},},}

@@ -1,0 +1,1 @@
+{"name"="target_role_credential_association","instantiated_as"="credential","roles"=["target"],"state_graph"=false,"fields"=[{"path"="entity.target.ecspect.credential.programmatic_refs","type"="keyword",}],}

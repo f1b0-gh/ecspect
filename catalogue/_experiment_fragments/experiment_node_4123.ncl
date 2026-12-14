@@ -1,0 +1,1 @@
+{"certificate_ref"={"root"="file","variant"={"cases"=["infected_file","source_file","related_file"],"untagged"=true,},"descend"=[{"field"="x509","variant"="digital_certificate",}],"unique"=true,"predicates"={"forbidden_fields"=["ecspect.association.primary_identity_ref"],},},"identity_ref"={"root"="entity.target","variant"="certificate_identity",},}

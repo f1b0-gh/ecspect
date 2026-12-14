@@ -1,0 +1,28 @@
+{
+  "uid": "proxy-observation",
+  "http_method": "QUERY",
+  "version": "2",
+  "body_length": 0,
+  "length": 9007199254740993,
+  "referrer": "https://ref.example.test/",
+  "args": "source-report=value",
+  "user_agent": "reported-agent",
+  "http_headers": [
+    {"name": "Example", "value": "first", "source/extra": "unconverted"},
+    {"name": "Example", "value": "second"}
+  ],
+  "url": {
+    "url_string": "https://origin.example.test/path",
+    "hostname": "origin.example.test",
+    "domain": "example.test",
+    "path": "/path",
+    "port": 443,
+    "query_string": "a=1",
+    "scheme": "https",
+    "subdomain": "origin",
+    "resource_type": "document",
+    "category_ids": [0, 97, 99, 101, 101],
+    "categories": ["reported label"]
+  },
+  "x_forwarded_for": ["192.0.2.4", "2001:db8::1", "192.0.2.4"]
+}

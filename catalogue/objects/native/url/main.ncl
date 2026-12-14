@@ -1,0 +1,1 @@
+{"name"="ecs_url","instantiated_as"="url","roles"=["target"],"state_graph"=false,"ecs_fields"={"target"=["url.full","url.domain","url.registered_domain","url.path","url.port","url.query","url.scheme","url.subdomain"],},"fields"=[],}

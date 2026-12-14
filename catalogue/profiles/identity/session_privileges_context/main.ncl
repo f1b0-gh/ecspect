@@ -1,0 +1,1 @@
+{"name"="session_privileges_context","classes"=["session"],"requirements"={"format_version"=1,"domain"="identity",},"schema"={"format_version"=1,"fields"={"entity.attributes.permissions"={"cardinality"="array","required"=true,},},},}

@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.actor_observation","descend"=[{"field"="user","variant"="native_user",},{"field"="directory_employee_uid_ref",}],},"target"={"root"="user","descend"=[{"field"="id",}],"value_type"="string",},"within"={"kind"="source_ancestor_reference","field"="user_ref","depth"=1,"target_field"="id",},}

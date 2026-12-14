@@ -1,0 +1,111 @@
+{
+  "control": "856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba",
+  "candidate": "2d209039d9c476ab76e83fb58b6f99374d40a994",
+  "compiler": "ocsf-schema-compiler 1.1.1",
+  "validator": "0.10.4",
+  "status": "passed",
+  "base": {
+    "before": 191,
+    "after": 192,
+    "by_status": {
+      "added_occurrence": 1,
+      "retained": 191
+    }
+  },
+  "base_sha256": "38e1d536f858337ee7be4e83af19a20b5adb58c218a66312b88d1ed670f09fc0",
+  "combined": {
+    "before": 191,
+    "after": 193,
+    "by_status": {
+      "added_occurrence": 1,
+      "newly_deprecated": 1,
+      "retained": 191
+    }
+  },
+  "combined_sha256": "1bf077ff33d7fd76ef9339edfa40419b06312afc19b9bc55e45a9c9785da4d8a",
+  "synthetic_extension_source": {
+    "name": "source_receipt",
+    "caption": "Source Receipt",
+    "extends": "object",
+    "description": "Source receipt for a producer observation.",
+    "attributes": {
+      "uid": {
+        "requirement": "optional",
+        "@deprecated": {
+          "since": "1.10.0",
+          "message": "Use the UUID for new receipts. Retain the original string for historical readers.",
+          "superseded_by": [
+            "uuid"
+          ]
+        }
+      },
+      "uuid": {
+        "requirement": "optional"
+      }
+    }
+  },
+  "extension_deprecation": {
+    "pointer": "/objects/upgrade_demo~1source_receipt/attributes/uid",
+    "kind": "attribute",
+    "status": "newly_deprecated",
+    "before": null,
+    "after": {
+      "since": "1.10.0",
+      "message": "Use the UUID for new receipts. Retain the original string for historical readers.",
+      "superseded_by": [
+        "uuid"
+      ]
+    },
+    "before_successors": [],
+    "after_successors": [
+      {
+        "reference": "uuid",
+        "pointer": "/objects/upgrade_demo~1source_receipt/attributes/uuid"
+      }
+    ]
+  },
+  "base_successor_links": 207,
+  "base_broken_successor_links": 0,
+  "registered_event_replay": {
+    "test": "deprecated_coordinate_pair_and_successors_replay_on_both_registered_releases",
+    "binding": "ocsf.network_activity.geographic_coordinates",
+    "worker_source_commit": "d83b5e968c82930e816a58dc2bddea1f7c10c275",
+    "catalogue_sha256": "a4fb34cc366893a38982638d91ecd61e2c6249999ab9263021ef236aba185f71",
+    "test_result": "passed",
+    "log_sha256": "2bd5742a8a2a3b291547274a8e03e18e828335213d11ab1ac05f43ef163dbc69",
+    "per_release": {
+      "accepted": [
+        "deprecated pair only",
+        "successors only",
+        "matching old and new axes"
+      ],
+      "refused": [
+        "conflicting latitude",
+        "conflicting longitude",
+        "null deprecated pair with otherwise valid successors"
+      ]
+    },
+    "checked": [
+      "original source and independent context bytes",
+      "longitude/latitude order",
+      "exact modern decimal and exponent tokens",
+      "no partial candidate on refusal"
+    ]
+  },
+  "custom_package_rehearsal": {
+    "worker_source_commit": "d83b5e968c82930e816a58dc2bddea1f7c10c275",
+    "package": "ecspect-core",
+    "integration_test": "packages",
+    "passed_by_module": {
+      "retirement": 6,
+      "transition": 13,
+      "cleanup": 10
+    },
+    "log_sha256": "5e31079da8c0d7de086605d54a323d4270cd1678e19fcdb71b2e33233d26a8cd",
+    "assertions": [
+      "Retirement reports exact source and successor occurrences, including leaf arrays, and preserves manual intent.",
+      "Transitions require matching package selections, declared ownership, release pins and validating examples. A conflict refuses the complete operation.",
+      "Cleanup review traces transitive evidence and retention holds. Uncertain inventory and unknown retention keys refuse eligibility."
+    ]
+  }
+}

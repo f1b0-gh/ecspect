@@ -1,0 +1,34 @@
+{
+  "ocsf_version": "1.9.0",
+  "source": "f396bab22c5414689788dae177a6a06076e7a522",
+  "native_core_sha256": "a91ea3ef01493d707ac102a3c6fb54a8610ab6b240a2d7818cf72339d660fafe",
+  "witness_sha256": "b2206d006fa4234a95ccb7c66335250813206886934c26ee9d939e4353bc6941",
+  "catalogue_archive_sha256": "ad80e451835211bfabd65d49f53674316cb6330fb567609bb1747bd14c0762bd",
+  "declared_registry_sha256": "08db9db3a6deab42193a59e9a234e747319b34179d7e048d0213befaba6fc5b6",
+  "declared": 268,
+  "tested": 268,
+  "cases": {
+    "positive": 268,
+    "empty-control": 268,
+    "missing-required": 72,
+    "split-across-same-owner-array": 48,
+    "wrong-algorithm": 8
+  },
+  "positive_kinds": {
+    "composite": 64,
+    "field": 196,
+    "algorithm": 8
+  },
+  "total_records": 664,
+  "role_tagged_positives": 65,
+  "bound_owner_positives": 266,
+  "component_provenance": 330,
+  "reference_targets": 33,
+  "transformed_selections": 24,
+  "unexpected_occurrences": 0,
+  "diagnostics": 0,
+  "input_sha256": "0d9324a58d7bc6225dc5d5b3be61b424412a6bb74783fc6c9472471a60677de4",
+  "output_sha256": "5ac2ad6e1c95c5943b84b385178750226afd0e7301892bb03924693355549ed8",
+  "evidence_sha256": "3f79acdbdff95fac852b00a02fb6d209be55e8e982345aecbbca50533a64a2e6",
+  "scope": "One concrete supported positive per native recipe, one empty negative per recipe, removal of a required component from every composite/algorithm, plus eligible independent-owner split and wrong-hash controls. Alternate registered field paths were not exhaustively replayed."
+}

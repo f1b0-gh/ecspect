@@ -1,0 +1,1 @@
+[{"objective"="privilege_accumulation","class"="entitlement_change","activity"="grant","rule"="413d4a81-6c98-4479-9863-014785fd579c",},{"objective"="privilege_accumulation","class"="entitlement_change","activity"="role_assign","rule"="ebbeb024-5b1d-4e16-9c0c-917f86c708a7",}]

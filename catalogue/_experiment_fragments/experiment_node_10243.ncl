@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.user_source_observation","descend"=[{"field"="user","variant"="observed_identifiers",},{"field"="numeric_uid_ref",}],},"target"={"root"="related","descend"=[{"field"="user",}],"value_type"="string","predicates"={"lexical"="long_decimal",},},}

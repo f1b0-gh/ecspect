@@ -1,0 +1,2 @@
+let ecspect_shared_0 = {"forbidden"=["pe.imports","elf.imports","macho.imports","pe.original_file_name","pe.file_version","ecspect.binary_observation","pe.go_imports","elf.go_imports","macho.go_imports"]} in
+{"field"="type","required"=false,"cases"={"file"={},"dir"=ecspect_shared_0,"char_device"=ecspect_shared_0,"block_device"=ecspect_shared_0,"socket"=ecspect_shared_0,"fifo"=ecspect_shared_0,"symlink"=ecspect_shared_0,},}

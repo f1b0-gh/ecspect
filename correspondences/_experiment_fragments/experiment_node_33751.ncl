@@ -1,0 +1,1 @@
+{"arrays"=[],"branches"=[],"complete_context"="ocsf-ecspect-champs-contextes.json#/target_definitions/schema~1events~1network~1network.yml","definition"="schema/events/network/network.yml","definition_deprecated"=false,"pointer"="/schema/fields/related/fields/ecspect.proxy.host_observation_ref",}

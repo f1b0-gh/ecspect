@@ -1,0 +1,1 @@
+{"fields"={"entity.target"={"cardinality"="scalar_or_array","fields"={"ecspect.context.role"={"cardinality"="scalar",},},"variant"=(import "experiment_node_14471.ncl"),"variant_counts"={"logical_group_snapshot"={"max"=0,},},},},}

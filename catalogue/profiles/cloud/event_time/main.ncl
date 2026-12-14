@@ -1,0 +1,1 @@
+({"classes"=["api_activity"],"name"="event_time","requirements"={"domain"="cloud","format_version"=1},"schema"={"fields"={"@timestamp"={"cardinality"="scalar"}},"format_version"=1}}) & {schema={fields={"event.timezone"={cardinality="scalar"}}}}

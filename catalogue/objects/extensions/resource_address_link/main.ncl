@@ -1,0 +1,1 @@
+{"name"="resource_address_link","instantiated_as"="resource_address_link","roles"=["target"],"state_graph"=false,"fields"=[{"path"="ecspect.target.resource_address_link.resource_ref","type"="keyword",},{"path"="ecspect.target.resource_address_link.address_ref","type"="keyword",}],}

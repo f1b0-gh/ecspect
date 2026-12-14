@@ -1,0 +1,10 @@
+{
+  "inputs": {
+    "fixtures/conversion/attack-class-routes/cases.json": "303691e90f4ab82a690b01013f2cbeb3e68305fccdcc86a888bd9cd386fe2921",
+    "fixtures/conversion/email-classification/linked-source.json": "3574daf59627c83aee371f37bb6700a1793bf5f180b29e464670e222e3ddf3bd",
+    "fixtures/conversion/email-classification/linked-expected.json": "16e91b114358b99f9655910cd6774113ffec0ed4a564ed5a6c22197e300bbb24",
+    "fixtures/conversion/email-classification/linked-declarations.json": "15f3bd002f57b274e9a7a64e8686bc50f4f0917d5840857dfbe2bb94c3b36cfe"
+  },
+  "scope": "Read-only feasibility: independent native candidate and existing constructor admission. No maintained catalogue mutation and no correspondence credit.",
+  "fixture_sha256": "c3cd5dae0a113f8f4e7d1e58049386f7c79153c5d89065954dbff751f40c2262"
+}

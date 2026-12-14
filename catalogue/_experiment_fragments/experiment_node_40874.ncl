@@ -1,0 +1,1 @@
+{"fields"={"id"={"cardinality"="scalar",},"name"={"cardinality"="scalar",},"sub_type"={"cardinality"="scalar","allowed_values"=["windows_command_prompt","powershell","python","javascript","vbscript","unix_shell","vba"],},},"forbidden"=["ecspect.network_interface.hostname","ecspect.network_interface.hostname_ref"],}

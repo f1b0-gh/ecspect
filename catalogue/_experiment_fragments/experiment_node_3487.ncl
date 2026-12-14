@@ -1,0 +1,1 @@
+{"source"={"root"="event.ecspect.collection_product","variant"={"cases"=["application_sbom_observer_product","application_sbom_collector_agent","application_sbom_installed_package","application_sbom_product_definition"],},"descend"=[{"field"="parent_ref",}],},"target"={"root"="entity.target","variant"="application",},}

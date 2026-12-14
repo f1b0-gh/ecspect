@@ -1,0 +1,1 @@
+{"cardinality"="array","fields"={"identifier"={"cardinality"="scalar","min_length"=0,},"label"={"cardinality"="scalar","min_length"=0,},"version"={"cardinality"="scalar","min_length"=0,"required"=true,},"numeric_identifier"={"cardinality"="scalar",},},"any_of"=[["identifier"],["label"]],"dependent_any_of"={"numeric_identifier"=[["identifier"]],},}

@@ -1,0 +1,41 @@
+{
+  "releases": {
+    "1.9.0": {
+      "commit": "856d462bd20dc46cc1ffed2dfffe3b91ef0fbeba",
+      "compiler": "ocsf-schema-compiler 1.1.1",
+      "compiled_sha256": "ef30ec3bb7adc2f01c3fb560229dfb6260ab069fa092e0246fe4b84895dd4708",
+      "export_url": "https://schema.ocsf.io/1.9.0/export/v2/schema",
+      "export_sha256": "6174b61ad61f439cef85e7c439868ea5b48ea6430631b2ac5bea9fac83ff22f1",
+      "canonical_sha256": "b246764d43d036fa875df643fd28496815e98050ccf93fa6edec0f8b47b1debf",
+      "classes": 87,
+      "objects": 194,
+      "profiles": 15,
+      "platform_extensions": [
+        "linux",
+        "macos",
+        "win"
+      ],
+      "nickel_sha256": "b1e0489d62f69d301f52844d440a9d3f3af16a19610475fe6f2d99636fb236ee"
+    },
+    "1.10.0": {
+      "commit": "2d209039d9c476ab76e83fb58b6f99374d40a994",
+      "compiler": "ocsf-schema-compiler 1.1.1",
+      "compiled_sha256": "5c43df459f0cdec38ce7752d04eaf42390920403c44c700b2fffc36287f43e14",
+      "export_url": "https://schema.ocsf.io/1.10.0/export/v2/schema",
+      "export_sha256": "66bfcbc7d92861b2c5614526317d73f389928747edbe420f4ff24bc43dc042ec",
+      "canonical_sha256": "2cc1dd82e83a823b113142a0d513ddb9832d2b45478be40083634b4f292e5e7e",
+      "classes": 88,
+      "objects": 201,
+      "profiles": 16,
+      "platform_extensions": [
+        "linux",
+        "macos",
+        "win"
+      ],
+      "nickel_sha256": "0620a8d715ba9e55aadb16d7196b4669d8cfc8d3b448d2ef55576c02a315e697"
+    }
+  },
+  "compatibility_log_sha256": "264e272fab9a9f8f95ffde05a3340570d6d65e5669ec7c30d812ee73c0c8805b",
+  "compatibility_validator": "ocsf-lib 0.10.4",
+  "controls": "both compiled releases match complete upstream exports and the 1.9.0 export matches the decoded ECSpect Nickel reference"
+}

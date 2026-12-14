@@ -1,0 +1,71 @@
+{
+  "accepted": [
+    {
+      "case": "user name alone",
+      "user": {"name": "reported-person"},
+      "expected": {"user_name": "reported-person"}
+    },
+    {
+      "case": "user UID alone",
+      "user": {"uid": "reported-person-id"},
+      "expected": {"user_uid": "reported-person-id"}
+    },
+    {
+      "case": "account name alone",
+      "user": {"account": {"name": "reported-account"}},
+      "expected": {"account_name": "reported-account"}
+    },
+    {
+      "case": "account UID alone",
+      "user": {"account": {"uid": "reported-account-id"}},
+      "expected": {"account_uid": "reported-account-id"}
+    },
+    {
+      "case": "account UID and exact numeric companion",
+      "user": {"account": {"uid": "reported-account-id", "uid_numeric": 9223372036854775807}},
+      "expected": {"account_uid": "reported-account-id", "account_numeric_uid": 9223372036854775807}
+    },
+    {
+      "case": "user and account supply independent names and UIDs",
+      "user": {
+        "name": "reported-person",
+        "uid": "reported-person-id",
+        "account": {"name": "reported-account", "uid": "reported-account-id"}
+      },
+      "expected": {
+        "user_name": "reported-person",
+        "user_uid": "reported-person-id",
+        "account_name": "reported-account",
+        "account_uid": "reported-account-id"
+      }
+    },
+    {
+      "case": "equal lexical User and Account values retain separate ownership",
+      "user": {
+        "name": "reported-name",
+        "uid": "reported-id",
+        "account": {"name": "reported-name", "uid": "reported-id"}
+      },
+      "expected": {
+        "user_name": "reported-name",
+        "user_uid": "reported-id",
+        "account_name": "reported-name",
+        "account_uid": "reported-id"
+      }
+    }
+  ],
+  "refused": [
+    {"case": "missing required User"},
+    {"case": "empty User", "user": {}},
+    {"case": "null User", "user": null},
+    {"case": "empty Account cannot supply User presence", "user": {"account": {}}},
+    {
+      "case": "invalid Account cannot be hidden by a valid User UID",
+      "user": {"uid": "reported-person-id", "account": {"uid": 101}}
+    },
+    {
+      "case": "numeric Account UID still requires its text companion",
+      "user": {"account": {"name": "reported-account", "uid_numeric": 101}}
+    }
+  ]
+}

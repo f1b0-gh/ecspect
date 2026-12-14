@@ -1,0 +1,1 @@
+{"fields"={"entity.relationships.supervises.user"={"cardinality"="scalar","required"=true,"fields"={"id"={"cardinality"="array",},"name"={"cardinality"="array",},"domain"={"cardinality"="array",},"email"={"cardinality"="array","lexical"="ocsf_email",},},},"ecspect.identity.layout"={"cardinality"="scalar",},},}

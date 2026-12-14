@@ -1,0 +1,26 @@
+{
+  "@timestamp": "2026-11-20T12:00:00Z",
+  "event": {
+    "kind": "state",
+    "action": "log",
+    "dataset": "qualification.state.context"
+  },
+  "host": {
+    "name": "independently-observed-host"
+  },
+  "entity": {
+    "target": [
+      {
+        "name": "observed-check",
+        "ecspect": {
+          "context": {
+            "role": "compliance_assessment"
+          },
+          "assessment": {
+            "meets_criteria": true
+          }
+        }
+      }
+    ]
+  }
+}

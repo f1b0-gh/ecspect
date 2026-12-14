@@ -1,0 +1,557 @@
+{
+  "status": "independently_authored_before_metadata_export",
+  "scope": "One ordinary connection group; all 13 connection members plus 15 session members and the root. Branch rows are not semantic-equivalence certification.",
+  "group": {
+    "id": "connection_info",
+    "meaning": "Preserve reported connection and session ownership",
+    "records": {
+      "source_path": [
+        "connection_info"
+      ],
+      "target_collection": "ecspect.target.connection_observation",
+      "network_path": "network",
+      "entity_collection": "entity.target",
+      "boundary_values": {
+        "1": "localhost",
+        "2": "internal",
+        "3": "external",
+        "4": "same_vpc",
+        "5": "internet_vpc_gateway",
+        "6": "virtual_private_gateway",
+        "7": "intra_region_vpc",
+        "8": "inter_region_vpc",
+        "9": "local_gateway",
+        "10": "gateway_vpc",
+        "11": "internet_gateway"
+      },
+      "direction_values": {
+        "1": "inbound",
+        "2": "outbound",
+        "3": "internal"
+      },
+      "protocol_version_values": {
+        "4": "ipv4",
+        "6": "ipv6"
+      },
+      "bindings": {
+        "network_ref": "finding_connection_network",
+        "connection_owner_ref": "finding_connection_owner",
+        "direction_ref": "finding_connection_direction",
+        "community_uid_ref": "finding_connection_community_uid",
+        "protocol_name_ref": "finding_connection_protocol_name",
+        "protocol_num_ref": "finding_connection_protocol_num",
+        "protocol_version_ref": "finding_connection_protocol_version",
+        "uid_ref": "finding_connection_uid",
+        "session.session_ref": "finding_connection_session",
+        "session.uid_ref": "finding_connection_session_uid_ref",
+        "session.uuid_ref": "finding_connection_session_uuid_ref",
+        "session.uid_alt_ref": "finding_connection_session_uid_alt_ref",
+        "session.credential_uid_ref": "finding_connection_session_credential_uid"
+      }
+    }
+  },
+  "rows": [
+    {
+      "source": "connection_info",
+      "target": "ecspect.target.connection_observation",
+      "role": "observation",
+      "predicate": {
+        "allocation": "append_one_observation_when_source_present"
+      }
+    },
+    {
+      "source": "connection_info",
+      "target": "ecspect.target.connection_observation.network_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "network_ref",
+        "points_to": "network",
+        "when": "original_network_exists_or_native_carrier_written"
+      }
+    },
+    {
+      "source": "connection_info.boundary",
+      "target": "ecspect.target.connection_observation.boundary_label",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.direction",
+      "target": "ecspect.target.connection_observation.direction_label",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.protocol_ver",
+      "target": "ecspect.target.connection_observation.protocol_version_label",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.flag_history",
+      "target": "ecspect.target.connection_observation.flag_history",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.boundary_id",
+      "target": "ecspect.target.connection_observation.boundary",
+      "role": "enum_known",
+      "predicate": {
+        "known_values": {
+          "1": "localhost",
+          "2": "internal",
+          "3": "external",
+          "4": "same_vpc",
+          "5": "internet_vpc_gateway",
+          "6": "virtual_private_gateway",
+          "7": "intra_region_vpc",
+          "8": "inter_region_vpc",
+          "9": "local_gateway",
+          "10": "gateway_vpc",
+          "11": "internet_gateway"
+        }
+      }
+    },
+    {
+      "source": "connection_info.boundary_id",
+      "target": "ecspect.target.connection_observation.boundary_unmapped_code",
+      "role": "enum_unmapped",
+      "predicate": {
+        "codes": [
+          0,
+          99
+        ]
+      }
+    },
+    {
+      "source": "connection_info.direction_id",
+      "target": "network.direction",
+      "role": "enum_known",
+      "predicate": {
+        "known_values": {
+          "1": "inbound",
+          "2": "outbound",
+          "3": "internal"
+        }
+      }
+    },
+    {
+      "source": "connection_info.direction_id",
+      "target": "ecspect.target.connection_observation.direction_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "direction_ref",
+        "points_to": "network.direction",
+        "codes": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "source": "connection_info.direction_id",
+      "target": "ecspect.target.connection_observation.direction_local",
+      "role": "enum_local",
+      "predicate": {
+        "codes": [
+          4
+        ],
+        "constant": true,
+        "network_direction": "must_be_absent"
+      }
+    },
+    {
+      "source": "connection_info.direction_id",
+      "target": "ecspect.target.connection_observation.direction_unmapped_code",
+      "role": "enum_unmapped",
+      "predicate": {
+        "codes": [
+          0,
+          99
+        ],
+        "network_direction": "must_be_absent"
+      }
+    },
+    {
+      "source": "connection_info.protocol_ver_id",
+      "target": "network.type",
+      "role": "enum_known",
+      "predicate": {
+        "known_values": {
+          "4": "ipv4",
+          "6": "ipv6"
+        }
+      }
+    },
+    {
+      "source": "connection_info.protocol_ver_id",
+      "target": "ecspect.target.connection_observation.protocol_version_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "protocol_version_ref",
+        "points_to": "network.type",
+        "codes": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "source": "connection_info.protocol_ver_id",
+      "target": "ecspect.target.connection_observation.protocol_version_unmapped_code",
+      "role": "enum_unmapped",
+      "predicate": {
+        "codes": [
+          0,
+          99
+        ],
+        "network_type": "must_be_absent"
+      }
+    },
+    {
+      "source": "connection_info.community_uid",
+      "target": "network.community_id",
+      "role": "carrier",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.community_uid",
+      "target": "ecspect.target.connection_observation.community_uid_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "community_uid_ref",
+        "points_to": "network.community_id"
+      }
+    },
+    {
+      "source": "connection_info.protocol_name",
+      "target": "network.transport",
+      "role": "carrier",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.protocol_name",
+      "target": "ecspect.target.connection_observation.protocol_name_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "protocol_name_ref",
+        "points_to": "network.transport"
+      }
+    },
+    {
+      "source": "connection_info.protocol_num",
+      "target": "network.iana_number",
+      "role": "carrier",
+      "predicate": {
+        "transformation": "exact_integer_to_decimal_text"
+      }
+    },
+    {
+      "source": "connection_info.protocol_num",
+      "target": "ecspect.target.connection_observation.protocol_num_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "protocol_num_ref",
+        "points_to": "network.iana_number"
+      }
+    },
+    {
+      "source": "connection_info.tcp_flags",
+      "target": "ecspect.target.connection_observation.tcp_flags",
+      "role": "integer",
+      "predicate": {
+        "minimum": -9223372036854775808,
+        "maximum": 9223372036854775807
+      }
+    },
+    {
+      "source": "connection_info.tcp_flags",
+      "target": "ecspect.target.connection_observation.tcp_flags_decimal",
+      "role": "integer_decimal",
+      "predicate": {
+        "outside_signed_i64": true,
+        "max_bytes": 32766
+      }
+    },
+    {
+      "source": "connection_info.uid",
+      "target": "entity.target",
+      "role": "connection_owner",
+      "predicate": {
+        "allocation": "new_connection_entity",
+        "scope": {
+          "field": "entity.target.ecspect.context.role",
+          "value": "connection"
+        }
+      }
+    },
+    {
+      "source": "connection_info.uid",
+      "target": "entity.target.id",
+      "role": "connection_id",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.uid",
+      "target": "ecspect.target.connection_observation.connection_owner_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "connection_owner_ref",
+        "points_to": "entity.target"
+      }
+    },
+    {
+      "source": "connection_info.uid",
+      "target": "ecspect.target.connection_observation.uid_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "uid_ref",
+        "points_to": "entity.target.id"
+      }
+    },
+    {
+      "source": "connection_info.session",
+      "target": "entity.target",
+      "role": "session_owner",
+      "predicate": {
+        "allocation": "new_session_entity",
+        "scope": {
+          "field": "entity.target.ecspect.context.role",
+          "value": "session"
+        },
+        "constant_type": [
+          "session"
+        ]
+      }
+    },
+    {
+      "source": "connection_info.session",
+      "target": "ecspect.target.connection_observation.session.session_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "session.session_ref",
+        "points_to": "entity.target"
+      }
+    },
+    {
+      "source": "connection_info.session.uid",
+      "target": "entity.target.id",
+      "role": "session_id",
+      "predicate": {
+        "layout": "scalar_unless_both_identifiers_are_present_and_distinct",
+        "equality": "exact_text",
+        "distinct_positions": {
+          "uid": 0,
+          "uuid": 1
+        }
+      }
+    },
+    {
+      "source": "connection_info.session.uid",
+      "target": "ecspect.target.connection_observation.session.uid_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "session.uid_ref",
+        "points_to": "entity.target.id"
+      }
+    },
+    {
+      "source": "connection_info.session.uuid",
+      "target": "entity.target.id",
+      "role": "session_id",
+      "predicate": {
+        "layout": "scalar_unless_both_identifiers_are_present_and_distinct",
+        "equality": "exact_text",
+        "distinct_positions": {
+          "uid": 0,
+          "uuid": 1
+        }
+      }
+    },
+    {
+      "source": "connection_info.session.uuid",
+      "target": "ecspect.target.connection_observation.session.uuid_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "session.uuid_ref",
+        "points_to": "entity.target.id"
+      }
+    },
+    {
+      "source": "connection_info.session.uid_alt",
+      "target": "entity.target.raw.uid_alt",
+      "role": "session_alternate",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.session.uid_alt",
+      "target": "ecspect.target.connection_observation.session.uid_alt_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "session.uid_alt_ref",
+        "points_to": "entity.target.raw.uid_alt"
+      }
+    },
+    {
+      "source": "connection_info.session.credential_uid",
+      "target": "entity.target.relationships.depends_on.entity.id",
+      "role": "session_credential",
+      "predicate": {
+        "transformation": "singleton_text_array",
+        "value_pointer_suffix": "/0"
+      }
+    },
+    {
+      "source": "connection_info.session.credential_uid",
+      "target": "ecspect.target.connection_observation.session.credential_uid_ref",
+      "role": "reference",
+      "predicate": {
+        "reference_key": "session.credential_uid_ref",
+        "points_to": "entity.target.relationships.depends_on.entity.id"
+      }
+    },
+    {
+      "source": "connection_info.session.issuer",
+      "target": "ecspect.target.connection_observation.session.issuer",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.session.terminal",
+      "target": "ecspect.target.connection_observation.session.terminal",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.session.expiration_reason",
+      "target": "ecspect.target.connection_observation.session.expiration_reason",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_text"
+      }
+    },
+    {
+      "source": "connection_info.session.is_mfa",
+      "target": "ecspect.target.connection_observation.session.mfa_used",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_boolean"
+      }
+    },
+    {
+      "source": "connection_info.session.is_remote",
+      "target": "ecspect.target.connection_observation.session.is_remote",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_boolean"
+      }
+    },
+    {
+      "source": "connection_info.session.is_vpn",
+      "target": "ecspect.target.connection_observation.session.is_vpn",
+      "role": "value",
+      "predicate": {
+        "transformation": "copy_boolean"
+      }
+    },
+    {
+      "source": "connection_info.session.created_time",
+      "target": "ecspect.target.connection_observation.session.created_time_millis",
+      "role": "timestamp",
+      "predicate": {
+        "paired_source": "connection_info.session.created_time_dt",
+        "encoding": "signed_i64_milliseconds",
+        "missing_partner": "not_synthesized"
+      }
+    },
+    {
+      "source": "connection_info.session.created_time_dt",
+      "target": "ecspect.target.connection_observation.session.created_time_dt",
+      "role": "timestamp",
+      "predicate": {
+        "paired_source": "connection_info.session.created_time",
+        "encoding": "original_datetime_text",
+        "missing_partner": "not_synthesized"
+      }
+    },
+    {
+      "source": "connection_info.session.expiration_time",
+      "target": "ecspect.target.connection_observation.session.expiration_time_millis",
+      "role": "timestamp",
+      "predicate": {
+        "paired_source": "connection_info.session.expiration_time_dt",
+        "encoding": "signed_i64_milliseconds",
+        "missing_partner": "not_synthesized"
+      }
+    },
+    {
+      "source": "connection_info.session.expiration_time_dt",
+      "target": "ecspect.target.connection_observation.session.expiration_time_dt",
+      "role": "timestamp",
+      "predicate": {
+        "paired_source": "connection_info.session.expiration_time",
+        "encoding": "original_datetime_text",
+        "missing_partner": "not_synthesized"
+      }
+    },
+    {
+      "source": "connection_info.session.count",
+      "target": "ecspect.target.connection_observation.session.identical_count_decimal",
+      "role": "integer_text",
+      "predicate": {
+        "transformation": "exact_integer_to_decimal_text",
+        "max_bytes": 32766
+      }
+    }
+  ],
+  "bindings": {
+    "network_ref": "finding_connection_network",
+    "connection_owner_ref": "finding_connection_owner",
+    "direction_ref": "finding_connection_direction",
+    "community_uid_ref": "finding_connection_community_uid",
+    "protocol_name_ref": "finding_connection_protocol_name",
+    "protocol_num_ref": "finding_connection_protocol_num",
+    "protocol_version_ref": "finding_connection_protocol_version",
+    "uid_ref": "finding_connection_uid",
+    "session.session_ref": "finding_connection_session",
+    "session.uid_ref": "finding_connection_session_uid_ref",
+    "session.uuid_ref": "finding_connection_session_uuid_ref",
+    "session.uid_alt_ref": "finding_connection_session_uid_alt_ref",
+    "session.credential_uid_ref": "finding_connection_session_credential_uid"
+  },
+  "required_metadata": {
+    "atomic": true,
+    "source_absent_existing_context": "preserved",
+    "unknown_source_members": "refused_with_occurrence_path",
+    "other_source_attributes": "reported_unconverted",
+    "original_context_validation": "complete_selected_native_plan",
+    "target_validation": "complete_selected_native_plan",
+    "equal_identifiers_across_owners": "never_merged",
+    "original_input_retry": "deterministic",
+    "publication_idempotency": "not_established",
+    "authentication": "not_established",
+    "variable_data_budget_bytes": 1048576
+  }
+}

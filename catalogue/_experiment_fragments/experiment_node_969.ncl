@@ -1,0 +1,1 @@
+{"source"={"root"="entity.target","variant"="application","descend"=[{"field"="ecspect.application",},{"field"="sbom",},{"field"="product_ref",}],},"target"={"root"="observer.ecspect.product_source","variant"="sbom_generator",},"within"={"kind"="target_reference","field"="parent_ref",},}

@@ -1,0 +1,1 @@
+{"ecspect.target.query.result"={"cardinality"="scalar",},"ecspect.target.query.unmapped_result_code"={"cardinality"="scalar","allowed_values"=[0,99],},"ecspect.target.query.result_label"={"cardinality"="scalar",},"ecspect.target.query_info_observation"=(import "experiment_node_17591.ncl"),}

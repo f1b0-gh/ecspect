@@ -1,0 +1,1 @@
+[{"fields"={"registry-hive"="registry.hive","registry-key"="registry.key","registry-value-name"="registry.value",},"optional_fields"={"registry-data-bytes"="registry.data.bytes","registry-data-string"="registry.data.strings","registry-value-type"="registry.data.type",},}]

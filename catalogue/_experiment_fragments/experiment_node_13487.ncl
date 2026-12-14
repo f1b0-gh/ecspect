@@ -1,0 +1,1 @@
+{"source"={"root"="ecspect.target.job_trigger","descend"=[{"field"="property_refs",}],"variant"="intended_update",},"target"={"root"="ecspect.target.job_trigger_property","variant"="intended_update",},"within"={"kind"="target_reference","field"="configuration_ref",},}
