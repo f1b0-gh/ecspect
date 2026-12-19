@@ -3,21 +3,21 @@
   "repository": "https://github.com/f1b0-gh/astrok",
   "packages": {
     "@astrokjs/astro": {
-      "version": "0.1.0-beta.1",
-      "resolved": "https://registry.npmjs.org/@astrokjs/astro/-/astro-0.1.0-beta.1.tgz",
-      "integrity": "sha512-H7+dtWbA1bKKOeqzSA+PxjHp0IQUT5m7GicXTxxCjqZ/ZWftVmc00aZzbaDkD1qc06YTqArNvHHDUIH9R2oJSg==",
+      "version": "0.2.0-beta.1",
+      "resolved": "https://registry.npmjs.org/@astrokjs/astro/-/astro-0.2.0-beta.1.tgz",
+      "integrity": "sha512-L5JA5efVNrIit96a/xdbs9+GrJTVMm0Tq4iHkQdvF+iTyqpU4C7k3Uy7BouvIVchYG7o813YaU0+ke92OJ45IQ==",
       "gitHead": null
     },
     "@astrokjs/okf": {
-      "version": "0.1.0-beta.1",
-      "resolved": "https://registry.npmjs.org/@astrokjs/okf/-/okf-0.1.0-beta.1.tgz",
-      "integrity": "sha512-Z/ENaNpHgLo9KjPMHQSWMCyLht+MC4RfUACm9DepPkuw0UFGmpYiO+WMRho9joHEUHNyfLTR/FLDC+C+YH2+ug==",
+      "version": "0.2.0-beta.1",
+      "resolved": "https://registry.npmjs.org/@astrokjs/okf/-/okf-0.2.0-beta.1.tgz",
+      "integrity": "sha512-aMIPo/IQbaJAePUJD41aVCjtc6Ge59NnrXTAhy4LHjN14z1wSHLaL/p2VbER8v1ThINeGh/aC+cmvQi0fa7TMA==",
       "gitHead": null
     },
     "@astrokjs/theme": {
-      "version": "0.1.0-beta.1",
-      "resolved": "https://registry.npmjs.org/@astrokjs/theme/-/theme-0.1.0-beta.1.tgz",
-      "integrity": "sha512-m6Ez/Xj/SkMqJt7w4iVWVVnAl+7evba36IwVDTS74LSVebWICFWdhR6j2OK+1Ct9KRJZ2vSpEEJExifJCBwOPg==",
+      "version": "0.2.0-beta.1",
+      "resolved": "https://registry.npmjs.org/@astrokjs/theme/-/theme-0.2.0-beta.1.tgz",
+      "integrity": "sha512-VCIArG8mmftw1Vc6JuOG7MDgDO+8IN/+VDWl5C3WY//eu0HxMuFwajCa2LUl207dcizOuE9egfKHB8UdCQSwAw==",
       "gitHead": null
     }
   }

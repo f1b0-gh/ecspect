@@ -44,7 +44,7 @@ cargo build --locked --workspace --all-features
 ./target/debug/ecspect ecs-field-doc . source.ip
 ```
 
-The [site guide](site/README.md) explains how to build a versioned catalogue from a native audit. The [OCSF upgrade procedure](UPGRADING.md) covers release diffs, deprecations, custom schemas and rollback. The [worked 1.9.0 to 1.10.0 upgrade](upgradeplan.md) links the actual mapping decisions, deprecations, consumer checks and rollback result.
+The [site guide](site/README.md) explains how to build a versioned catalogue from a native audit with Node.js 26. The [OCSF upgrade procedure](UPGRADING.md) covers release diffs, deprecations, custom schemas and rollback. The [worked 1.9.0 to 1.10.0 upgrade](upgradeplan.md) links the actual mapping decisions, deprecations, consumer checks and rollback result.
 
 ## License
 

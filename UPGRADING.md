@@ -245,7 +245,7 @@ python3 migration/ocsf/check_routes.py --cli "$CANDIDATE_CLI" \
 
 ### Preflight the staged website inputs
 
-Run this once from the candidate checkout after the native audits, package checks and observable replay. Use the same upstream checkout and comparison output as step 2. For a deployment with private extensions, set `PAIR_RUN` to the extended output from step 3. Use Node 24 and Python 3.12 or newer.
+Run this once from the candidate checkout after the native audits, package checks and observable replay. Use the same upstream checkout and comparison output as step 2. For a deployment with private extensions, set `PAIR_RUN` to the extended output from step 3. Use Node 26 and Python 3.12 or newer.
 
 ```bash
 PAIR_RUN="${PAIR_RUN:-$EVIDENCE/upstream}"
@@ -269,7 +269,7 @@ python3 -B migration/ocsf/upgrade_preflight.py check-stage \
   --root "$PWD" --report "$preflight" --sha256 "${PREFLIGHT_SHA256:?digest from the qualification job}"
 ```
 
-Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 24, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
+Generate the candidate audit and site input using the same source version. Review every row that gained, lost or changed its resolution. Run the website build from its matching checkout with Node 26, then test direct links, version diffs, field and observable pages, downloads and search at the deployed base path. Use the full audit for the browser timings. [Site build and preview commands](site/README.md)
 
 Benchmark the candidate against the official versioned OCSF Schema Browser. Open the same source class or object in both browsers, confirm the displayed release, and perform the same keyboard or pointer action. Run the prior ECSpect build alongside the candidate to attribute improvements. Record the exact URLs, hosting locations, browser, viewport, network and CPU settings, cache state, raw samples and p75 for desktop and mobile. Report LCP, CLS and measured interaction latency separately from the time until a query returns usable results. Label controlled browser timings as lab data. For a matched task, start on Authentication in each browser and find the meaning of `severity_id = 4`. Both should return **High** and “Action is required immediately.” Record completion and time to the visible answer. For an ECSpect correspondence search, record time to its audited target and evidence as a separate task. An OCSF attribute definition alone supplies no target-mapping evidence. [Official Authentication class](https://schema.ocsf.io/1.10.0/classes/authentication#severity_id-4)
 
@@ -324,7 +324,7 @@ jq -e '.documentation_status == "additive_definition_available" and .native == n
 
 This lookup uses `reference/ecs/9.5.0-documentation.ncl`. The minimal 1.9 validation package omits that file. An I/O error when consulting that package leaves the field definition unverified. The full authoring package returned the extension definition and identified the owning File Inventory state. [Worked installed-package result](migration/ocsf-1.10.0/custom-field-consultation.json)
 
-Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 24, regenerate the website data from the same compiled snapshots used in step 2.
+Publish the deprecation inventory for the release pair alongside its exact successor definitions. Register both compiled SHA-256 values in the release pins. With Node 26, regenerate the website data from the same compiled snapshots used in step 2.
 
 ```bash
 pair="migration/ocsf-$TO_VERSION"
