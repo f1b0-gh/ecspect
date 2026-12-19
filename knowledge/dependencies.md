@@ -62,6 +62,16 @@ version; the Rust findings above are unaffected.
 
 Site-only development dependencies reuse Astrok versions: Playwright 1.64.1 for browser checks, @astrojs/check 0.9.12 and TypeScript 6.0.3 for type checks. They do not enter the Rust runtime or deployed static pages.
 
+## Astrok and Node.js update — 2026-12-19
+
+The site now requires Node.js 26 and pins `@astrokjs/astro`, `@astrokjs/okf`
+and `@astrokjs/theme` to `0.2.0-beta.1` from npm. The Astro and OKF packages
+now depend directly on `parse5` 7.3.0, already in the lockfile. Astro 7.4.13
+and all other package versions are unchanged.
+
+`npm audit --package-lock-only` reported six moderate findings involving
+`css-what` and `semver` both before and after the update.
+
 ## Published Astrok packages — 2026-11-21
 
 Replace the three local `@astrok` archives with npm `@astrokjs/astro`,

@@ -93,11 +93,11 @@ jobs:
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
               print("available=" + str(available).lower(), file=out)
           PYTHON
-      - name: Install Node 24
+      - name: Install the Node.js version declared by the release
         if: steps.browser.outputs.available == 'true'
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '24'
+          node-version-file: site/package.json
           cache: npm
           cache-dependency-path: site/package-lock.json
       - name: Run Playwright against the verified archive

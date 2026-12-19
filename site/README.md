@@ -1,7 +1,11 @@
 # ECSpect catalogue website
 
-The site uses the published Astrok 0.1.0-beta.1 packages, pinned by package-lock.json
-and framework-lock.json, with Node 24. No sibling Astrok checkout is required. See the [GitHub Pages publication procedure](PUBLISHING.md) to deploy or roll back a qualified build.
+Use Node.js 26 for the site. With nvm, run `nvm use` from `site/` to select
+the version in `.nvmrc`. The site uses the published Astrok 0.2.0-beta.1
+packages pinned in `package-lock.json` and `framework-lock.json`. No sibling
+Astrok checkout is required.
+
+See the [GitHub Pages publication procedure](PUBLISHING.md) to deploy or roll back a qualified build.
 
 Set ECSPECT_SITE_EXPORT to a completed native `ecspect site-export ROOT AUDIT OUT`
 output. The exporter requires an audit matching the source snapshot. Edit Nickel
