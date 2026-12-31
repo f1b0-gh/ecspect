@@ -5,7 +5,7 @@ Read knowledge/spec.okf.md before changes; it records the project purpose and
 required scope. It is a specification, not a claim that all delivery gates pass.
 Use UPGRADING.md for a new OCSF release and upgradeplan.md for the worked 1.9.0 to 1.10.0 upgrade.
 Nickel alone is maintained catalogue truth; YAML/JSON Schema are optional exports.
-Rust 1.99.1, Arrow/Parquet 59.3.3. No unsafe, unwrap, expect or panic in runtime code.
+Rust 1.101.0, Arrow/Parquet 59.3.3. No unsafe, unwrap, expect or panic in runtime code.
 Runtime/build must never depend on ecspect-old or the pipeline experiment.
 Keep legacy comparisons in migration tooling, separate from distributed crates.
 Retain all correspondence provenance and distinguish structural from semantic proof.
