@@ -2,6 +2,8 @@
 
 **Does this data source deliver the fields and relationships my detection needs?** ECSpect helps detection engineers answer that question. A schema can define a field that a producer never sends. ECSpect records what a source can supply, validates actual events against a named dataset contract, and shows which mappings and observable extractions have evidence.
 
+[Architecture](ARCHITECTURE.md)
+
 [Browse the catalogue](https://f1b0-gh.github.io/ecspect/) · [Download the correspondence CSVs](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e) · [Read the project specification](knowledge/spec.okf.md)
 
 The GitHub release [crosswalk-e4c4576e](https://github.com/f1b0-gh/ecspect/releases/tag/crosswalk-e4c4576e) distributes **correspondence data** generated at [e4c4576e](https://github.com/f1b0-gh/ecspect/tree/e4c4576e52ce6e043906ded328a30153d7dadf76). Its [CSV manifest](https://github.com/f1b0-gh/ecspect/releases/download/crosswalk-e4c4576e/csv-manifest.json) has SHA-256 `ea055a239d045464e940d611ae91ca21b875e7c10f17471455dc79623f7ae782` and lists the byte counts and digests for the CSVs. Build the ECSpect CLI and SDK from the source checkout as described below. The workspace version in Cargo.toml identifies that source.
