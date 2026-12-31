@@ -1,5 +1,9 @@
 # ECSpect catalogue website
 
+The catalogue lets readers inspect schema mappings and their sources without running the native exporter. It renders a reviewed ECSpect export as a static site.
+
+[Architecture](ARCHITECTURE.md)
+
 Use Node.js 26 for the site. With nvm, run `nvm use` from `site/` to select
 the version in `.nvmrc`. The site uses the published Astrok 0.2.0-beta.1
 packages pinned in `package-lock.json` and `framework-lock.json`. No sibling
